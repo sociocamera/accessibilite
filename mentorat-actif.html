@@ -1150,7 +1150,7 @@
                                 <path d="M 221 66 C 221 55, 247 55, 247 66 Z" fill="#f3e6e6" />
                                 <circle cx="250" cy="33" r="4" fill="#d97706" />
                                 <text x="378" y="42" font-family="Inter, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Regroupement & Monique Maltais</text>
-                                <text x="378" y="61" font-family="Inter, sans-serif" font-size="10" fill="#f3e6e6" text-anchor="middle">Personne-ressource, accompagnatrice & courroie de transmission</text>
+                                <text x="378" y="61" font-family="Inter, sans-serif" font-size="10" fill="#f3e6e6" text-anchor="middle">Personne accompagnatrice & courroie de transmission</text>
                             </g>
                             
                             <!-- Lignes de branchement -->
@@ -1758,10 +1758,15 @@
             });
         }
 
-        window.addEventListener('DOMContentLoaded', function() {
-            sendLog("Ouverture", "Mentorat Actif");
+window.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.svg-interactive-node').forEach(node => {
+        node.addEventListener('mouseenter', function() {
+            if (typeof this.onclick === 'function') {
+                this.onclick();
+            }
         });
-
+    });
+});
         /* Données des cartes conceptuelles interactives (Figures 1, 2, 3, 5, 6) */
         const conceptualDetails = {
             fig1: {
