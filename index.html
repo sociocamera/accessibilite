@@ -1,1046 +1,1646 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-[#fcfbf9]">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Société des Dix</title>
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonts Google : Cormorant Garamond & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome 6.4.0 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
+    <title>Inclusion sociale et accessibilité | Revue de Sociologie Visuelle</title>
+    <meta name="description" content="Numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité. Contributions empiriques et théoriques dirigées par François Routhier et Pierre Fraser.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, handicap, transport urbain, éducation inclusive, CIRRIS, PSVI">
+    <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        burgundy: {
-                            50: '#fdf2f4',
-                            100: '#fbe5e9',
-                            700: '#8b2035',
-                            800: '#6b1d2f',
-                            900: '#4a121e',
-                        },
-                        gold: {
-                            400: '#d4af37',
-                            500: '#c59b27',
-                            600: '#aa820a',
-                        },
-                        academic: {
-                            bg: '#fcfbf9',
-                            card: '#ffffff',
-                            text: '#2c2a29',
-                            muted: '#656260',
-                            border: '#e8e5e0'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
+    <meta property="og:title" content="Inclusion sociale et accessibilité | Revue Sociologie Visuelle">
+    <meta property="og:description" content="Explorer les structures politiques, symboliques et relationnelles régissant l'espace public et l'autonomie des sujets à travers 18 équipes de recherche.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:image" content="https://raw.githubusercontent.com/sociocamera/accessibilite/main/inclusion_sociale.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Inclusion sociale et accessibilité">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/113o0Y-zJcS1OHRgLwg3wclEGdOFZ_-Gy">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Inclusion sociale | Accessibilité",
+      "description": "Numéro de la Revue Sociologie Visuelle mené par plus de 18 équipes de recherche sur l'accès aux services et l'inclusion sociale.",
+      "identifier": "10.13140/RG.2.2.35504.53768",
+      "author": [
+        {"@type": "Person", "name": "François Routhier", "affiliation": {"@type": "Organization", "name": "CIRRIS"}},
+        {"@type": "Person", "name": "Pierre Fraser"},
+        {"@type": "Person", "name": "Olivier Bernard"},
+        {"@type": "Person", "name": "Véronique Leclerc"}
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Revue de Sociologie Visuelle"
+      }
+    }
     </script>
+
     <style>
-        /* Protection explicite de Font Awesome 6 contre tout écrasement CSS externe */
-        i.fa-solid,
-        i.fas {
-            font-family: "Font Awesome 6 Free" !important;
-            font-weight: 900 !important;
-            font-style: normal;
-            font-variant: normal;
-            text-rendering: auto;
-            -webkit-font-smoothing: antialiased;
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --sidebar-width: 320px;
+            --topbar-height: 60px;
         }
 
-        i.fa-regular,
-        i.far {
-            font-family: "Font Awesome 6 Free" !important;
-            font-weight: 400 !important;
-            font-style: normal;
-            font-variant: normal;
-            text-rendering: auto;
-            -webkit-font-smoothing: antialiased;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
         }
 
-        i.fa-brands,
-        i.fab {
-            font-family: "Font Awesome 6 Brands" !important;
-            font-weight: 400 !important;
-            font-style: normal;
-            font-variant: normal;
-            text-rendering: auto;
-            -webkit-font-smoothing: antialiased;
+        /* Barre horizontale permanente supérieure : toute la largeur de la page */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0;
+            z-index: 1100;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr auto;
         }
 
-        /* Masquer la barre de défilement pour le carrousel */
-        .no-scrollbar::-webkit-scrollbar {
+        .top-navbar-left-area {
+            display: flex;
+            align-items: center;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            border-right: 1px solid var(--border-color);
+            height: 100%;
+        }
+
+        .top-navbar-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            padding-left: 1.5rem; /* Décalage vers la droite par rapport au rebord de la fenêtre */
+        }
+
+        .top-navbar-center-area {
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            gap: 1rem;
+            overflow: hidden;
+        }
+
+        .top-navbar-right-area {
+            display: flex;
+            align-items: center;
+            padding-right: 2.5rem;
+        }
+
+        .top-navbar-location {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        /* Colonne latérale gauche permanente sous la barre fixe du haut */
+        aside.sidebar {
+            position: fixed;
+            top: var(--topbar-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--topbar-height));
+            background-color: #f5f0e6;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            background-color: #7a2222;
+            color: #fff;
+            border: none;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-home svg {
+            position: absolute;
+            left: 1rem;
+        }
+
+        .btn-home:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Styles pour les blocs d'information et éditeurs dans la sidebar */
+        .sidebar-info-section {
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .sidebar-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .sidebar-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .editor-info h4 {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        /* Style pour les deux boutons côte à côte sous les éditeurs (Aligné sur le style de .nav-btn) */
+        .sidebar-proposal-buttons {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1.25rem 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-sidebar-half {
+            flex: 1;
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sidebar-half:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .sidebar-nav {
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* Sous-menu déployable pour Penser l'accessibilité et Bilans */
+        .submenu {
             display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .academic-shadow {
-            box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-left: 1rem;
+            margin-top: -0.25rem;
+            margin-bottom: 0.5rem;
         }
 
-        /* Animation de transition douce pour les vues */
-        .fade-in {
-            animation: fadeIn 0.3s ease-in-out forwards;
+        .submenu.open {
+            display: flex;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .submenu-item {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+            border-left: 2px solid #d4c5b9;
+        }
+
+        .submenu-item:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Contenu principal décalé pour laisser place à la sidebar et topbar */
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        header {
+            position: relative;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 4rem 2rem;
+            width: 100%;
+        }
+
+        .header-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: grid;
+            grid-template-columns: 60% 40%;
+            gap: 3.5rem;
+            align-items: start;
+        }
+        .header-left, .header-right {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            border-left: 1px solid var(--border-color);
+            padding-left: 2rem;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .header-right-content {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .header-right-text {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .header-right-codirection {
+            font-size: 0.95rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+            overflow-wrap: break-word;
+        }
+
+        .btn-proposal {
+            display: inline-block;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #fff;
+            background-color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: background-color 0.2s;
+            width: fit-content;
+        }
+
+        .btn-proposal:hover {
+            background-color: #2d3748;
+        }
+
+        .coeditors-logos {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .coeditors-logos img {
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .header-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1.25rem;
+            width: fit-content;
+        }
+
+        header h1 {
+            font-size: 2.75rem;
+            font-weight: 400;
+            color: var(--primary-color);
+            letter-spacing: -0.02em;
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .header-description {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+
+        .header-meta {
+            font-size: 0.85rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #718096;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.65rem 1.25rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+            border-radius: 6px;
+        }
+
+        .btn-header:hover { background-color: #2d3748; }
+
+        .btn-header.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #f2ede4;
+            border-color: var(--hover-border);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .theme-section { 
+            margin-bottom: 5rem; 
+            scroll-margin-top: calc(var(--topbar-height) + 2rem); 
+        }
+
+        .theme-title {
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        .article-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .article-card:hover {
+            border-color: var(--hover-border);
+            transform: translateY(-2px);
+        }
+
+        .article-media {
+            width: 100%;
+            height: 200px;
+            background-color: #f2ede4;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .article-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.3s ease;
+        }
+
+        .article-card:hover .article-media img { filter: grayscale(0%); }
+
+        .article-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-doi {
+            font-size: 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #718096;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.35;
+        }
+
+        .article-summary {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            flex: 1;
+            text-align: justify;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.25rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .btn-modal {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            transition: background-color 0.2s, color 0.2s;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .btn-modal:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-modal.video-btn {
+            border-color: #718096;
+            color: var(--accent-color);
+        }
+
+        .btn-modal.video-btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        footer {
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-container {
+            background-color: #f2ede4;
+            color: #7b2d2d;
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 1.25rem 2rem;
+            background-color: #7b2d2d;
+            color: #f2ede4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .modal-title { font-size: 1.1rem; font-weight: 500; color: #f2ede4; }
+
+        .modal-close {
+            background: none; border: none; color: #f2ede4;
+            font-size: 1.75rem; cursor: pointer; line-height: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            background-color: #f2ede4;
+            color: #7b2d2d;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .proposal-modal-container {
+            max-width: 700px;
+            height: auto;
+            max-height: 90vh;
+        }
+
+        .proposal-body {
+            background-color: #f2ede4;
+            color: #7b2d2d;
+            padding: 2rem;
+            overflow-y: auto;
+            display: block;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #7b2d2d;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d4c5b9;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: #fff;
+            color: #7b2d2d;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit-btn {
+            background-color: #7b2d2d;
+            color: #f2ede4;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .form-submit-btn:hover {
+            background-color: #5e2222;
+        }
+
+        .pdf-frame, .video-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            flex: 1;
+        }
+
+        .playlist-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .playlist-player-pane {
+            flex: 3;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .playlist-player-pane iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .playlist-sidebar {
+            flex: 1;
+            background-color: #f2ede4;
+            border-left: 1px solid #d4c5b9;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .playlist-sidebar h3 {
+            color: #7b2d2d;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .playlist-item {
+            background-color: #e6ded3;
+            color: #7b2d2d;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s, color 0.2s;
+            display: block;
+            border: 1px solid transparent;
+        }
+
+        .playlist-item:hover {
+            background-color: #d8cbbd;
+            color: #5e2222;
+        }
+
+        .playlist-item.active {
+            background-color: #7b2d2d;
+            color: #f2ede4;
+            border-color: #9c3a3a;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1200px) {
+            :root { --sidebar-width: 0px; }
+            .top-navbar { left: 0; padding: 0 1.5rem; }
+            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+            aside.sidebar.mobile-open { transform: translateX(0); }
+            .main-wrapper { margin-left: 0; width: 100%; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .playlist-layout { flex-direction: column; }
+            .playlist-sidebar { height: 250px; border-left: none; border-top: 1px solid #d4c5b9; }
+            .header-container { grid-template-columns: 1fr; gap: 2rem; }
+            .header-right { border-left: none; border-top: 1px solid var(--border-color); padding-left: 0; padding-top: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+            header { padding: 2rem 1rem; }
+            .header-container { padding: 1.5rem; }
+            main { padding: 2rem 1rem; }
+            .modal-container { width: 100%; height: 95vh; }
+            .header-actions { flex-direction: column; width: 100%; }
+        }
+
+        .partenaires-links a {
+            text-decoration: none;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+          
+        .partenaires-links a:hover {
+            text-decoration: underline;
+        }
+
+        .external-icon {
+            font-size: 0.8em;
+            opacity: 0.7;
+            vertical-align: middle;
         }
     </style>
 </head>
-<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+<body>
 
-    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
-    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
-        
-        <!-- Haut de la Sidebar : Logo & En-tête -->
-        <div class="flex flex-col">
-<!-- Branding / Logo -->
-            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
-                <a href="https://societedesdix.com" title="Accueil - Société des Dix">
-                    <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/logo-societe-des-dix.png" 
-                         alt="Logo Société des Dix" 
-                         class="w-24 h-24 rounded-full object-cover mb-3 shadow-md transition-transform hover:scale-105">
-                </a>
-                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
-                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
-                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
-            </div>
+    <!-- Barre horizontale permanente supérieure : toute la largeur -->
+    <div class="top-navbar">
+        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
+        <div class="header-actions">
+            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Visionner la vidéo de présentation
+            </button>
 
-            <!-- Navigation Principale -->
-            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
-                <!-- Accueil -->
-                <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
-                    <i class="fa-solid fa-house w-5 text-center text-burgundy-800"></i>
-                    <span>Accueil</span>
-                </button>
+            <button class="btn-header secondary" onclick="openProposalModal('article')">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              Proposer un projet ou un article
+            </button>
 
+            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Télécharger le numéro
+            </button>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Accueil</div>
+    </div>
 
-                <!-- Menu Déroulant: Société des Dix -->
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
-                            <span>Société des Dix</span>
-                        </div>
-                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-
-                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2 group">
-                            <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 text-left py-2 px-2.5 text-gray-600 group-hover:text-burgundy-800">La Société des Dix</a>
-                            <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
-                        </div>
-
-                        <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
-                    </div>
-                </div>
-
-                <!-- Menu Déroulant: Les Cahiers des Dix -->
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
-                            <span>Les Cahiers des Dix</span>
-                        </div>
-                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Derniers numéros</a>
-                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
-                    </div>
-                </div>
-
-                <!-- Événements -->
-                <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
-                    <span>Événements</span>
-                </a>
-
-                <!-- Vidéos -->
-                <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
-                    <span>Vidéos</span>
-                </a>
-
-                <!-- Nous joindre -->
-                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
-                    <span>Nous joindre</span>
-                </a>
-
-            </nav>
+    <!-- Colonne latérale gauche permanente sous la barre fixe -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="https://inclusionsociale.com/" class="btn-home" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                ACCUEIL
+            </a>
         </div>
 
-        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
-        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
-            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
-                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
-                <span>Nous rejoindre</span>
-            </a>
-            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        <!-- 4 cases demandées sous le bouton -->
+        <div class="sidebar-info-section">
+            <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
+            </div>
+
+            <!-- Deuxième case : Premier éditeur (François Routhier) -->
+            <div class="sidebar-card editor-card">
+                <div class="editor-info">
+                    <h4>Éditeurs</h4>
+                    <p><b>François Routhier & Pierre Fraser</b></p>
+                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+            <div>
+                <button class="nav-btn" onclick="toggleSubmenu(event)">
+                    <span>Penser l'accessibilité</span>
+                    <svg id="submenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div class="submenu" id="accessibilitySubmenu">
+                    <a href="#" class="submenu-item">Présentation</a>
+                    <a href="#theme-1" class="submenu-item">Espace urbain & transports</a>
+                    <a href="#theme-2" class="submenu-item">Éducation & institutions</a>
+                    <a href="#theme-3" class="submenu-item">Travail, autonomie & loisirs</a>
+                    <a href="#theme-4" class="submenu-item">Expérience vécue & stigmates</a>
+                    <a href="#theme-5" class="submenu-item">Parrainage et mentorat</a>
+                </div>
+            </div>
+
+            <!-- Bouton Bilans avec sous-menu déployable -->
+            <div>
+                <button class="nav-btn" onclick="toggleBilansSubmenu(event)">
+                    <span>Bilans</span>
+                    <svg id="bilansSubmenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div class="submenu" id="bilansSubmenu">
+                    <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" class="submenu-item">Mentorat actif, un plus tard</a>
+                </div>
+            </div>
+
+            <!-- Bouton Tournages en cours non gras -->
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
+                    <span>Tournages en cours</span>
+                </a>
+            </div>
         </div>
     </aside>
 
-    <!-- ZONE DE CONTENU PRINCIPALE -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
-        
-        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
-        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
-            <div class="flex items-center gap-4">
-                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
-                    Accueil
-                </span>
+    <!-- Contenu principal -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-container">
+                <div class="header-left">
+                    <span class="header-badge">Recherche académique</span>
+                    <h1>Inclusion sociale | Accessibilité</h1>
+                    <p class="header-description">
+                        L'accessibilité ne saurait se réduire à une simple mise aux normes technique ou architecturale ; elle constitue le révélateur profond des structures politiques, symboliques et relationnelles qui régissent l'espace public et l'autonomie des sujets. À travers cette collection de contributions empiriques et théoriques, chaque article consigne une facette de cette mise en tension entre les prescriptions normatives de la cité et la réalité des parcours individuels.
+                    </p>
+                    <div class="header-meta">
+                        <p class="partenaires-links">
+                          Une initiative conjointe du 
+                          <a href="https://cirris.ulaval.ca/" target="_blank" rel="noopener noreferrer">Cirris<span class="external-icon">↗</span></a>, de 
+                          <a href="https://villesinclusives.org/" target="_blank" rel="noopener noreferrer">PSVI<span class="external-icon">↗</span></a> et de la Revue Sociologie Visuelle
+                        </p>
+                    </div>
+                </div>
 
-                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
-                    Explorer la mémoire et l'histoire du Québec
-               </span>
-            </div>
-
-            <!-- Actions du Header -->
-            <div class="flex items-center gap-3">
-                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
-                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
-                    <span>Soutenir la recherche des Dix</span>
-                </a>
-
-
-                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
-                    <i class="fa-solid fa-envelope text-gold-400"></i>
-                    <span>Contact et abonnement</span>
-                </a>
-                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
-                    <i class="fa-solid fa-chart-line"></i>
-                </a>
+                <div class="header-right">
+                    <div class="header-right-content">
+                        <span class="header-badge"><a href="https://www.amazon.ca/-/fr/dp/B08RSQGRZ2?binding=paperback&ref=dbs_dp_rwt_sb_pc_tpbk" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Revue Sociologie visuelle</a></span>
+                        <p class="header-right-text">
+                            Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.
+                        </p>
+                        <div class="header-right-codirection">
+                            Éditeurs : François Routhier et Pierre Fraser<br>Coéditeurs : Olivier Bernard et Véronique Leclerc
+                        </div>
+                    </div>
+                </div>
             </div>
         </header>
 
-        <!-- ESPACE DE CONTENU DYNAMIQUE (VUE D'OUVERTURE : ACCUEIL) -->
-        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-10" id="main-content">
-            
-            <div id="view-accueil" class="space-y-10 fade-in">
-
-                <!-- ZONE D'AFFICHAGE EN DEUX CASES DE LONGUEUR DIFFÉRENTE -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-stretch">
-
-                    <!-- 1. PREMIÈRE CASE (PLUS GRANDE) : CAHIERS DES DIX (CAHIER N° 79) -->
-                    <section class="lg:col-span-8 flex flex-col space-y-4">
-                        <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                                <i class="fa-solid fa-book text-gold-500 text-lg"></i>
-                                Cahiers des Dix
-                            </h3>
-                        </div>
-
-                        <div class="bg-white rounded-2xl border border-academic-border p-6 md:p-8 academic-shadow flex-1 flex items-center">
-                            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center w-full">
-                                <!-- Couverture et badge -->
-                                <div class="md:col-span-4 flex flex-col items-center justify-center">
-                                    <div class="relative w-48 h-64 rounded-lg shadow-2xl overflow-hidden border-2 border-gold-400/50 group hover:scale-105 transition-transform duration-300 bg-gray-900">
-                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank"><img src="https://lh3.googleusercontent.com/d/1NLdBTzB6ko-LT9DlwJ_Sqt2MAMPpj6jC" alt="Couverture Les Cahiers des Dix" class="w-full h-full object-cover"></a>
-                                    </div>
-                                </div>
-
-                                <!-- Détails de la Parution -->
-                                <div class="md:col-span-8 space-y-4">
-                                    <div class="flex items-center gap-2">
-                                        <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
-                                        <span class="text-xs text-gray-500">2026</span>
-                                    </div>
-                                    <h4 class="font-serif text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
-                                    <p class="text-sm text-gray-600 leading-relaxed">
-                                        Ce volume rassemble neuf études originales inédites approfondissant des aspects inédits du patrimoine littéraire, politique et matériel du Québec. Chaque étude a fait l'objet d'un examen rigoureux par les pairs.
-                                    </p>
-                                    
-                                    <div class="space-y-2 pt-2">
-                                        <p class="text-xs font-bold text-gray-700 uppercase tracking-wider">Articles vedettes au sommaire :</p>
-                                        <ul class="text-xs text-gray-600 space-y-1.5 pl-4 list-disc">
-                                            <li><strong class="text-gray-800">Gilles Gallichan :</strong> <i>Pascal-Joseph Verbist (1829-1879), premier curé de Sainte-Pétronille (Île d’Orléans)</i></li>
-                                            <li><strong class="text-gray-800">Fernand Harvey :</strong> <i>Denis Vaugeois, un ministre des Affaires culturelles sous le radar (1979-1981)</i></li>
-                                            <li><strong class="text-gray-800">Simon Langlois :</strong> <i>La société démocratique de participation de Gérald Fortin</i></li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="pt-4 flex flex-wrap gap-4">
-                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-cart-shopping text-gold-400"></i> Commander ce numéro (39,95 $)
-                                        </a>
-                                        <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-book text-gold-500 text-lg"></i> Tous les numéros
-                                        </a>
-                                    </div>
-                                </div>
+        <main>
+            <section class="theme-section" id="theme-1" data-title="Espace urbain, transports et architecture">
+                <h2 class="theme-title">Espace urbain, transports et architecture</h2>
+                <div class="grid-container">
+                    <article class="article-card" id="article-tramway-quebec">
+                        <a href="https://inclusionsociale.com/tramway-quebec.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1l40ElVyZ0EqKojM3e8ZS9VSpK8tUw8I1" alt="Illustration du tramway de Québec et de l'aménagement urbain">
                             </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Mobilité urbaine</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/tramway-quebec.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">Le tramway de Québec : transformer la ville pour la rendre plus inclusive</a></h3>
+                            <p class="article-summary">Analyse des enjeux sociopolitiques, territoriaux et urbanistiques liés à l'implantation d'un système de transport structurant pour repenser l'accessibilité globale dans la capitale.</p>
                         </div>
-                    </section>
+                    </article>
 
-                    <!-- 2. SECONDE CASE À DROITE : NOUVELLES RÉCENTES (L'UNE SOUS L'AUTRE, SANS VIGNETTES, HAUTEUR ALIGNÉE + SCROLLER) -->
-                    <section class="lg:col-span-4 flex flex-col space-y-4">
-                        <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                                <i class="fa-solid fa-clock-rotate-left text-gold-500 text-lg"></i>
-                                Communiqués
-                            </h3>
-                        </div>
-
-                        <div class="relative flex-1 min-h-[260px] max-h-[420px] lg:max-h-none">
-                            <div class="lg:absolute lg:inset-0 overflow-y-auto pr-1 flex flex-col space-y-4">
-
-                                <!-- Carte 1 -->
-                                <article onclick="openChantalModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
-                                    <div>
-                                        <span class="inline-block px-2.5 py-0.5 bg-burgundy-800 text-white text-[11px] font-semibold rounded mb-2">Nomination</span>
-                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                            Nomination de Chantal Savoie au Fauteuil #1
-                                        </h4>
-                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                            La Société a le plaisir d’annoncer l’élection de la professeure et historienne Chantal Savoie pour occuper le prestigieux premier fauteuil de la Société.
-                                        </p>
-                                    </div>
-                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                        <span>15 octobre 2026</span>
-                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                    </div>
-                                </article>
-
-                                <!-- Carte 2 -->
-                                <article onclick="openLangloisModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
-                                    <div>
-                                        <span class="inline-block px-2.5 py-0.5 bg-amber-700 text-white text-[11px] font-semibold rounded mb-2">Archives & Don</span>
-                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                            Don exceptionnel des archives Wendat par Simon Langlois
-                                        </h4>
-                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                            Un lot inestimable de documents inédits traitant des relations territoriales au XVIIIe siècle rejoint les collections d'étude des Dix.
-                                        </p>
-                                    </div>
-                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                        <span>28 septembre 2026</span>
-                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                    </div>
-                                </article>
-
-                                <!-- Carte 3 -->
-                                <article onclick="openHarveyModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
-                                    <div>
-                                        <span class="inline-block px-2.5 py-0.5 bg-blue-700 text-white text-[11px] font-semibold rounded mb-2">Distinction académique</span>
-                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                            Hommage à la contribution scientifique de Fernand Harvey
-                                        </h4>
-                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                            Retour sur la séance solennelle soulignant le cinquantenaire de recherche du chercheur émérite en sociologie culturelle du Québec.
-                                        </p>
-                                    </div>
-                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                        <span>10 septembre 2026</span>
-                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                    </div>
-                                </article>
+                    <article class="article-card" id="article-handicaps-transports">
+                        <a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1rYflEw0cdSTVhyj6ya-K-zXeTZbIDV7b?auto=format&fit=crop&w=600&q=80" alt="Réseaux de transports urbains et accessibilité">
                             </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Mobilité et territoire</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">Handicaps et transports urbains</a></h3>
+                            <p class="article-summary">Examen des barrières systémiques dans les réseaux de transport en commun et pistes d'amélioration pour la mobilité autonome.</p>
                         </div>
-                    </section>
+                    </article>
+
+                    <article class="article-card" id="article-monuments-capacitisme">
+                        <a href="https://inclusionsociale.com/capacitisme.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1hfB8ne3eTSmA9MiTkBZ2K-zv8GBf5GNH?auto=format&fit=crop&w=600&q=80" alt="Architecture et monuments publics">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Analyse critique</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/capacitisme.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">Monuments au capacitisme</a></h3>
+                            <p class="article-summary">Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
+                <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
+                <div class="grid-container">
+                    <article class="article-card" id="article-kelly-anne">
+                        <a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1HXLLg-FeMBjRSwApTmGB08YiwSY2Z2fc?auto=format&fit=crop&w=600&q=80" alt="Élève pratiquant la langue des signes en classe">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Linguistique et éducation</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">Dans la classe de Kelly-Anne, élève sourde signeure</a></h3>
+                            <p class="article-summary">Immersion sociolinguistique dans le quotidien d'une élève pratiquant la Langue des Signes Québécoise au sein d'un établissement régulier.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-implants-cochleaires">
+                        <a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1DpRYkpL3qLNlDKeWZDaTbvyBIGHxswpZ?auto=format&fit=crop&w=600&q=80" alt="Technologie d'implants cochléaires en milieu scolaire">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Technologie et audition</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">Implants cochléaires : enjeux et défis en milieu scolaire</a></h3>
+                            <p class="article-summary">Évaluation des dynamiques d'intégration auditive et des adaptations acoustiques requises pour les enfants appareillés.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-biblio-inclusive">
+                        <a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1B00FQSRh0u5UBEkv8ng7AJJ5J8khc9xc?auto=format&fit=crop&w=600&q=80" alt="Bibliothèque scolaire inclusive">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Étude institutionnelle</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">Co-conception d'une bibliothèque scolaire inclusive</a></h3>
+                            <p class="article-summary">Réflexion méthodologique sur l'aménagement participatif des espaces documentaires scolaires ouverts à la diversité fonctionnelle.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-classe-inclusive">
+                        <a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1KKDYo2TOaYdY9tFAkhOHc7jbjUhXyCSP?auto=format&fit=crop&w=600&q=80" alt="Aménagement d'une salle de classe inclusive">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Pédagogie et espace</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">Co-conception d'une salle de classe inclusive</a></h3>
+                            <p class="article-summary">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="theme-section" id="theme-3" data-title="Travail, autonomie résidentielle et loisirs">
+                <h2 class="theme-title">Travail, autonomie résidentielle et loisirs</h2>
+                <div class="grid-container">
+                    <article class="article-card" id="article-jai-mon-appart">
+                        <a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1R-6VqA6SZ8t1dall1uf0mj_ehOcj7jNW?auto=format&fit=crop&w=600&q=80" alt="Autonomie résidentielle et logement supervisé">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Autonomie résidentielle</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">« J'ai mon appart' ! » pour adultes DI et autistes</a></h3>
+                            <p class="article-summary">Présentation du projet concernant l'accès à l'autonomie résidentielle pour les adultes présentant une déficience intellectuelle ou un autisme.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-travail-autistes">
+                        <a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1YqwmIclmP2AlY9EY0AszBGQjCVrvEOo6?auto=format&fit=crop&w=600&q=80" alt="Intégration professionnelle en milieu ordinaire">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Sociologie du travail</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">Le travail des personnes autistes en épicerie</a></h3>
+                            <p class="article-summary">Étude empirique sur l'intégration professionnelle ordinaire, l'organisation des tâches et les aménagements relationnels en milieu commercial.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-loisir-inclusif">
+                        <a href="https://inclusionsociale.com/experience-inclusive-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1CeSN1mUWaUpyuhL9gtbqxVdT-1cagRsH?auto=format&fit=crop&w=600&q=80" alt="Activité récréative et loisir inclusif">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Sociologie des loisirs</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/experience-inclusive-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">L'expérience inclusive de loisir : au-delà de l'accessibilité</a></h3>
+                            <p class="article-summary">Comment repenser l'activité récréative non pas sous l'angle de la simple adaptation, mais à travers l'expérience partagée et l'appartenance.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-unir-forces">
+                        <a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1RiKg_1ZlYRLQWS5Dq1ODMoyXMVfTVneJ?auto=format&fit=crop&w=600&q=80" alt="Action communautaire et loisir">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Action communautaire</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers</a></h3>
+                            <p class="article-summary">Coordination des acteurs municipaux et communautaires pour soutenir l'inclusion active dans les programmes de loisirs.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-musees-inclusifs">
+                        <a href="https://inclusionsociale.com/musees-inclusifs.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1JRmS6brg_yaM4sbH_rOxPffvk-wEpof_?auto=format&fit=crop&w=600&q=80" alt="Médiation culturelle muséale">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Muséologie sociale</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/musees-inclusifs.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">Les musées inclusifs : le cas du MNBAQ</a></h3>
+                            <p class="article-summary">Analyse des pratiques de médiation culturelle et d'accessibilité muséale au Musée national des beaux-arts du Québec.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="theme-section" id="theme-4" data-title="Expérience vécue, stigmates et politiques publiques">
+                <h2 class="theme-title">Expérience vécue, stigmates et politiques publiques</h2>
+                <div class="grid-container">
+                    <article class="article-card" id="article-participation-sociale">
+                        <a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1rIvJ3kxbYzyQ0-wQNdJF-cQLN0pm9sDD" alt="Trajectoire de réinsertion sociale">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Défis liés à l'inclusion sociale</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">Participation sociale à la suite d'un traumatisme cranio-cérébral</a></h3>
+                            <p class="article-summary">Analyse des trajectoires de réinsertion sociale et des obstacles rencontrés par les individus après un traumatisme cranio-cérébral sévère.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-droits-humains">
+                        <a href="https://inclusionsociale.com/droitshumains.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1YlSGnbSWixHKl6wOCIy-KwDjdL5ZwnYI" alt="Approche fondée sur les droits humains">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Cadre juridique et social</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/droitshumains.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">Réalités des personnes en situation de handicap : poser un regard de droits humains</a></h3>
+                            <p class="article-summary">Transition paradigmatique du modèle médical vers l'approche fondée sur les droits fondamentaux et la citoyenneté intégrale.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-ophq-plans">
+                        <a href="https://inclusionsociale.com/ophq.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1JVKdl6ck9CojFa_BOFUGkCUlBeWEw9m9?auto=format&fit=crop&w=600&q=80" alt="Plans d'action municipaux OPHQ">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Politiques publiques</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/ophq.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">OPHQ : plans d'action municipaux pour les personnes handicapées</a></h3>
+                            <p class="article-summary">Évaluation critique de la mise en œuvre des plans d'action municipaux exigés par l'Office des personnes handicapées du Québec.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-pas-les-bienvenus">
+                        <a href="https://inclusionsociale.com/bienvenus.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/18mwMiKZQJwfGTibjkhka1NGc3_oYkJZe?auto=format&fit=crop&w=600&q=80" alt="Analyse de l'exclusion symbolique">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Sociologie relationnelle</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/bienvenus.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">« C'est comme si on n'était pas les bienvenus… »</a></h3>
+                            <p class="article-summary">Analyse qualitative des micro-agressions et du sentiment d'exclusion symbolique éprouvé dans les espaces publics et marchands.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-prejuges-difference">
+                        <a href="https://inclusionsociale.com/prejuges.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/11_QgsVfKeYez7LiPb-CSgk_yC6_fiIUz?auto=format&fit=crop&w=600&q=80" alt="Représentations sociales et stéréotypes">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Représentations sociales</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/prejuges.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">Les préjugés face à la différence</a></h3>
+                            <p class="article-summary">Déconstruction des stéréotypes culturels et des mécanismes psychologiques sous-tendant la stigmatisation du handicap.</p>
+                        </div>
+                    </article>
+
+                    <article class="article-card" id="article-recherche-militante">
+                        <a href="https://inclusionsociale.com/recherche-militante.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1IlxyK9AH3LRviTH2WaHdi_AcE_Zt_bR7?auto=format&fit=crop&w=600&q=80" alt="Engagement épistémologique et recherche militante">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Épistémologie</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/recherche-militante.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">Plaidoyer pour une recherche militante</a></h3>
+                            <p class="article-summary">Réflexion épistémologique sur l'engagement du chercheur en sciences sociales aux côtés des mouvements pour les droits des personnes handicapées.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="theme-section" id="theme-5" data-title="Parrainage et mentorat">
+                <h2 class="theme-title">Parrainage et mentorat</h2>
+                <div class="grid-container">
+
+<article class="article-card" id="mentorat">
+                        <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">
+                            <div class="article-media">
+                                <img src="https://lh3.googleusercontent.com/d/1UnZJ8bxyxuy32BKO0KkB3XcnsiecrE0w" alt="Trajectoire de réinsertion sociale">
+                            </div>
+                        </a>
+                        <div class="article-content">
+                            <div class="article-doi">Mentorat actif</div>
+                            <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">Le Mentorat actif, une autre approche de l'accompagnement</a></h3>
+                            <p class="article-summary">De l'approche « une personne qui accompagne une autre personne » à une approche « un groupe qui accompagne une autre personne ».</p>
+                        </div>
+                    </article>
+
 
                 </div>
-
-                <!-- 3. SLIDER DE TYPE NETFLIX ("VIDÉOS & CONFÉRENCES") -->
-                <section class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-academic-border pb-3">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                                <i class="fa-solid fa-film text-gold-500 text-lg"></i>
-                                Vidéos des Dix
-                            </h3>
-                            <p class="text-xs text-academic-muted">Entretiens exclusifs, leçons inaugurales et présentations de recherches</p>
-                        </div>
-                        <!-- Boutons de contrôle carrousel -->
-                        <div class="flex items-center gap-2">
-                            <button onclick="scrollNetflixSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
-                                <i class="fa-solid fa-chevron-left text-xs"></i>
-                            </button>
-                            <button onclick="scrollNetflixSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
-                                <i class="fa-solid fa-chevron-right text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Carrousel de cartes horizontal -->
-                    <div id="netflix-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
-                        <!-- Video Card 1 -->
-                        <div onclick="openVideoModal('Christian - Présentation', 'https://drive.google.com/file/d/1DbZarBy6JumAvxs3_-DLe2FQ08Ouy1KL/preview', 'Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1n3Yb-ppS7WydFoVDYlKwuTyGVStaYVEZ');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Présentation</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">Christian - Ouverture</h4>
-                                <p class="text-xs text-gray-500">Séance inaugurale</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 7 -->
-                        <div onclick="openVideoModal('L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)', 'https://drive.google.com/file/d/1k2dn10elwx5kZlGHEiCZROdvZUOCaYde/preview', 'Récit historique et humain centré sur l’établissement et l’aventure spirituelle du tout premier curé de Sainte-Pétronille à l’Île d’Orléans.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1yYjgtOBqthYC9J0X2RkmMdlKL09K74Bb');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Patrimoine Local</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)</h4>
-                                <p class="text-xs text-gray-500">Chronique régionale</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Récit historique et humain centré sur l’établissement et l’aventure spirituelle du tout premier curé de Sainte-Pétronille à l’Île d’Orléans.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 2 -->
-                        <div onclick="openVideoModal('Alfred Maugard et la vie théâtrale à Québec en 1871', 'https://drive.google.com/file/d/1SK5DUMWsoMeYoSCazvF780InAgV468_J/preview', 'Exploration de la vie théâtrale à Québec en 1871 à travers les archives et les contributions d’Alfred Maugard.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/14SZ6Q7Urt2X45UhNnghAvo5c6l_cjK8P');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-gold-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Entretien</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">Alfred Maugard et la vie théâtrale à Québec en 1871</h4>
-                                <p class="text-xs text-gray-500">Histoire culturelle</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Exploration de la vie théâtrale à Québec en 1871 à travers les archives et les contributions d’Alfred Maugard.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 3 -->
-                        <div onclick="openVideoModal('La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal', 'https://drive.google.com/file/d/1ZNwPBHdS4T6GaZ_E9D8hdzxJAaEL57m-/preview', 'Analyse artistique et historique de la saga entourant les tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1Y8-W5CjXLVaYwz23QsO-OhLTsWKaZjyL');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Symposium</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal</h4>
-                                <p class="text-xs text-gray-500">Patrimoine religieux</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Analyse artistique et historique de la saga entourant les tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 4 -->
-                        <div onclick="openVideoModal('Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates', 'https://drive.google.com/file/d/1ZPzYe3naPuUvD4GI0QOVH5e8xhSzdj83/preview', 'Étude politique et historique sur les lois de 1836 et les tensions de l’époque entre Patriotes et Bureaucrates.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1TWFnAUokvsSzcm4ArVoehztK6vwNhUbe');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">Histoire Politique</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates</h4>
-                                <p class="text-xs text-gray-500">Conférence historique</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Étude politique et historique sur les lois de 1836 et les tensions de l’époque entre Patriotes et Bureaucrates.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 5 -->
-                        <div onclick="openVideoModal('La société de participation : la grande utopie des années 60-70', 'https://drive.google.com/file/d/1x_L-t3UI1nwh5Aqx0c1NK5jhpMINub-p/preview', 'Retour critique sur le concept de société de participation, considérée comme la grande utopie des mouvements sociaux des années 1960-1970.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1QZ3Tu0fdqdaVhxQxT_Q8erBje78kAEC_');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Sociologie</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">La société de participation : la grande utopie des années 60-70</h4>
-                                <p class="text-xs text-gray-500">Séminaire sociologique</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Retour critique sur le concept de société de participation, considérée comme la grande utopie des mouvements sociaux des années 1960-1970.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 6 -->
-                        <div onclick="openVideoModal('Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain', 'https://drive.google.com/file/d/1XgMDL2rcwvvqXD8quZoVqp4TbkRnSv9o/preview', 'Épopée cartographique et maritime retraçant les traversées de l’Atlantique de Jacques Cartier jusqu’à Samuel de Champlain.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1kM7tMry0vZgRnu4AT4IWZV0ExUdlgtXm');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-gold-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Histoire Maritime</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain</h4>
-                                <p class="text-xs text-gray-500">Conférence magistrale</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Épopée cartographique et maritime retraçant les traversées de l’Atlantique de Jacques Cartier jusqu’à Samuel de Champlain.</p>
-                            </div>
-                        </div>
-
-                        <!-- Video Card 8 -->
-                        <div onclick="openVideoModal('Marie Pournin de La Faye : une histoire des femmes oubliées', 'https://drive.google.com/file/d/1wdROD1WbSJ4NH51shlshso-2LL3VxxQl/preview', 'Dominique Deslandres présente la vie de Marie Pournin de La Faye, une figure souvent négligée mais essentielle dans l'établissement de Montréal au XVIIe siècle. Sa longue existence s'étend sur tout le siècle et illustre les conditions ambiguës auxquelles devaient faire face les femmes pionnières de la colonie.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">  
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1Hkm5ctrbPj37Z8yx4MrpPS6ZTsWpEQic');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
-                                <span class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">Documentaire</span>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-burgundy-800/90 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/40">
-                                        <i class="fa-solid fa-play text-sm pl-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 space-y-1.5">
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-1">Marie Pournin de La Faye : une histoire des femmes oubliées</h4>
-                                <p class="text-xs text-gray-500">Documentaire intégral</p>
-                                <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">Dominique Deslandres présente la vie de Marie Pournin de La Faye, une figure essentielle de l'établissement de Montréal au XVIIe siècle.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. SECTION MEMBRES ET AMIS (QUATRE CASES ÉLABORÉES) -->
-                <section class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-academic-border pb-3">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2.5">
-                                <i class="fa-solid fa-users-between-lines text-gold-500 text-lg"></i>
-                                Membres et amis
-                            </h3>
-                            <p class="text-xs text-academic-muted">La communauté des chercheurs, titulaires et soutiens de la Société des Dix</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-                        
-                        <!-- CASE 1 : FAUTEUILS -->
-                        <a href="https://societedesdix.com/dix-fauteuils.html" class="group relative bg-white rounded-2xl border border-academic-border p-6 academic-shadow hover:border-gold-400 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                            <!-- Filigrane décoratif -->
-                            <div class="absolute -right-4 -bottom-6 font-serif text-[120px] font-bold text-burgundy-800/[0.04] group-hover:text-burgundy-800/[0.08] transition-colors select-none pointer-events-none leading-none">
-                                X
-                            </div>
-                            <!-- Bordure supérieure accentuée -->
-                            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-burgundy-800 via-gold-400 to-burgundy-800 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-
-                            <div class="space-y-4 relative z-10">
-                                <!-- Composition iconographique -->
-                                <div class="flex items-center justify-between">
-                                    <div class="relative w-14 h-14 rounded-2xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors duration-300 shadow-sm">
-                                        <i class="fa-solid fa-chair text-2xl"></i>
-                                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-gold-500 text-white text-[10px] font-serif font-bold flex items-center justify-center border-2 border-white shadow">
-                                            X
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 text-burgundy-800/40 group-hover:text-gold-600 transition-colors">
-                                        <i class="fa-solid fa-feather-pointed text-sm"></i>
-                                        <i class="fa-solid fa-scroll text-sm"></i>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-gold-600">Les Dix Titulaires</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
-                                        FAUTEUILS
-                                    </h4>
-                                </div>
-
-                                <p class="text-xs text-academic-muted leading-relaxed">
-                                    Découvrez les dix titulaires actuels et l'histoire intellectuelle de chacun des dix fauteuils académiques perpétués depuis 1935.
-                                </p>
-                            </div>
-
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Consulter les titulaires</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
-                        </a>
-
-                        <!-- CASE 2 : MEMBRES ÉMÉRITES -->
-                        <a href="https://societedesdix.com/membres-emerites.html" class="group relative bg-white rounded-2xl border border-academic-border p-6 academic-shadow hover:border-gold-400 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                            <!-- Filigrane décoratif -->
-                            <div class="absolute -right-4 -bottom-4 text-gold-500/[0.07] group-hover:text-gold-500/[0.12] transition-colors select-none pointer-events-none">
-                                <i class="fa-solid fa-award text-[110px]"></i>
-                            </div>
-                            <!-- Bordure supérieure accentuée -->
-                            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-500 via-burgundy-800 to-gold-500 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-
-                            <div class="space-y-4 relative z-10">
-                                <!-- Composition iconographique -->
-                                <div class="flex items-center justify-between">
-                                    <div class="relative w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-gold-600 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors duration-300 shadow-sm">
-                                        <i class="fa-solid fa-user-graduate text-2xl"></i>
-                                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-burgundy-800 text-gold-400 text-[10px] flex items-center justify-center border-2 border-white shadow">
-                                            <i class="fa-solid fa-medal"></i>
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 text-gold-600/40 group-hover:text-burgundy-800 transition-colors">
-                                        <i class="fa-solid fa-book-open text-sm"></i>
-                                        <i class="fa-solid fa-landmark text-sm"></i>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-burgundy-700">Héritage & Distinction</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
-                                        MEMBRES ÉMÉRITES
-                                    </h4>
-                                </div>
-
-                                <p class="text-xs text-academic-muted leading-relaxed">
-                                    Hommage aux anciens titulaires et chercheurs associés dont les travaux savants ont durablement enrichi l'historiographie québécoise.
-                                </p>
-                            </div>
-
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Explorer le palmarès</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
-                        </a>
-
-                        <!-- CASE 3 : AMIS DES DIX -->
-                        <a href="https://societedesdix.com/amis-des-dix.html" class="group relative bg-white rounded-2xl border border-academic-border p-6 academic-shadow hover:border-gold-400 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                            <!-- Filigrane décoratif -->
-                            <div class="absolute -right-4 -bottom-4 text-burgundy-800/[0.04] group-hover:text-burgundy-800/[0.08] transition-colors select-none pointer-events-none">
-                                <i class="fa-solid fa-handshake-angle text-[105px]"></i>
-                            </div>
-                            <!-- Bordure supérieure accentuée -->
-                            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-burgundy-800 via-gold-400 to-burgundy-800 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-
-                            <div class="space-y-4 relative z-10">
-                                <!-- Composition iconographique -->
-                                <div class="flex items-center justify-between">
-                                    <div class="relative w-14 h-14 rounded-2xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors duration-300 shadow-sm">
-                                        <i class="fa-solid fa-people-group text-2xl"></i>
-                                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-gold-500 text-white text-[10px] flex items-center justify-center border-2 border-white shadow">
-                                            <i class="fa-solid fa-heart"></i>
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 text-burgundy-800/40 group-hover:text-gold-600 transition-colors">
-                                        <i class="fa-solid fa-book-open-reader text-sm"></i>
-                                        <i class="fa-solid fa-hand-holding-heart text-sm"></i>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-gold-600">Cercle & Mécénat</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
-                                        AMIS DES DIX
-                                    </h4>
-                                </div>
-
-                                <p class="text-xs text-academic-muted leading-relaxed">
-                                    Rejoignez le cercle des lecteurs, souscripteurs et passionnés d'histoire qui soutiennent la mission éditoriale et le rayonnement des Cahiers.
-                                </p>
-                            </div>
-
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Découvrir le cercle</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
-                        </a>
-
-                        <!-- CASE 4 : LE PRIX DES DIX -->
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="group relative bg-white rounded-2xl border border-academic-border p-6 academic-shadow hover:border-gold-400 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                            <!-- Filigrane décoratif -->
-                            <div class="absolute -right-4 -bottom-4 text-gold-500/[0.07] group-hover:text-gold-500/[0.12] transition-colors select-none pointer-events-none">
-                                <i class="fa-solid fa-trophy text-[105px]"></i>
-                            </div>
-                            <!-- Bordure supérieure accentuée -->
-                            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-500 via-burgundy-800 to-gold-500 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-
-                            <div class="space-y-4 relative z-10">
-                                <!-- Composition iconographique -->
-                                <div class="flex items-center justify-between">
-                                    <div class="relative w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-gold-600 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors duration-300 shadow-sm">
-                                        <i class="fa-solid fa-trophy text-2xl"></i>
-                                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-burgundy-800 text-gold-400 text-[10px] flex items-center justify-center border-2 border-white shadow">
-                                            <i class="fa-solid fa-star"></i>
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 text-gold-600/40 group-hover:text-burgundy-800 transition-colors">
-                                        <i class="fa-solid fa-certificate text-sm"></i>
-                                        <i class="fa-solid fa-feather text-sm"></i>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-burgundy-700">Reconnaissance & Lauréats</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
-                                        LE PRIX DES DIX
-                                    </h4>
-                                </div>
-
-                                <p class="text-xs text-academic-muted leading-relaxed">
-                                    Décerné pour souligner l'excellence d'une œuvre historique remarquable et saluer l'apport majeur d'un chercheur au patrimoine québécois.
-                                </p>
-                            </div>
-
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Voir les lauréats</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
-                        </a>
-
-                    </div>
-                </section>
-
-            </div>
-
+            </section>
         </main>
+
+        <footer>
+            <p>&copy; 2026 PHOTO|SOCIÉTÉ — Tous droits réservés. Plateforme de recherche et de documentation sociologique.</p>
+        </footer>
     </div>
 
-    <!-- MODAL LECTEUR VIDÉO -->
-    <div id="video-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-gray-900 border border-gray-800 rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row">
-            <button onclick="closeVideoModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl z-20 bg-black/50 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-3/5 bg-black flex items-center justify-center relative aspect-video md:aspect-auto">
-                <iframe id="modal-video-iframe" class="w-full h-full min-h-[350px] md:min-h-[450px]" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <!-- Fenêtre modale Média / PDF / Vidéo -->
+    <div id="mediaModal" class="modal-overlay" onclick="closeModalOnOutside(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span id="modalTitle" class="modal-title">Document</span>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
-
-            <div class="w-full md:w-2/5 p-6 md:p-8 flex flex-col justify-between bg-gray-900 text-gray-100 space-y-4">
-                <div class="space-y-4">
-                    <span class="inline-block px-3 py-1 bg-burgundy-800/80 text-gold-400 text-[11px] font-bold rounded uppercase tracking-wider">Synopsis officiel</span>
-                    <h3 id="modal-video-title" class="font-serif text-2xl font-bold text-white leading-snug">Titre de la vidéo</h3>
-                    <div class="w-12 h-0.5 bg-gold-400 opacity-80"></div>
-                    <p id="modal-video-synopsis" class="text-sm text-gray-300 leading-relaxed text-justify">
-                        Description et résumé détaillé de la vidéo et de ses enjeux historiques et sociologiques.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeVideoModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors font-medium">
-                        Fermer le lecteur
-                    </button>
-                </div>
-            </div>
+            <div class="modal-body" id="modalBodyContent"></div>
         </div>
     </div>
 
-    <!-- MODAL CHANTAL SAVOIE -->
-    <div id="chantal-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row max-h-[90vh]">
-            <button onclick="closeChantalModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-2/5 bg-gray-900 flex items-center justify-center relative min-h-[280px] md:min-h-full">
-                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                <span class="absolute bottom-4 left-4 bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Fauteuil #1 - Chantal Savoie</span>
+    <!-- Fenêtre modale Proposition de captation ou d'article -->
+    <div id="proposalModal" class="modal-overlay" onclick="closeProposalModalOnOutside(event)">
+        <div class="modal-container proposal-modal-container">
+            <div class="modal-header">
+                <span class="modal-title" id="proposalModalTitle">Proposer un contenu</span>
+                <button class="modal-close" onclick="closeProposalModal()">&times;</button>
             </div>
-
-            <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between bg-white text-academic-text space-y-4 overflow-y-auto">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                        <i class="fa-solid fa-award"></i> Nomination Officielle
+            <div class="modal-body proposal-body">
+                <form id="proposalForm" onsubmit="submitProposal(event)">
+                    <input type="hidden" id="propCategory" value="">
+                    <div class="form-group">
+                        <label for="propName">Votre nom complet</label>
+                        <input type="text" id="propName" required placeholder="Ex: Jean Dupont">
                     </div>
-                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 leading-snug">
-                        Nomination de Chantal Savoie au Fauteuil #1
-                    </h3>
-                    <div class="w-12 h-0.5 bg-gold-400"></div>
-                    <p class="text-sm text-gray-700 leading-relaxed text-justify">
-                        Les Dix sont heureux d’annoncer la nomination de Chantal Savoie au Fauteuil #1 en remplacement de Simon Langlois. Chantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec.
-                    </p>
-                    <p class="text-sm text-gray-700 leading-relaxed text-justify">
-                        Elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) de La vie littéraire au Québec parus aux Presses de l’Université Laval. Elle signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeChantalModal()" class="px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                        Fermer
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL SIMON LANGLOIS -->
-    <div id="langlois-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col max-h-[90vh]">
-            <button onclick="closeLangloisModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full h-64 md:h-80 bg-gray-900 relative shrink-0">
-                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/d/1pk9CzLPVGu28cs3fgY0B8b8HSf1EiC3l');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                <div class="absolute bottom-4 left-6 right-6 text-white space-y-1">
-                    <span class="inline-block bg-amber-700 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Archives & Don patrimonial</span>
-                    <h3 class="font-serif text-2xl md:text-3xl font-bold leading-snug">Don exceptionnel des archives Wendat par Simon Langlois</h3>
-                </div>
-            </div>
-
-            <div class="p-6 md:p-8 flex-1 overflow-y-auto space-y-6 text-academic-text">
-                <div class="space-y-4 text-sm text-gray-700 leading-relaxed text-justify">
-                    <p>
-                        Simon Langlois a été honoré par le Grand chef de la nation Wendat Pierre Picard lors d’une cérémonie de remise d’une rame traditionnelle Onquata – produite par le savoir-faire des artisans de Wendake – tenue le 28 septembre 2026, à la veille de la Journée nationale de réconciliation. « La rame sert à remonter et à descendre avec force les rapides de la vie » a déclaré le Grand chef de la nation Wendat en remerciant le professeur Langlois pour son généreux don d’une collection de cartes anciennes et de livres rares du XVIIIe siècle se rapportant aux réalités autochtones et à la nation des Hurons, pour reprendre le vocable de l’époque. « Cette donation va enrichir les archives de la nation Wendat » a déclaré Raphaël Boney, archiviste, diplômé du département de sociologie de l’Université Laval.
-                    </p>
-                    <p>
-                        Simon Langlois a effectué un important don de cartes anciennes du 18e siècle illustrant la toponomie autochtone du territoire de l’Amérique septentrionale à l’époque de la Nouvelle-France. Les cartes ont été établies à l’époque par les géographes-hydrographes Rigobert Bonne, Jacques-Nicolas Bellin, Guillaume Delisle et Robert Vaugondy, entre autres. Plusieurs de ces cartes avaient servi à illustrer de nombreux ouvrages dont : <i>L’Histoire de la Nouvelle-France</i> de François-Xavier Charlevoix (1744), <i>L’Histoire philosophique et politique des établissements et du commerce dans les deux Indes</i> (1781) de l’abbé Guillaume-T.- F. Prévost ou encore le <i>Dictionnaire universel, historique et critique des mœurs, lois & usages des coutumes, pratiques religieuses (…) des peuples des quatre parties du monde</i> (1702).
-                    </p>
-                    <p>
-                        Bon nombre des ouvrages anciens et livres rares faisant partie de la donation comportent des mentions et des références aux Hurons, à leur langue, leurs mœurs et coutumes. On y retrouve notamment de nombreuses références à la langue parlée par les Hurons. La liste comprend notamment une édition originale du célèbre livre <i>Mémoire de l’Amérique septentrionale</i> du baron De Lahontan, les tomes de <i>L’Abrégé de l’histoire générale</i> de De la Harpe (1780) portant sur la Nouvelle-France, <i>L’histoire générale, civile, naturelle, politique et religieuse de tous les peuples du monde</i> (1750) de Claude-François Lambert, un livre de Voltaire (1770) qui contient l’article « Huron », etc.
-                    </p>
-                    <p>
-                        Ces documents seront conservés aux Archives de la nation Wendat à Wendake et ils seront disponibles pour consultation sur place. Ils constituent des sources précieuses pour l’histoire de cette nation et témoignent de leur présence et de leurs activités dans les années qui ont précédé l’arrivée des Européens et à l’époque de la Nouvelle-France.
-                    </p>
-                </div>
-                
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeLangloisModal()" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium shadow-sm">
-                        Fermer la fenêtre
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL FERNAND HARVEY -->
-    <div id="harvey-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row max-h-[90vh]">
-            <button onclick="closeHarveyModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-2/5 bg-gray-900 flex items-center justify-center relative min-h-[300px] md:min-h-full">
-                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/d/1e_wbEEB3vxqVniMLEseoNaTUt7cRrV54');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                <span class="absolute bottom-4 left-4 bg-blue-700 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Fernand Harvey</span>
-            </div>
-
-            <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between bg-white text-academic-text space-y-4 overflow-y-auto">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                        <i class="fa-solid fa-award"></i> Distinction académique
+                    <div class="form-group">
+                        <label for="propEmail">Votre adresse courriel</label>
+                        <input type="email" id="propEmail" required placeholder="Ex: jean.dupont@exemple.com">
                     </div>
-                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 leading-snug">
-                        Hommage à la contribution scientifique de Fernand Harvey
-                    </h3>
-                    <div class="w-12 h-0.5 bg-gold-400"></div>
-                    <p class="text-sm text-gray-700 leading-relaxed text-justify">
-                        Notre collègue Fernand Harvey a récemment contribué à la biographie d’Athanase David dans le cadre du Dictionnaire biographique du Canada. 
-                        <a href="https://www.biographi.ca/fr/bio/david_athanase_18F.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-gold-600 inline-flex items-center gap-1 font-semibold ml-1 underline transition-colors">
-                            <span>Accéder au texte</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </p>
-                    <p class="text-sm text-gray-700 leading-relaxed text-justify">
-                        La journaliste Karine Gagnon retrace également le parcours académique et professionnel de Fernand dans cet article éloquent, tout en soulignant l’apport de Fernand Dumont à sa propre pratique sociologique. 
-                        <a href="https://www.journaldequebec.com/2026/09/29/une-rencontre-determinante-avec-lun-des-peres-de-la-loi-101" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-gold-600 inline-flex items-center gap-1 font-semibold ml-1 underline transition-colors">
-                            <span>Accéder au texte</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </p>
-                    <p class="text-xs text-gray-500 italic pt-2">
-                        &copy; Photo : Stevens LeBlanc
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeHarveyModal()" class="px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                        Fermer
-                    </button>
-                </div>
+                    <div class="form-group">
+                        <label for="propTitle" id="propTitleLabel">Titre</label>
+                        <input type="text" id="propTitle" required placeholder="Titre de votre proposition">
+                    </div>
+                    <div class="form-group">
+                        <label for="propDesc">Description / Résumé</label>
+                        <textarea id="propDesc" required placeholder="Décrivez votre proposition en quelques lignes..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit-btn" id="propSubmitBtn">Envoyer la proposition</button>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPTS JAVASCRIPT -->
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
 
-        function logPageVisit(pageName) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
-
-            const maintenant = new Date();
-            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
-            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
-
+        function sendLog(type, target) {
+            if (!GOOGLE_SCRIPT_URL) return;
             fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify({
-                    date: dateStr,
-                    heure: heureStr,
-                    page: pageName
-                })
-            }).catch(err => console.error("Erreur d'enregistrement :", err));
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Accueil');
-        });
-
-        function toggleSubmenu(id) {
-            const submenu = document.getElementById(id);
-            const icon = document.getElementById(id + '-icon');
-            
-            if (submenu.classList.contains('hidden')) {
-                submenu.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                submenu.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
-        }
-
-        function setPageTitle(pageTitle) {
-            const titleEl = document.getElementById('current-page-title');
-            if (titleEl) {
-                titleEl.innerText = pageTitle;
-            }
-            logPageVisit(pageTitle);
-        }
-
-        function scrollNetflixSlider(direction) {
-            const slider = document.getElementById('netflix-slider');
-            const scrollAmount = 320;
-            slider.scrollBy({
-                left: direction * scrollAmount,
-                behavior: 'smooth'
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: target })
+            }).catch(error => {
+                console.error("Erreur lors de l'enregistrement du log :", error);
             });
         }
 
-        function openVideoModal(title, videoSrc, synopsis) {
-            const modal = document.getElementById('video-modal');
-            const iframe = document.getElementById('modal-video-iframe');
-            const titleEl = document.getElementById('modal-video-title');
-            const synopsisEl = document.getElementById('modal-video-synopsis');
-
-            titleEl.innerText = title;
-            synopsisEl.innerText = synopsis;
-            
-            let finalSrc = videoSrc;
-            if (finalSrc) {
-                finalSrc += finalSrc.includes('?') ? '&autoplay=1' : '?autoplay=1';
-                iframe.src = finalSrc;
-            }
-            
-            modal.classList.remove('hidden');
-            logPageVisit('Vidéo : ' + title);
-        }
-
-        function closeVideoModal() {
-            const modal = document.getElementById('video-modal');
-            const iframe = document.getElementById('modal-video-iframe');
-
-            iframe.src = '';
-            modal.classList.add('hidden');
-        }
-
-        function openChantalModal() {
-            document.getElementById('chantal-modal').classList.remove('hidden');
-            logPageVisit('Article : Nomination de Chantal Savoie');
-        }
-
-        function closeChantalModal() {
-            document.getElementById('chantal-modal').classList.add('hidden');
-        }
-
-        function openLangloisModal() {
-            document.getElementById('langlois-modal').classList.remove('hidden');
-            logPageVisit('Article : Archives Wendat - Simon Langlois');
-        }
-
-        function closeLangloisModal() {
-            document.getElementById('langlois-modal').classList.add('hidden');
-        }
-
-        function openHarveyModal() {
-            document.getElementById('harvey-modal').classList.remove('hidden');
-            logPageVisit('Article : Hommage à Fernand Harvey');
-        }
-
-        function closeHarveyModal() {
-            document.getElementById('harvey-modal').classList.add('hidden');
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const maintenant = new Date();
-            const moisPrecedentDate = new Date(maintenant.getFullYear(), maintenant.getMonth() - 1, 1);
-
-            const formateurMois = new Intl.DateTimeFormat('fr-CA', { month: 'long' });
-            const capitaliser = (str) => str.charAt(0).toUpperCase() + str.slice(1);
-
-            const moisPrecedent = capitaliser(formateurMois.format(moisPrecedentDate));
-            const moisActuel = capitaliser(formateurMois.format(maintenant));
-            const anneeEnCours = maintenant.getFullYear();
-
-            const cible = document.getElementById('filtre-mois-annee');
-            if (cible) {
-                cible.textContent = `Filtre : ${moisPrecedent} - ${moisActuel} ${anneeEnCours}`;
-            }
+        window.addEventListener('DOMContentLoaded', function() {
+            sendLog("Ouverture de page", "Accueil du site");
         });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const anneeSpan = document.getElementById('annee-index-cahiers');
-            if (anneeSpan) {
-                anneeSpan.textContent = new Date().getFullYear();
-            }
+        // Gestion du sous-menu de navigation "Penser l'accessibilité"
+        function toggleSubmenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('accessibilitySubmenu');
+            const arrow = document.getElementById('submenuArrow');
+            submenu.classList.toggle('open');
+            arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Gestion du sous-menu de navigation "Bilans"
+        function toggleBilansSubmenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('bilansSubmenu');
+            const arrow = document.getElementById('bilansSubmenuArrow');
+            submenu.classList.toggle('open');
+            arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Indicateur de position dynamique dans la barre horizontale supérieure
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.theme-section');
+            const indicator = document.getElementById('locationIndicator');
+            let currentPosition = "Accueil / Introduction";
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    currentPosition = section.getAttribute('data-title');
+                }
+            });
+            indicator.textContent = currentPosition;
         });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const horodateur = document.getElementById('horodateur-annee-societe');
-            if (horodateur) {
-                const anneeCourante = String(new Date().getFullYear());
-                horodateur.textContent = anneeCourante;
-                horodateur.setAttribute('datetime', anneeCourante);
+        // Gestion de la modale de proposition (Captation ou Article)
+        const proposalModal = document.getElementById('proposalModal');
+
+        function openProposalModal(type) {
+            const titleEl = document.getElementById('proposalModalTitle');
+            const categoryEl = document.getElementById('propCategory');
+            const titleLabelEl = document.getElementById('propTitleLabel');
+            const titleInputEl = document.getElementById('propTitle');
+
+            categoryEl.value = type;
+
+            if (type === 'captation') {
+                titleEl.textContent = "Proposer une captation ou un article";
+                titleLabelEl.textContent = "Titre de la captation ou du projet vidéo";
+                titleInputEl.placeholder = "Ex: Capsule sur le transport adapté...";
+            } else {
+                titleEl.textContent = "Proposer un article";
+                titleLabelEl.textContent = "Titre de l'article";
+                titleInputEl.placeholder = "Ex: Analyse de l'accessibilité urbaine...";
             }
-        });
+
+            proposalModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProposalModal() {
+            proposalModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeProposalModalOnOutside(event) {
+            if (event.target === proposalModal) closeProposalModal();
+        }
+
+        function submitProposal(event) {
+            event.preventDefault();
+            const name = document.getElementById('propName').value;
+            const email = document.getElementById('propEmail').value;
+            const category = document.getElementById('propCategory').value;
+            const title = document.getElementById('propTitle').value;
+            const desc = document.getElementById('propDesc').value;
+
+            const typeLabel = category === 'captation' ? 'Proposition de captation' : "Proposition d'article";
+            const subject = encodeURIComponent(`${typeLabel} : ${title}`);
+            const body = encodeURIComponent(`Nom : ${name}\nCourriel : ${email}\nType : ${typeLabel}\nTitre : ${title}\n\nDescription :\n${desc}`);
+
+            window.location.href = `mailto:sociocamera@gmail.com?subject=${subject}&body=${body}`;
+            closeProposalModal();
+        }
+
+        const modal = document.getElementById('mediaModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBodyContent = document.getElementById('modalBodyContent');
+
+        const playlistVideos = [
+            { title: "Transport adapté : une difficile gestion personnelle", url: "https://drive.google.com/file/d/1y4OiFYfbzaZ6DsHypdGpdE2OpOqP30-z/preview?autoplay=1" },
+            { title: "Les pièges à éclopés pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/1n9WYMkg-_orBbgUCLU4LbdKxoLlSYRPJ/preview?autoplay=1" },
+            { title: "Mobilité et handicap intellectuel", url: "https://drive.google.com/file/d/1kFb3R9e2-NAwSQEWbjAyKCwtIJRxapzc/preview?autoplay=1" },
+            { title: "Avantages du transport adapté", url: "https://drive.google.com/file/d/19VS0oHywOTuUN7RmE6bxPMLIyDqCO1Tm/preview?autoplay=1" },
+            { title: "L'Arche de Québec propose des solutions de transport adapté", url: "https://drive.google.com/file/d/1W3X2zbiQidTfxWODNzMeGafZZ6Cj50Jf/preview?autoplay=1" },
+            { title: "Mobilité sociale pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/1N213Jl_4dFeKrtdTaIBM0mbyZOobhmbB/preview?autoplay=1" },
+            { title: "Quelle place choisit-on de laisser dans la ville pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/10kYlUS2sGTOXNIeBYGFy-UoFfkzIJBQ2/preview?autoplay=1" },
+            { title: "Vivre avec une déficience intellectuelle et se déplacer en fauteuil roulant", url: "https://drive.google.com/file/d/1peITAOx9UYQcKXTd6fX8CBvZXzPHscaE/preview?autoplay=1" },
+            { title: "Se déplacer en fauteuil roulant", url: "https://drive.google.com/file/d/1erdagqSvMBewdG2RSZQcm3il_vi_Y2yz/preview?autoplay=1" },
+            { title: "Transport adapté et personne en situation de handicap", url: "https://drive.google.com/file/d/1uUwABXtissd91T_e9tKcEW7w_oLJTPQp/preview?autoplay=1" }
+        ];
+
+        const kellyAnneVideos = [
+            { title: "Dans la classe de Kelly-Anne - Version courte", url: "https://drive.google.com/file/d/1o0YY-SXSxJjgvftsATewMQwE3dJSjifX/preview?autoplay=1" },
+            { title: "Dans la classe de Kelly-Anne - Version longue", url: "https://drive.google.com/file/d/1gBLWZEJ6UbtQHkNHOHx-0tVlD5wk59Fx/preview?autoplay=1" }
+        ];
+
+        const implantsCochleairesVideos = [
+            { title: "Qu'est-ce que c'est qu'un implant cochléaire ?", url: "https://drive.google.com/file/d/1iRJ0hhPtgeihtTCb11Ufp75iTaXqL-Gz/preview?autoplay=1" },
+            { title: "L'implantation", url: "https://drive.google.com/file/d/1kdQOXy_8XNyuYz72QyKnF_5xK7d2L58J/preview?autoplay=1" },
+            { title: "Mythes et réalités", url: "https://drive.google.com/file/d/1tFj1fkpI1VxxI1touvg7zCm1W4Y9ge0Q/preview?autoplay=1" },
+            { title: "En milieu scolaire", url: "https://drive.google.com/file/d/1USQv0WNxup3b8pz5lo8cAlzzWKXrUNy-/preview?autoplay=1" },
+            { title: "Constat de surdité", url: "https://drive.google.com/file/d/1IW8cDDJkMJ0VN8FAC4Ure4x5DFL2vgex/preview?autoplay=1" },
+            { title: "Obtenir un diagnostic", url: "https://drive.google.com/file/d/1xG3-wF3S6TDus3-BKKxRInljhY1f9WLA/preview?autoplay=1" },
+            { title: "Stratégies de communication", url: "https://drive.google.com/file/d/15YiBiuNZmvuJebVpw-VoPMZjAnbuI0ZK/preview?autoplay=1" },
+            { title: "Relations sociales", url: "https://drive.google.com/file/d/1UCjguI66c2cg07zJMKDiZnoU7ZbXPzpi/preview?autoplay=1" },
+            { title: "Rôle des parents", url: "https://drive.google.com/file/d/1oBdG8TnXYLd_-pkwRt7aNBByTcCFNtrp/preview?autoplay=1" },
+            { title: "Rôle des associations", url: "https://drive.google.com/file/d/1liRnzFWIXQUcr_I_e09JmilvwgJXv6ZU/preview?autoplay=1" },
+            { title: "Accepter sa différence", url: "https://drive.google.com/file/d/1bsy7wXwKQESxom_eJV67ThXFRVYwT5Ih/preview?autoplay=1" }
+        ];
+
+        const epicerieVideos = [
+            { title: "Préparation des ananas", url: "https://drive.google.com/file/d/1jKWRGryfgjiKXrFL_fUkwaihdaqbPMnF/preview?autoplay=1" },
+            { title: "Personnaliser des gâteaux d'anniversaire", url: "https://drive.google.com/file/d/1NLW4g9U1nJ_DGcqnPNw-9hDXdfvxNxEh/preview?autoplay=1" },
+            { title: "Cuisson des croissants", url: "https://drive.google.com/file/d/1PU9ybn0m0jebnp-S5pd-H7Fj931Mjc8n/preview?autoplay=1" },
+            { title: "Préparation du menu du jour", url: "https://drive.google.com/file/d/1P4IR2kU52eTdNXt2-zPxcBvZj1l6GF3e/preview?autoplay=1" },
+            { title: "Familiarisation à la préparation de sandwichs", url: "https://drive.google.com/file/d/1hFSv7aO19BtuktmAbUczc9xXjKeIyQ5a/preview?autoplay=1" },
+            { title: "Préparation de pizza", url: "https://drive.google.com/file/d/1MxEFaSTAQ5oDBkExw5hp5_AR5V-eV1tD/preview?autoplay=1" },
+            { title: "Emballage du saumon", url: "https://drive.google.com/file/d/16HjiwNAAz8hDjmlXMbKp8O4t1vXuYuAi/preview?autoplay=1" },
+            { title: "Cuisson et préparation des homards", url: "https://drive.google.com/file/d/1Dn6Ijq-5XMmyiERlDoJFLibPimoNyQeu/preview?autoplay=1" },
+            { title: "Préparation de la salade de goberge", url: "https://drive.google.com/file/d/13gyHVyY-b64iI8y32n3BG19TfA3rLAE6/preview?autoplay=1" },
+            { title: "Placement des produits dans les allées en épicerie", url: "https://drive.google.com/file/d/1tRqkOykDlonArNYVCVCY_MgGACBiqQN8/preview?autoplay=1" },
+            { title: "Arrangement des produits (facing)", url: "https://drive.google.com/file/d/1ngkEM80qpQxN3N1hAroT7MU8SGYJt9n2/preview?autoplay=1" },
+            { title: "Service aux clients", url: "https://drive.google.com/file/d/1DY0gdwT-dmr6S2fnxqLkuiX2jeymKnlp/preview?autoplay=1" },
+            { title: "Emballage en épicerie", url: "https://drive.google.com/file/d/1DjI3bcH91gjsUnTpuLKjWMWZi3c1_fij/preview?autoplay=1" }
+        ];
+
+        const jaiMonAppartVideos = [
+            { title: "L'origine du projet d'appartements supervisés", url: "https://drive.google.com/file/d/1kV0mMf_SNx1I48KJp6g9dHxufC29jp9R/preview?autoplay=1" },
+            { title: "Rôles et défis des acteurs impliqués", url: "https://drive.google.com/file/d/1YAXjcJngpHT-knXczKe6b6gXd6DgT_bs/preview?autoplay=1" },
+            { title: "Autonomie et indépendance", url: "https://drive.google.com/file/d/1pCS_mvf8_Tw20YEby9ReKJA_08ZEO7Ky/preview?autoplay=1" },
+            { title: "Vivre en appartement supervisé", url: "https://drive.google.com/file/d/105Iri8vhQyKgrrfq5cpjTQ14-szSD7pd/preview?autoplay=1" },
+            { title: "Félix fait son épicerie", url: "https://drive.google.com/file/d/1RYEekc9odvMfTNOeOWN1wEhEcPrU96vx/preview?autoplay=1" },
+            { title: "Félix au quotidien", url: "https://drive.google.com/file/d/1YuBNgLGZWJKdBmP8KLpLKuOSekzhJC2e/preview?autoplay=1" },
+            { title: "Alexis au quotidien", url: "https://drive.google.com/file/d/1XtXlaWbTtY-4npt0FkBMwZ7uhOGSxJ1B/preview?autoplay=1" },
+            { title: "Alexis emménage dans son appartement", url: "https://drive.google.com/file/d/1tHK9gGtRDoN7VBWhCklTWyatwkKW2IvS/preview?autoplay=1" },
+            { title: "Employer une personne en situation de handicap", url: "https://drive.google.com/file/d/1gyus32ubbbwBT4ezLYHX_CJNBww-9OLl/preview?autoplay=1" },
+            { title: "S'adapter au travail", url: "https://drive.google.com/file/d/1fmiozBMM59ZpAQAkcMSovxwm5OUOC140/preview?autoplay=1" },
+            { title: "S'impliquer pour une cause", url: "https://drive.google.com/file/d/1D1_GcCbKTABrEXlDJN8Lcv3sWSpLyIl8/preview?autoplay=1" },
+            { title: "Entraide entre locataires", url: "https://drive.google.com/file/d/1Taot1ou1PqEgUsMONr74DjY7S4zQVqeM/preview?autoplay=1" },
+            { title: "Se sentir chez soi, vivre son inclusion sociale", url: "https://drive.google.com/file/d/1G8R8ZVzhGSwH6zYCa8y1JVqlq7jBmkQF/preview?autoplay=1" },
+            { title: "J'ai mon asphalt'", url: "https://drive.google.com/file/d/1nFH07DMe2qg3jZBebWkB7BMIEbu6vrzk/preview?autoplay=1" },
+            { title: "Changer la dynamique d'autonomie", url: "https://drive.google.com/file/d/1CbaV8POjHT8K3hrOBK-qtyLN5McwQJFf/preview?autoplay=1" },
+            { title: "Miser sur les activités de groupe", url: "https://drive.google.com/file/d/1Rb6xE_bUX9m9HqYQqRnvts6dju7CZVl0/preview?autoplay=1" },
+            { title: "Importance du soutien familial", url: "https://drive.google.com/file/d/1sY-Udz7YtumOcs6Zk4pWV9tR6fgkR1Ef/preview?autoplay=1" },
+            { title: "Partager une passion", url: "https://drive.google.com/file/d/1eVDNWBieQp6KhivqQup1LZF43NqXZOei/preview?autoplay=1" }
+        ];
+
+        const tccPlaylistVideos = [
+            { title: "Moment de répit pour les proches-aidants", url: "https://drive.google.com/file/d/1VTPCV7OMpdBkKiwSaAvhy-i3LhQ8yUEU/preview?autoplay=1" },
+            { title: "Capitaliser sur les forces de chacun", url: "https://drive.google.com/file/d/10yBqvxYBrLB1wVpOR82UnNxt00Tflwti/preview?autoplay=1" },
+            { title: "Approche orientée vers l'individu", url: "https://drive.google.com/file/d/1MC4vW_dkHKIt19swT5u1l23N_Hg24aL5/preview?autoplay=1" },
+            { title: "Accompagnement aux repas", url: "https://drive.google.com/file/d/1ZJ_71C5d4BRADUg4S6Wv7T8d9M-lxxTD/preview?autoplay=1" },
+            { title: "Collaboration entre les organismes communautaires", url: "https://drive.google.com/file/d/1I8d9ZSQbIYwHShnNnubkWENzHqGk0YoL/preview?autoplay=1" },
+            { title: "Importance des associations et du milieu communautaire", url: "https://drive.google.com/file/d/1pDEG1kjR9VWSmqfEjr1LcPYP87RpH1-d/preview?autoplay=1" },
+            { title: "Force des symboles", url: "https://drive.google.com/file/d/1U4AWAvjtnIa4yiJ_hh4GVn0u7xrSiBLw/preview?autoplay=1" },
+            { title: "Aide individualisée à la maison", url: "https://drive.google.com/file/d/1HAN02-hld1OkVdDaXpkRG3oWqWMRlLnb/preview?autoplay=1" },
+            { title: "Bienfaits du yoga", url: "https://drive.google.com/file/d/1Gf0K_bxHWDvinVG-YAx0Lg297HMJfiUy/preview?autoplay=1" },
+            { title: "Un outil de lâcher-prise", url: "https://drive.google.com/file/d/1TpwnK34HTk37D_YkteRFFrWbYYFVX3US/preview?autoplay=1" },
+            { title: "Congrès Connexion TCC-QC", url: "https://drive.google.com/file/d/1-Q8UhXRi3sH-j2e_AUvI7QafbwUuXdUf/preview?autoplay=1" }
+        ];
+
+        const loisirInclusifVideos = [
+            { title: "Répondre aux attentes et aspirations de chacun", url: "https://drive.google.com/file/d/199Vk3tX2HJv4IAN3yx1nq5XMeu00u7QM/preview?autoplay=1" },
+            { title: "Atelier de verre pour personnes en situation de handicap", url: "https://drive.google.com/file/d/1X377OJzVebxa_O72AKAKqvrIjfOWBRMy/preview?autoplay=1" },
+            { title: "Compréhension de l'expérience inclusive de loisir", url: "https://drive.google.com/file/d/1aQbAFIO6JofLXl3KQ2kjxiNGCDH-EOjt/preview?autoplay=1" },
+            { title: "Développer sa confiance en ses capacités", url: "https://drive.google.com/file/d/1SE30YwHxNjoh4cc_vhyaOEyoxEA7Pb3T/preview?autoplay=1" },
+            { title: "La formation du personnel", url: "https://drive.google.com/file/d/1b5j-AfpdECM6xA8Fiek0EwzHpDIs5rbk/preview?autoplay=1" },
+            { title: "Mobiliser ses potentiels", url: "https://drive.google.com/file/d/14cu8bzQSYXsam4jebcN2WhcPSJnEG118/preview?autoplay=1" },
+            { title: "Rendre accessible les sites d’activités", url: "https://drive.google.com/file/d/1TorwKE90doydEGeyZkpH0rqQMOcr0kpq/preview?autoplay=1" },
+            { title: "Annie-Kim Charest-Talbot", url: "https://drive.google.com/file/d/1Bw7HKicO7nwHh1kqukexm8nOHTWhVi0t/preview?autoplay=1" }
+        ];
+
+        const ophqPlaylistVideos = [
+            { title: "Rôle envers les personnes en situation de handicap", url: "https://drive.google.com/file/d/1poRppTZAnSUht0f40QecFJ-3IUNAut6I/preview?autoplay=1" },
+            { title: "Soutien aux municipalités", url: "https://drive.google.com/file/d/1Hhf9_mUPEZsLnhLe7KCvn7rL11-rzsVX/preview?autoplay=1" },
+            { title: "Mesures planifiées et réalisées (2020)", url: "https://drive.google.com/file/d/1hoVChFztUvwTjX86wZIvYqEObmPaLMMb/preview?autoplay=1" },
+            { title: "Vieillissement de la population", url: "https://drive.google.com/file/d/1fuOLfy97heleVSAhHsfS2XD-bnFQUF4k/preview?autoplay=1" }
+        ];
+
+        const pasLesBienvenusVideos = [
+            { title: "Incapacités au quotidien, une réalité", url: "https://drive.google.com/file/d/1jwquh2dWikztpQGqRaD8QkxEu_i6WzhU/preview?autoplay=1" },
+            { title: "Les enjeux liés à la demande d'aide", url: "https://drive.google.com/file/d/1qnao-ELC-dzS2hraBsPlRyWN5aU2JAAL/preview?autoplay=1" },
+            { title: "Le malaise de demander de l'aide", url: "https://drive.google.com/file/d/1aIbaGm3NF-zoa48DjxL9tpV4UfYEtGKD/preview?autoplay=1" },
+            { title: "Les défis de l'accompagnement", url: "https://drive.google.com/file/d/1titNtVt1xzjxNSgQlC8ht7dTTlmDmbN4/preview?autoplay=1" }
+        ];
+
+        const mentoratActif = [
+            { title: "Qu'est-ce que le mentorat actif ?", url: "https://drive.google.com/file/d/1bjwJGxwIVKcnB1E_lSWH0cmTyfzPC7pA/preview?autoplay=1" },
+            { title: "Le rôle de la coordonnatrice", url: "https://drive.google.com/file/d/1DZm6Du56pN6zILXznUtc3JH4G1J4xKYX/preview?autoplay=1" },
+            { title: "La recherche d'activités", url: "https://drive.google.com/file/d/1mn5K39yxyoyb35oHKGiOiaPa9_LRRA0j/preview?autoplay=1" },
+            { title: "La recrutement de personnes", url: "https://drive.google.com/file/d/1X9v-50MEsb8lwwI_IGt9Jah3oJPVh-5r/preview?autoplay=1" },
+            { title: "La démarche préparatoire", url: "https://drive.google.com/file/d/12tmGmyCFS5Iw9EUzdHno5uMJjXLOw65d/preview?autoplay=1" },
+            { title: "L'accompagnement gradué", url: "https://drive.google.com/file/d/1a331BNpssg5VTEhBzAPAiAk9_8O2kKk3/preview?autoplay=1" },
+            { title: "Les retombées sociales", url: "https://drive.google.com/file/d/1oA1zzu4IusmEESfudH3u4S8nHrj-ryPG/preview?autoplay=1" },
+            { title: "Études de cas, présentation", url: "https://drive.google.com/file/d/1SzcJctMkbGRS2j116sQ2KCSG0V9Ik1QN/preview?autoplay=1" }
+        ];
+
+        function openModal(type, title, url) {
+            modalTitle.textContent = title;
+            modalBodyContent.innerHTML = '';
+
+if (type === 'pdf') {
+                sendLog("Clic PDF", title);
+            } else if (type.includes('playlist') || type === 'video') {
+                sendLog("Clic Vidéo", title);
+            } else if (type === 'bilan') {
+                sendLog("Clic En ligne", title);
+                if (url) {
+                    setTimeout(() => {
+                        window.location.href = url;
+                    }, 150);
+                    return;
+                }
+            }
+
+            if (type === 'pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.className = 'pdf-frame';
+                iframe.src = url;
+                modalBodyContent.appendChild(iframe);
+            } else if (type.includes('playlist')) {
+                let currentList = playlistVideos;
+                let sidebarHeading = 'Capsules Vidéo';
+                
+                if (type === 'kelly-anne-playlist') { currentList = kellyAnneVideos; sidebarHeading = 'Vidéos de Kelly-Anne'; }
+                else if (type === 'implants-playlist') { currentList = implantsCochleairesVideos; sidebarHeading = 'Implants Cochléaires'; }
+                else if (type === 'epicerie-playlist') { currentList = epicerieVideos; sidebarHeading = 'Travail en épicerie'; }
+                else if (type === 'jai-mon-appart-playlist') { currentList = jaiMonAppartVideos; sidebarHeading = "J'ai mon appart'"; }
+                else if (type === 'tcc-playlist') { currentList = tccPlaylistVideos; sidebarHeading = 'Participation sociale (TCC)'; }
+                else if (type === 'loisir-inclusif-playlist') { currentList = loisirInclusifVideos; sidebarHeading = 'Loisir inclusif'; }
+                else if (type === 'ophq-playlist') { currentList = ophqPlaylistVideos; sidebarHeading = 'Plans d\'action OPHQ'; }
+                else if (type === 'pas-les-bienvenus-playlist') { currentList = pasLesBienvenusVideos; sidebarHeading = 'Pas les bienvenus'; }
+                else if (type === 'mentorat-actif-playlist') { currentList = mentoratActif; sidebarHeading = 'Mentorat actif'; }
+
+                const layout = document.createElement('div');
+                layout.className = 'playlist-layout';
+
+                const playerPane = document.createElement('div');
+                playerPane.className = 'playlist-player-pane';
+                
+                const playerIframe = document.createElement('iframe');
+                playerIframe.id = 'activeVideoPlayer';
+                playerIframe.src = currentList[0].url;
+                playerIframe.setAttribute('allow', 'autoplay; fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                playerPane.appendChild(playerIframe);
+
+                const sidebar = document.createElement('div');
+                sidebar.className = 'playlist-sidebar';
+                
+                const sidebarTitle = document.createElement('h3');
+                sidebarTitle.textContent = sidebarHeading;
+                sidebar.appendChild(sidebarTitle);
+
+                currentList.forEach((vid, index) => {
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.className = 'playlist-item' + (index === 0 ? ' active' : '');
+                    link.textContent = vid.title;
+                    link.onclick = function(e) {
+                        e.preventDefault();
+                        document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
+                        link.classList.add('active');
+                        playerIframe.src = vid.url;
+                        modalTitle.textContent = vid.title;
+                        sendLog("Clic Vidéo", vid.title);
+                    };
+                    sidebar.appendChild(link);
+                });
+
+                layout.appendChild(playerPane);
+                layout.appendChild(sidebar);
+                modalBodyContent.appendChild(layout);
+            } else if (type === 'video') {
+                const iframe = document.createElement('iframe');
+                iframe.className = 'video-frame';
+                iframe.src = url;
+                iframe.setAttribute('allow', 'autoplay; fullscreen');
+                modalBodyContent.appendChild(iframe);
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            modalBodyContent.innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOutside(event) {
+            if (event.target === modal) closeModal();
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                closeProposalModal();
+            }
+        }); 
     </script>
 </body>
 </html>
