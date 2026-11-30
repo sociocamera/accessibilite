@@ -1610,10 +1610,13 @@
             });
         }
 
-        window.addEventListener('DOMContentLoaded', function() {
-            sendLog("Ouverture", "Tramway de Québec");
+window.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.svg-node, .sim-btn').forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            this.click();
         });
-
+    });
+});
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
             const submenu = document.getElementById(submenuId);
