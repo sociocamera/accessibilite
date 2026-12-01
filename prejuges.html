@@ -19,7 +19,6 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
             --bordeaux: #7a2222;
@@ -39,10 +38,81 @@
             color: var(--text-color);
             line-height: 1.7;
             display: flex;
+            flex-direction: column;
             min-height: 100vh;
         }
 
-        /* Barre horizontale permanente supérieure : toute la largeur de la page */
+        /* Bouton flottant MENU dans le coin supérieur gauche */
+        .floating-menu-wrapper {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            z-index: 1300;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            height: 40px;
+            padding: 0 0.95rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+            border: 1px solid var(--bordeaux-dark);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-btn:hover {
+            background-color: var(--bordeaux-dark);
+        }
+
+        .floating-menu-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Panneau du menu flottant déployable */
+        .floating-menu-drawer {
+            display: none;
+            position: fixed;
+            top: calc(var(--topbar-height) + 4px);
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 18px);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            flex-direction: column;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+        }
+
+        .floating-menu-drawer.open {
+            display: flex;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.28);
+            z-index: 1200;
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        /* Barre horizontale permanente supérieure : décalée à gauche pour ne pas superposer le bouton MENU */
         .top-navbar {
             position: fixed;
             top: 0;
@@ -51,53 +121,42 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 1.25rem 0 132px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         .top-navbar-title {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-right: 1rem;
             border-right: 1px solid var(--border-color);
-            height: 100%;
+            height: 36px;
             display: flex;
             align-items: center;
+            gap: 0.65rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .top-navbar-location {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--accent-color);
             background-color: #f2ede4;
-            padding: 0.3rem 0.75rem;
+            padding: 0.3rem 0.7rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
-        }
-
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
-            position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow-y: auto;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .sidebar-header {
-            padding: 1.5rem;
+            padding: 1.15rem 1.25rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -110,7 +169,7 @@
             background-color: #7a2222;
             color: #fff;
             border: none;
-            padding: 0.85rem 1rem;
+            padding: 0.8rem 1rem;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.9rem;
@@ -129,10 +188,10 @@
         }
 
         .sidebar-info-section {
-            padding: 1rem 1.25rem;
+            padding: 0.95rem 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.85rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -169,10 +228,10 @@
         }
 
         .sidebar-nav {
-            padding: 1.25rem 1rem;
+            padding: 1.1rem 1rem 1.35rem 1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.65rem;
             flex: 1;
         }
 
@@ -181,12 +240,12 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            background: transparent;
+            background: #FAF6EF;
             border: 1px solid var(--border-color);
             color: var(--primary-color);
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.95rem;
             border-radius: 6px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
             cursor: pointer;
             text-align: left;
@@ -204,7 +263,7 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            background: transparent;
+            background: #FAF6EF;
             border: 1px solid #e2d5c8;
             color: var(--bordeaux);
             padding: 0.75rem 0.9rem;
@@ -228,9 +287,9 @@
             display: none;
             flex-direction: column;
             gap: 0.4rem;
-            padding-left: 1rem;
-            margin-top: -0.25rem;
-            margin-bottom: 0.5rem;
+            padding-left: 0.75rem;
+            margin-top: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .submenu.open {
@@ -269,18 +328,17 @@
             color: var(--bordeaux-dark);
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2rem 2.5rem;
         }
 
-        /* Présentation large de la zone dynamique pour une lisibilité maximale */
         .dynamic-zone {
             width: 100%;
             max-width: 1060px;
@@ -315,7 +373,7 @@
 
         .article-hero {
             display: grid;
-            grid-template-columns: 220px 1fr;
+            grid-template-columns: 1fr;
             gap: 2.25rem;
             align-items: start;
             margin-bottom: 2rem;
@@ -346,7 +404,6 @@
             letter-spacing: 0.03em;
         }
 
-        /* Deux cases côte à côte sous le titre */
         .title-info-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -455,7 +512,7 @@
 
         .video-feature-card {
             display: grid;
-            grid-template-columns: minmax(280px, 420px) 1fr;
+            grid-template-columns: minmax(320px, 500px) 1fr;
             gap: 1.75rem;
             align-items: center;
             background-color: #FDFBF7;
@@ -511,7 +568,6 @@
             text-decoration: underline;
         }
 
-        /* Titres de sous-chapitres en rouge bordeaux + marge d'ancrage pour lisibilité optimale */
         h2.subchapter-title {
             color: var(--bordeaux) !important;
             font-size: 1.5rem;
@@ -538,7 +594,7 @@
             padding-left: 0.35rem;
         }
 
-        /* Cartes conceptuelles élaborées (fond un peu plus pâle que #FAF6EF) */
+        /* Cartes conceptuelles élaborées */
         .concept-map-card {
             background-color: var(--concept-bg);
             border: 1px solid #dfd5c5;
@@ -583,6 +639,7 @@
 
         .concept-svg {
             width: 100%;
+            min-width: 640px;
             height: auto;
             display: block;
             background-color: var(--concept-bg);
@@ -592,10 +649,15 @@
         .svg-interactive-node {
             cursor: pointer;
             transition: filter 0.2s ease, transform 0.2s ease;
+            transform-box: fill-box;
+            transform-origin: center;
         }
 
-        .svg-interactive-node:hover {
-            filter: brightness(0.97);
+        .svg-interactive-node:hover,
+        .svg-interactive-node:focus {
+            filter: brightness(0.96);
+            transform: translateY(-2px);
+            outline: none;
         }
 
         .concept-detail-bar {
@@ -608,6 +670,7 @@
             font-size: 0.88rem;
             color: var(--primary-color);
             line-height: 1.5;
+            transition: background-color 0.2s ease;
         }
 
         .author-bio-box {
@@ -667,26 +730,35 @@
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            gap: 0.65rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .header-actions::-webkit-scrollbar {
+            display: none;
         }
 
         .btn-header {
             background-color: var(--primary-color);
             color: #fff;
             border: 1px solid var(--primary-color);
-            padding: 0.5rem 1rem;
+            padding: 0.45rem 0.85rem;
             cursor: pointer;
             text-decoration: none;
             text-align: center;
             font-weight: 500;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             transition: background-color 0.2s;
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .btn-header.secondary {
@@ -700,7 +772,7 @@
             border-color: var(--hover-border);
         }
 
-        /* Styles harmonisés des fenêtres modales selon l'image de référence */
+        /* Fenêtres modales */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -772,32 +844,57 @@
             border: none;
         }
 
-        .article-hero {
-            grid-template-columns: 1fr;
+        @media (max-width: 1180px) {
+            .top-navbar-title,
+            .top-navbar-location {
+                display: none;
+            }
+            .main-wrapper {
+                padding: 1.75rem 1.5rem;
+            }
+            .video-feature-card {
+                grid-template-columns: 1fr;
+            }
         }
 
-        .article-hero .title-info-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .article-hero .title-info-grid .author-info-box {
-            grid-column: auto;
-            width: auto;
-        }
-
-        @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
-            .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem 1rem; }
-            .article-hero { grid-template-columns: 1fr; }
-            .article-cover-box { max-width: 220px; }
+        @media (max-width: 768px) {
+            .floating-menu-wrapper {
+                top: 10px;
+                left: 10px;
+            }
+            .floating-menu-btn {
+                padding: 0 0.75rem;
+                font-size: 0.8rem;
+                gap: 0.4rem;
+            }
+            .top-navbar {
+                padding: 0 0.75rem 0 116px;
+            }
+            .btn-header {
+                padding: 0.4rem 0.65rem;
+                font-size: 0.76rem;
+            }
+            .main-wrapper {
+                padding: 1.25rem 1rem;
+            }
+            .article-title-block h1 {
+                font-size: 1.65rem;
+            }
             .title-info-grid,
-            .article-hero .title-info-grid { grid-template-columns: 1fr; }
-            .abstract-grid { grid-template-columns: 1fr; }
-            .video-feature-card { grid-template-columns: 1fr; }
+            .abstract-grid {
+                grid-template-columns: 1fr;
+            }
+            .article-body p,
+            .abstract-box,
+            .article-list li {
+                text-align: left;
+            }
+            .article-body p {
+                font-size: 1.02rem;
+            }
+            .article-list {
+                margin-left: 1.25rem;
+            }
         }
 
         .article-body p.lettrine::first-letter {
@@ -812,40 +909,25 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
 
-    <!-- Barre horizontale permanente supérieure -->
-    <header class="top-navbar">
-        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
-        <div class="header-actions">
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-    Proposer un projet ou un article
-</button>
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
+    <!-- Bouton flottant MENU en haut à gauche -->
+    <div class="floating-menu-wrapper">
+        <button type="button" class="floating-menu-btn" id="floatingMenuToggle" onclick="toggleFloatingMenu(event)" aria-expanded="false" aria-controls="floatingMenuDrawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>MENU</span>
+        </button>
+    </div>
 
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
+    <!-- Arrière-plan semi-transparent lorsque le menu flottant est ouvert -->
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
 
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="12" y1="16" x2="12" y2="12"></line>
-    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-  </svg>
-  À propos
-</button>
-        </div>
-        <div class="top-navbar-location" id="locationIndicator">Les préjugés face à la différence</div>
-    </header>
-
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Menu flottant déployable -->
+    <nav class="floating-menu-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com/#article-prejuges-difference" class="btn-home">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -868,35 +950,33 @@
         </div>
 
         <div class="sidebar-nav">
-            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.35rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
 
-<div>
-    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                <line x1="7" y1="2" x2="7" y2="22"></line>
-                <line x1="17" y1="2" x2="17" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="2" y1="7" x2="7" y2="7"></line>
-                <line x1="2" y1="17" x2="7" y2="17"></line>
-                <line x1="17" y1="17" x2="22" y2="17"></line>
-                <line x1="17" y1="7" x2="22" y2="7"></line>
-            </svg>
-        </span>
-        <span>Articles et vidéos</span>
-    </a>
-</div>
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
 
-            <!-- Bouton Tournages en cours non gras -->
-
-<div>
+            <div>
                 <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
                     <span>Tournages en cours</span>
@@ -924,13 +1004,13 @@
                 </a>
             </div>
 
-            <!-- Mention cliquable NAVIGATION DANS LA PAGE en rouge bordeaux sous Tournages en cours -->
+            <!-- Sous-menu déployable NAVIGATION DANS LA PAGE -->
             <div>
                 <button type="button" class="page-nav-toggle" onclick="toggleSubmenu(event, 'pageNavigationSubmenu', 'pageNavArrow')" aria-expanded="false" aria-controls="pageNavigationSubmenu">
                     <span>NAVIGATION DANS LA PAGE</span>
                     <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </button>
-<div class="submenu" id="pageNavigationSubmenu">
+                <div class="submenu" id="pageNavigationSubmenu">
                     <a href="#top" class="page-nav-item" onclick="scrollToTop(event)">Présentation</a>
                     <a href="#introduction" class="page-nav-item" onclick="scrollToSubchapter(event, 'introduction')">Introduction</a>
                     <a href="#sec-resistances-exclusion" class="page-nav-item" onclick="scrollToSubchapter(event, 'sec-resistances-exclusion')">Les résistances à l’accessibilité : les mécanismes d’exclusion sociale</a>
@@ -938,11 +1018,46 @@
                     <a href="#sec-conclusion-representation" class="page-nav-item" onclick="scrollToSubchapter(event, 'sec-conclusion-representation')">Conclusion : La représentation sociale idéale est un frein à l’inclusion</a>
                 </div>
             </div>
-
         </div>
-    </aside>
+    </nav>
 
-    <!-- Zone de contenu dynamique à droite (Frame de base) -->
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-title">
+            <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="32" height="32">
+            <span>INCLUSION SOCIALE</span>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Proposer un projet ou un article
+            </button>
+
+            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Éditeurs et coéditeurs
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                Sociofinancement
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                À propos
+            </button>
+        </div>
+
+        <div class="top-navbar-location" id="locationIndicator">Les préjugés face à la différence</div>
+    </header>
+
+    <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
         <main class="dynamic-zone">
             <section id="zone-dynamique">
@@ -985,13 +1100,14 @@
                             <p><strong>Abstract. —</strong> When we think of inclusion and social acceptance, we tend to think first of physical or mental disabilities. However, the reality is much more complex than that. From an anthropo-sociological perspective, difference is understood through the concept of culture, which encompasses everything that is mutually learned, produced, created and shared by members of a society. Culture guides individual behavior and allows people to interpret their daily experiences. For each individual, this manifests itself in a comfort level in sharing thoughts with those around them, anticipating that they have similar or common life experiences and ideas. Thus, the idea of meeting different people can create a certain apprehension about the possibility of no longer feeling comfortable in this comfort zone of common culture, also called "common place" by Fernand Dumont<sup>1</sup>.</p>
                         </div>
                     </div>
-                        <h2 id="introduction" class="subchapter-title">Introduction</h2>
+
+                    <h2 id="introduction" class="subchapter-title">Introduction</h2>
 
                     <div class="article-body">
-                            <p class="lettrine">La surdité, la cécité, la paraplégie, et la maladie mentale ne sont que des exemples de conditions qui représentent des défis de vie pour ceux qui en sont atteints. Cela va de soi. Cependant, ce qui est commun à tous est le fait de devoir faire face à des groupes de personnes qui les jugent comme différentes. À bien des égards, les adultes n'ont pas perdu leur tendance craintive issue de l'enfance lorsqu'ils se retrouvent en présence de personnes différentes. Pour les enfants, les comportements blessants et belliqueux sont un mécanisme de défense. Une fois adultes, ces sentiments de crainte sont toujours présents, mais ils s'expriment différemment selon les milieux socio-économiques et professionnels. Bien entendu, l'éthique, la morale, la bienséance et le politiquement correct commandent aujourd'hui aux citoyens d'être accueillants et inclusifs envers ceux qui présentent des différences.</p>
+                        <p class="lettrine">La surdité, la cécité, la paraplégie, et la maladie mentale ne sont que des exemples de conditions qui représentent des défis de vie pour ceux qui en sont atteints. Cela va de soi. Cependant, ce qui est commun à tous est le fait de devoir faire face à des groupes de personnes qui les jugent comme différentes. À bien des égards, les adultes n'ont pas perdu leur tendance craintive issue de l'enfance lorsqu'ils se retrouvent en présence de personnes différentes. Pour les enfants, les comportements blessants et belliqueux sont un mécanisme de défense. Une fois adultes, ces sentiments de crainte sont toujours présents, mais ils s'expriment différemment selon les milieux socio-économiques et professionnels. Bien entendu, l'éthique, la morale, la bienséance et le politiquement correct commandent aujourd'hui aux citoyens d'être accueillants et inclusifs envers ceux qui présentent des différences.</p>
 
                         <!-- Case vidéo avec lecteur intégré et texte d'accompagnement à droite -->
-<div class="video-feature-card" style="grid-template-columns: minmax(360px, 560px) 1fr;">
+                        <div class="video-feature-card">
                             <div class="video-embed-box" style="position: relative; cursor: pointer;" onclick="this.innerHTML='<iframe src=\'https://drive.google.com/file/d/1inINRs-6BNiVLe2HwkH3Pp8kIRPEzYkL/preview?autoplay=1\' title=\'Captation vidéo sur l\'architecture sociale et l\'inclusion\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>';">
                                 <img src="https://drive.google.com/thumbnail?id=11_QgsVfKeYez7LiPb-CSgk_yC6_fiIUz&sz=w1200" alt="Captation vidéo sur l'architecture sociale et l'inclusion" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                                 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25);">
@@ -1003,7 +1119,6 @@
                             </div>
                         </div>
 
-
                         <p>Qui peut vraiment affirmer n'avoir aucun préjugé envers une différence qu'il n'a jamais rencontrée ? Tous ceux qui ont fait l'expérience de se retrouver face à un itinérant ou à une personne en situation de handicap pour la première fois savent qu'il y a un certain niveau de stress à gérer et que, à ce moment précis, leur comportement ne correspond pas exactement à ce qu'ils avaient imaginé. Souvent, leur comportement est moins empathique qu'ils ne l'auraient souhaité. Cela signifie que même les meilleures intentions peuvent être éclipsées par la réalité de la différence. Ce stress, ressenti comme un inconfort, peut être déclenché par une variété de comportements culturels<a class="sdfootnoteanc" name="sdfootnote2anc" href="#sdfootnote2sym"><sup>2</sup></a> : la manière d'aborder les gens, de les saluer, de respecter la hiérarchie et l'autorité, d'anticiper les tabous, d'utiliser l'humour, de structurer la famille et les relations amoureuses, d'organiser l'espace de vie et de travail, de considérer les personnes âgées, les relations hommes-femmes, adultes-enfants, homosexuelles, de valoriser les cadeaux et les pourboires, de donner une signification à la nourriture, de tolérer la propreté et les odeurs, de considérer la distance sociale, de percevoir le temps et la ponctualité, de respecter ou de tolérer les croyances (religieuses ou non), de concevoir le concept de sécurité, de prévention ou de santé, de communiquer dans le verbal et le non-verbal, et ainsi de suite.</p>
 
                         <p>Ce rapport à la différence est présent dans toutes les sociétés, même si ce lieu commun qu’est la culture varie d'une société à l'autre, elle demeure tout de même un rempart contre les différences. Ainsi, tous les groupes d'individus sont susceptibles d'être réfractaires aux caractéristiques qui semblent détonner avec leurs propres habitudes culturelles. Cette résistance peut devenir un frein à l'accessibilité, car elle engendre des mécanismes d'exclusion sociale qui rendent certains groupes antipathiques à la différence dans nos sociétés.</p>
@@ -1012,7 +1127,7 @@
                         <div class="concept-map-card" aria-label="Carte conceptuelle sur le lieu commun culturel et la résistance à la différence">
                             <div class="concept-map-header">
                                 <span class="concept-map-badge">Carte conceptuelle • Zone de confort culturelle</span>
-                                <span class="concept-map-hint">Cliquez sur un nœud du diagramme pour explorer le concept</span>
+                                <span class="concept-map-hint">Survolez ou cliquez sur un nœud du diagramme pour explorer le concept</span>
                             </div>
                             <div class="concept-svg-wrapper">
                                 <svg class="concept-svg" viewBox="0 0 920 270" role="img" aria-label="Diagramme interactif : Lieu commun culturel, rencontre de la différence et résistance">
@@ -1032,7 +1147,7 @@
                                     <text x="455" y="205" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#7a2222" font-weight="600">Replis défensifs et maintien des frontières (« nous » / « eux »)</text>
 
                                     <!-- Nœud 1 -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap1', 'Lieu commun culturel (Fernand Dumont) : Ensemble partagé de repères, codes et habitudes qui procure une aisance relationnelle et l’anticipation d’expériences communes.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Lieu commun culturel" onmouseenter="selectConceptDetail('cmap1', 'Lieu commun culturel (Fernand Dumont) : Ensemble partagé de repères, codes et habitudes qui procure une aisance relationnelle et l’anticipation d’expériences communes.')" onfocus="selectConceptDetail('cmap1', 'Lieu commun culturel (Fernand Dumont) : Ensemble partagé de repères, codes et habitudes qui procure une aisance relationnelle et l’anticipation d’expériences communes.')" onclick="selectConceptDetail('cmap1', 'Lieu commun culturel (Fernand Dumont) : Ensemble partagé de repères, codes et habitudes qui procure une aisance relationnelle et l’anticipation d’expériences communes.')">
                                         <rect x="20" y="45" width="195" height="95" rx="10" fill="#f3ece1" stroke="#4a5568" stroke-width="1.8"/>
                                         <text x="117" y="76" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#1a202c">Lieu commun culturel</text>
                                         <text x="117" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a5568">Zone de confort partagée</text>
@@ -1040,7 +1155,7 @@
                                     </g>
 
                                     <!-- Nœud 2 -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap1', 'Rencontre de la différence : La confrontation à des codes, corps ou réalités perçus comme extérieurs peut générer du stress et éclipser les bonnes intentions initiales.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Rencontre de la différence" onmouseenter="selectConceptDetail('cmap1', 'Rencontre de la différence : La confrontation à des codes, corps ou réalités perçus comme extérieurs peut générer du stress et éclipser les bonnes intentions initiales.')" onfocus="selectConceptDetail('cmap1', 'Rencontre de la différence : La confrontation à des codes, corps ou réalités perçus comme extérieurs peut générer du stress et éclipser les bonnes intentions initiales.')" onclick="selectConceptDetail('cmap1', 'Rencontre de la différence : La confrontation à des codes, corps ou réalités perçus comme extérieurs peut générer du stress et éclipser les bonnes intentions initiales.')">
                                         <rect x="350" y="45" width="205" height="95" rx="10" fill="#fff8f6" stroke="#7a2222" stroke-width="1.8"/>
                                         <text x="452" y="76" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#7a2222">Rencontre de la différence</text>
                                         <text x="452" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2b2b2b">Stress, appréhension et</text>
@@ -1048,7 +1163,7 @@
                                     </g>
 
                                     <!-- Nœud 3 -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap1', 'Résistance à l’accessibilité : Mécanismes de défense individuels et collectifs qui freinent l’inclusion et alimentent l’exclusion sociale.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Résistance et exclusion" onmouseenter="selectConceptDetail('cmap1', 'Résistance à l’accessibilité : Mécanismes de défense individuels et collectifs qui freinent l’inclusion et alimentent l’exclusion sociale.')" onfocus="selectConceptDetail('cmap1', 'Résistance à l’accessibilité : Mécanismes de défense individuels et collectifs qui freinent l’inclusion et alimentent l’exclusion sociale.')" onclick="selectConceptDetail('cmap1', 'Résistance à l’accessibilité : Mécanismes de défense individuels et collectifs qui freinent l’inclusion et alimentent l’exclusion sociale.')">
                                         <rect x="690" y="45" width="210" height="95" rx="10" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.8"/>
                                         <text x="795" y="76" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Résistance et exclusion</text>
                                         <text x="795" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#f7e6e6">Frein à l’accessibilité et</text>
@@ -1075,7 +1190,7 @@
                         <div class="concept-map-card" aria-label="Carte conceptuelle sur les dimensions et conséquences de l'exclusion sociale">
                             <div class="concept-map-header">
                                 <span class="concept-map-badge">Carte conceptuelle • Dynamique multidimensionnelle de l’exclusion</span>
-                                <span class="concept-map-hint">Cliquez sur un pilier ou une conséquence pour afficher les détails</span>
+                                <span class="concept-map-hint">Survolez ou cliquez sur un pilier ou une conséquence pour afficher les détails</span>
                             </div>
                             <div class="concept-svg-wrapper">
                                 <svg class="concept-svg" viewBox="0 0 920 310" role="img" aria-label="Diagramme interactif des dimensions systémiques et conséquences de l'exclusion sociale">
@@ -1084,25 +1199,25 @@
                                     <line x1="555" y1="150" x2="685" y2="150" stroke="#7a2222" stroke-width="2.2"/>
 
                                     <!-- 4 sphères à gauche -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Dimension économique : Précarité, pauvreté, difficultés d’accès à l’emploi et freins à l’indépendance économique.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Processus économiques" onmouseenter="selectConceptDetail('cmap2', 'Dimension économique : Précarité, pauvreté, difficultés d’accès à l’emploi et freins à l’indépendance économique.')" onfocus="selectConceptDetail('cmap2', 'Dimension économique : Précarité, pauvreté, difficultés d’accès à l’emploi et freins à l’indépendance économique.')" onclick="selectConceptDetail('cmap2', 'Dimension économique : Précarité, pauvreté, difficultés d’accès à l’emploi et freins à l’indépendance économique.')">
                                         <rect x="20" y="22" width="205" height="52" rx="8" fill="#f3ece1" stroke="#4a5568" stroke-width="1.5"/>
                                         <text x="122" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a202c">Processus économiques</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Dimension politique : Politiques publiques, reconnaissance institutionnelle et limites des mesures d’accessibilité.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Processus politiques" onmouseenter="selectConceptDetail('cmap2', 'Dimension politique : Politiques publiques, reconnaissance institutionnelle et limites des mesures d’accessibilité.')" onfocus="selectConceptDetail('cmap2', 'Dimension politique : Politiques publiques, reconnaissance institutionnelle et limites des mesures d’accessibilité.')" onclick="selectConceptDetail('cmap2', 'Dimension politique : Politiques publiques, reconnaissance institutionnelle et limites des mesures d’accessibilité.')">
                                         <rect x="20" y="86" width="205" height="52" rx="8" fill="#f3ece1" stroke="#4a5568" stroke-width="1.5"/>
                                         <text x="122" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a202c">Processus politiques</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Dimension institutionnelle : Normes, procédures et barrières d’accès dans les services, l’éducation ou la santé.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Processus institutionnels" onmouseenter="selectConceptDetail('cmap2', 'Dimension institutionnelle : Normes, procédures et barrières d’accès dans les services, l’éducation ou la santé.')" onfocus="selectConceptDetail('cmap2', 'Dimension institutionnelle : Normes, procédures et barrières d’accès dans les services, l’éducation ou la santé.')" onclick="selectConceptDetail('cmap2', 'Dimension institutionnelle : Normes, procédures et barrières d’accès dans les services, l’éducation ou la santé.')">
                                         <rect x="20" y="150" width="205" height="52" rx="8" fill="#f3ece1" stroke="#4a5568" stroke-width="1.5"/>
                                         <text x="122" y="181" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a202c">Processus institutionnels</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Dimension culturelle : Rapports de pouvoir, normes dominantes, frontières « nous / eux » et défense du lieu commun.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Processus culturels" onmouseenter="selectConceptDetail('cmap2', 'Dimension culturelle : Rapports de pouvoir, normes dominantes, frontières « nous / eux » et défense du lieu commun.')" onfocus="selectConceptDetail('cmap2', 'Dimension culturelle : Rapports de pouvoir, normes dominantes, frontières « nous / eux » et défense du lieu commun.')" onclick="selectConceptDetail('cmap2', 'Dimension culturelle : Rapports de pouvoir, normes dominantes, frontières « nous / eux » et défense du lieu commun.')">
                                         <rect x="20" y="214" width="205" height="52" rx="8" fill="#fff8f6" stroke="#7a2222" stroke-width="1.6"/>
                                         <text x="122" y="245" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7a2222">Processus culturels</text>
                                     </g>
 
                                     <!-- Nœud central -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Double lecture de l’exclusion : Mécanisme systémique explicatif des rapports de pouvoir et notion descriptive des situations d’indignation et de marginalisation.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Exclusion sociale" onmouseenter="selectConceptDetail('cmap2', 'Double lecture de l’exclusion : Mécanisme systémique explicatif des rapports de pouvoir et notion descriptive des situations d’indignation et de marginalisation.')" onfocus="selectConceptDetail('cmap2', 'Double lecture de l’exclusion : Mécanisme systémique explicatif des rapports de pouvoir et notion descriptive des situations d’indignation et de marginalisation.')" onclick="selectConceptDetail('cmap2', 'Double lecture de l’exclusion : Mécanisme systémique explicatif des rapports de pouvoir et notion descriptive des situations d’indignation et de marginalisation.')">
                                         <rect x="365" y="95" width="190" height="110" rx="12" fill="#7a2222" stroke="#5e1a1a" stroke-width="2"/>
                                         <text x="460" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exclusion sociale</text>
                                         <text x="460" y="154" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="#f7e6e6">Mécanismes systémiques</text>
@@ -1110,12 +1225,12 @@
                                     </g>
 
                                     <!-- Conséquences à droite -->
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Effets en chaîne : Limitation de l’autonomie économique, impacts sur la santé, l’éducation, l’emploi et les liens sociaux/familiaux.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Marginalisation et freins" onmouseenter="selectConceptDetail('cmap2', 'Effets en chaîne : Limitation de l’autonomie économique, impacts sur la santé, l’éducation, l’emploi et les liens sociaux/familiaux.')" onfocus="selectConceptDetail('cmap2', 'Effets en chaîne : Limitation de l’autonomie économique, impacts sur la santé, l’éducation, l’emploi et les liens sociaux/familiaux.')" onclick="selectConceptDetail('cmap2', 'Effets en chaîne : Limitation de l’autonomie économique, impacts sur la santé, l’éducation, l’emploi et les liens sociaux/familiaux.')">
                                         <rect x="685" y="75" width="215" height="70" rx="8" fill="#fff8f6" stroke="#7a2222" stroke-width="1.6"/>
                                         <text x="792" y="106" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7a2222">Marginalisaton &amp; freins</text>
                                         <text x="792" y="125" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="#2b2b2b">Santé, éducation, travail, liens</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap2', 'Boucle de rétroaction : L’accumulation des barrières entretient la pauvreté et complique la réintégration sociale.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Entrave à la réintégration" onmouseenter="selectConceptDetail('cmap2', 'Boucle de rétroaction : L’accumulation des barrières entretient la pauvreté et complique la réintégration sociale.')" onfocus="selectConceptDetail('cmap2', 'Boucle de rétroaction : L’accumulation des barrières entretient la pauvreté et complique la réintégration sociale.')" onclick="selectConceptDetail('cmap2', 'Boucle de rétroaction : L’accumulation des barrières entretient la pauvreté et complique la réintégration sociale.')">
                                         <rect x="685" y="165" width="215" height="70" rx="8" fill="#f3ece1" stroke="#4a5568" stroke-width="1.5"/>
                                         <text x="792" y="196" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a202c">Entrave à la réintégration</text>
                                         <text x="792" y="215" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="#4a5568">Renforcement mutuel des obstacles</text>
@@ -1157,29 +1272,29 @@
                         <div class="concept-map-card" aria-label="Carte conceptuelle sur les cinq préjugés et les tensions professionnelles">
                             <div class="concept-map-header">
                                 <span class="concept-map-badge">Carte conceptuelle • Répertoire des préjugés &amp; tensions d’accompagnement</span>
-                                <span class="concept-map-hint">Cliquez sur un thème ou un facteur d’accompagnement pour plus de précisions</span>
+                                <span class="concept-map-hint">Survolez ou cliquez sur un thème ou un facteur d’accompagnement pour plus de précisions</span>
                             </div>
                             <div class="concept-svg-wrapper">
                                 <svg class="concept-svg" viewBox="0 0 920 285" role="img" aria-label="Diagramme des cinq grands préjugés idéaux-typiques et des cinq tensions chez les intervenants">
                                     <!-- Colonne gauche : 5 préjugés -->
                                     <text x="215" y="28" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#7a2222">5 grands préjugés (idéal-type)</text>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Irresponsabilité : Doute sur la capacité à se prendre en main, l’éthique de travail ou l’assomption des responsabilités.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="1. Irresponsabilité" onmouseenter="selectConceptDetail('cmap3', 'Irresponsabilité : Doute sur la capacité à se prendre en main, l’éthique de travail ou l’assomption des responsabilités.')" onfocus="selectConceptDetail('cmap3', 'Irresponsabilité : Doute sur la capacité à se prendre en main, l’éthique de travail ou l’assomption des responsabilités.')" onclick="selectConceptDetail('cmap3', 'Irresponsabilité : Doute sur la capacité à se prendre en main, l’éthique de travail ou l’assomption des responsabilités.')">
                                         <rect x="45" y="42" width="340" height="34" rx="6" fill="#fff8f6" stroke="#7a2222" stroke-width="1.3"/>
                                         <text x="215" y="64" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2b2b2b">1. Irresponsabilité</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Incompétence : Dévalorisation des capacités, de la qualité du travail ou de l’intelligence.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="2. Incompétence" onmouseenter="selectConceptDetail('cmap3', 'Incompétence : Dévalorisation des capacités, de la qualité du travail ou de l’intelligence.')" onfocus="selectConceptDetail('cmap3', 'Incompétence : Dévalorisation des capacités, de la qualité du travail ou de l’intelligence.')" onclick="selectConceptDetail('cmap3', 'Incompétence : Dévalorisation des capacités, de la qualité du travail ou de l’intelligence.')">
                                         <rect x="45" y="83" width="340" height="34" rx="6" fill="#fff8f6" stroke="#7a2222" stroke-width="1.3"/>
                                         <text x="215" y="105" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2b2b2b">2. Incompétence</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Oisiveté : Attribution individuelle de la pauvreté ou du recours à l’aide sociale à un manque de volonté.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="3. Oisiveté" onmouseenter="selectConceptDetail('cmap3', 'Oisiveté : Attribution individuelle de la pauvreté ou du recours à l’aide sociale à un manque de volonté.')" onfocus="selectConceptDetail('cmap3', 'Oisiveté : Attribution individuelle de la pauvreté ou du recours à l’aide sociale à un manque de volonté.')" onclick="selectConceptDetail('cmap3', 'Oisiveté : Attribution individuelle de la pauvreté ou du recours à l’aide sociale à un manque de volonté.')">
                                         <rect x="45" y="124" width="340" height="34" rx="6" fill="#fff8f6" stroke="#7a2222" stroke-width="1.3"/>
                                         <text x="215" y="146" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2b2b2b">3. Oisiveté</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Immoralité : Soupçon de malhonnêteté, d’abus de prestations ou de comportements jugés déviants.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="4. Immortalité" onmouseenter="selectConceptDetail('cmap3', 'Immoralité : Soupçon de malhonnêteté, d’abus de prestations ou de comportements jugés déviants.')" onfocus="selectConceptDetail('cmap3', 'Immoralité : Soupçon de malhonnêteté, d’abus de prestations ou de comportements jugés déviants.')" onclick="selectConceptDetail('cmap3', 'Immoralité : Soupçon de malhonnêteté, d’abus de prestations ou de comportements jugés déviants.')">
                                         <rect x="45" y="165" width="340" height="34" rx="6" fill="#fff8f6" stroke="#7a2222" stroke-width="1.3"/>
                                         <text x="215" y="187" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2b2b2b">4. Immortalité</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Impureté : Jugements corporels ou hygiéniques péjoratifs renforçant la mise à distance.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="5. Impureté" onmouseenter="selectConceptDetail('cmap3', 'Impureté : Jugements corporels ou hygiéniques péjoratifs renforçant la mise à distance.')" onfocus="selectConceptDetail('cmap3', 'Impureté : Jugements corporels ou hygiéniques péjoratifs renforçant la mise à distance.')" onclick="selectConceptDetail('cmap3', 'Impureté : Jugements corporels ou hygiéniques péjoratifs renforçant la mise à distance.')">
                                         <rect x="45" y="206" width="340" height="34" rx="6" fill="#fff8f6" stroke="#7a2222" stroke-width="1.3"/>
                                         <text x="215" y="228" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2b2b2b">5. Impureté</text>
                                     </g>
@@ -1189,23 +1304,23 @@
 
                                     <!-- Colonne droite : Manifestations chez les agents -->
                                     <text x="695" y="28" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#1a202c">Formes chez les agents accompagnateurs</text>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Dissonance cognitive : Tensions entre le mandat professionnel, les pressions sociales et les valeurs personnelles.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Dissonance cognitive" onmouseenter="selectConceptDetail('cmap3', 'Dissonance cognitive : Tensions entre le mandat professionnel, les pressions sociales et les valeurs personnelles.')" onfocus="selectConceptDetail('cmap3', 'Dissonance cognitive : Tensions entre le mandat professionnel, les pressions sociales et les valeurs personnelles.')" onclick="selectConceptDetail('cmap3', 'Dissonance cognitive : Tensions entre le mandat professionnel, les pressions sociales et les valeurs personnelles.')">
                                         <rect x="525" y="42" width="340" height="34" rx="6" fill="#f3ece1" stroke="#4a5568" stroke-width="1.3"/>
                                         <text x="695" y="64" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1a202c">Dissonance cognitive</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Indignation : Réaction morale vive face à des situations heurtant profondément les valeurs de l’intervenant.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Indignation" onmouseenter="selectConceptDetail('cmap3', 'Indignation : Réaction morale vive face à des situations heurtant profondément les valeurs de l’intervenant.')" onfocus="selectConceptDetail('cmap3', 'Indignation : Réaction morale vive face à des situations heurtant profondément les valeurs de l’intervenant.')" onclick="selectConceptDetail('cmap3', 'Indignation : Réaction morale vive face à des situations heurtant profondément les valeurs de l’intervenant.')">
                                         <rect x="525" y="83" width="340" height="34" rx="6" fill="#f3ece1" stroke="#4a5568" stroke-width="1.3"/>
                                         <text x="695" y="105" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1a202c">Indignation</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Frustrations : Accumulation de tensions face à la répétition d’interventions sans changement rapide.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Frustrations" onmouseenter="selectConceptDetail('cmap3', 'Frustrations : Accumulation de tensions face à la répétition d’interventions sans changement rapide.')" onfocus="selectConceptDetail('cmap3', 'Frustrations : Accumulation de tensions face à la répétition d’interventions sans changement rapide.')" onclick="selectConceptDetail('cmap3', 'Frustrations : Accumulation de tensions face à la répétition d’interventions sans changement rapide.')">
                                         <rect x="525" y="124" width="340" height="34" rx="6" fill="#f3ece1" stroke="#4a5568" stroke-width="1.3"/>
                                         <text x="695" y="146" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1a202c">Frustrations (soupape de pression)</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Usure de compassion : Démoralisation et sentiment d’impuissance face à des détresses récurrentes.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Usure de compassion" onmouseenter="selectConceptDetail('cmap3', 'Usure de compassion : Démoralisation et sentiment d’impuissance face à des détresses récurrentes.')" onfocus="selectConceptDetail('cmap3', 'Usure de compassion : Démoralisation et sentiment d’impuissance face à des détresses récurrentes.')" onclick="selectConceptDetail('cmap3', 'Usure de compassion : Démoralisation et sentiment d’impuissance face à des détresses récurrentes.')">
                                         <rect x="525" y="165" width="340" height="34" rx="6" fill="#f3ece1" stroke="#4a5568" stroke-width="1.3"/>
                                         <text x="695" y="187" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1a202c">Usure de compassion</text>
                                     </g>
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap3', 'Rituels de clan : Humour noir ou propos de connivence hors contexte formel servant d’exutoire.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Rituels de clan" onmouseenter="selectConceptDetail('cmap3', 'Rituels de clan : Humour noir ou propos de connivence hors contexte formel servant d’exutoire.')" onfocus="selectConceptDetail('cmap3', 'Rituels de clan : Humour noir ou propos de connivence hors contexte formel servant d’exutoire.')" onclick="selectConceptDetail('cmap3', 'Rituels de clan : Humour noir ou propos de connivence hors contexte formel servant d’exutoire.')">
                                         <rect x="525" y="206" width="340" height="34" rx="6" fill="#f3ece1" stroke="#4a5568" stroke-width="1.3"/>
                                         <text x="695" y="228" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1a202c">Rituels de clan</text>
                                     </g>
@@ -1238,14 +1353,14 @@
                         <div class="concept-map-card" aria-label="Carte conceptuelle sur l'image de soi, la norme idéale et la déconstruction">
                             <div class="concept-map-header">
                                 <span class="concept-map-badge">Carte conceptuelle • Image de soi, norme idéale &amp; déconstruction</span>
-                                <span class="concept-map-hint">Cliquez sur une étape pour explorer la dynamique</span>
+                                <span class="concept-map-hint">Survolez ou cliquez sur une étape pour explorer la dynamique</span>
                             </div>
                             <div class="concept-svg-wrapper">
                                 <svg class="concept-svg" viewBox="0 0 920 230" role="img" aria-label="Diagramme de l'image corporelle, des normes idéales et du travail itératif de déconstruction">
                                     <line x1="210" y1="95" x2="345" y2="95" stroke="#4a5568" stroke-width="2" marker-end="url(#arrowSlate)"/>
                                     <line x1="565" y1="95" x2="700" y2="95" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowBordeaux)"/>
 
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap4', 'Construction de l’image de soi : Interaction entre référence idéelle, reflet dans le miroir, regard d’autrui, accélération sociale et TIC.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Image de soi et corps" onmouseenter="selectConceptDetail('cmap4', 'Construction de l’image de soi : Interaction entre référence idéelle, reflet dans le miroir, regard d’autrui, accélération sociale et TIC.')" onfocus="selectConceptDetail('cmap4', 'Construction de l’image de soi : Interaction entre référence idéelle, reflet dans le miroir, regard d’autrui, accélération sociale et TIC.')" onclick="selectConceptDetail('cmap4', 'Construction de l’image de soi : Interaction entre référence idéelle, reflet dans le miroir, regard d’autrui, accélération sociale et TIC.')">
                                         <rect x="20" y="42" width="190" height="106" rx="10" fill="#f3ece1" stroke="#4a5568" stroke-width="1.6"/>
                                         <text x="115" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a202c">Image de soi &amp; corps</text>
                                         <text x="115" y="94" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#4a5568">Référence idéelle, reflet,</text>
@@ -1253,7 +1368,7 @@
                                         <text x="115" y="130" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a2222">Accélération &amp; TIC</text>
                                     </g>
 
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap4', 'Paradoxe tautologique de la peur : L’écart au modèle idéal et la crainte anticipée des signes nourrissent des clichés qui s’auto-entretiennent.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Norme idéale et paradoxe" onmouseenter="selectConceptDetail('cmap4', 'Paradoxe tautologique de la peur : L’écart au modèle idéal et la crainte anticipée des signes nourrissent des clichés qui s’auto-entretiennent.')" onfocus="selectConceptDetail('cmap4', 'Paradoxe tautologique de la peur : L’écart au modèle idéal et la crainte anticipée des signes nourrissent des clichés qui s’auto-entretiennent.')" onclick="selectConceptDetail('cmap4', 'Paradoxe tautologique de la peur : L’écart au modèle idéal et la crainte anticipée des signes nourrissent des clichés qui s’auto-entretiennent.')">
                                         <rect x="350" y="42" width="215" height="106" rx="10" fill="#fff8f6" stroke="#7a2222" stroke-width="1.6"/>
                                         <text x="457" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7a2222">Norme idéale &amp; paradoxe</text>
                                         <text x="457" y="94" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#2b2b2b">Écart au modèle dominant</text>
@@ -1261,7 +1376,7 @@
                                         <text x="457" y="130" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#2b2b2b">de la crainte de l’inconnu</text>
                                     </g>
 
-                                    <g class="svg-interactive-node" onclick="selectConceptDetail('cmap4', 'Déconstruction continue : Le contact réel révèle des sentiments partagés et impose un travail constant et itératif de déconstruction des préjugés.')">
+                                    <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Déconstruction itérative" onmouseenter="selectConceptDetail('cmap4', 'Déconstruction continue : Le contact réel révèle des sentiments partagés et impose un travail constant et itératif de déconstruction des préjugés.')" onfocus="selectConceptDetail('cmap4', 'Déconstruction continue : Le contact réel révèle des sentiments partagés et impose un travail constant et itératif de déconstruction des préjugés.')" onclick="selectConceptDetail('cmap4', 'Déconstruction continue : Le contact réel révèle des sentiments partagés et impose un travail constant et itératif de déconstruction des préjugés.')">
                                         <rect x="705" y="42" width="195" height="106" rx="10" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.8"/>
                                         <text x="802" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">Déconstruction itérative</text>
                                         <text x="802" y="94" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#f7e6e6">Proximité, reconnaissance</text>
@@ -1276,7 +1391,6 @@
                                 <strong>Aperçu :</strong> Parce que les préjugés protègent des normes et des peurs collectives, l’inclusion exige un effort constant et itératif de déconstruction.
                             </div>
                         </div>
-
 
                         <div class="references-section">
                             <h3 lang="en-CA">RÉFÉRENCES BIBLIOGRAPHIQUES</h3>
@@ -1357,7 +1471,6 @@
     </div>
 
     <script>
-        // Définition de l'URL du script et fonction d'envoi des données
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
 
         function sendLog(type, target) {
@@ -1376,6 +1489,29 @@
             sendLog("Ouverture", "Préjugés");
         });
 
+        function toggleFloatingMenu(event) {
+            event.stopPropagation();
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            const isOpen = drawer.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            drawer.classList.remove('open');
+            backdrop.classList.remove('open');
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
             const submenu = document.getElementById(submenuId);
@@ -1388,12 +1524,22 @@
             }
         }
 
+        function scrollToTop(event) {
+            event.preventDefault();
+            closeFloatingMenu();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
         function scrollToSubchapter(event, targetId) {
             event.preventDefault();
+            closeFloatingMenu();
             const target = document.getElementById(targetId);
             if (!target) return;
             const topbarHeight = 60;
-            const extraComfortOffset = 48; // Pointe juste un peu au-dessus du titre pour une lisibilité maximale
+            const extraComfortOffset = 48;
             const targetY = target.getBoundingClientRect().top + window.pageYOffset - topbarHeight - extraComfortOffset;
             window.scrollTo({
                 top: Math.max(0, targetY),
@@ -1497,6 +1643,7 @@
 
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
+                closeFloatingMenu();
                 closeModal();
                 closeProposalModal();
             }
