@@ -75,7 +75,6 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0;
@@ -95,11 +94,31 @@
         }
 
         .top-navbar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
             font-size: 0.95rem;
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem; /* Décalage vers la droite par rapport au rebord de la fenêtre */
+            padding-left: 1.5rem;
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .top-navbar-logo {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--primary-color);
+            white-space: nowrap;
         }
 
         .top-navbar-center-area {
@@ -113,7 +132,28 @@
         .top-navbar-right-area {
             display: flex;
             align-items: center;
-            padding-right: 2.5rem;
+            gap: 0.75rem;
+            padding-right: 1.5rem;
+        }
+
+        .top-navbar-stats-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-stats-link:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
         }
 
         .top-navbar-location {
@@ -172,7 +212,6 @@
             background-color: #5e1a1a;
         }
 
-        /* Styles pour les blocs d'information et éditeurs dans la sidebar */
         .sidebar-info-section {
             padding: 1rem 1.25rem;
             display: flex;
@@ -222,7 +261,6 @@
             line-height: 1.4;
         }
 
-        /* Style pour les deux boutons côte à côte sous les éditeurs (Aligné sur le style de .nav-btn) */
         .sidebar-proposal-buttons {
             display: flex;
             gap: 0.5rem;
@@ -287,7 +325,6 @@
             border-color: var(--primary-color);
         }
 
-        /* Sous-menu déployable pour Penser l'accessibilité et Bilans */
         .submenu {
             display: none;
             flex-direction: column;
@@ -317,7 +354,6 @@
             border-left-color: var(--primary-color);
         }
 
-        /* Contenu principal décalé pour laisser place à la sidebar et topbar */
         .main-wrapper {
             margin-left: var(--sidebar-width);
             margin-top: var(--topbar-height);
@@ -344,10 +380,11 @@
             padding: 3rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             display: grid;
-            grid-template-columns: 60% 40%;
-            gap: 3.5rem;
-            align-items: start;
+            grid-template-columns: 58% 42%;
+            gap: 3rem;
+            align-items: center;
         }
+
         .header-left, .header-right {
             display: flex;
             flex-direction: column;
@@ -356,41 +393,69 @@
         }
 
         .header-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             height: 100%;
             border-left: 1px solid var(--border-color);
-            padding-left: 2rem;
+            padding-left: 2.5rem;
             min-width: 0;
             box-sizing: border-box;
         }
 
-        .header-right-content {
+        /* Lecteur vidéo avec vignette dans la deuxième case du header-container */
+        .header-video-wrapper {
+            position: relative;
             width: 100%;
-            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #1a202c;
+            border-radius: 8px;
             overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
         }
 
-        .header-right-text {
-            font-size: 1.05rem;
-            color: var(--accent-color);
-            text-align: justify;
-            margin-bottom: 1.5rem;
-            line-height: 1.75;
-            word-break: normal;
-            overflow-wrap: break-word;
-            hyphens: auto;
+        .header-video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease, filter 0.35s ease;
         }
 
-        .header-right-codirection {
-            font-size: 0.95rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: var(--primary-color);
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            margin-bottom: 1.5rem;
-            overflow-wrap: break-word;
+        .header-video-wrapper:hover .header-video-thumbnail {
+            transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        .header-video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            background-color: rgba(122, 34, 34, 0.92);
+            color: #ffffff;
+            border: 2px solid #FAF6EF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .header-video-wrapper:hover .header-video-play-btn {
+            transform: translate(-50%, -50%) scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        .header-video-play-btn svg {
+            width: 28px;
+            height: 28px;
+            margin-left: 4px;
+            fill: currentColor;
         }
 
         .btn-proposal {
@@ -461,7 +526,7 @@
             font-size: 0.85rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #718096;
-            margin-bottom: 2rem;
+            margin-bottom: 0;
             letter-spacing: 0.05em;
         }
 
@@ -503,65 +568,84 @@
             width: 100%;
             max-width: var(--max-width);
             margin: 0 auto;
-            padding: 4rem 2rem;
+            padding: 3.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
         }
 
-        .theme-section { 
-            margin-bottom: 5rem; 
-            scroll-margin-top: calc(var(--topbar-height) + 2rem); 
+        /* Grandes cases thématiques englobant chaque thème et ses sous-cases */
+        .theme-section {
+            scroll-margin-top: calc(var(--topbar-height) + 2rem);
+        }
+
+        .theme-box {
+            background-color: #f5f0e6;
+            border: 2px solid #d6cbb8;
+            border-radius: 12px;
+            padding: 2.25rem 2.5rem 2.5rem 2.5rem;
+            box-shadow: 0 8px 24px -6px rgba(26, 32, 44, 0.08);
+            position: relative;
+        }
+
+        .theme-box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.9rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
 
         .theme-title {
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             font-weight: 400;
             color: var(--primary-color);
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 0.75rem;
-            margin-bottom: 2.5rem;
+            line-height: 1.25;
+        }
+
+        .theme-count-badge {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #7a2222;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
 
         .grid-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
+            gap: 2rem;
             width: 100%;
         }
 
         .article-card {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
+            border: 1px solid #d8cfc0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-            border-radius: 6px;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         }
 
         .article-card:hover {
-            border-color: var(--hover-border);
-            transform: translateY(-2px);
+            border-color: #7a2222;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -6px rgba(26, 32, 44, 0.12);
         }
-
-        .article-media {
-            width: 100%;
-            height: 200px;
-            background-color: #f2ede4;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .article-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(20%);
-            transition: filter 0.3s ease;
-        }
-
-        .article-card:hover .article-media img { filter: grayscale(0%); }
 
         .article-content {
-            padding: 2rem;
+            padding: 1.75rem 1.75rem 1.5rem 1.75rem;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -570,26 +654,61 @@
         .article-doi {
             font-size: 0.75rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #718096;
-            margin-bottom: 0.75rem;
+            color: #7a2222;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .article-title {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--primary-color);
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             line-height: 1.35;
         }
 
         .article-summary {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: var(--accent-color);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             flex: 1;
             text-align: justify;
+        }
+
+        .article-authors {
+            font-size: 0.8rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #718096;
+            margin-bottom: 1.15rem;
+            font-style: italic;
+        }
+
+        /* Infographie intégrée en continuité visuelle dans le bas de la portion texte */
+        .article-infographic-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            margin-top: auto;
+        }
+
+        .article-media {
+            width: 100%;
+            height: 175px;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .infographic-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
         }
 
         .article-actions {
@@ -755,77 +874,11 @@
             background-color: #5e2222;
         }
 
-        .pdf-frame, .video-frame {
+        .video-frame {
             width: 100%;
             height: 100%;
             border: none;
             flex: 1;
-        }
-
-        .playlist-layout {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
-
-        .playlist-player-pane {
-            flex: 3;
-            background-color: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
-        }
-
-        .playlist-player-pane iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .playlist-sidebar {
-            flex: 1;
-            background-color: #f2ede4;
-            border-left: 1px solid #d4c5b9;
-            padding: 1.5rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .playlist-sidebar h3 {
-            color: #7b2d2d;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .playlist-item {
-            background-color: #e6ded3;
-            color: #7b2d2d;
-            padding: 0.75rem 1rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: background-color 0.2s, color 0.2s;
-            display: block;
-            border: 1px solid transparent;
-        }
-
-        .playlist-item:hover {
-            background-color: #d8cbbd;
-            color: #5e2222;
-        }
-
-        .playlist-item.active {
-            background-color: #7b2d2d;
-            color: #f2ede4;
-            border-color: #9c3a3a;
-            font-weight: 500;
         }
 
         @media (max-width: 1200px) {
@@ -835,8 +888,6 @@
             aside.sidebar.mobile-open { transform: translateX(0); }
             .main-wrapper { margin-left: 0; width: 100%; }
             .grid-container { grid-template-columns: repeat(2, 1fr); }
-            .playlist-layout { flex-direction: column; }
-            .playlist-sidebar { height: 250px; border-left: none; border-top: 1px solid #d4c5b9; }
             .header-container { grid-template-columns: 1fr; gap: 2rem; }
             .header-right { border-left: none; border-top: 1px solid var(--border-color); padding-left: 0; padding-top: 2rem; }
         }
@@ -846,6 +897,7 @@
             header { padding: 2rem 1rem; }
             .header-container { padding: 1.5rem; }
             main { padding: 2rem 1rem; }
+            .theme-box { padding: 1.5rem; }
             .modal-container { width: 100%; height: 95vh; }
             .header-actions { flex-direction: column; width: 100%; }
         }
@@ -857,7 +909,7 @@
             align-items: center;
             gap: 4px;
         }
-          
+
         .partenaires-links a:hover {
             text-decoration: underline;
         }
@@ -873,24 +925,57 @@
 
     <!-- Barre horizontale permanente supérieure : toute la largeur -->
     <div class="top-navbar">
-        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
-        <div class="header-actions">
-            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              Visionner la vidéo de présentation
-            </button>
+        <a href="https://inclusionsociale.com" class="top-navbar-title" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
+            <img
+                src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
+                alt="Logo Inclusion sociale"
+                class="top-navbar-logo"
+            >
+            <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+        </a>
 
+        <div class="header-actions">
             <button class="btn-header secondary" onclick="openProposalModal('article')">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               Proposer un projet ou un article
             </button>
 
-            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              Télécharger le numéro
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Éditeurs et coéditeurs
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              Sociofinancement
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              À propos
             </button>
         </div>
-        <div class="top-navbar-location" id="locationIndicator">Accueil</div>
+
+        <div class="top-navbar-right-area">
+            <div class="top-navbar-location" id="locationIndicator">Accueil</div>
+            <a
+                href="https://inclusionsociale.com/stats.html"
+                class="top-navbar-stats-link"
+                title="Statistiques"
+                aria-label="Statistiques"
+                onclick="sendLog('Clic navigation', 'Statistiques (Topbar)')"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+            </a>
+        </div>
     </div>
 
     <!-- Colonne latérale gauche permanente sous la barre fixe -->
@@ -902,13 +987,11 @@
             </a>
         </div>
 
-        <!-- 4 cases demandées sous le bouton -->
         <div class="sidebar-info-section">
             <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                 DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
             </div>
 
-            <!-- Deuxième case : Premier éditeur (François Routhier) -->
             <div class="sidebar-card editor-card">
                 <div class="editor-info">
                     <h4>Éditeurs</h4>
@@ -917,39 +1000,47 @@
                 </div>
             </div>
         </div>
+
         <div class="sidebar-nav">
             <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
 
-            <div>
-                <button class="nav-btn" onclick="toggleSubmenu(event)">
-                    <span>Penser l'accessibilité</span>
-                    <svg id="submenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="accessibilitySubmenu">
-                    <a href="#" class="submenu-item">Présentation</a>
-                    <a href="#theme-1" class="submenu-item">Espace urbain & transports</a>
-                    <a href="#theme-2" class="submenu-item">Éducation & institutions</a>
-                    <a href="#theme-3" class="submenu-item">Travail, autonomie & loisirs</a>
-                    <a href="#theme-4" class="submenu-item">Expérience vécue & stigmates</a>
-                    <a href="#theme-5" class="submenu-item">Parrainage et mentorat</a>
-                </div>
+<div>
+                <a href="https://inclusionsociale.com" class="nav-btn" onclick="sendLog('Clic navigation', 'Articles et vidéos (Sidebar)')">
+                    <span style="display: inline-flex; align-items: center; gap: 0.6rem;">
+                        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                        </span>
+                        <span>Articles et vidéos</span>
+                    </span>
+                </a>
             </div>
 
-            <!-- Bouton Bilans avec sous-menu déployable -->
             <div>
-                <button class="nav-btn" onclick="toggleBilansSubmenu(event)">
-                    <span>Bilans</span>
-                    <svg id="bilansSubmenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="bilansSubmenu">
-                    <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" class="submenu-item">Mentorat actif, un plus tard</a>
-                </div>
-            </div>
-
-            <!-- Bouton Tournages en cours non gras -->
-            <div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
                     <span>Tournages en cours</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contact.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
                 </a>
             </div>
         </div>
@@ -960,307 +1051,675 @@
         <header>
             <div class="header-container">
                 <div class="header-left">
-                    <span class="header-badge">Recherche académique</span>
-                    <h1>Inclusion sociale | Accessibilité</h1>
+                    <span class="header-badge">Une initiative conjointe du <a href="https://cirris.ulaval.ca/" target="_blank" rel="noopener noreferrer">Cirris<span class="external-icon">↗</span></a>, de <a href="https://villesinclusives.org/" target="_blank" rel="noopener noreferrer">PSVI<span class="external-icon">↗</span></a> et de la Revue Sociologie Visuelle</span>
+                    <h1>Inclusion sociale et accessibilité</h1>
                     <p class="header-description">
                         L'accessibilité ne saurait se réduire à une simple mise aux normes technique ou architecturale ; elle constitue le révélateur profond des structures politiques, symboliques et relationnelles qui régissent l'espace public et l'autonomie des sujets. À travers cette collection de contributions empiriques et théoriques, chaque article consigne une facette de cette mise en tension entre les prescriptions normatives de la cité et la réalité des parcours individuels.
                     </p>
                     <div class="header-meta">
-                        <p class="partenaires-links">
-                          Une initiative conjointe du 
-                          <a href="https://cirris.ulaval.ca/" target="_blank" rel="noopener noreferrer">Cirris<span class="external-icon">↗</span></a>, de 
-                          <a href="https://villesinclusives.org/" target="_blank" rel="noopener noreferrer">PSVI<span class="external-icon">↗</span></a> et de la Revue Sociologie Visuelle
-                        </p>
                     </div>
                 </div>
 
                 <div class="header-right">
-                    <div class="header-right-content">
-                        <span class="header-badge"><a href="https://www.amazon.ca/-/fr/dp/B08RSQGRZ2?binding=paperback&ref=dbs_dp_rwt_sb_pc_tpbk" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Revue Sociologie visuelle</a></span>
-                        <p class="header-right-text">
-                            Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.
-                        </p>
-                        <div class="header-right-codirection">
-                            Éditeurs : François Routhier et Pierre Fraser<br>Coéditeurs : Olivier Bernard et Véronique Leclerc
-                        </div>
+                    <div class="header-video-wrapper" id="headerVideoPlayer" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')" role="button" tabindex="0" aria-label="Ouvrir la vidéo de présentation dans une fenêtre modale" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1'); }">
+                        <img
+                            src="https://lh3.googleusercontent.com/d/1BBRK8WSRQ5fnqrytFQTL_SB2gVQPOkD5"
+                            alt="Vignette de la vidéo de présentation — Inclusion sociale et accessibilité"
+                            class="header-video-thumbnail"
+                        >
+                        <button type="button" class="header-video-play-btn" aria-label="Lire la vidéo dans une fenêtre modale">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
         </header>
 
         <main>
-            <section class="theme-section" id="theme-1" data-title="Espace urbain, transports et architecture">
-                <h2 class="theme-title">Espace urbain, transports et architecture</h2>
-                <div class="grid-container">
-                    <article class="article-card" id="article-tramway-quebec">
-                        <a href="https://inclusionsociale.com/tramway-quebec.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1l40ElVyZ0EqKojM3e8ZS9VSpK8tUw8I1" alt="Illustration du tramway de Québec et de l'aménagement urbain">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Mobilité urbaine</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/tramway-quebec.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">Le tramway de Québec : transformer la ville pour la rendre plus inclusive</a></h3>
-                            <p class="article-summary">Analyse des enjeux sociopolitiques, territoriaux et urbanistiques liés à l'implantation d'un système de transport structurant pour repenser l'accessibilité globale dans la capitale.</p>
-                        </div>
-                    </article>
 
-                    <article class="article-card" id="article-handicaps-transports">
-                        <a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1rYflEw0cdSTVhyj6ya-K-zXeTZbIDV7b?auto=format&fit=crop&w=600&q=80" alt="Réseaux de transports urbains et accessibilité">
+            <!-- Grande case 4A (issue de la scission) : Expériences vécues -->
+            <section class="theme-section" id="theme-4" data-title="Expériences vécues">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Expériences vécues</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-prejuges-difference">
+                            <div class="article-content">
+                                <div class="article-doi">Représentations sociales</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/prejuges.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">Les préjugés face à la différence</a></h3>
+                                <p class="article-summary">Déconstruction des stéréotypes culturels et des mécanismes psychologiques sous-tendant la stigmatisation du handicap.</p>
+                                <p class="article-authors">Auteur : Olivier Bernard</p>
+                                <a href="https://inclusionsociale.com/prejuges.html" class="article-infographic-link" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Préjugés, stéréotypes et regards croisés">
+                                            <!-- Deux figures face à face -->
+                                            <circle cx="92" cy="70" r="9" fill="#4a5568"/>
+                                            <path d="M80 82 h24 v38 h-24 z" fill="#4a5568"/>
+                                            <circle cx="228" cy="70" r="9" fill="#7a2222"/>
+                                            <path d="M216 82 h24 v38 h-24 z" fill="#7a2222"/>
+                                            <!-- Bulle de stéréotype / filtre -->
+                                            <rect x="118" y="28" width="84" height="36" rx="8" fill="#e6decb" stroke="#7a2222" stroke-width="2"/>
+                                            <line x1="128" y1="40" x2="192" y2="40" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="128" y1="52" x2="174" y2="52" stroke="#7a2222" stroke-width="2"/>
+                                            <!-- Flèche de déconstruction -->
+                                            <path d="M134 92 h52" stroke="#1a202c" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                            <polygon points="186,87 196,92 186,97" fill="#1a202c"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">STÉRÉOTYPES &amp; REPRÉSENTATIONS SOCIALES</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Mobilité et territoire</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">Handicaps et transports urbains</a></h3>
-                            <p class="article-summary">Examen des barrières systémiques dans les réseaux de transport en commun et pistes d'amélioration pour la mobilité autonome.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-monuments-capacitisme">
-                        <a href="https://inclusionsociale.com/capacitisme.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1hfB8ne3eTSmA9MiTkBZ2K-zv8GBf5GNH?auto=format&fit=crop&w=600&q=80" alt="Architecture et monuments publics">
+                        <article class="article-card" id="article-prejuges-mecanismes">
+                            <div class="article-content">
+                                <div class="article-doi">Différence et inclusion</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/prejuges-mecanismes.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges-mecanismes.html'); return false;">Comment fonctionnent les préjugés face à la différence ?</a></h3>
+                                <p class="article-summary">Déplacer le regard des intentions individuelles vers les conditions concrètes qui structurent l’ensemble de nos interactions au quotidien face à la différence.</p>
+                                <p class="article-authors">Auteur : Olivier Bernard</p>
+                                <a href="https://inclusionsociale.com/prejuges-mecanismes.html" class="article-infographic-link" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges-mecanismes.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Engrenages interactionnels et conditions concrètes face à la différence">
+                                            <!-- Engrenages / mécanismes d'interaction -->
+                                            <circle cx="116" cy="78" r="24" fill="none" stroke="#1a202c" stroke-width="4" stroke-dasharray="8 5"/>
+                                            <circle cx="116" cy="78" r="10" fill="#7a2222"/>
+                                            <circle cx="172" cy="62" r="18" fill="none" stroke="#7a2222" stroke-width="3.5" stroke-dasharray="6 4"/>
+                                            <circle cx="172" cy="62" r="7" fill="#1a202c"/>
+                                            <!-- Contexte / personnes -->
+                                            <circle cx="58" cy="80" r="7" fill="#1a202c"/>
+                                            <path d="M49 90 h18 v30 h-18 z" fill="#1a202c"/>
+                                            <circle cx="246" cy="80" r="7" fill="#7a2222"/>
+                                            <path d="M237 90 h18 v30 h-18 z" fill="#7a2222"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">MÉCANISMES INTERACTIONNELS QUOTIDIENS</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Analyse critique</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/capacitisme.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">Monuments au capacitisme</a></h3>
-                            <p class="article-summary">Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.</p>
-                        </div>
-                    </article>
+                        </article>
+
+                        <article class="article-card" id="article-participation-sociale">
+                            <div class="article-content">
+                                <div class="article-doi">Défis liés à l'inclusion sociale</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">Participation sociale à la suite d'un traumatisme cranio-cérébral</a></h3>
+                                <p class="article-summary">Analyse des trajectoires de réinsertion sociale et des obstacles rencontrés par les individus après un traumatisme cranio-cérébral sévère.</p>
+                                <p class="article-authors">Auteures : Valérie Poulin, Marie-Ève Lamontagne, Émilie Raymond</p>
+                                <a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Trajectoire de réinsertion, repères et participation sociale">
+                                            <!-- Profil de tête et cheminement de réinsertion -->
+                                            <circle cx="76" cy="72" r="24" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <path d="M66 64 q10 -12 20 0" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                            <circle cx="76" cy="72" r="5" fill="#7a2222"/>
+                                            <!-- Étapes du parcours -->
+                                            <line x1="112" y1="72" x2="258" y2="72" stroke="#1a202c" stroke-width="2.5"/>
+                                            <circle cx="136" cy="72" r="8" fill="#FAF6EF" stroke="#7a2222" stroke-width="2.5"/>
+                                            <circle cx="188" cy="72" r="8" fill="#FAF6EF" stroke="#4a5568" stroke-width="2.5"/>
+                                            <circle cx="242" cy="72" r="10" fill="#7a2222"/>
+                                            <text x="136" y="98" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" fill="#4a5568">Réadaptation</text>
+                                            <text x="188" y="98" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" fill="#4a5568">Soutien</text>
+                                            <text x="242" y="98" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" font-weight="700" fill="#7a2222">Vie sociale</text>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">TRAJECTOIRES POST-TCC &amp; PARTICIPATION</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-pas-les-bienvenus">
+                            <div class="article-content">
+                                <div class="article-doi">Sociologie relationnelle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/bienvenus.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">« C'est comme si on n'était pas les bienvenus… »</a></h3>
+                                <p class="article-summary">Analyse qualitative des micro-agressions et du sentiment d'exclusion symbolique éprouvé dans les espaces publics et marchands.</p>
+                                <p class="article-authors">Auteures : Émilie Raymond, Synnott Mélanie, Anne-Marie Trempe</p>
+                                <a href="https://inclusionsociale.com/bienvenus.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Seuils d'espace public, accueil et vécu relationnel">
+                                            <!-- Porte / seuil d'un espace public -->
+                                            <rect x="132" y="28" width="56" height="96" rx="3" fill="#e6decb" stroke="#1a202c" stroke-width="2.5"/>
+                                            <line x1="160" y1="28" x2="160" y2="124" stroke="#7a2222" stroke-width="2"/>
+                                            <circle cx="152" cy="78" r="3" fill="#1a202c"/>
+                                            <!-- Personne au seuil -->
+                                            <circle cx="82" cy="78" r="8" fill="#7a2222"/>
+                                            <path d="M72 89 h20 v35 h-20 z" fill="#7a2222"/>
+                                            <!-- Bulle d'expérience vécue -->
+                                            <rect x="202" y="40" width="84" height="44" rx="6" fill="#1a202c"/>
+                                            <line x1="212" y1="54" x2="274" y2="54" stroke="#FAF6EF" stroke-width="2"/>
+                                            <line x1="212" y1="66" x2="256" y2="66" stroke="#FAF6EF" stroke-width="2"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">ESPACES PUBLICS &amp; SENTIMENT D'ACCUEIL</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </section>
 
-            <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
-                <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
-                <div class="grid-container">
-                    <article class="article-card" id="article-kelly-anne">
-                        <a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1HXLLg-FeMBjRSwApTmGB08YiwSY2Z2fc?auto=format&fit=crop&w=600&q=80" alt="Élève pratiquant la langue des signes en classe">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Linguistique et éducation</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">Dans la classe de Kelly-Anne, élève sourde signeure</a></h3>
-                            <p class="article-summary">Immersion sociolinguistique dans le quotidien d'une élève pratiquant la Langue des Signes Québécoise au sein d'un établissement régulier.</p>
-                        </div>
-                    </article>
 
-                    <article class="article-card" id="article-implants-cochleaires">
-                        <a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1DpRYkpL3qLNlDKeWZDaTbvyBIGHxswpZ?auto=format&fit=crop&w=600&q=80" alt="Technologie d'implants cochléaires en milieu scolaire">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Technologie et audition</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">Implants cochléaires : enjeux et défis en milieu scolaire</a></h3>
-                            <p class="article-summary">Évaluation des dynamiques d'intégration auditive et des adaptations acoustiques requises pour les enfants appareillés.</p>
-                        </div>
-                    </article>
-
-                    <article class="article-card" id="article-biblio-inclusive">
-                        <a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1B00FQSRh0u5UBEkv8ng7AJJ5J8khc9xc?auto=format&fit=crop&w=600&q=80" alt="Bibliothèque scolaire inclusive">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Étude institutionnelle</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">Co-conception d'une bibliothèque scolaire inclusive</a></h3>
-                            <p class="article-summary">Réflexion méthodologique sur l'aménagement participatif des espaces documentaires scolaires ouverts à la diversité fonctionnelle.</p>
-                        </div>
-                    </article>
-
-                    <article class="article-card" id="article-classe-inclusive">
-                        <a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1KKDYo2TOaYdY9tFAkhOHc7jbjUhXyCSP?auto=format&fit=crop&w=600&q=80" alt="Aménagement d'une salle de classe inclusive">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Pédagogie et espace</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">Co-conception d'une salle de classe inclusive</a></h3>
-                            <p class="article-summary">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
+            <!-- Grande case 3 : Travail, autonomie résidentielle et loisirs -->
             <section class="theme-section" id="theme-3" data-title="Travail, autonomie résidentielle et loisirs">
-                <h2 class="theme-title">Travail, autonomie résidentielle et loisirs</h2>
-                <div class="grid-container">
-                    <article class="article-card" id="article-jai-mon-appart">
-                        <a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1R-6VqA6SZ8t1dall1uf0mj_ehOcj7jNW?auto=format&fit=crop&w=600&q=80" alt="Autonomie résidentielle et logement supervisé">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Travail, autonomie résidentielle et loisirs</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-jai-mon-appart">
+                            <div class="article-content">
+                                <div class="article-doi">Autonomie résidentielle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">« J'ai mon appart' ! » pour adultes DI et autistes</a></h3>
+                                <p class="article-summary">Présentation du projet concernant l'accès à l'autonomie résidentielle pour les adultes présentant une déficience intellectuelle ou un autisme.</p>
+                                <p class="article-authors">Auteur.e.s : Martin Caouette, Sarah Pellerin, Michèle Lafontaine</p>
+                                <a href="https://inclusionsociale.com/appart.html" class="article-infographic-link" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Appartement autonome, clé du logement et résident">
+                                            <!-- Maison / logement -->
+                                            <polygon points="105,60 160,22 215,60" fill="#7a2222"/>
+                                            <rect x="116" y="60" width="88" height="66" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect x="148" y="84" width="24" height="42" fill="#1a202c"/>
+                                            <rect x="124" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="178" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <!-- Résident et clé -->
+                                            <circle cx="62" cy="82" r="8" fill="#1a202c"/>
+                                            <path d="M52 93 h20 v33 h-20 z" fill="#1a202c"/>
+                                            <circle cx="256" cy="78" r="10" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line x1="266" y1="78" x2="292" y2="78" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line x1="284" y1="78" x2="284" y2="86" stroke="#7a2222" stroke-width="2.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LOGEMENT INDÉPENDANT &amp; AUTONOMIE</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Autonomie résidentielle</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">« J'ai mon appart' ! » pour adultes DI et autistes</a></h3>
-                            <p class="article-summary">Présentation du projet concernant l'accès à l'autonomie résidentielle pour les adultes présentant une déficience intellectuelle ou un autisme.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-travail-autistes">
-                        <a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1YqwmIclmP2AlY9EY0AszBGQjCVrvEOo6?auto=format&fit=crop&w=600&q=80" alt="Intégration professionnelle en milieu ordinaire">
+                        <article class="article-card" id="article-travail-autistes">
+                            <div class="article-content">
+                                <div class="article-doi">Sociologie du travail</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">Le travail des personnes autistes en épicerie</a></h3>
+                                <p class="article-summary">Étude empirique sur l'intégration professionnelle ordinaire, l'organisation des tâches et les aménagements relationnels en milieu commercial.</p>
+                                <p class="article-authors">Auteur.e.s : Frédéric Dumont, Claude Vincent, Alexandra Marchand</p>
+                                <a href="https://inclusionsociale.com/epicerie-travail-autistes.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Épicerie, panier d'achats et travailleur en milieu commercial">
+                                            <!-- Auvent et étal d'épicerie -->
+                                            <rect x="52" y="28" width="128" height="14" rx="3" fill="#7a2222"/>
+                                            <rect x="58" y="42" width="116" height="82" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect x="68" y="54" width="24" height="18" fill="#1a202c"/>
+                                            <rect x="102" y="54" width="24" height="18" fill="#4a5568"/>
+                                            <rect x="136" y="54" width="24" height="18" fill="#7a2222"/>
+                                            <rect x="68" y="84" width="92" height="14" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <!-- Travailleur -->
+                                            <circle cx="228" cy="70" r="8" fill="#1a202c"/>
+                                            <path d="M218 81 h20 v45 h-20 z" fill="#7a2222"/>
+                                            <rect x="216" y="88" width="24" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">EMPLOI ORDINAIRE &amp; MILIEU D'ÉPICERIE</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Sociologie du travail</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">Le travail des personnes autistes en épicerie</a></h3>
-                            <p class="article-summary">Étude empirique sur l'intégration professionnelle ordinaire, l'organisation des tâches et les aménagements relationnels en milieu commercial.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-loisir-inclusif">
-                        <a href="https://inclusionsociale.com/experience-inclusive-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1CeSN1mUWaUpyuhL9gtbqxVdT-1cagRsH?auto=format&fit=crop&w=600&q=80" alt="Activité récréative et loisir inclusif">
+                        <article class="article-card" id="article-loisir-inclusif">
+                            <div class="article-content">
+                                <div class="article-doi">Sociologie des loisirs</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/experience-inclusive-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">L'expérience inclusive de loisir : au-delà de l'accessibilité</a></h3>
+                                <p class="article-summary">Comment repenser l'activité récréative non pas sous l'angle de la simple adaptation, mais à travers l'expérience partagée et l'appartenance.</p>
+                                <p class="article-authors">Auteures : Hélène Carbonneau, Valérie Poulin, Amélie Garban</p>
+                                <a href="https://inclusionsociale.com/experience-inclusive-loisir.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Loisir partagé, mouvement et appartenance collective">
+                                            <!-- Cercles d'appartenance partagée -->
+                                            <circle cx="136" cy="76" r="38" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                            <circle cx="184" cy="76" r="38" fill="none" stroke="#1a202c" stroke-width="2.5"/>
+                                            <!-- Participants -->
+                                            <circle cx="118" cy="66" r="7" fill="#7a2222"/>
+                                            <path d="M110 75 h16 v24 h-16 z" fill="#7a2222"/>
+                                            <circle cx="202" cy="66" r="7" fill="#1a202c"/>
+                                            <path d="M194 75 h16 v24 h-16 z" fill="#1a202c"/>
+                                            <!-- Ballon / activité récréative au centre -->
+                                            <circle cx="160" cy="102" r="11" fill="#4a5568" stroke="#FAF6EF" stroke-width="2"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">EXPÉRIENCE PARTAGÉE &amp; LOISIR</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Sociologie des loisirs</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/experience-inclusive-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'L\'expérience inclusive de loisir : au-delà de l\'accessibilité')">L'expérience inclusive de loisir : au-delà de l'accessibilité</a></h3>
-                            <p class="article-summary">Comment repenser l'activité récréative non pas sous l'angle de la simple adaptation, mais à travers l'expérience partagée et l'appartenance.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-unir-forces">
-                        <a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1RiKg_1ZlYRLQWS5Dq1ODMoyXMVfTVneJ?auto=format&fit=crop&w=600&q=80" alt="Action communautaire et loisir">
+                        <article class="article-card" id="article-unir-forces">
+                            <div class="article-content">
+                                <div class="article-doi">Action communautaire</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers</a></h3>
+                                <p class="article-summary">Coordination des acteurs municipaux et communautaires pour soutenir l'inclusion active dans les programmes de loisirs.</p>
+                                <p class="article-authors">Auteur : Jacques Laberge</p>
+                                <a href="https://inclusionsociale.com/reussite-loisir.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Plein air, plan d'eau et coalition communautaire">
+                                            <!-- Montagnes et plan d'eau -->
+                                            <polygon points="40,90 95,36 150,90" fill="#d6cbb8" stroke="#4a5568" stroke-width="1.5"/>
+                                            <polygon points="120,90 185,28 250,90" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="8" y="90" width="304" height="38" rx="4" fill="#dce6ea"/>
+                                            <path d="M25 104 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#4a5568" stroke-width="2"/>
+                                            <!-- Acteurs unis -->
+                                            <circle cx="90" cy="120" r="6" fill="#7a2222"/>
+                                            <circle cx="160" cy="120" r="6" fill="#1a202c"/>
+                                            <circle cx="230" cy="120" r="6" fill="#7a2222"/>
+                                            <line x1="96" y1="120" x2="154" y2="120" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line x1="166" y1="120" x2="224" y2="120" stroke="#1a202c" stroke-width="2.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">CONCERTATION COMMUNAUTAIRE &amp; PLEIN AIR</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Action communautaire</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers</a></h3>
-                            <p class="article-summary">Coordination des acteurs municipaux et communautaires pour soutenir l'inclusion active dans les programmes de loisirs.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-musees-inclusifs">
-                        <a href="https://inclusionsociale.com/musees-inclusifs.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1JRmS6brg_yaM4sbH_rOxPffvk-wEpof_?auto=format&fit=crop&w=600&q=80" alt="Médiation culturelle muséale">
+                        <article class="article-card" id="article-musees-inclusifs">
+                            <div class="article-content">
+                                <div class="article-doi">Muséologie sociale</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/musees-inclusifs.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">Les musées inclusifs : le cas du MNBAQ</a></h3>
+                                <p class="article-summary">Analyse des pratiques de médiation culturelle et d'accessibilité muséale au Musée national des beaux-arts du Québec.</p>
+                                <p class="article-authors">Auteures : Aude Porcedda, Josée Duhaime</p>
+                                <a href="https://inclusionsociale.com/musees-inclusifs.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Musée, cadre d'œuvre d'art et médiation culturelle">
+                                            <!-- Cadre d'œuvre d'art -->
+                                            <rect x="108" y="24" width="104" height="72" rx="3" fill="#e6decb" stroke="#1a202c" stroke-width="4"/>
+                                            <circle cx="144" cy="50" r="11" fill="#7a2222"/>
+                                            <polygon points="155,82 182,52 204,82" fill="#4a5568"/>
+                                            <!-- Visiteurs et médiation -->
+                                            <circle cx="66" cy="82" r="8" fill="#1a202c"/>
+                                            <path d="M56 93 h20 v34 h-20 z" fill="#1a202c"/>
+                                            <circle cx="254" cy="82" r="8" fill="#7a2222"/>
+                                            <path d="M244 93 h20 v34 h-20 z" fill="#7a2222"/>
+                                            <line x1="78" y1="78" x2="104" y2="68" stroke="#7a2222" stroke-width="2" stroke-dasharray="3 3"/>
+                                            <line x1="242" y1="78" x2="216" y2="68" stroke="#7a2222" stroke-width="2" stroke-dasharray="3 3"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">MÉDIATION MUSÉALE &amp; CULTURE ACCESSIBLE</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Muséologie sociale</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/musees-inclusifs.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Les musées inclusifs : le cas du MNBAQ')">Les musées inclusifs : le cas du MNBAQ</a></h3>
-                            <p class="article-summary">Analyse des pratiques de médiation culturelle et d'accessibilité muséale au Musée national des beaux-arts du Québec.</p>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
                 </div>
             </section>
 
-            <section class="theme-section" id="theme-4" data-title="Expérience vécue, stigmates et politiques publiques">
-                <h2 class="theme-title">Expérience vécue, stigmates et politiques publiques</h2>
-                <div class="grid-container">
-                    <article class="article-card" id="article-participation-sociale">
-                        <a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1rIvJ3kxbYzyQ0-wQNdJF-cQLN0pm9sDD" alt="Trajectoire de réinsertion sociale">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Défis liés à l'inclusion sociale</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/traumatisme-cranio-cerebral.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Participation sociale à la suite d\'un traumatisme cranio-cérébral')">Participation sociale à la suite d'un traumatisme cranio-cérébral</a></h3>
-                            <p class="article-summary">Analyse des trajectoires de réinsertion sociale et des obstacles rencontrés par les individus après un traumatisme cranio-cérébral sévère.</p>
-                        </div>
-                    </article>
 
-                    <article class="article-card" id="article-droits-humains">
-                        <a href="https://inclusionsociale.com/droitshumains.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1YlSGnbSWixHKl6wOCIy-KwDjdL5ZwnYI" alt="Approche fondée sur les droits humains">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Cadre juridique et social</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/droitshumains.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">Réalités des personnes en situation de handicap : poser un regard de droits humains</a></h3>
-                            <p class="article-summary">Transition paradigmatique du modèle médical vers l'approche fondée sur les droits fondamentaux et la citoyenneté intégrale.</p>
-                        </div>
-                    </article>
 
-                    <article class="article-card" id="article-ophq-plans">
-                        <a href="https://inclusionsociale.com/ophq.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1JVKdl6ck9CojFa_BOFUGkCUlBeWEw9m9?auto=format&fit=crop&w=600&q=80" alt="Plans d'action municipaux OPHQ">
-                            </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Politiques publiques</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/ophq.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">OPHQ : plans d'action municipaux pour les personnes handicapées</a></h3>
-                            <p class="article-summary">Évaluation critique de la mise en œuvre des plans d'action municipaux exigés par l'Office des personnes handicapées du Québec.</p>
-                        </div>
-                    </article>
 
-                    <article class="article-card" id="article-pas-les-bienvenus">
-                        <a href="https://inclusionsociale.com/bienvenus.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/18mwMiKZQJwfGTibjkhka1NGc3_oYkJZe?auto=format&fit=crop&w=600&q=80" alt="Analyse de l'exclusion symbolique">
+            <!-- Grande case 1 : Espace urbain, transports et architecture -->
+            <section class="theme-section" id="theme-1" data-title="Espace urbain, transports et architecture">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Espace urbain, transports et architecture</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-tramway-quebec">
+                            <div class="article-content">
+                                <div class="article-doi">Mobilité urbaine</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/tramway-quebec.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">Le tramway de Québec : transformer la ville pour la rendre plus inclusive</a></h3>
+                                <p class="article-summary">Analyse des enjeux sociopolitiques, territoriaux et urbanistiques liés à l'implantation d'un système de transport structurant pour repenser l'accessibilité globale dans la capitale.</p>
+                                <p class="article-authors">Auteures) : Josée Bouchard, Valérie Martel</p>
+                                <a href="https://inclusionsociale.com/tramway-quebec.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le tramway de Québec : transformer la ville pour la rendre plus inclusive')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Tramway urbain, accessibilité et voyageurs dans la ville">
+                                            <line x1="6" y1="138" x2="314" y2="138" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
+                                            <line x1="6" y1="146" x2="314" y2="146" stroke="#4a5568" stroke-width="1.8" stroke-linecap="round"/>
+                                            <!-- Tramway -->
+                                            <rect x="78" y="42" width="168" height="68" rx="10" fill="#1a202c"/>
+                                            <rect x="92" y="52" width="28" height="24" rx="3" fill="#FAF6EF"/>
+                                            <rect x="128" y="52" width="28" height="24" rx="3" fill="#FAF6EF"/>
+                                            <rect x="164" y="52" width="28" height="24" rx="3" fill="#FAF6EF"/>
+                                            <rect x="200" y="52" width="28" height="24" rx="3" fill="#FAF6EF"/>
+                                            <rect x="86" y="84" width="24" height="26" rx="2" fill="#7a2222"/>
+                                            <rect x="210" y="84" width="24" height="26" rx="2" fill="#7a2222"/>
+                                            <line x1="162" y1="42" x2="178" y2="18" stroke="#1a202c" stroke-width="3"/>
+                                            <line x1="154" y1="18" x2="196" y2="18" stroke="#7a2222" stroke-width="3"/>
+                                            <!-- Personnes & accessibilité -->
+                                            <circle cx="38" cy="76" r="8" fill="#7a2222"/>
+                                            <path d="M30 87 h16 v24 h-16 z" fill="#7a2222"/>
+                                            <circle cx="280" cy="78" r="8" fill="#4a5568"/>
+                                            <path d="M270 89 h20 v22 h-20 z" fill="#4a5568"/>
+                                            <!-- Badge icône accessibilité -->
+                                            <circle cx="34" cy="24" r="14" fill="#7a2222"/>
+                                            <circle cx="34" cy="19" r="3" fill="#FAF6EF"/>
+                                            <path d="M31 23 v7 h7 M31 26 h5" stroke="#FAF6EF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                            <text x="160" y="161" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">MOBILITÉ STRUCTURANTE &amp; ESPACE URBAIN</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Sociologie relationnelle</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/bienvenus.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', '« C\'est comme si on n\'était pas les bienvenus… »')">« C'est comme si on n'était pas les bienvenus… »</a></h3>
-                            <p class="article-summary">Analyse qualitative des micro-agressions et du sentiment d'exclusion symbolique éprouvé dans les espaces publics et marchands.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-prejuges-difference">
-                        <a href="https://inclusionsociale.com/prejuges.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/11_QgsVfKeYez7LiPb-CSgk_yC6_fiIUz?auto=format&fit=crop&w=600&q=80" alt="Représentations sociales et stéréotypes">
+                        <article class="article-card" id="article-handicaps-transports">
+                            <div class="article-content">
+                                <div class="article-doi">Mobilité et territoire</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">Handicaps et transports urbains</a></h3>
+                                <p class="article-summary">Examen des barrières systémiques dans les réseaux de transport en commun et pistes d'amélioration pour la mobilité autonome.</p>
+                                <p class="article-authors">Auteures : Morgane Bouësseau, Maëva Lucas</p>
+                                <a href="https://inclusionsociale.com/handicaps-et-transports-urbains.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Handicaps et transports urbains')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Réseau de transport, barrières urbaines et usagers">
+                                            <!-- Carte / nœuds de réseau -->
+                                            <path d="M36 125 Q108 50 165 100 T284 45" fill="none" stroke="#4a5568" stroke-width="3" stroke-dasharray="6 4"/>
+                                            <circle cx="36" cy="125" r="10" fill="#7a2222"/>
+                                            <circle cx="165" cy="100" r="10" fill="#1a202c"/>
+                                            <circle cx="284" cy="45" r="10" fill="#7a2222"/>
+                                            <!-- Bus stylisé -->
+                                            <rect x="115" y="28" width="84" height="36" rx="6" fill="#1a202c"/>
+                                            <rect x="123" y="35" width="16" height="13" rx="2" fill="#FAF6EF"/>
+                                            <rect x="145" y="35" width="16" height="13" rx="2" fill="#FAF6EF"/>
+                                            <rect x="167" y="35" width="16" height="13" rx="2" fill="#FAF6EF"/>
+                                            <circle cx="134" cy="66" r="6" fill="#7a2222"/>
+                                            <circle cx="180" cy="66" r="6" fill="#7a2222"/>
+                                            <!-- Personne et obstacle -->
+                                            <circle cx="72" cy="98" r="7" fill="#1a202c"/>
+                                            <path d="M65 107 h14 v20 h-14 z" fill="#1a202c"/>
+                                            <rect x="225" y="102" width="38" height="12" rx="2" fill="#7a2222"/>
+                                            <rect x="242" y="90" width="22" height="12" rx="2" fill="#7a2222"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">RÉSEAUX DE TRANSPORT &amp; BARRIÈRES</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Représentations sociales</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/prejuges.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Préjugés', 'https://inclusionsociale.com/prejuges.html'); return false;">Les préjugés face à la différence</a></h3>
-                            <p class="article-summary">Déconstruction des stéréotypes culturels et des mécanismes psychologiques sous-tendant la stigmatisation du handicap.</p>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="article-card" id="article-recherche-militante">
-                        <a href="https://inclusionsociale.com/recherche-militante.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1IlxyK9AH3LRviTH2WaHdi_AcE_Zt_bR7?auto=format&fit=crop&w=600&q=80" alt="Engagement épistémologique et recherche militante">
+                        <article class="article-card" id="article-monuments-capacitisme">
+                            <div class="article-content">
+                                <div class="article-doi">Analyse critique</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/capacitisme.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">Monuments au capacitisme</a></h3>
+                                <p class="article-summary">Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.</p>
+                                <p class="article-authors">Auteur : Jérôme Saunier</p>
+                                <a href="https://inclusionsociale.com/capacitisme.html" class="article-infographic-link" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/capacitisme.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Architecture monumentale, marches et citoyenneté">
+                                            <!-- Monument à colonnes -->
+                                            <polygon points="110,44 165,18 220,44" fill="#1a202c"/>
+                                            <rect x="118" y="44" width="94" height="8" fill="#4a5568"/>
+                                            <rect x="126" y="52" width="12" height="44" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="159" y="52" width="12" height="44" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="192" y="52" width="12" height="44" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <!-- Marches imposantes -->
+                                            <rect x="112" y="96" width="106" height="9" fill="#4a5568"/>
+                                            <rect x="102" y="105" width="126" height="9" fill="#7a2222"/>
+                                            <rect x="92" y="114" width="146" height="9" fill="#1a202c"/>
+                                            <!-- Observateur et icône loupe/critique -->
+                                            <circle cx="52" cy="84" r="8" fill="#1a202c"/>
+                                            <path d="M43 95 h18 v28 h-18 z" fill="#1a202c"/>
+                                            <circle cx="272" cy="72" r="14" fill="none" stroke="#7a2222" stroke-width="3"/>
+                                            <line x1="282" y1="82" x2="294" y2="94" stroke="#7a2222" stroke-width="3" stroke-linecap="round"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">SYMBOLES ARCHITECTURAUX &amp; CAPACITISME</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Épistémologie</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/recherche-militante.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">Plaidoyer pour une recherche militante</a></h3>
-                            <p class="article-summary">Réflexion épistémologique sur l'engagement du chercheur en sciences sociales aux côtés des mouvements pour les droits des personnes handicapées.</p>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
                 </div>
             </section>
 
+            <!-- Grande case 2 : Éducation, langues et institutions scolaires -->
+            <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-kelly-anne">
+                            <div class="article-content">
+                                <div class="article-doi">Linguistique et éducation</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">Dans la classe de Kelly-Anne, élève sourde signeure</a></h3>
+                                <p class="article-summary">Immersion sociolinguistique dans le quotidien d'une élève pratiquant la Langue des Signes Québécoise au sein d'un établissement régulier.</p>
+                                <p class="article-authors">Auteur.e.s : Sylvain Letscher, Audrey Dupont, Rachel Berthiaume et als.</p>
+                                <a href="https://inclusionsociale.com/kelly-anne.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Élève sourde signeure, langue des signes et salle de classe">
+                                            <!-- Tableau de classe -->
+                                            <rect x="75" y="18" width="170" height="62" rx="4" fill="#1a202c" stroke="#7a2222" stroke-width="2.5"/>
+                                            <!-- Mains signantes (LSQ) -->
+                                            <path d="M122 66 v-22 m5-4 v26 m5-2 v24 m5-4 v20" stroke="#FAF6EF" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M188 64 l14-16 m4 18 l10-20 m4 22 l6-18" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
+                                            <!-- Élève et camarades -->
+                                            <circle cx="52" cy="96" r="8" fill="#7a2222"/>
+                                            <path d="M42 107 h20 v26 h-20 z" fill="#7a2222"/>
+                                            <circle cx="160" cy="100" r="7" fill="#4a5568"/>
+                                            <path d="M151 110 h18 v23 h-18 z" fill="#4a5568"/>
+                                            <circle cx="268" cy="96" r="8" fill="#1a202c"/>
+                                            <path d="M258 107 h20 v26 h-20 z" fill="#1a202c"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LANGUE DES SIGNES &amp; SALLE DE CLASSE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-implants-cochleaires">
+                            <div class="article-content">
+                                <div class="article-doi">Technologie et audition</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">Implants cochléaires : enjeux et défis en milieu scolaire</a></h3>
+                                <p class="article-summary">Évaluation des dynamiques d'intégration auditive et des adaptations acoustiques requises pour les enfants appareillés.</p>
+                                <p class="article-authors">Auteur.e.s : Normand Boucher, Marie-Ève Schmouth, Maude Gagnon</p>
+                                <a href="https://inclusionsociale.com/implants-cochleaires.html" class="article-infographic-link" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Implant cochléaire, ondes acoustiques et environnement scolaire">
+                                            <!-- Silhouette d'élève et processeur d'implant -->
+                                            <circle cx="92" cy="76" r="28" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect x="111" y="52" width="12" height="22" rx="4" fill="#7a2222"/>
+                                            <circle cx="117" cy="48" r="6" fill="#1a202c"/>
+                                            <!-- Ondes sonores / acoustiques -->
+                                            <path d="M141 54 q12 14 0 28" fill="none" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M151 46 q18 22 0 44" fill="none" stroke="#4a5568" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M161 38 q24 30 0 60" fill="none" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
+                                            <!-- Pupitre et livre scolaire -->
+                                            <rect x="195" y="84" width="86" height="44" rx="4" fill="#1a202c"/>
+                                            <rect x="205" y="94" width="66" height="24" rx="2" fill="#FAF6EF"/>
+                                            <line x1="238" y1="94" x2="238" y2="118" stroke="#7a2222" stroke-width="2"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">IMPLANTS COCHLÉAIRES &amp; ACOUSTIQUE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-biblio-inclusive">
+                            <div class="article-content">
+                                <div class="article-doi">Étude institutionnelle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">Co-conception d'une bibliothèque scolaire inclusive</a></h3>
+                                <p class="article-summary">Réflexion méthodologique sur l'aménagement participatif des espaces documentaires scolaires ouverts à la diversité fonctionnelle.</p>
+                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
+                                <a href="https://inclusionsociale.com/bibliotheque-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Bibliothèque scolaire inclusive, rayonnages et usagers">
+                                            <!-- Étagères de bibliothèque -->
+                                            <rect x="44" y="28" width="122" height="98" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="44" y1="62" x2="166" y2="62" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="44" y1="94" x2="166" y2="94" stroke="#1a202c" stroke-width="2"/>
+                                            <!-- Livres colorés -->
+                                            <rect x="54" y="34" width="12" height="26" fill="#7a2222"/>
+                                            <rect x="70" y="38" width="12" height="22" fill="#4a5568"/>
+                                            <rect x="86" y="34" width="14" height="26" fill="#1a202c"/>
+                                            <rect x="56" y="68" width="15" height="24" fill="#4a5568"/>
+                                            <rect x="76" y="66" width="12" height="26" fill="#7a2222"/>
+                                            <!-- Lecteurs et co-conception -->
+                                            <circle cx="218" cy="74" r="8" fill="#1a202c"/>
+                                            <path d="M208 85 h20 v36 h-20 z" fill="#1a202c"/>
+                                            <circle cx="256" cy="78" r="8" fill="#7a2222"/>
+                                            <path d="M246 89 h20 v32 h-20 z" fill="#7a2222"/>
+                                            <rect x="210" y="106" width="54" height="8" rx="2" fill="#d6cbb8" stroke="#7a2222" stroke-width="1.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">BIBLIOTHÈQUE SCOLAIRE &amp; CO-CONCEPTION</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-classe-inclusive">
+                            <div class="article-content">
+                                <div class="article-doi">Pédagogie et espace</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">Co-conception d'une salle de classe inclusive</a></h3>
+                                <p class="article-summary">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
+                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
+                                <a href="https://inclusionsociale.com/classe-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Salle de classe ergonomique, tables accessibles et élèves">
+                                            <!-- Plan ergonomique de la classe -->
+                                            <rect x="44" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#7a2222" stroke-width="2"/>
+                                            <circle cx="72" cy="50" r="7" fill="#1a202c"/>
+                                            <circle cx="112" cy="50" r="7" fill="#7a2222"/>
+                                            <rect x="180" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <circle cx="208" cy="50" r="7" fill="#4a5568"/>
+                                            <circle cx="248" cy="50" r="7" fill="#1a202c"/>
+                                            <!-- Circulation large et repères -->
+                                            <path d="M160 26 v106" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 4"/>
+                                            <rect x="86" y="92" width="148" height="28" rx="5" fill="#1a202c"/>
+                                            <text x="160" y="110" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#FAF6EF">ERGONOMIE &amp; CIRCULATION</text>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">AMÉNAGEMENT D'UNE CLASSE INCLUSIVE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grande case 4B (issue de la scission) : Politiques publiques -->
+            <section class="theme-section" id="theme-4-politiques-publiques" data-title="Politiques publiques">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Politiques publiques</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-droits-humains">
+                            <div class="article-content">
+                                <div class="article-doi">Cadre juridique et social</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/droitshumains.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">Réalités des personnes en situation de handicap : poser un regard de droits humains</a></h3>
+                                <p class="article-summary">Transition paradigmatique du modèle médical vers l'approche fondée sur les droits fondamentaux et la citoyenneté intégrale.</p>
+                                <p class="article-authors">Auteures : Élisabeth Dupuis, Laurence Guénette</p>
+                                <a href="https://inclusionsociale.com/droitshumains.html" class="article-infographic-link" onclick="openModal('bilan', 'Droits humains', 'https://inclusionsociale.com/droitshumains.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Balance des droits, charte juridique et citoyenneté">
+                                            <!-- Balance / cadre juridique -->
+                                            <line x1="160" y1="28" x2="160" y2="122" stroke="#1a202c" stroke-width="3"/>
+                                            <rect x="136" y="118" width="48" height="8" rx="2" fill="#1a202c"/>
+                                            <line x1="96" y1="48" x2="224" y2="48" stroke="#7a2222" stroke-width="3"/>
+                                            <path d="M96 48 l-16 28 h32 z" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <path d="M224 48 l-16 28 h32 z" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <!-- Citoyen -->
+                                            <circle cx="54" cy="82" r="8" fill="#7a2222"/>
+                                            <path d="M44 93 h20 v33 h-20 z" fill="#7a2222"/>
+                                            <!-- Texte juridique -->
+                                            <rect x="246" y="70" width="36" height="46" rx="3" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="252" y1="82" x2="276" y2="82" stroke="#7a2222" stroke-width="2"/>
+                                            <line x1="252" y1="92" x2="276" y2="92" stroke="#4a5568" stroke-width="2"/>
+                                            <line x1="252" y1="102" x2="270" y2="102" stroke="#4a5568" stroke-width="2"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">APPROCHE DROITS HUMAINS &amp; CITOYENNETÉ</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-ophq-plans">
+                            <div class="article-content">
+                                <div class="article-doi">Politiques publiques</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/ophq.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">OPHQ : plans d'action municipaux pour les personnes handicapées</a></h3>
+                                <p class="article-summary">Évaluation critique de la mise en œuvre des plans d'action municipaux exigés par l'Office des personnes handicapées du Québec.</p>
+                                <p class="article-authors">Auteur.e.s : Olivier Clément-Sainte-Marie, Mélanie Deslauriers, Vanessa Marquis</p>
+                                <a href="https://inclusionsociale.com/ophq.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'OPHQ : plans d\'action municipaux pour les personnes handicapées')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Hôtel de ville, plan d'action municipal et suivi des mesures">
+                                            <!-- Bâtiment municipal -->
+                                            <rect x="52" y="40" width="92" height="84" rx="3" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect x="84" y="24" width="28" height="16" fill="#7a2222"/>
+                                            <rect x="88" y="88" width="20" height="36" fill="#1a202c"/>
+                                            <rect x="64" y="54" width="16" height="16" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="116" y="54" width="16" height="16" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <!-- Document plan d'action -->
+                                            <rect x="176" y="32" width="96" height="92" rx="4" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
+                                            <polyline points="188,56 194,62 204,50" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line x1="212" y1="56" x2="260" y2="56" stroke="#1a202c" stroke-width="2"/>
+                                            <polyline points="188,82 194,88 204,76" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line x1="212" y1="82" x2="260" y2="82" stroke="#1a202c" stroke-width="2"/>
+                                            <rect x="188" y="100" width="72" height="12" rx="2" fill="#e6decb"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">PLANS D'ACTION MUNICIPAUX &amp; OPHQ</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-recherche-militante">
+                            <div class="article-content">
+                                <div class="article-doi">Épistémologie</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/recherche-militante.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">Plaidoyer pour une recherche militante</a></h3>
+                                <p class="article-summary">Réflexion épistémologique sur l'engagement du chercheur en sciences sociales aux côtés des mouvements pour les droits des personnes handicapées.</p>
+                                <p class="article-authors">Auteure : Marie-Ève Veilleux</p>
+                                <a href="https://inclusionsociale.com/recherche-militante.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Plaidoyer pour une recherche militante')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Recherche engagée, carnet d'enquête et mobilisation collective">
+                                            <!-- Carnet de recherche -->
+                                            <rect x="120" y="28" width="80" height="96" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="134" y1="50" x2="186" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                            <line x1="134" y1="66" x2="186" y2="66" stroke="#4a5568" stroke-width="2"/>
+                                            <line x1="134" y1="82" x2="172" y2="82" stroke="#7a2222" stroke-width="2.5"/>
+                                            <!-- Chercheuse et militante -->
+                                            <circle cx="72" cy="78" r="8" fill="#1a202c"/>
+                                            <path d="M62 89 h20 v35 h-20 z" fill="#1a202c"/>
+                                            <circle cx="248" cy="78" r="8" fill="#7a2222"/>
+                                            <path d="M238 89 h20 v35 h-20 z" fill="#7a2222"/>
+                                            <!-- Icône mégaphone / plaidoyer -->
+                                            <polygon points="222,50 242,40 242,60" fill="#7a2222"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">ÉPISTÉMOLOGIE &amp; RECHERCHE MILITANTE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grande case 5 : Parrainage et mentorat -->
             <section class="theme-section" id="theme-5" data-title="Parrainage et mentorat">
-                <h2 class="theme-title">Parrainage et mentorat</h2>
-                <div class="grid-container">
-
-<article class="article-card" id="mentorat">
-                        <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">
-                            <div class="article-media">
-                                <img src="https://lh3.googleusercontent.com/d/1UnZJ8bxyxuy32BKO0KkB3XcnsiecrE0w" alt="Trajectoire de réinsertion sociale">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Parrainage et mentorat</h2>
+                        <span class="theme-count-badge"></span>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="mentorat">
+                            <div class="article-content">
+                                <div class="article-doi">Mentorat actif</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">Le Mentorat actif, une autre approche de l'accompagnement</a></h3>
+                                <p class="article-summary">De l'approche « une personne qui accompagne une autre personne » à une approche « un groupe qui accompagne une autre personne ».</p>
+                                <p class="article-authors">Auteures : Monique Maltais, Élise Milot</p>
+                                <a href="https://inclusionsociale.com/mentorat-actif.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Cercle de mentorat actif, groupe d'accompagnement et personne accompagnée">
+                                            <!-- Cercle de groupe autour de la personne accompagnée -->
+                                            <circle cx="160" cy="74" r="42" fill="none" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 4"/>
+                                            <circle cx="160" cy="70" r="9" fill="#1a202c"/>
+                                            <path d="M148 81 h24 v30 h-24 z" fill="#1a202c"/>
+                                            <!-- Membres du groupe d'accompagnement -->
+                                            <circle cx="114" cy="54" r="7" fill="#7a2222"/>
+                                            <circle cx="206" cy="54" r="7" fill="#7a2222"/>
+                                            <circle cx="114" cy="98" r="7" fill="#4a5568"/>
+                                            <circle cx="206" cy="98" r="7" fill="#4a5568"/>
+                                            <line x1="121" y1="57" x2="151" y2="68" stroke="#7a2222" stroke-width="1.8"/>
+                                            <line x1="199" y1="57" x2="169" y2="68" stroke="#7a2222" stroke-width="1.8"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">ACCOMPAGNEMENT PAR UN GROUPE</text>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        <div class="article-content">
-                            <div class="article-doi">Mentorat actif</div>
-                            <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">Le Mentorat actif, une autre approche de l'accompagnement</a></h3>
-                            <p class="article-summary">De l'approche « une personne qui accompagne une autre personne » à une approche « un groupe qui accompagne une autre personne ».</p>
-                        </div>
-                    </article>
-
-
+                        </article>
+                    </div>
                 </div>
             </section>
         </main>
@@ -1270,7 +1729,7 @@
         </footer>
     </div>
 
-    <!-- Fenêtre modale Média / PDF / Vidéo -->
+    <!-- Fenêtre modale Vidéo de présentation -->
     <div id="mediaModal" class="modal-overlay" onclick="closeModalOnOutside(event)">
         <div class="modal-container">
             <div class="modal-header">
@@ -1328,11 +1787,20 @@
             });
         }
 
+        function updateThemeContributionCounts() {
+            document.querySelectorAll('.theme-box').forEach(box => {
+                const badge = box.querySelector('.theme-count-badge');
+                if (!badge) return;
+                const count = box.querySelectorAll('.article-card').length;
+                badge.textContent = `${count} ${count === 1 ? 'contribution' : 'contributions'}`;
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
+            updateThemeContributionCounts();
             sendLog("Ouverture de page", "Accueil du site");
         });
 
-        // Gestion du sous-menu de navigation "Penser l'accessibilité"
         function toggleSubmenu(event) {
             event.stopPropagation();
             const submenu = document.getElementById('accessibilitySubmenu');
@@ -1341,7 +1809,6 @@
             arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // Gestion du sous-menu de navigation "Bilans"
         function toggleBilansSubmenu(event) {
             event.stopPropagation();
             const submenu = document.getElementById('bilansSubmenu');
@@ -1350,7 +1817,6 @@
             arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // Indicateur de position dynamique dans la barre horizontale supérieure
         window.addEventListener('scroll', function() {
             const sections = document.querySelectorAll('.theme-section');
             const indicator = document.getElementById('locationIndicator');
@@ -1365,7 +1831,6 @@
             indicator.textContent = currentPosition;
         });
 
-        // Gestion de la modale de proposition (Captation ou Article)
         const proposalModal = document.getElementById('proposalModal');
 
         function openProposalModal(type) {
@@ -1419,133 +1884,17 @@
         const modalTitle = document.getElementById('modalTitle');
         const modalBodyContent = document.getElementById('modalBodyContent');
 
-        const playlistVideos = [
-            { title: "Transport adapté : une difficile gestion personnelle", url: "https://drive.google.com/file/d/1y4OiFYfbzaZ6DsHypdGpdE2OpOqP30-z/preview?autoplay=1" },
-            { title: "Les pièges à éclopés pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/1n9WYMkg-_orBbgUCLU4LbdKxoLlSYRPJ/preview?autoplay=1" },
-            { title: "Mobilité et handicap intellectuel", url: "https://drive.google.com/file/d/1kFb3R9e2-NAwSQEWbjAyKCwtIJRxapzc/preview?autoplay=1" },
-            { title: "Avantages du transport adapté", url: "https://drive.google.com/file/d/19VS0oHywOTuUN7RmE6bxPMLIyDqCO1Tm/preview?autoplay=1" },
-            { title: "L'Arche de Québec propose des solutions de transport adapté", url: "https://drive.google.com/file/d/1W3X2zbiQidTfxWODNzMeGafZZ6Cj50Jf/preview?autoplay=1" },
-            { title: "Mobilité sociale pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/1N213Jl_4dFeKrtdTaIBM0mbyZOobhmbB/preview?autoplay=1" },
-            { title: "Quelle place choisit-on de laisser dans la ville pour les personnes en situation de handicap", url: "https://drive.google.com/file/d/10kYlUS2sGTOXNIeBYGFy-UoFfkzIJBQ2/preview?autoplay=1" },
-            { title: "Vivre avec une déficience intellectuelle et se déplacer en fauteuil roulant", url: "https://drive.google.com/file/d/1peITAOx9UYQcKXTd6fX8CBvZXzPHscaE/preview?autoplay=1" },
-            { title: "Se déplacer en fauteuil roulant", url: "https://drive.google.com/file/d/1erdagqSvMBewdG2RSZQcm3il_vi_Y2yz/preview?autoplay=1" },
-            { title: "Transport adapté et personne en situation de handicap", url: "https://drive.google.com/file/d/1uUwABXtissd91T_e9tKcEW7w_oLJTPQp/preview?autoplay=1" }
-        ];
-
-        const kellyAnneVideos = [
-            { title: "Dans la classe de Kelly-Anne - Version courte", url: "https://drive.google.com/file/d/1o0YY-SXSxJjgvftsATewMQwE3dJSjifX/preview?autoplay=1" },
-            { title: "Dans la classe de Kelly-Anne - Version longue", url: "https://drive.google.com/file/d/1gBLWZEJ6UbtQHkNHOHx-0tVlD5wk59Fx/preview?autoplay=1" }
-        ];
-
-        const implantsCochleairesVideos = [
-            { title: "Qu'est-ce que c'est qu'un implant cochléaire ?", url: "https://drive.google.com/file/d/1iRJ0hhPtgeihtTCb11Ufp75iTaXqL-Gz/preview?autoplay=1" },
-            { title: "L'implantation", url: "https://drive.google.com/file/d/1kdQOXy_8XNyuYz72QyKnF_5xK7d2L58J/preview?autoplay=1" },
-            { title: "Mythes et réalités", url: "https://drive.google.com/file/d/1tFj1fkpI1VxxI1touvg7zCm1W4Y9ge0Q/preview?autoplay=1" },
-            { title: "En milieu scolaire", url: "https://drive.google.com/file/d/1USQv0WNxup3b8pz5lo8cAlzzWKXrUNy-/preview?autoplay=1" },
-            { title: "Constat de surdité", url: "https://drive.google.com/file/d/1IW8cDDJkMJ0VN8FAC4Ure4x5DFL2vgex/preview?autoplay=1" },
-            { title: "Obtenir un diagnostic", url: "https://drive.google.com/file/d/1xG3-wF3S6TDus3-BKKxRInljhY1f9WLA/preview?autoplay=1" },
-            { title: "Stratégies de communication", url: "https://drive.google.com/file/d/15YiBiuNZmvuJebVpw-VoPMZjAnbuI0ZK/preview?autoplay=1" },
-            { title: "Relations sociales", url: "https://drive.google.com/file/d/1UCjguI66c2cg07zJMKDiZnoU7ZbXPzpi/preview?autoplay=1" },
-            { title: "Rôle des parents", url: "https://drive.google.com/file/d/1oBdG8TnXYLd_-pkwRt7aNBByTcCFNtrp/preview?autoplay=1" },
-            { title: "Rôle des associations", url: "https://drive.google.com/file/d/1liRnzFWIXQUcr_I_e09JmilvwgJXv6ZU/preview?autoplay=1" },
-            { title: "Accepter sa différence", url: "https://drive.google.com/file/d/1bsy7wXwKQESxom_eJV67ThXFRVYwT5Ih/preview?autoplay=1" }
-        ];
-
-        const epicerieVideos = [
-            { title: "Préparation des ananas", url: "https://drive.google.com/file/d/1jKWRGryfgjiKXrFL_fUkwaihdaqbPMnF/preview?autoplay=1" },
-            { title: "Personnaliser des gâteaux d'anniversaire", url: "https://drive.google.com/file/d/1NLW4g9U1nJ_DGcqnPNw-9hDXdfvxNxEh/preview?autoplay=1" },
-            { title: "Cuisson des croissants", url: "https://drive.google.com/file/d/1PU9ybn0m0jebnp-S5pd-H7Fj931Mjc8n/preview?autoplay=1" },
-            { title: "Préparation du menu du jour", url: "https://drive.google.com/file/d/1P4IR2kU52eTdNXt2-zPxcBvZj1l6GF3e/preview?autoplay=1" },
-            { title: "Familiarisation à la préparation de sandwichs", url: "https://drive.google.com/file/d/1hFSv7aO19BtuktmAbUczc9xXjKeIyQ5a/preview?autoplay=1" },
-            { title: "Préparation de pizza", url: "https://drive.google.com/file/d/1MxEFaSTAQ5oDBkExw5hp5_AR5V-eV1tD/preview?autoplay=1" },
-            { title: "Emballage du saumon", url: "https://drive.google.com/file/d/16HjiwNAAz8hDjmlXMbKp8O4t1vXuYuAi/preview?autoplay=1" },
-            { title: "Cuisson et préparation des homards", url: "https://drive.google.com/file/d/1Dn6Ijq-5XMmyiERlDoJFLibPimoNyQeu/preview?autoplay=1" },
-            { title: "Préparation de la salade de goberge", url: "https://drive.google.com/file/d/13gyHVyY-b64iI8y32n3BG19TfA3rLAE6/preview?autoplay=1" },
-            { title: "Placement des produits dans les allées en épicerie", url: "https://drive.google.com/file/d/1tRqkOykDlonArNYVCVCY_MgGACBiqQN8/preview?autoplay=1" },
-            { title: "Arrangement des produits (facing)", url: "https://drive.google.com/file/d/1ngkEM80qpQxN3N1hAroT7MU8SGYJt9n2/preview?autoplay=1" },
-            { title: "Service aux clients", url: "https://drive.google.com/file/d/1DY0gdwT-dmr6S2fnxqLkuiX2jeymKnlp/preview?autoplay=1" },
-            { title: "Emballage en épicerie", url: "https://drive.google.com/file/d/1DjI3bcH91gjsUnTpuLKjWMWZi3c1_fij/preview?autoplay=1" }
-        ];
-
-        const jaiMonAppartVideos = [
-            { title: "L'origine du projet d'appartements supervisés", url: "https://drive.google.com/file/d/1kV0mMf_SNx1I48KJp6g9dHxufC29jp9R/preview?autoplay=1" },
-            { title: "Rôles et défis des acteurs impliqués", url: "https://drive.google.com/file/d/1YAXjcJngpHT-knXczKe6b6gXd6DgT_bs/preview?autoplay=1" },
-            { title: "Autonomie et indépendance", url: "https://drive.google.com/file/d/1pCS_mvf8_Tw20YEby9ReKJA_08ZEO7Ky/preview?autoplay=1" },
-            { title: "Vivre en appartement supervisé", url: "https://drive.google.com/file/d/105Iri8vhQyKgrrfq5cpjTQ14-szSD7pd/preview?autoplay=1" },
-            { title: "Félix fait son épicerie", url: "https://drive.google.com/file/d/1RYEekc9odvMfTNOeOWN1wEhEcPrU96vx/preview?autoplay=1" },
-            { title: "Félix au quotidien", url: "https://drive.google.com/file/d/1YuBNgLGZWJKdBmP8KLpLKuOSekzhJC2e/preview?autoplay=1" },
-            { title: "Alexis au quotidien", url: "https://drive.google.com/file/d/1XtXlaWbTtY-4npt0FkBMwZ7uhOGSxJ1B/preview?autoplay=1" },
-            { title: "Alexis emménage dans son appartement", url: "https://drive.google.com/file/d/1tHK9gGtRDoN7VBWhCklTWyatwkKW2IvS/preview?autoplay=1" },
-            { title: "Employer une personne en situation de handicap", url: "https://drive.google.com/file/d/1gyus32ubbbwBT4ezLYHX_CJNBww-9OLl/preview?autoplay=1" },
-            { title: "S'adapter au travail", url: "https://drive.google.com/file/d/1fmiozBMM59ZpAQAkcMSovxwm5OUOC140/preview?autoplay=1" },
-            { title: "S'impliquer pour une cause", url: "https://drive.google.com/file/d/1D1_GcCbKTABrEXlDJN8Lcv3sWSpLyIl8/preview?autoplay=1" },
-            { title: "Entraide entre locataires", url: "https://drive.google.com/file/d/1Taot1ou1PqEgUsMONr74DjY7S4zQVqeM/preview?autoplay=1" },
-            { title: "Se sentir chez soi, vivre son inclusion sociale", url: "https://drive.google.com/file/d/1G8R8ZVzhGSwH6zYCa8y1JVqlq7jBmkQF/preview?autoplay=1" },
-            { title: "J'ai mon asphalt'", url: "https://drive.google.com/file/d/1nFH07DMe2qg3jZBebWkB7BMIEbu6vrzk/preview?autoplay=1" },
-            { title: "Changer la dynamique d'autonomie", url: "https://drive.google.com/file/d/1CbaV8POjHT8K3hrOBK-qtyLN5McwQJFf/preview?autoplay=1" },
-            { title: "Miser sur les activités de groupe", url: "https://drive.google.com/file/d/1Rb6xE_bUX9m9HqYQqRnvts6dju7CZVl0/preview?autoplay=1" },
-            { title: "Importance du soutien familial", url: "https://drive.google.com/file/d/1sY-Udz7YtumOcs6Zk4pWV9tR6fgkR1Ef/preview?autoplay=1" },
-            { title: "Partager une passion", url: "https://drive.google.com/file/d/1eVDNWBieQp6KhivqQup1LZF43NqXZOei/preview?autoplay=1" }
-        ];
-
-        const tccPlaylistVideos = [
-            { title: "Moment de répit pour les proches-aidants", url: "https://drive.google.com/file/d/1VTPCV7OMpdBkKiwSaAvhy-i3LhQ8yUEU/preview?autoplay=1" },
-            { title: "Capitaliser sur les forces de chacun", url: "https://drive.google.com/file/d/10yBqvxYBrLB1wVpOR82UnNxt00Tflwti/preview?autoplay=1" },
-            { title: "Approche orientée vers l'individu", url: "https://drive.google.com/file/d/1MC4vW_dkHKIt19swT5u1l23N_Hg24aL5/preview?autoplay=1" },
-            { title: "Accompagnement aux repas", url: "https://drive.google.com/file/d/1ZJ_71C5d4BRADUg4S6Wv7T8d9M-lxxTD/preview?autoplay=1" },
-            { title: "Collaboration entre les organismes communautaires", url: "https://drive.google.com/file/d/1I8d9ZSQbIYwHShnNnubkWENzHqGk0YoL/preview?autoplay=1" },
-            { title: "Importance des associations et du milieu communautaire", url: "https://drive.google.com/file/d/1pDEG1kjR9VWSmqfEjr1LcPYP87RpH1-d/preview?autoplay=1" },
-            { title: "Force des symboles", url: "https://drive.google.com/file/d/1U4AWAvjtnIa4yiJ_hh4GVn0u7xrSiBLw/preview?autoplay=1" },
-            { title: "Aide individualisée à la maison", url: "https://drive.google.com/file/d/1HAN02-hld1OkVdDaXpkRG3oWqWMRlLnb/preview?autoplay=1" },
-            { title: "Bienfaits du yoga", url: "https://drive.google.com/file/d/1Gf0K_bxHWDvinVG-YAx0Lg297HMJfiUy/preview?autoplay=1" },
-            { title: "Un outil de lâcher-prise", url: "https://drive.google.com/file/d/1TpwnK34HTk37D_YkteRFFrWbYYFVX3US/preview?autoplay=1" },
-            { title: "Congrès Connexion TCC-QC", url: "https://drive.google.com/file/d/1-Q8UhXRi3sH-j2e_AUvI7QafbwUuXdUf/preview?autoplay=1" }
-        ];
-
-        const loisirInclusifVideos = [
-            { title: "Répondre aux attentes et aspirations de chacun", url: "https://drive.google.com/file/d/199Vk3tX2HJv4IAN3yx1nq5XMeu00u7QM/preview?autoplay=1" },
-            { title: "Atelier de verre pour personnes en situation de handicap", url: "https://drive.google.com/file/d/1X377OJzVebxa_O72AKAKqvrIjfOWBRMy/preview?autoplay=1" },
-            { title: "Compréhension de l'expérience inclusive de loisir", url: "https://drive.google.com/file/d/1aQbAFIO6JofLXl3KQ2kjxiNGCDH-EOjt/preview?autoplay=1" },
-            { title: "Développer sa confiance en ses capacités", url: "https://drive.google.com/file/d/1SE30YwHxNjoh4cc_vhyaOEyoxEA7Pb3T/preview?autoplay=1" },
-            { title: "La formation du personnel", url: "https://drive.google.com/file/d/1b5j-AfpdECM6xA8Fiek0EwzHpDIs5rbk/preview?autoplay=1" },
-            { title: "Mobiliser ses potentiels", url: "https://drive.google.com/file/d/14cu8bzQSYXsam4jebcN2WhcPSJnEG118/preview?autoplay=1" },
-            { title: "Rendre accessible les sites d’activités", url: "https://drive.google.com/file/d/1TorwKE90doydEGeyZkpH0rqQMOcr0kpq/preview?autoplay=1" },
-            { title: "Annie-Kim Charest-Talbot", url: "https://drive.google.com/file/d/1Bw7HKicO7nwHh1kqukexm8nOHTWhVi0t/preview?autoplay=1" }
-        ];
-
-        const ophqPlaylistVideos = [
-            { title: "Rôle envers les personnes en situation de handicap", url: "https://drive.google.com/file/d/1poRppTZAnSUht0f40QecFJ-3IUNAut6I/preview?autoplay=1" },
-            { title: "Soutien aux municipalités", url: "https://drive.google.com/file/d/1Hhf9_mUPEZsLnhLe7KCvn7rL11-rzsVX/preview?autoplay=1" },
-            { title: "Mesures planifiées et réalisées (2020)", url: "https://drive.google.com/file/d/1hoVChFztUvwTjX86wZIvYqEObmPaLMMb/preview?autoplay=1" },
-            { title: "Vieillissement de la population", url: "https://drive.google.com/file/d/1fuOLfy97heleVSAhHsfS2XD-bnFQUF4k/preview?autoplay=1" }
-        ];
-
-        const pasLesBienvenusVideos = [
-            { title: "Incapacités au quotidien, une réalité", url: "https://drive.google.com/file/d/1jwquh2dWikztpQGqRaD8QkxEu_i6WzhU/preview?autoplay=1" },
-            { title: "Les enjeux liés à la demande d'aide", url: "https://drive.google.com/file/d/1qnao-ELC-dzS2hraBsPlRyWN5aU2JAAL/preview?autoplay=1" },
-            { title: "Le malaise de demander de l'aide", url: "https://drive.google.com/file/d/1aIbaGm3NF-zoa48DjxL9tpV4UfYEtGKD/preview?autoplay=1" },
-            { title: "Les défis de l'accompagnement", url: "https://drive.google.com/file/d/1titNtVt1xzjxNSgQlC8ht7dTTlmDmbN4/preview?autoplay=1" }
-        ];
-
-        const mentoratActif = [
-            { title: "Qu'est-ce que le mentorat actif ?", url: "https://drive.google.com/file/d/1bjwJGxwIVKcnB1E_lSWH0cmTyfzPC7pA/preview?autoplay=1" },
-            { title: "Le rôle de la coordonnatrice", url: "https://drive.google.com/file/d/1DZm6Du56pN6zILXznUtc3JH4G1J4xKYX/preview?autoplay=1" },
-            { title: "La recherche d'activités", url: "https://drive.google.com/file/d/1mn5K39yxyoyb35oHKGiOiaPa9_LRRA0j/preview?autoplay=1" },
-            { title: "La recrutement de personnes", url: "https://drive.google.com/file/d/1X9v-50MEsb8lwwI_IGt9Jah3oJPVh-5r/preview?autoplay=1" },
-            { title: "La démarche préparatoire", url: "https://drive.google.com/file/d/12tmGmyCFS5Iw9EUzdHno5uMJjXLOw65d/preview?autoplay=1" },
-            { title: "L'accompagnement gradué", url: "https://drive.google.com/file/d/1a331BNpssg5VTEhBzAPAiAk9_8O2kKk3/preview?autoplay=1" },
-            { title: "Les retombées sociales", url: "https://drive.google.com/file/d/1oA1zzu4IusmEESfudH3u4S8nHrj-ryPG/preview?autoplay=1" },
-            { title: "Études de cas, présentation", url: "https://drive.google.com/file/d/1SzcJctMkbGRS2j116sQ2KCSG0V9Ik1QN/preview?autoplay=1" }
-        ];
-
         function openModal(type, title, url) {
             modalTitle.textContent = title;
             modalBodyContent.innerHTML = '';
 
-if (type === 'pdf') {
-                sendLog("Clic PDF", title);
-            } else if (type.includes('playlist') || type === 'video') {
+            if (type === 'video') {
                 sendLog("Clic Vidéo", title);
+                const iframe = document.createElement('iframe');
+                iframe.className = 'video-frame';
+                iframe.src = url;
+                iframe.setAttribute('allow', 'autoplay; fullscreen');
+                modalBodyContent.appendChild(iframe);
             } else if (type === 'bilan') {
                 sendLog("Clic En ligne", title);
                 if (url) {
@@ -1554,71 +1903,6 @@ if (type === 'pdf') {
                     }, 150);
                     return;
                 }
-            }
-
-            if (type === 'pdf') {
-                const iframe = document.createElement('iframe');
-                iframe.className = 'pdf-frame';
-                iframe.src = url;
-                modalBodyContent.appendChild(iframe);
-            } else if (type.includes('playlist')) {
-                let currentList = playlistVideos;
-                let sidebarHeading = 'Capsules Vidéo';
-                
-                if (type === 'kelly-anne-playlist') { currentList = kellyAnneVideos; sidebarHeading = 'Vidéos de Kelly-Anne'; }
-                else if (type === 'implants-playlist') { currentList = implantsCochleairesVideos; sidebarHeading = 'Implants Cochléaires'; }
-                else if (type === 'epicerie-playlist') { currentList = epicerieVideos; sidebarHeading = 'Travail en épicerie'; }
-                else if (type === 'jai-mon-appart-playlist') { currentList = jaiMonAppartVideos; sidebarHeading = "J'ai mon appart'"; }
-                else if (type === 'tcc-playlist') { currentList = tccPlaylistVideos; sidebarHeading = 'Participation sociale (TCC)'; }
-                else if (type === 'loisir-inclusif-playlist') { currentList = loisirInclusifVideos; sidebarHeading = 'Loisir inclusif'; }
-                else if (type === 'ophq-playlist') { currentList = ophqPlaylistVideos; sidebarHeading = 'Plans d\'action OPHQ'; }
-                else if (type === 'pas-les-bienvenus-playlist') { currentList = pasLesBienvenusVideos; sidebarHeading = 'Pas les bienvenus'; }
-                else if (type === 'mentorat-actif-playlist') { currentList = mentoratActif; sidebarHeading = 'Mentorat actif'; }
-
-                const layout = document.createElement('div');
-                layout.className = 'playlist-layout';
-
-                const playerPane = document.createElement('div');
-                playerPane.className = 'playlist-player-pane';
-                
-                const playerIframe = document.createElement('iframe');
-                playerIframe.id = 'activeVideoPlayer';
-                playerIframe.src = currentList[0].url;
-                playerIframe.setAttribute('allow', 'autoplay; fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-                playerPane.appendChild(playerIframe);
-
-                const sidebar = document.createElement('div');
-                sidebar.className = 'playlist-sidebar';
-                
-                const sidebarTitle = document.createElement('h3');
-                sidebarTitle.textContent = sidebarHeading;
-                sidebar.appendChild(sidebarTitle);
-
-                currentList.forEach((vid, index) => {
-                    const link = document.createElement('a');
-                    link.href = '#';
-                    link.className = 'playlist-item' + (index === 0 ? ' active' : '');
-                    link.textContent = vid.title;
-                    link.onclick = function(e) {
-                        e.preventDefault();
-                        document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
-                        link.classList.add('active');
-                        playerIframe.src = vid.url;
-                        modalTitle.textContent = vid.title;
-                        sendLog("Clic Vidéo", vid.title);
-                    };
-                    sidebar.appendChild(link);
-                });
-
-                layout.appendChild(playerPane);
-                layout.appendChild(sidebar);
-                modalBodyContent.appendChild(layout);
-            } else if (type === 'video') {
-                const iframe = document.createElement('iframe');
-                iframe.className = 'video-frame';
-                iframe.src = url;
-                iframe.setAttribute('allow', 'autoplay; fullscreen');
-                modalBodyContent.appendChild(iframe);
             }
 
             modal.style.display = 'flex';
@@ -1640,7 +1924,7 @@ if (type === 'pdf') {
                 closeModal();
                 closeProposalModal();
             }
-        }); 
+        });
     </script>
 </body>
 </html>
