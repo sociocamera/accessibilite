@@ -26,7 +26,6 @@
 <meta name="twitter:description" content="Numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité.">
 <meta name="twitter:image" content="https://inclusionsociale.com/images/vignette-inclusion-sociale.jpg">
 
-
     <style>
         :root {
             --bg-color: #FAF6EF;
@@ -37,8 +36,7 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
-            --topbar-height: 60px;
+            --topbar-height: 64px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
         }
 
@@ -53,7 +51,6 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.7;
-            display: flex;
             min-height: 100vh;
         }
 
@@ -63,56 +60,115 @@
             top: 0;
             left: 0;
             right: 0;
-            height: var(--topbar-height);
+            min-height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 1.5rem 0.45rem 9.5rem; /* Décalage à droite pour laisser place au bouton flottant MENU */
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding-left: 1.5rem;
-            border-right: 1px solid var(--border-color);
-            height: 100%;
+        .top-navbar-brand {
             display: flex;
             align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .top-navbar-location {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--accent-color);
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
+        /* Menu flottant dans le coin supérieur gauche avec mention MENU à droite */
+        .floating-menu-wrapper {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
+            top: 12px;
+            left: 14px;
+            z-index: 1300;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 8px;
+            padding: 0.52rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(122, 34, 34, 0.25);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-menu-trigger:hover {
+            background-color: #5e1a1a;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(122, 34, 34, 0.32);
+        }
+
+        .floating-menu-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        /* Panneau déployable du menu flottant (conserve le contenu de l'ancienne sidebar) */
+        .floating-drawer {
+            display: none;
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 14px;
+            width: min(340px, calc(100vw - 28px));
+            max-height: calc(100vh - var(--topbar-height) - 24px);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(26, 32, 44, 0.22);
+            flex-direction: column;
             overflow-y: auto;
+            z-index: 1290;
+        }
+
+        .floating-drawer.open {
+            display: flex;
+        }
+
+        .floating-drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.32);
+            z-index: 1250;
+        }
+
+        .floating-drawer-backdrop.open {
+            display: block;
         }
 
         .sidebar-header {
-            padding: 1.5rem;
+            padding: 1.15rem 1.25rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -125,7 +181,7 @@
             background-color: #7a2222;
             color: #fff;
             border: none;
-            padding: 0.85rem 1rem;
+            padding: 0.8rem 1rem;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.9rem;
@@ -144,10 +200,10 @@
         }
 
         .sidebar-info-section {
-            padding: 1rem 1.25rem;
+            padding: 0.9rem 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.85rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -155,10 +211,10 @@
             background-color: #FAF6EF;
             border: 1px solid var(--border-color);
             border-radius: 6px;
-            padding: 0.85rem;
+            padding: 0.8rem;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.45rem;
             font-size: 0.85rem;
             color: var(--accent-color);
             text-align: justify;
@@ -184,10 +240,10 @@
         }
 
         .sidebar-nav {
-            padding: 1.25rem 1rem;
+            padding: 1rem 1rem 1.25rem 1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.65rem;
             flex: 1;
         }
 
@@ -196,12 +252,12 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            background: transparent;
+            background: #FDFBF7;
             border: 1px solid var(--border-color);
             color: var(--primary-color);
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.95rem;
             border-radius: 6px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
             cursor: pointer;
             text-align: left;
@@ -226,7 +282,7 @@
             text-transform: uppercase;
             color: #7a2222;
             letter-spacing: 0.05em;
-            margin-top: 0.5rem;
+            margin-top: 0.35rem;
             margin-bottom: 0.25rem;
             padding: 0.4rem 0.25rem;
             cursor: pointer;
@@ -241,9 +297,9 @@
         .submenu {
             display: none;
             flex-direction: column;
-            gap: 0.4rem;
-            padding-left: 1rem;
-            margin-top: -0.25rem;
+            gap: 0.35rem;
+            padding-left: 0.85rem;
+            margin-top: 0.1rem;
             margin-bottom: 0.5rem;
         }
 
@@ -255,7 +311,7 @@
             font-size: 0.82rem;
             color: var(--accent-color);
             text-decoration: none;
-            padding: 0.4rem 0.75rem;
+            padding: 0.38rem 0.7rem;
             border-radius: 4px;
             transition: background-color 0.15s, color 0.15s;
             border-left: 2px solid #d4c5b9;
@@ -268,14 +324,13 @@
             border-left-color: #7a2222;
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur (sans sidebar latérale fixe) */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.5rem 2rem 4rem 2rem;
         }
 
@@ -423,7 +478,7 @@
             text-align: left;
         }
 
-        /* Slider vidéo de type Netflix harmonisé */
+        /* Slider vidéo : 3 cases à la fois, hauteur accrue, lecture intégrée + Mode cinéma */
         .video-carousel-section {
             background-color: #F4EFE6;
             border: 1px solid #dfd6c7;
@@ -439,9 +494,10 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1rem;
-            padding-bottom: 0.55rem;
+            padding-bottom: 0.65rem;
             border-bottom: 1px solid #e2d9ca;
             gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .video-carousel-title-group {
@@ -467,13 +523,22 @@
 
         .video-carousel-controls {
             display: flex;
+            align-items: center;
             gap: 0.5rem;
             flex-shrink: 0;
         }
 
+        .carousel-page-indicator {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #5a5248;
+            padding: 0 0.35rem;
+        }
+
         .carousel-nav-btn {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background-color: #FDFBF7;
             border: 1px solid #d4c5b9;
@@ -491,60 +556,42 @@
             border-color: #7a2222;
         }
 
-        .video-slider-track {
-            display: flex;
-            gap: 1rem;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 0.35rem 0.15rem 0.65rem 0.15rem;
-            scrollbar-width: thin;
-            scrollbar-color: #c8b9a6 #eae3d5;
+        /* Grille stricte de 3 cases visibles à la fois */
+        .video-slider-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+            padding: 0.25rem 0;
         }
 
-        .video-slider-track::-webkit-scrollbar {
-            height: 7px;
-        }
-
-        .video-slider-track::-webkit-scrollbar-track {
-            background: #eae3d5;
-            border-radius: 4px;
-        }
-
-        .video-slider-track::-webkit-scrollbar-thumb {
-            background: #c8b9a6;
-            border-radius: 4px;
-        }
-
-        .video-slider-track::-webkit-scrollbar-thumb:hover {
-            background: #7a2222;
-        }
-
-        .video-card {
-            flex: 0 0 245px;
+        .video-slot {
             background-color: #FDFBF7;
             border: 1px solid #dfd6c7;
             border-radius: 8px;
             overflow: hidden;
-            cursor: pointer;
             display: flex;
             flex-direction: column;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            text-align: left;
-            padding: 0;
+            min-height: 360px; /* Hauteur augmentée pour compenser l'icône d'agrandissement du lecteur */
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
-        .video-card:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 8px 18px rgba(122, 34, 34, 0.12);
+        .video-slot:hover {
+            box-shadow: 0 8px 18px rgba(122, 34, 34, 0.1);
             border-color: #7a2222;
         }
 
-        .video-thumb-wrapper {
+        .video-thumb-btn {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            flex: 1;
+            min-height: 245px;
             background-color: #e8e0d2;
+            border: none;
+            padding: 0;
+            cursor: pointer;
             overflow: hidden;
+            display: block;
+            text-align: left;
         }
 
         .video-thumb-img {
@@ -555,72 +602,135 @@
             transition: transform 0.3s ease;
         }
 
-        .video-card:hover .video-thumb-img {
-            transform: scale(1.05);
+        .video-thumb-btn:hover .video-thumb-img {
+            transform: scale(1.04);
         }
 
         .video-thumb-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(26, 32, 44, 0.55) 0%, rgba(26, 32, 44, 0.1) 50%, transparent 100%);
+            background: linear-gradient(to top, rgba(26, 32, 44, 0.58) 0%, rgba(26, 32, 44, 0.12) 55%, transparent 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.9;
             transition: background-color 0.25s ease;
         }
 
         .video-play-badge {
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background-color: rgba(122, 34, 34, 0.92);
+            background-color: rgba(122, 34, 34, 0.94);
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             border: 2px solid #FAF6EF;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .video-card:hover .video-play-badge {
-            transform: scale(1.12);
-            background-color: #7a2222;
+        .video-thumb-btn:hover .video-play-badge {
+            transform: scale(1.1);
+            background-color: #5e1a1a;
         }
 
         .video-number-tag {
             position: absolute;
-            top: 8px;
-            left: 8px;
-            background-color: rgba(250, 246, 239, 0.94);
+            top: 10px;
+            left: 10px;
+            background-color: rgba(250, 246, 239, 0.95);
             color: #7a2222;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.15rem 0.45rem;
+            padding: 0.2rem 0.55rem;
             border-radius: 4px;
             border: 1px solid #d4c5b9;
+            z-index: 2;
         }
 
-        .video-card-body {
-            padding: 0.75rem 0.85rem;
+        .video-inline-player-wrap {
+            position: relative;
+            width: 100%;
             flex: 1;
+            min-height: 255px;
+            background-color: #1a202c;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+        }
+
+        .video-inline-iframe {
+            width: 100%;
+            flex: 1;
+            min-height: 255px;
+            border: none;
+            display: block;
+        }
+
+        .video-slot-body {
+            padding: 0.8rem 0.9rem;
+            background-color: #FDFBF7;
+            border-top: 1px solid #ece5d8;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
         }
 
         .video-card-title {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.86rem;
             font-weight: 600;
             color: #1a202c;
             line-height: 1.38;
         }
 
-        .video-card:hover .video-card-title {
-            color: #7a2222;
+        .video-slot-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-cinema-mode {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 0.38rem 0.7rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-cinema-mode:hover {
+            background-color: #5e1a1a;
+        }
+
+        .btn-restore-thumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: #f2ede4;
+            color: #2b2b2b;
+            border: 1px solid #d4c5b9;
+            border-radius: 5px;
+            padding: 0.35rem 0.65rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-restore-thumb:hover {
+            background-color: #e4dccd;
         }
 
         /* Corps de l'article */
@@ -836,26 +946,27 @@
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.65rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            flex-wrap: wrap;
         }
 
         .btn-header {
             background-color: var(--primary-color);
             color: #fff;
             border: 1px solid var(--primary-color);
-            padding: 0.5rem 1rem;
+            padding: 0.45rem 0.85rem;
             cursor: pointer;
             text-decoration: none;
             text-align: center;
             font-weight: 500;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             transition: background-color 0.2s;
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
+            white-space: nowrap;
         }
 
         .btn-header.secondary {
@@ -869,7 +980,7 @@
             border-color: var(--hover-border);
         }
 
-        /* Styles harmonisés des fenêtres modales selon l'image de référence */
+        /* Styles des fenêtres modales (incluant le Mode cinéma très grand) */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -877,11 +988,11 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.72);
             z-index: 2000;
             justify-content: center;
             align-items: center;
-            padding: 1.5rem;
+            padding: 1.25rem;
         }
 
         .modal-container {
@@ -893,12 +1004,18 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             border: 1px solid #d4c5b9;
         }
 
+        .modal-container.cinema-modal {
+            max-width: 96vw;
+            width: 96vw;
+            height: 92vh;
+        }
+
         .modal-header {
-            padding: 1.25rem 1.5rem;
+            padding: 1rem 1.4rem;
             background: var(--modal-header-bg);
             color: #fff;
             display: flex;
@@ -921,6 +1038,7 @@
             color: #fff;
             opacity: 0.85;
             transition: opacity 0.2s;
+            line-height: 1;
         }
 
         .modal-close:hover {
@@ -941,13 +1059,28 @@
             border: none;
         }
 
-        @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
-            .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; width: 100%; }
+        @media (max-width: 1180px) {
+            .top-navbar {
+                padding: 0.45rem 1rem 0.45rem 8.8rem;
+            }
+            .top-navbar-location {
+                display: none;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .video-slider-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-slot {
+                min-height: 320px;
+            }
+            .top-navbar {
+                padding: 0.45rem 0.75rem 0.45rem 8.4rem;
+            }
+            .top-navbar-brand span {
+                display: none;
+            }
         }
 
         @media (max-width: 860px) {
@@ -963,40 +1096,33 @@
 </head>
 <body>
 
-    <!-- Barre horizontale permanente supérieure -->
-    <header class="top-navbar">
-        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
-        <div class="header-actions">
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-    Proposer un projet ou un article
-</button>
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
+    <!-- Menu flottant dans le coin supérieur gauche avec mention MENU à droite -->
+    <div class="floating-menu-wrapper" id="floatingMenuWrapper">
+        <button
+            type="button"
+            class="floating-menu-trigger"
+            id="floatingMenuBtn"
+            onclick="toggleFloatingMenu()"
+            aria-expanded="false"
+            aria-controls="floatingDrawer"
+            aria-label="Ouvrir le menu de navigation"
+        >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span class="floating-menu-label">MENU</span>
+        </button>
+    </div>
 
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
+    <!-- Arrière-plan translucide lorsque le menu flottant est ouvert -->
+    <div class="floating-drawer-backdrop" id="floatingDrawerBackdrop" onclick="closeFloatingMenu()"></div>
 
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="12" y1="16" x2="12" y2="12"></line>
-    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-  </svg>
-  À propos
-</button>
-        </div>
-        <div class="top-navbar-location" id="locationIndicator">Traumatisme cranio-cérébral et soutien social</div>
-    </header>
-
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Tiroir déployable conservant exactement les éléments et sous-menus de la navigation -->
+    <aside class="floating-drawer" id="floatingDrawer" aria-label="Menu de navigation déployable">
         <div class="sidebar-header">
-            <a href="https://inclusionsociale.com/#article-participation-sociale" class="btn-home">
+            <a href="https://inclusionsociale.com/#article-participation-sociale" class="btn-home" onclick="closeFloatingMenu()">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 ACCUEIL
             </a>
@@ -1017,91 +1143,113 @@
         </div>
 
         <div class="sidebar-nav">
-            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.35rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
 
-<div>
-    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                <line x1="7" y1="2" x2="7" y2="22"></line>
-                <line x1="17" y1="2" x2="17" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="2" y1="7" x2="7" y2="7"></line>
-                <line x1="2" y1="17" x2="7" y2="17"></line>
-                <line x1="17" y1="17" x2="22" y2="17"></line>
-                <line x1="17" y1="7" x2="22" y2="7"></line>
-            </svg>
-        </span>
-        <span>Articles et vidéos</span>
-    </a>
-</div>
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu()">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
 
-            <!-- Bouton Tournages en cours non gras -->
-
-<div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
                     <span>Tournages en cours</span>
                 </a>
             </div>
 
             <div>
-                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                     <span>Sociofinancement</span>
                 </a>
             </div>
 
             <div>
-                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
                     <span>À propos</span>
                 </a>
             </div>
 
             <div>
-                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     <span>Contact</span>
-                </a>
-            </div>
-            <!-- Bouton Tournages en cours non gras -->
-            <div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
-                    <span>Tournages en cours</span>
                 </a>
             </div>
 
             <!-- Navigation intra-page demandée -->
             <div style="margin-top: 0.35rem; border-top: 1px solid var(--border-color); padding-top: 0.65rem;">
-                <button class="page-nav-trigger" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" aria-expanded="true">
+                <button type="button" class="page-nav-trigger" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" aria-expanded="true">
                     <span>NAVIGATION DANS LA PAGE</span>
                     <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transform: rotate(180deg);"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </button>
                 <div class="submenu open" id="pageNavSubmenu">
                     <a href="#presentation-haut" class="submenu-item" onclick="scrollToTop(event)">Présentation</a>
-                    <a href="#sec-intro" class="submenu-item">Introduction</a>
-                    <a href="#sec-1" class="submenu-item">1. Le point de départ : recherche partenariale</a>
-                    <a href="#sec-2" class="submenu-item">2. Être proche aidant : ruptures et continuités</a>
-                    <a href="#sec-3" class="submenu-item">3. Les associations TCC : point de connexions</a>
-                    <a href="#sec-4" class="submenu-item">4. Agir en collaboration pour l’accès</a>
-                    <a href="#sec-5" class="submenu-item">5. Leçons tirées de la pandémie</a>
-                    <a href="#sec-conclusion" class="submenu-item">Conclusion</a>
-                    <a href="#sec-references" class="submenu-item">Références bibliographiques</a>
+                    <a href="#sec-intro" class="submenu-item" onclick="closeFloatingMenu()">Introduction</a>
+                    <a href="#sec-1" class="submenu-item" onclick="closeFloatingMenu()">1. Le point de départ : recherche partenariale</a>
+                    <a href="#sec-2" class="submenu-item" onclick="closeFloatingMenu()">2. Être proche aidant : ruptures et continuités</a>
+                    <a href="#sec-3" class="submenu-item" onclick="closeFloatingMenu()">3. Les associations TCC : point de connexions</a>
+                    <a href="#sec-4" class="submenu-item" onclick="closeFloatingMenu()">4. Agir en collaboration pour l’accès</a>
+                    <a href="#sec-5" class="submenu-item" onclick="closeFloatingMenu()">5. Leçons tirées de la pandémie</a>
+                    <a href="#sec-conclusion" class="submenu-item" onclick="closeFloatingMenu()">Conclusion</a>
+                    <a href="#sec-references" class="submenu-item" onclick="closeFloatingMenu()">Références bibliographiques</a>
                 </div>
             </div>
-
         </div>
     </aside>
 
-    <!-- Zone de contenu dynamique à droite (Frame de base) -->
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-brand">
+            <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
+            <span>INCLUSION SOCIALE</span>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Proposer un projet ou un article
+            </button>
+            <button type="button" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Éditeurs et coéditeurs
+            </button>
+            <button type="button" class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                Sociofinancement
+            </button>
+            <button type="button" class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                À propos
+            </button>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Traumatisme cranio-cérébral et soutien social</div>
+    </header>
+
+    <!-- Zone de contenu principale -->
     <div class="main-wrapper" id="presentation-haut">
         <main class="article-container">
 
@@ -1113,7 +1261,6 @@
 
             <!-- Deux cases côte à côte sous le titre : 1) Auteurs (photos + noms + affiliations) | 2) Citation -->
             <section class="meta-boxes-grid" aria-label="Auteurs et citation de l'article">
-                <!-- Case 1 : Trois photos côte à côte + noms + affiliations -->
                 <div class="whitish-box meta-box-text">
                     <span class="box-label">Autrices principales & équipe de recherche</span>
                     <div class="authors-photos-row">
@@ -1138,7 +1285,6 @@
                     </div>
                 </div>
 
-                <!-- Case 2 : Citation de l'article -->
                 <div class="whitish-box meta-box-text" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <span class="box-label">Citer cet article</span>
@@ -1176,233 +1322,25 @@
                 </div>
             </section>
 
-            <!-- Slider de vidéos de type Netflix -->
+            <!-- Slider vidéo : 3 cases affichées à la fois, lecture directe dans la case + bouton Mode cinéma -->
             <section class="video-carousel-section" aria-label="Capsules vidéo de terrain">
                 <div class="video-carousel-header">
                     <div class="video-carousel-title-group">
                         <h2 class="video-carousel-title">Capsules vidéo de terrain (12 séquences)</h2>
-                        <span class="video-carousel-subtitle">Faites défiler horizontalement et cliquez sur une vignette pour lancer la capsule dans le lecteur vidéo</span>
+                        <span class="video-carousel-subtitle">3 capsules visibles à la fois — cliquez sur une vignette pour lire directement dans la case ou utilisez « Mode cinéma »</span>
                     </div>
                     <div class="video-carousel-controls">
-                        <button type="button" class="carousel-nav-btn" onclick="scrollVideoSlider(-1)" aria-label="Défiler vers la gauche">
+                        <button type="button" class="carousel-nav-btn" onclick="stepVideoSlider(-1)" aria-label="Capsules précédentes">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                         </button>
-                        <button type="button" class="carousel-nav-btn" onclick="scrollVideoSlider(1)" aria-label="Défiler vers la droite">
+                        <span class="carousel-page-indicator" id="videoPageIndicator">1 – 3 / 12</span>
+                        <button type="button" class="carousel-nav-btn" onclick="stepVideoSlider(1)" aria-label="Capsules suivantes">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                     </div>
                 </div>
 
-                <div class="video-slider-track" id="netflixVideoSlider">
-                    <!-- Capsule 01 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '01. Approche orientée vers l\'individu', 'https://drive.google.com/file/d/14TkjtumrL0DkouQzxoqXDGWevf3dchQJ/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1ZYoXlro9OIYI2Nuf3fZFvFYyc6WN0PkX" alt="01. Approche orientée vers l'individu" class="video-thumb-img">
-                            <span class="video-number-tag">01</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">01. Approche orientée vers l'individu</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 02 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '02. Capitaliser sur les forces de chacun', 'https://drive.google.com/file/d/1P5zC66b7wOmTsRrz23FZCDnwQMzCIygZ/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1NbWJdQKfTJujaB2maagAiU2kJrANJn6W" alt="02. Capitaliser sur les forces de chacun" class="video-thumb-img">
-                            <span class="video-number-tag">02</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">02. Capitaliser sur les forces de chacun</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 03 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '03. Accompagnement aux repas', 'https://drive.google.com/file/d/1EgCkzVLyqggy6ifGwZaVj0fJUohZYxl5/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1mgfAnqOyPYsSnRvhkYmJ84B9i1yxtvdp" alt="03. Accompagnement aux repas" class="video-thumb-img">
-                            <span class="video-number-tag">03</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">03. Accompagnement aux repas</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 04 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '04. Collaboration entre organismes', 'https://drive.google.com/file/d/1uPI0GOHUufDAW7pPROVb67HKtt5xAuM-/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1QMCBjlEPe_SqEb-UJu8NQlZNCt3vDBAW" alt="04. Collaboration entre organismes" class="video-thumb-img">
-                            <span class="video-number-tag">04</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">04. Collaboration entre organismes</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 05 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '05. Moment de répit pour les proches-aidants', 'https://drive.google.com/file/d/1Zj9tjBamQN7i7UUX2yh-rMQTDXF5T5-l/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1wP2V0xokdFIs1GeKu5J0YxExEsiY6r9O" alt="05. Moment de répit pour les proches-aidants" class="video-thumb-img">
-                            <span class="video-number-tag">05</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">05. Moment de répit pour les proches-aidants</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 06 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '06. Importance des associations et du milieu communautaire', 'https://drive.google.com/file/d/126Px8K4fFzriD8Yo6qAF3V32hC89Nt83/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1lQW0l_7oBdIAUKL1CGmF5gBOOqYnt-U5" alt="06. Importance des associations et du milieu communautaire" class="video-thumb-img">
-                            <span class="video-number-tag">06</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">06. Importance des associations et du milieu communautaire</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 07 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '07. Bienfaits du yoga', 'https://drive.google.com/file/d/1yk5bC1awGE-M1JyN0BF1iZOUwOwq3gVN/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1GDXAeMPfvFf8GH2FiUng_ZeGlscxeh7d" alt="07. Bienfaits du yoga" class="video-thumb-img">
-                            <span class="video-number-tag">07</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">07. Bienfaits du yoga</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 08 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '08. Faire son épicerie', 'https://drive.google.com/file/d/1WVJsqvpcATc5FEHMltNawUy0HZybCZD9/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/19lKrDjBJ5sIb0EXCdkhAUmh0l4Y3er8-" alt="08. Faire son épicerie" class="video-thumb-img">
-                            <span class="video-number-tag">08</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">08. Faire son épicerie</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 09 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '09. Force des symboles', 'https://drive.google.com/file/d/1H-aIsREaaDAoOX9ll7BuK-7UOEoAoTJY/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/16HhOF6oxwhgD7VnNvgG0zF01gqh5ABH6" alt="09. Force des symboles" class="video-thumb-img">
-                            <span class="video-number-tag">09</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">09. Force des symboles</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 10 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '10. Complicité de l\'intervenante avec Johanne Rossignol', 'https://drive.google.com/file/d/11ARpKQw8HdClWwMVfZV9p6C02whgWkdO/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1Cpft6DVg3QiHEdbuVM5Ndm6l4sV-O0QM" alt="10. Complicité de l'intervenante avec Johanne Rossignol" class="video-thumb-img">
-                            <span class="video-number-tag">10</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">10. Complicité de l'intervenante avec Johanne Rossignol</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 11 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '11. Collaboration entre les organismes communautaires', 'https://drive.google.com/file/d/1WMyLoRrEIS3NgLV_51NMjdvjzU1wCMih/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1sDem7KvceBZE9silEM_mlPMv7n0JgDPi" alt="11. Collaboration entre les organismes communautaires" class="video-thumb-img">
-                            <span class="video-number-tag">11</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">11. Collaboration entre les organismes communautaires</span>
-                        </div>
-                    </button>
-
-                    <!-- Capsule 12 -->
-                    <button type="button" class="video-card" onclick="openModal('video', '12. Congrès Connexion TCC-QC', 'https://drive.google.com/file/d/1I7aJruqLeXTqmjst0zUEk9Oyx9IGnMGq/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/1_RGDPrNFoU1mGquUf9NGxPyQfS25f-2s" alt="12. Congrès Connexion TCC-QC" class="video-thumb-img">
-                            <span class="video-number-tag">12</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">12. Congrès Connexion TCC-QC</span>
-                        </div>
-                    </button>
-
-                    <!-- Modèle commenté pour ajouter manuellement une vignette supplémentaire ultérieurement :
-                    <button type="button" class="video-card" onclick="openModal('video', '13. Titre de la vidéo', 'https://drive.google.com/file/d/ID_VIDEO_GOOGLE_DRIVE/preview?autoplay=1')">
-                        <div class="video-thumb-wrapper">
-                            <img src="https://lh3.googleusercontent.com/d/ID_IMAGE_VIGNETTE" alt="13. Titre de la vidéo" class="video-thumb-img">
-                            <span class="video-number-tag">13</span>
-                            <div class="video-thumb-overlay">
-                                <span class="video-play-badge">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="video-card-body">
-                            <span class="video-card-title">13. Titre de la vidéo</span>
-                        </div>
-                    </button>
-                    -->
-                </div>
+                <div class="video-slider-grid" id="videoSliderGrid"></div>
             </section>
 
             <!-- Corps de l'article -->
@@ -1418,7 +1356,7 @@
                 <div class="concept-map-wrapper" id="map-intro">
                     <div class="concept-map-header">
                         <span class="concept-map-title">Carte conceptuelle 1 — Du handicap invisible à la continuité des services</span>
-                        <span class="concept-map-hint">Cliquez sur un bloc du diagramme pour explorer ses dimensions</span>
+                        <span class="concept-map-hint">Passez la souris (ou cliquez) sur un bloc du diagramme pour afficher l'information</span>
                     </div>
                     <svg class="concept-svg" viewBox="0 0 920 210" role="img" aria-label="Diagramme de la dynamique du soutien social après un TCC">
                         <defs>
@@ -1426,15 +1364,13 @@
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2222"/>
                             </marker>
                         </defs>
-                        <!-- Liens -->
                         <line x1="210" y1="105" x2="255" y2="105" stroke="#7a2222" stroke-width="2" marker-end="url(#arrow1)"/>
                         <line x1="455" y1="105" x2="500" y2="105" stroke="#7a2222" stroke-width="2" marker-end="url(#arrow1)"/>
                         <line x1="700" y1="105" x2="745" y2="105" stroke="#7a2222" stroke-width="2" marker-end="url(#arrow1)"/>
                         <path d="M 830 160 Q 460 205 110 160" fill="none" stroke="#8a7968" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow1)"/>
                         <text x="460" y="198" text-anchor="middle" font-size="11" fill="#5a4f44" font-family="sans-serif">Rétroaction : environnements sociaux plus inclusifs en amont</text>
 
-                        <!-- Nœud 1 -->
-                        <g class="svg-node active" onclick="selectConcept('map-intro', 0, this)">
+                        <g class="svg-node active" tabindex="0" onmouseenter="selectConcept('map-intro', 0, this)" onclick="selectConcept('map-intro', 0, this)" onfocus="selectConcept('map-intro', 0, this)">
                             <rect x="15" y="45" width="195" height="115" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="112" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">1. Séquelles invisibles</text>
                             <text x="112" y="103" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Troubles cognitifs, fatigue,</text>
@@ -1442,8 +1378,7 @@
                             <text x="112" y="135" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">vulnérabilités multiples</text>
                         </g>
 
-                        <!-- Nœud 2 -->
-                        <g class="svg-node" onclick="selectConcept('map-intro', 1, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-intro', 1, this)" onclick="selectConcept('map-intro', 1, this)" onfocus="selectConcept('map-intro', 1, this)">
                             <rect x="260" y="45" width="195" height="115" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="357" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">2. Risque de rupture</text>
                             <text x="357" y="103" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Sortie de réadaptation,</text>
@@ -1451,8 +1386,7 @@
                             <text x="357" y="135" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">et isolement social</text>
                         </g>
 
-                        <!-- Nœud 3 -->
-                        <g class="svg-node" onclick="selectConcept('map-intro', 2, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-intro', 2, this)" onclick="selectConcept('map-intro', 2, this)" onfocus="selectConcept('map-intro', 2, this)">
                             <rect x="505" y="45" width="195" height="115" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="602" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">3. Médiation des proches</text>
                             <text x="602" y="103" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Défense des besoins,</text>
@@ -1460,8 +1394,7 @@
                             <text x="602" y="135" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">et assistance quotidienne</text>
                         </g>
 
-                        <!-- Nœud 4 -->
-                        <g class="svg-node" onclick="selectConcept('map-intro', 3, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-intro', 3, this)" onclick="selectConcept('map-intro', 3, this)" onfocus="selectConcept('map-intro', 3, this)">
                             <rect x="750" y="45" width="155" height="115" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="827" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">4. Participation</text>
                             <text x="827" y="103" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Continuité des</text>
@@ -1478,7 +1411,7 @@
                 <h2 id="sec-1" class="chapter-title article-anchor">1. Le point de départ : une recherche partenariale avec une association soutenant les personnes vivant avec un TCC et leurs proches</h2>
                 <p>
                     L’idée de ce projet vient d’une recherche initiée en 2020 en partenariat avec une association soutenant des personnes vivant avec un TCC et leurs proches, soit l’Association TCC des Deux-Rives. Cette association, qui inclut 923 membres, couvre un large territoire incluant à la fois des milieux urbains, semi-urbains et ruraux, dans les régions de la Capitale-Nationale et de Chaudière-Appalaches, dans la province de Québec, Canada. L’association offre une diversité de services d’accompagnement, counseling, groupes de soutien et répit aux familles, aide au maintien dans le milieu de vie, activités sociales et de loisirs centrés sur les besoins, les intérêts et les forces de leurs membres, tel qu’expliqué par monsieur Benoît Durand, directeur général de l’Association TCC des Deux-Rives<a class="fn-link" href="#sdfootnote13"><sup>13</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Benoît Durand — Association TCC des Deux-Rives', 'https://drive.google.com/file/d/14TkjtumrL0DkouQzxoqXDGWevf3dchQJ/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Benoît Durand — Association TCC des Deux-Rives', 'https://drive.google.com/file/d/14TkjtumrL0DkouQzxoqXDGWevf3dchQJ/preview?autoplay=1')">▶ Mode cinéma</button>.
                 </p>
                 <p>
                     Dans le cadre du projet de recherche, des entrevues individuelles avaient été réalisées avec douze proches aidants de personnes vivant avec un TCC, afin d’explorer les éléments influençant les transitions et la participation dans les services de la communauté. Ces données ont généré des pistes utiles pour guider la présente démarche de sociologie visuelle, par la captation de différentes scènes et témoignages d’acteurs concernés dans leurs milieux de vie réels. Ces captations illustrent les diverses réalités sociales de personnes vivant avec un TCC (cohabitant ou non avec leurs proches) et celles de proches aidants. Elles présentent aussi des actions concrètes des associations pour les soutenir et favoriser le dialogue avec les autres acteurs de la communauté vers une société plus inclusive.
@@ -1488,11 +1421,11 @@
                 <h2 id="sec-2" class="chapter-title article-anchor">2. Être proche aidant d’une personne ayant vécu un TCC : entre ruptures et continuités</h2>
                 <p>
                     À la suite du TCC, les personnes proches aidantes doivent apprivoiser brusquement de nouveaux rôles et souvent faire le deuil de plusieurs aspects de leur vie antérieure. Plusieurs assument maintenant une grande partie de l’assistance humaine requise par les personnes ayant subi un TCC afin de réaliser leurs activités quotidiennes<a class="fn-link" href="#sdfootnote14"><sup>14</sup></a>. L’importance de l’assistance humaine fournie par les proches aidants est notée, même pour les personnes résidant dans des ressources d’hébergement ou ne cohabitant pas avec ce dernier<a class="fn-link" href="#sdfootnote15"><sup>15</sup></a>. En plus d’assumer des responsabilités familiales accrues (ex. : tâches domestiques, gestion des biens, soins et éducation des enfants), ils doivent aussi s’adapter aux changements dans la relation avec leur proche, qui n’est souvent plus la même après le TCC. Ils doivent aussi apprendre à adapter leur communication afin de prévenir ou de gérer les comportements ou les réactions émotionnelles de leur proche (ex. : anxiété ou colère) dans différentes situations quotidiennes. Cette réalité est illustrée par le témoignage d’une personne proche aidante, madame Maryse Brodeur, dont le conjoint a vécu un TCC<a class="fn-link" href="#sdfootnote16"><sup>16</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Témoignage de Maryse Brodeur — Proche aidante', 'https://drive.google.com/file/d/1nQMKiAttsLwLBzzs8FQkSIwhVJ8Jf1bb/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Témoignage de Maryse Brodeur — Proche aidante', 'https://drive.google.com/file/d/1nQMKiAttsLwLBzzs8FQkSIwhVJ8Jf1bb/preview?autoplay=1')">▶ Mode cinéma</button>.
                 </p>
                 <p>
                     Des défis importants se posent aussi lorsque les personnes ayant vécu un TCC ne perçoivent pas les changements survenus à la suite du TCC. Le développement de l’autoperception et l’adaptation à sa situation peuvent d’ailleurs se poursuivre sur de nombreuses années après le TCC. Cela influence l’ouverture à utiliser les services des associations TCC ou d’autres organismes œuvrant auprès des personnes en situation de handicap auxquelles ils ne s’identifient pas. En effet, des personnes proches aidantes ayant participé à notre recherche expliquent : <em>« C’est parce qu’ils pensent que les autres sont pires qu’eux autres. Ils se considèrent moins touchés » ; « Pour lui il est correct. Ça fait que c’est dur de l’intégrer dans ça. » ; « C’est vraiment un bon 5 ans avant qu’ils acceptent leur condition. Et une fois qu’ils ont accepté ça, c’est plus facile. Ils s’intègrent entre eux, c’est plus facile, mais c’est long<a class="fn-link" href="#sdfootnote17"><sup>17</sup></a>. »</em>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Autoperception et cheminement après un TCC', 'https://drive.google.com/file/d/15M9S3dCM1juI8UhrljUQQJU3OriPuqzL/preview?autoplay=1')">▶ Extrait vidéo</button>
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Autoperception et cheminement après un TCC', 'https://drive.google.com/file/d/15M9S3dCM1juI8UhrljUQQJU3OriPuqzL/preview?autoplay=1')">▶ Mode cinéma</button>
                     Ces propos accentuent l’importance que les personnes puissent avoir accès à des expériences inclusives dans différents espaces de participation sociale, que ce soit au sein des associations mais aussi plus largement dans la communauté afin de réduire les situations d’isolement et d’exclusion. À cet égard, <strong>les proches aidants agissent souvent comme facilitateur pour qu’elles puissent accéder et utiliser les services de la communauté</strong>. Plusieurs proches offrent de la stimulation, des rappels, de l’accompagnement ou du transport pour aider la personne à participer à différentes activités et services communautaires<a class="fn-link" href="#sdfootnote18"><sup>18</sup></a>.
                 </p>
 
@@ -1500,47 +1433,44 @@
                 <div class="concept-map-wrapper" id="map-caregiver">
                     <div class="concept-map-header">
                         <span class="concept-map-title">Carte conceptuelle 2 — La double posture de la personne proche aidante</span>
-                        <span class="concept-map-hint">Sélectionnez un pôle pour afficher l'analyse correspondante</span>
+                        <span class="concept-map-hint">Passez la souris (ou cliquez) sur un pôle pour afficher l'analyse correspondante</span>
                     </div>
                     <svg class="concept-svg" viewBox="0 0 920 230" role="img" aria-label="Diagramme des tensions et leviers du rôle de proche aidant">
-                        <!-- Centre -->
-                        <g class="svg-node active" onclick="selectConcept('map-caregiver', 0, this)">
+                        <g class="svg-node active" tabindex="0" onmouseenter="selectConcept('map-caregiver', 0, this)" onclick="selectConcept('map-caregiver', 0, this)" onfocus="selectConcept('map-caregiver', 0, this)">
                             <circle cx="460" cy="115" r="78" fill="#FDFBF7" stroke="#7a2222" stroke-width="2"/>
                             <text x="460" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">PROCHE</text>
                             <text x="460" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">AIDANT·E</text>
                             <text x="460" y="138" text-anchor="middle" font-size="10.5" fill="#4a5568" font-family="sans-serif">Pivot relationnel</text>
                         </g>
 
-                        <!-- Branches gauche (Ruptures / Charge) -->
                         <line x1="382" y1="90" x2="295" y2="55" stroke="#8a7968" stroke-width="1.8"/>
                         <line x1="382" y1="140" x2="295" y2="175" stroke="#8a7968" stroke-width="1.8"/>
 
-                        <g class="svg-node" onclick="selectConcept('map-caregiver', 1, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-caregiver', 1, this)" onclick="selectConcept('map-caregiver', 1, this)" onfocus="selectConcept('map-caregiver', 1, this)">
                             <rect x="25" y="18" width="270" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="160" y="44" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7a2222" font-family="sans-serif">Ruptures & Surcharge</text>
                             <text x="160" y="63" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Deuil de la vie antérieure, tâches accrues,</text>
                             <text x="160" y="79" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">gestion émotionnelle et risque d'épuisement</text>
                         </g>
 
-                        <g class="svg-node" onclick="selectConcept('map-caregiver', 2, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-caregiver', 2, this)" onclick="selectConcept('map-caregiver', 2, this)" onfocus="selectConcept('map-caregiver', 2, this)">
                             <rect x="25" y="138" width="270" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="160" y="164" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7a2222" font-family="sans-serif">Défi de l'autoperception</text>
                             <text x="160" y="183" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Délai d'acceptation (~5 ans) freinant</text>
                             <text x="160" y="199" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">le recours spontané aux organismes TCC</text>
                         </g>
 
-                        <!-- Branches droite (Continuités / Leviers) -->
                         <line x1="538" y1="90" x2="625" y2="55" stroke="#8a7968" stroke-width="1.8"/>
                         <line x1="538" y1="140" x2="625" y2="175" stroke="#8a7968" stroke-width="1.8"/>
 
-                        <g class="svg-node" onclick="selectConcept('map-caregiver', 3, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-caregiver', 3, this)" onclick="selectConcept('map-caregiver', 3, this)" onfocus="selectConcept('map-caregiver', 3, this)">
                             <rect x="625" y="18" width="270" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="760" y="44" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a202c" font-family="sans-serif">Facilitateur d'accès</text>
                             <text x="760" y="63" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Stimulation, rappels cognitifs, transport</text>
                             <text x="760" y="79" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">et accompagnement vers la communauté</text>
                         </g>
 
-                        <g class="svg-node" onclick="selectConcept('map-caregiver', 4, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-caregiver', 4, this)" onclick="selectConcept('map-caregiver', 4, this)" onfocus="selectConcept('map-caregiver', 4, this)">
                             <rect x="625" y="138" width="270" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="760" y="164" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a202c" font-family="sans-serif">Outils & Répit ciblé</text>
                             <text x="760" y="183" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Médiation du CLSC, formation psychosociale</text>
@@ -1554,7 +1484,7 @@
 
                 <p>
                     Devant l’ampleur de ces différentes responsabilités associées au rôle de proche aidant, plusieurs participants à la recherche ont insisté sur l’importance de mobiliser les ressources d’aide disponibles pour acquérir les habiletés nécessaires et pour prévenir la détresse et l’épuisement : « J’ai suivi des cours pour un peu de psychologie, pour avoir des outils pour travailler avec une personne qui a un gros TCC ». Madame Maryse Brodeur, une personne proche aidante, explique également comment l’intervention d’une travailleuse sociale de son centre local de services communautaires (CLSC) a facilité l’acceptation et l’utilisation des services de répit par son conjoint<a class="fn-link" href="#sdfootnote19"><sup>19</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Accompagnement vers le répit — Maryse Brodeur', 'https://drive.google.com/file/d/1WABFRwKn2kWgjDAGa5S8vG3pAEy-yTe9/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Accompagnement vers le répit — Maryse Brodeur', 'https://drive.google.com/file/d/1WABFRwKn2kWgjDAGa5S8vG3pAEy-yTe9/preview?autoplay=1')">▶ Mode cinéma</button>.
                     Cependant, tous ne sont pas également préparés ni connectés avec les services comme l’illustrent ces citations d’autres participants à la recherche :
                 </p>
 
@@ -1569,20 +1499,20 @@
                 <h2 id="sec-3" class="chapter-title article-anchor">3. Les associations de personnes vivant avec un TCC : un point de connexions</h2>
                 <p>
                     Les proches aidants consultés considèrent tous que les associations facilitent les connexions vers les services de soutien et le maintien de liens signifiants, tant pour eux que pour les personnes vivant avec un TCC. Pour les personnes vivant avec un TCC, les associations offrent des lieux d’échanges accueillants et sécurisants, où elles peuvent briser l’isolement, réaliser des activités plaisantes et stimulantes et créer des liens signifiants avec des pairs. Les participants à notre recherche mettent aussi de l’avant l’importance du lien thérapeutique créé avec les intervenants pour maintenir l’engagement de la personne dans les services (Simon Tellier-Marcil, éducateur spécialisé, explique comment ces différents principes se traduisent dans la réalité du terrain lors des activités de répit à l’association<a class="fn-link" href="#sdfootnote20"><sup>20</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Simon Tellier-Marcil — Activités de répit à l’association', 'https://drive.google.com/file/d/1Zj9tjBamQN7i7UUX2yh-rMQTDXF5T5-l/preview?autoplay=1')">▶ Extrait vidéo</button>).
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Simon Tellier-Marcil — Activités de répit à l’association', 'https://drive.google.com/file/d/1Zj9tjBamQN7i7UUX2yh-rMQTDXF5T5-l/preview?autoplay=1')">▶ Mode cinéma</button>).
                     Parmi les autres facilitateurs à l’intégration dans les services, les proches relèvent l’importance d’une approche personnalisée, tenant compte des intérêts et des forces de la personne, ainsi que <em>l’accompagnement par une personne de confiance</em> que ce soit un proche aidant, un pair ou un intervenant. Un membre de l’association, monsieur Jean-François Brousseau, explique aussi comment l’approche adoptée pour l’animation d’un atelier de yoga facilite sa participation, par exemple, en respectant son rythme d’apprentissage, en soutenant un climat positif, etc.<a class="fn-link" href="#sdfootnote21"><sup>21</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Jean-François Brousseau — Atelier de yoga adapté', 'https://drive.google.com/file/d/1yk5bC1awGE-M1JyN0BF1iZOUwOwq3gVN/preview?autoplay=1')">▶ Extrait vidéo</button>
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Jean-François Brousseau — Atelier de yoga adapté', 'https://drive.google.com/file/d/1yk5bC1awGE-M1JyN0BF1iZOUwOwq3gVN/preview?autoplay=1')">▶ Mode cinéma</button>
                 </p>
                 <p>
                     En plus de ces activités sociales et de loisirs, les associations offrent aussi des services d’accompagnement individuel et de répit dans la communauté qui permettent de soutenir le maintien à domicile et l’accès à d’autres espaces de participation sociale, tout en contribuant à réduire le fardeau de l’aidant. Elles contribuent ainsi au filet social pour ces personnes et leurs proches à risque d’isolement. À ce titre, voir l’extrait vidéo illustrant différentes situations d’accompagnement individuel de deux personnes membres de l’Association TCC des Deux-Rives, avec l’éducatrice spécialisée, madame Héloïse Robert<a class="fn-link" href="#sdfootnote22"><sup>22-23</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Accompagnement individuel — Extrait 1 (Héloïse Robert)', 'https://drive.google.com/file/d/1WVJsqvpcATc5FEHMltNawUy0HZybCZD9/preview?autoplay=1')">▶ Vidéo 1</button>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Accompagnement individuel — Extrait 2 (Héloïse Robert)', 'https://drive.google.com/file/d/1H-aIsREaaDAoOX9ll7BuK-7UOEoAoTJY/preview?autoplay=1')">▶ Vidéo 2</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Accompagnement individuel — Extrait 1 (Héloïse Robert)', 'https://drive.google.com/file/d/1WVJsqvpcATc5FEHMltNawUy0HZybCZD9/preview?autoplay=1')">▶ Cinéma 1</button>
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Accompagnement individuel — Extrait 2 (Héloïse Robert)', 'https://drive.google.com/file/d/1H-aIsREaaDAoOX9ll7BuK-7UOEoAoTJY/preview?autoplay=1')">▶ Cinéma 2</button>.
                 </p>
                 <p>
                     Pour les proches aidants, les associations offrent aussi des espaces d’échanges et de connexions sociales avec d’autres personnes vivant des réalités semblables à la leur. Par exemple, lors de cafés-rencontres et de dîners mensuels en groupe, les proches aidants peuvent recevoir du soutien de leurs pairs, partager des expériences, des conseils pratiques ou des ressources pertinentes de la communauté, et ce, dans une ambiance détendue et sans jugement où Camille Jolivet, éducatrice spécialisée à l’Association TCC des Deux-Rives, partage des outils et des stratégies avec un groupe de personnes proches aidantes lors d’un dîner mensuel<a class="fn-link" href="#sdfootnote24"><sup>24</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Camille Jolivet — Dîner mensuel des proches aidants', 'https://drive.google.com/file/d/1pk6is-aIbUesQDup-0UdEgoHVJUPCxS4/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Camille Jolivet — Dîner mensuel des proches aidants', 'https://drive.google.com/file/d/1pk6is-aIbUesQDup-0UdEgoHVJUPCxS4/preview?autoplay=1')">▶ Mode cinéma</button>.
                     Les proches aidants peuvent aussi y recevoir du soutien émotionnel et de l’accompagnement individualisé d’un intervenant afin de les orienter pour naviguer dans les différents services sociaux et communautaires. Madame Maryse Brodeur explique d’ailleurs comment le soutien de l’association l’a aidée à s’adapter à son rôle de personne proche aidante (visionner l’extrait vidéo suivant<a class="fn-link" href="#sdfootnote25"><sup>25</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Adaptation au rôle de proche aidante — Maryse Brodeur', 'https://drive.google.com/file/d/1C1AKZIc4i36jSJjDtYZQvkbpjIErEKg1/preview?autoplay=1')">▶ Extrait vidéo</button>).
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Adaptation au rôle de proche aidante — Maryse Brodeur', 'https://drive.google.com/file/d/1C1AKZIc4i36jSJjDtYZQvkbpjIErEKg1/preview?autoplay=1')">▶ Mode cinéma</button>).
                 </p>
 
                 <!-- Section 4 -->
@@ -1616,7 +1546,7 @@
                 </p>
                 <p>
                     Puisque les associations de personnes vivant avec un TCC connaissent bien les besoins à long terme, elles sont d’ailleurs bien placées pour agir comme point de connexion central vers et entre ces différents services (ex. : services de santé et sociaux, communautaires, municipaux). Pour ce faire, les proches nomment la pertinence de renforcer les ponts de connexions et le référencement en temps opportun vers et entre les services communautaires. Différentes stratégies sont d’ailleurs utilisées, voire à renforcer, pour soutenir les transitions vers les services des associations à la suite de la réadaptation et à plus long terme. Parmi les stratégies identifiées par les proches aidants interrogés, ceux-ci nomment l’importance de créer des opportunités de contacts directs avec les associations dès le moment de la réadaptation en initiant le lien avec les familles et les proches (témoignage d’une personne proche aidante qui illustre bien le rôle clé de l’association comme point de connexion vers et entre les services de la communauté<a class="fn-link" href="#sdfootnote29"><sup>29</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'L’association comme point de connexion dès la réadaptation', 'https://drive.google.com/file/d/1R35Tg-KY4gu0N5OdTYWhKHQAMxQzaa1f/preview?autoplay=1')">▶ Extrait vidéo</button>).
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('L’association comme point de connexion dès la réadaptation', 'https://drive.google.com/file/d/1R35Tg-KY4gu0N5OdTYWhKHQAMxQzaa1f/preview?autoplay=1')">▶ Mode cinéma</button>).
                     Les témoignages d’autres proches aidants peuvent aussi être source d’espoir et les inciter à utiliser ces services. En complément, il importe de poursuivre des relances répétées à plus long terme, que ce soit par l’envoi d’infolettres, d’activités de promotion (ex. : portes ouvertes) ou de communications électroniques, afin d’encourager les personnes à recourir aux services au moment où elles en auront besoin.
                 </p>
 
@@ -1624,49 +1554,43 @@
                 <div class="concept-map-wrapper" id="map-collab">
                     <div class="concept-map-header">
                         <span class="concept-map-title">Carte conceptuelle 3 — Lever les obstacles et bâtir des ponts intersectoriels</span>
-                        <span class="concept-map-hint">Cliquez sur chaque levier d'action pour afficher les mécanismes clés</span>
+                        <span class="concept-map-hint">Passez la souris (ou cliquez) sur chaque levier d'action pour afficher les mécanismes clés</span>
                     </div>
                     <svg class="concept-svg" viewBox="0 0 920 220" role="img" aria-label="Diagramme des leviers d'action intersectoriels">
-                        <!-- Lignes de connexion vers le centre -->
                         <line x1="250" y1="60" x2="365" y2="105" stroke="#7a2222" stroke-width="2"/>
                         <line x1="250" y1="160" x2="365" y2="115" stroke="#7a2222" stroke-width="2"/>
                         <line x1="670" y1="60" x2="555" y2="105" stroke="#7a2222" stroke-width="2"/>
                         <line x1="670" y1="160" x2="555" y2="115" stroke="#7a2222" stroke-width="2"/>
 
-                        <!-- Bloc Central -->
-                        <g class="svg-node active" onclick="selectConcept('map-collab', 0, this)">
+                        <g class="svg-node active" tabindex="0" onmouseenter="selectConcept('map-collab', 0, this)" onclick="selectConcept('map-collab', 0, this)" onfocus="selectConcept('map-collab', 0, this)">
                             <rect x="365" y="65" width="190" height="90" rx="10" fill="#FDFBF7" stroke="#7a2222" stroke-width="2.2"/>
                             <text x="460" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">ASSOCIATION TCC</text>
                             <text x="460" y="118" text-anchor="middle" font-size="11.5" fill="#4a5568" font-family="sans-serif">Point de connexion</text>
                             <text x="460" y="134" text-anchor="middle" font-size="11.5" fill="#4a5568" font-family="sans-serif">intersectoriel</text>
                         </g>
 
-                        <!-- Haut Gauche -->
-                        <g class="svg-node" onclick="selectConcept('map-collab', 1, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-collab', 1, this)" onclick="selectConcept('map-collab', 1, this)" onfocus="selectConcept('map-collab', 1, this)">
                             <rect x="20" y="20" width="230" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="135" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a202c" font-family="sans-serif">Arrimage précoce & relances</text>
                             <text x="135" y="63" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Contact dès la réadaptation,</text>
                             <text x="135" y="79" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">portes ouvertes et infolettres</text>
                         </g>
 
-                        <!-- Bas Gauche -->
-                        <g class="svg-node" onclick="selectConcept('map-collab', 2, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-collab', 2, this)" onclick="selectConcept('map-collab', 2, this)" onfocus="selectConcept('map-collab', 2, this)">
                             <rect x="20" y="125" width="230" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="135" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a202c" font-family="sans-serif">Accessibilité territoriale & coûts</text>
                             <text x="135" y="168" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Transport inter-régional, logements</text>
                             <text x="135" y="184" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">adaptés et accompagnement abordable</text>
                         </g>
 
-                        <!-- Haut Droite -->
-                        <g class="svg-node" onclick="selectConcept('map-collab', 3, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-collab', 3, this)" onclick="selectConcept('map-collab', 3, this)" onfocus="selectConcept('map-collab', 3, this)">
                             <rect x="670" y="20" width="230" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="785" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a202c" font-family="sans-serif">Lutte contre la stigmatisation</text>
                             <text x="785" y="63" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Formation des policiers, chauffeurs,</text>
                             <text x="785" y="79" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">intervenants sociaux et entourage</text>
                         </g>
 
-                        <!-- Bas Droite -->
-                        <g class="svg-node" onclick="selectConcept('map-collab', 4, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-collab', 4, this)" onclick="selectConcept('map-collab', 4, this)" onfocus="selectConcept('map-collab', 4, this)">
                             <rect x="670" y="125" width="230" height="75" rx="7" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="785" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a202c" font-family="sans-serif">Enjeux concomitants</text>
                             <text x="785" y="168" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">Maillage santé mentale, dépendances,</text>
@@ -1693,15 +1617,15 @@
                 </p>
                 <p>
                     Ceci assurerait une meilleure collaboration entre ces différents secteurs afin que « les professionnels soient sensibilisés et qu’ils puissent orienter les gens au besoin ». C’est le cas notamment des personnes vivant avec un TCC et ayant des enjeux de santé mentale ou des dépendances qui sont à risque accru de situations de stigmatisation, de marginalisation ou d’exclusion des services. À cet égard, madame Héloïse Robert, éducatrice spécialisée ainsi que madame Johanne Rossignol, membre de l’Association TCC des Deux-Rives, expliquent comment la collaboration entre les intervenants de l’association et ceux d’autres organismes œuvrant auprès des personnes vivant différents enjeux concomitants (par exemple : santé mentale, toxicomanie, itinérance, marginalisation ou pauvreté) soutient leur inclusion dans les services de la communauté<a class="fn-link" href="#sdfootnote30"><sup>30</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Collaboration autour des enjeux concomitants — Héloïse Robert & Johanne Rossignol', 'https://drive.google.com/file/d/1WMyLoRrEIS3NgLV_51NMjdvjzU1wCMih/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Collaboration autour des enjeux concomitants — Héloïse Robert & Johanne Rossignol', 'https://drive.google.com/file/d/1WMyLoRrEIS3NgLV_51NMjdvjzU1wCMih/preview?autoplay=1')">▶ Mode cinéma</button>.
                 </p>
                 <p>
                     Il importe également de sensibiliser les membres de l’entourage immédiat des personnes vivant avec un TCC, afin qu’ils soient en mesure de mieux comprendre les réalités et les besoins de soutien des personnes proches aidantes, comme l’explique madame Katerine Ouimet, intervenante psychosociale aux proches aidants au sein de l’Association des TCC Montérégie<a class="fn-link" href="#sdfootnote31"><sup>31</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Sensibiliser l’entourage immédiat — Katerine Ouimet', 'https://drive.google.com/file/d/1C1AKZIc4i36jSJjDtYZQvkbpjIErEKg1/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Sensibiliser l’entourage immédiat — Katerine Ouimet', 'https://drive.google.com/file/d/1C1AKZIc4i36jSJjDtYZQvkbpjIErEKg1/preview?autoplay=1')">▶ Mode cinéma</button>.
                     Par différentes initiatives, telles que la Semaine québécoise du TCC et le Forum annuel du Regroupement Connexion TCC, les associations sensibilisent les citoyens sur le TCC (voir l’extrait vidéo dans lequel madame Marjolaine Tapin, directrice générale du Regroupement des associations de personnes traumatisées craniocérébrales du Québec, présente les objectifs de ce Forum<a class="fn-link" href="#sdfootnote32"><sup>32</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Objectifs du Forum annuel — Marjolaine Tapin', 'https://drive.google.com/file/d/1TTzTI4aqaBPIHeneyxbDwLg_mYmtvQ7x/preview?autoplay=1')">▶ Extrait vidéo</button>).
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Objectifs du Forum annuel — Marjolaine Tapin', 'https://drive.google.com/file/d/1TTzTI4aqaBPIHeneyxbDwLg_mYmtvQ7x/preview?autoplay=1')">▶ Mode cinéma</button>).
                     Elles collaborent aussi avec les différents secteurs (ex. : services sociaux, santé, communautaire, éducation, municipaux) pour développer des services et des environnements plus inclusifs pour ces personnes et leurs proches aidants, comme l’ajoute monsieur Benoît Durand, directeur général de l’Association TCC des Deux-Rives<a class="fn-link" href="#sdfootnote33"><sup>33</sup></a>
-                    <button class="video-trigger-inline" onclick="openModal('video', 'Collaborations intersectorielles — Benoît Durand', 'https://drive.google.com/file/d/1uPI0GOHUufDAW7pPROVb67HKtt5xAuM-/preview?autoplay=1')">▶ Extrait vidéo</button>.
+                    <button type="button" class="video-trigger-inline" onclick="openCinemaModal('Collaborations intersectorielles — Benoît Durand', 'https://drive.google.com/file/d/1uPI0GOHUufDAW7pPROVb67HKtt5xAuM-/preview?autoplay=1')">▶ Mode cinéma</button>.
                     Ceci est d’autant plus important dans un contexte post-pandémique ayant donné lieu à différentes situations de ruptures sociales et de transformations des services de la communauté.
                 </p>
 
@@ -1718,14 +1642,13 @@
                 <div class="concept-map-wrapper" id="map-hybrid">
                     <div class="concept-map-header">
                         <span class="concept-map-title">Carte conceptuelle 4 — Complémentarité des services en présentiel et virtuels</span>
-                        <span class="concept-map-hint">Explorez chaque composante du modèle hybride inclusif</span>
+                        <span class="concept-map-hint">Passez la souris (ou cliquez) sur chaque composante du modèle hybride inclusif</span>
                     </div>
                     <svg class="concept-svg" viewBox="0 0 920 190" role="img" aria-label="Diagramme de la complémentarité présentiel et virtuel">
                         <line x1="285" y1="95" x2="335" y2="95" stroke="#7a2222" stroke-width="2"/>
                         <line x1="585" y1="95" x2="635" y2="95" stroke="#7a2222" stroke-width="2"/>
 
-                        <!-- Bloc 1 -->
-                        <g class="svg-node active" onclick="selectConcept('map-hybrid', 0, this)">
+                        <g class="svg-node active" tabindex="0" onmouseenter="selectConcept('map-hybrid', 0, this)" onclick="selectConcept('map-hybrid', 0, this)" onfocus="selectConcept('map-hybrid', 0, this)">
                             <rect x="20" y="30" width="265" height="130" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="152" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">Apports du virtuel</text>
                             <text x="152" y="84" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">• Couverture des milieux ruraux</text>
@@ -1734,8 +1657,7 @@
                             <text x="152" y="138" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">  (crises sanitaires ou vacances)</text>
                         </g>
 
-                        <!-- Bloc 2 -->
-                        <g class="svg-node" onclick="selectConcept('map-hybrid', 1, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-hybrid', 1, this)" onclick="selectConcept('map-hybrid', 1, this)" onfocus="selectConcept('map-hybrid', 1, this)">
                             <rect x="335" y="30" width="250" height="130" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="460" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">Soutien à l'inclusion numérique</text>
                             <text x="460" y="84" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">• Prêt de tablettes électroniques</text>
@@ -1744,8 +1666,7 @@
                             <text x="460" y="138" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">• Accès alternatif par téléphone</text>
                         </g>
 
-                        <!-- Bloc 3 -->
-                        <g class="svg-node" onclick="selectConcept('map-hybrid', 2, this)">
+                        <g class="svg-node" tabindex="0" onmouseenter="selectConcept('map-hybrid', 2, this)" onclick="selectConcept('map-hybrid', 2, this)" onfocus="selectConcept('map-hybrid', 2, this)">
                             <rect x="635" y="30" width="265" height="130" rx="8" fill="#FDFBF7" stroke="#b8a99a" stroke-width="1.5"/>
                             <text x="767" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c" font-family="sans-serif">Ancrage en présentiel</text>
                             <text x="767" y="84" text-anchor="middle" font-size="11" fill="#4a5568" font-family="sans-serif">• Indispensable aux personnes</text>
@@ -1825,12 +1746,12 @@
         </main>
     </div>
 
-    <!-- Modal Universel (PDF / Vidéo) -->
+    <!-- Modal Mode cinéma / Aperçu -->
     <div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)">
-        <div class="modal-container">
+        <div class="modal-container cinema-modal" id="mediaModalContainer">
             <div class="modal-header">
-                <h3 id="modalTitle">Titre de la fenêtre</h3>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h3 id="modalTitle">Mode cinéma</h3>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fermer le mode cinéma">&times;</button>
             </div>
             <div class="modal-body" id="modalBodyContent"></div>
         </div>
@@ -1841,7 +1762,7 @@
         <div class="modal-container" style="max-width: 800px; height: auto;">
             <div class="modal-header">
                 <h3 id="proposalModalTitle">Proposer une captation ou un article / Nous faire part d'un commentaire</h3>
-                <button class="modal-close" onclick="closeProposalModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="closeProposalModal()">&times;</button>
             </div>
             <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
                 <form id="proposalForm" onsubmit="submitProposal(event)" style="display: flex; flex-direction: column; gap: 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -1869,7 +1790,6 @@
     </div>
 
     <script>
-        // Définition de l'URL du script et fonction d'envoi des données
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
 
         function sendLog(type, target) {
@@ -1884,8 +1804,211 @@
             });
         }
 
+        const videoItems = [
+            {
+                num: "01",
+                title: "01. Approche orientée vers l'individu",
+                thumb: "https://lh3.googleusercontent.com/d/1ZYoXlro9OIYI2Nuf3fZFvFYyc6WN0PkX",
+                videoUrl: "https://drive.google.com/file/d/14TkjtumrL0DkouQzxoqXDGWevf3dchQJ/preview?autoplay=1"
+            },
+            {
+                num: "02",
+                title: "02. Capitaliser sur les forces de chacun",
+                thumb: "https://lh3.googleusercontent.com/d/1NbWJdQKfTJujaB2maagAiU2kJrANJn6W",
+                videoUrl: "https://drive.google.com/file/d/1P5zC66b7wOmTsRrz23FZCDnwQMzCIygZ/preview?autoplay=1"
+            },
+            {
+                num: "03",
+                title: "03. Accompagnement aux repas",
+                thumb: "https://lh3.googleusercontent.com/d/1mgfAnqOyPYsSnRvhkYmJ84B9i1yxtvdp",
+                videoUrl: "https://drive.google.com/file/d/1EgCkzVLyqggy6ifGwZaVj0fJUohZYxl5/preview?autoplay=1"
+            },
+            {
+                num: "04",
+                title: "04. Collaboration entre organismes",
+                thumb: "https://lh3.googleusercontent.com/d/1QMCBjlEPe_SqEb-UJu8NQlZNCt3vDBAW",
+                videoUrl: "https://drive.google.com/file/d/1uPI0GOHUufDAW7pPROVb67HKtt5xAuM-/preview?autoplay=1"
+            },
+            {
+                num: "05",
+                title: "05. Moment de répit pour les proches-aidants",
+                thumb: "https://lh3.googleusercontent.com/d/1wP2V0xokdFIs1GeKu5J0YxExEsiY6r9O",
+                videoUrl: "https://drive.google.com/file/d/1Zj9tjBamQN7i7UUX2yh-rMQTDXF5T5-l/preview?autoplay=1"
+            },
+            {
+                num: "06",
+                title: "06. Importance des associations et du milieu communautaire",
+                thumb: "https://lh3.googleusercontent.com/d/1lQW0l_7oBdIAUKL1CGmF5gBOOqYnt-U5",
+                videoUrl: "https://drive.google.com/file/d/126Px8K4fFzriD8Yo6qAF3V32hC89Nt83/preview?autoplay=1"
+            },
+            {
+                num: "07",
+                title: "07. Bienfaits du yoga",
+                thumb: "https://lh3.googleusercontent.com/d/1GDXAeMPfvFf8GH2FiUng_ZeGlscxeh7d",
+                videoUrl: "https://drive.google.com/file/d/1yk5bC1awGE-M1JyN0BF1iZOUwOwq3gVN/preview?autoplay=1"
+            },
+            {
+                num: "08",
+                title: "08. Faire son épicerie",
+                thumb: "https://lh3.googleusercontent.com/d/19lKrDjBJ5sIb0EXCdkhAUmh0l4Y3er8-",
+                videoUrl: "https://drive.google.com/file/d/1WVJsqvpcATc5FEHMltNawUy0HZybCZD9/preview?autoplay=1"
+            },
+            {
+                num: "09",
+                title: "09. Force des symboles",
+                thumb: "https://lh3.googleusercontent.com/d/16HhOF6oxwhgD7VnNvgG0zF01gqh5ABH6",
+                videoUrl: "https://drive.google.com/file/d/1H-aIsREaaDAoOX9ll7BuK-7UOEoAoTJY/preview?autoplay=1"
+            },
+            {
+                num: "10",
+                title: "10. Complicité de l'intervenante avec Johanne Rossignol",
+                thumb: "https://lh3.googleusercontent.com/d/1Cpft6DVg3QiHEdbuVM5Ndm6l4sV-O0QM",
+                videoUrl: "https://drive.google.com/file/d/11ARpKQw8HdClWwMVfZV9p6C02whgWkdO/preview?autoplay=1"
+            },
+            {
+                num: "11",
+                title: "11. Collaboration entre les organismes communautaires",
+                thumb: "https://lh3.googleusercontent.com/d/1WMyLoRrEIS3NgLV_51NMjdvjzU1wCMih",
+                videoUrl: "https://drive.google.com/file/d/1sDem7KvceBZE9silEM_mlPMv7n0JgDPi/preview?autoplay=1"
+            },
+            {
+                num: "12",
+                title: "12. Congrès Connexion TCC-QC",
+                thumb: "https://lh3.googleusercontent.com/d/1_RGDPrNFoU1mGquUf9NGxPyQfS25f-2s",
+                videoUrl: "https://drive.google.com/file/d/1I7aJruqLeXTqmjst0zUEk9Oyx9IGnMGq/preview?autoplay=1"
+            }
+        ];
+
+        const SLOTS_VISIBLE = 3;
+        let sliderStartIndex = 0;
+        const playingSlots = {}; // Map index -> true when playing inline
+
+        function renderVideoSlider() {
+            const grid = document.getElementById('videoSliderGrid');
+            const indicator = document.getElementById('videoPageIndicator');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            for (let offset = 0; offset < SLOTS_VISIBLE; offset++) {
+                const idx = (sliderStartIndex + offset) % videoItems.length;
+                const item = videoItems[idx];
+                const isPlaying = Boolean(playingSlots[idx]);
+
+                const slot = document.createElement('div');
+                slot.className = 'video-slot';
+                slot.setAttribute('data-video-index', idx);
+
+                if (!isPlaying) {
+                    slot.innerHTML = `
+                        <button type="button" class="video-thumb-btn" onclick="playVideoInline(${idx})" aria-label="Lire ${item.title}">
+                            <span class="video-number-tag">${item.num}</span>
+                            <img src="${item.thumb}" alt="${item.title}" class="video-thumb-img">
+                            <div class="video-thumb-overlay">
+                                <span class="video-play-badge">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </span>
+                            </div>
+                        </button>
+                        <div class="video-slot-body">
+                            <span class="video-card-title">${item.title}</span>
+                            <div class="video-slot-actions">
+                                <button type="button" class="btn-cinema-mode" onclick="openCinemaModal('${item.title.replace(/'/g, "\\'")}', '${item.videoUrl}')">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
+                                    Mode cinéma
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    slot.innerHTML = `
+                        <div class="video-inline-player-wrap">
+                            <iframe
+                                class="video-inline-iframe"
+                                src="${item.videoUrl}"
+                                title="${item.title}"
+                                allow="autoplay; fullscreen"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="video-slot-body">
+                            <span class="video-card-title">${item.title}</span>
+                            <div class="video-slot-actions">
+                                <button type="button" class="btn-cinema-mode" onclick="openCinemaModal('${item.title.replace(/'/g, "\\'")}', '${item.videoUrl}')">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
+                                    Mode cinéma
+                                </button>
+                                <button type="button" class="btn-restore-thumb" onclick="restoreVideoThumbnail(${idx})">
+                                    Vignette
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                grid.appendChild(slot);
+            }
+
+            if (indicator) {
+                const firstNum = videoItems[sliderStartIndex].num;
+                const lastIdx = (sliderStartIndex + SLOTS_VISIBLE - 1) % videoItems.length;
+                const lastNum = videoItems[lastIdx].num;
+                indicator.textContent = `${parseInt(firstNum, 10)} – ${parseInt(lastNum, 10)} / ${videoItems.length}`;
+            }
+        }
+
+        function playVideoInline(index) {
+            playingSlots[index] = true;
+            renderVideoSlider();
+        }
+
+        function restoreVideoThumbnail(index) {
+            delete playingSlots[index];
+            renderVideoSlider();
+        }
+
+        function stepVideoSlider(direction) {
+            sliderStartIndex = (sliderStartIndex + direction * SLOTS_VISIBLE + videoItems.length) % videoItems.length;
+            renderVideoSlider();
+        }
+
+        // Écoute des événements de fin de lecture si émis par un lecteur compatible
+        window.addEventListener('message', function(event) {
+            const data = event.data;
+            if (!data) return;
+            const ended =
+                data === 'videoEnded' ||
+                (typeof data === 'object' && (data.event === 'ended' || data.state === 'ended' || data.type === 'video-ended'));
+            if (ended) {
+                Object.keys(playingSlots).forEach(key => {
+                    delete playingSlots[key];
+                });
+                renderVideoSlider();
+            }
+        });
+
+        // Menu flottant
+        function toggleFloatingMenu() {
+            const drawer = document.getElementById('floatingDrawer');
+            const backdrop = document.getElementById('floatingDrawerBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const isOpen = drawer.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingDrawer');
+            const backdrop = document.getElementById('floatingDrawerBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             sendLog("Ouverture", "Traumatisme cranio-cérébral");
+            renderVideoSlider();
         });
 
         const conceptDescriptions = {
@@ -1916,13 +2039,6 @@
             ]
         };
 
-        function scrollVideoSlider(direction) {
-            const slider = document.getElementById('netflixVideoSlider');
-            if (!slider) return;
-            const scrollAmount = 520;
-            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-        }
-
         function selectConcept(mapId, index, nodeEl) {
             const container = document.getElementById(mapId);
             if (!container) return;
@@ -1936,6 +2052,7 @@
 
         function scrollToTop(event) {
             event.preventDefault();
+            closeFloatingMenu();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             history.replaceState(null, '', '#presentation-haut');
         }
@@ -1948,26 +2065,22 @@
             arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        function openModal(type, title, url) {
+        function openCinemaModal(title, url) {
             const modal = document.getElementById('mediaModal');
+            const container = document.getElementById('mediaModalContainer');
             const modalTitle = document.getElementById('modalTitle');
             const modalBodyContent = document.getElementById('modalBodyContent');
 
-            modalTitle.textContent = title;
+            container.classList.add('cinema-modal');
+            modalTitle.textContent = "Mode cinéma — " + title;
             modalBodyContent.innerHTML = '';
 
-            if (type === 'pdf') {
-                const iframe = document.createElement('iframe');
-                iframe.className = 'pdf-frame';
-                iframe.src = url;
-                modalBodyContent.appendChild(iframe);
-            } else if (type === 'video') {
-                const iframe = document.createElement('iframe');
-                iframe.className = 'video-frame';
-                iframe.src = url;
-                iframe.setAttribute('allow', 'autoplay; fullscreen');
-                modalBodyContent.appendChild(iframe);
-            }
+            const iframe = document.createElement('iframe');
+            iframe.className = 'video-frame';
+            iframe.src = url;
+            iframe.setAttribute('allow', 'autoplay; fullscreen');
+            iframe.setAttribute('allowfullscreen', '');
+            modalBodyContent.appendChild(iframe);
 
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
@@ -1983,29 +2096,6 @@
         function closeModalOnOutside(event) {
             const modal = document.getElementById('mediaModal');
             if (event.target === modal) closeModal();
-        }
-
-        function openProposalModal(type) {
-            const proposalModal = document.getElementById('proposalModal');
-            const titleEl = document.getElementById('proposalModalTitle');
-            const categoryEl = document.getElementById('propCategory');
-            const titleLabelEl = document.getElementById('propTitleLabel');
-            const titleInputEl = document.getElementById('propTitle');
-
-            categoryEl.value = type;
-
-            if (type === 'captation') {
-                titleEl.textContent = "Nous faire part d'un commentaire ou d'une proposition (captation ou article)";
-                titleLabelEl.textContent = "Que voulez-vous nous communiquer ?";
-                titleInputEl.placeholder = "Ex: projet de captation, soumettre un article, faire un commentaire...";
-            } else {
-                titleEl.textContent = "Nous faire part d'un commentaire ou d'une proposition (captation ou article)";
-                titleLabelEl.textContent = "Que voulez-vous nous communiquer ?";
-                titleInputEl.placeholder = "Ex: projet de captation, soumettre un article, faire un commentaire...";
-            }
-
-            proposalModal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
         }
 
         function closeProposalModal() {
@@ -2039,6 +2129,7 @@
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closeFloatingMenu();
             }
         });
     </script>
