@@ -36,7 +36,7 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
+            --sidebar-width: 0px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
             --bordeaux: #7a2222;
@@ -70,9 +70,9 @@
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            padding: 0;
+            padding: 0 1rem 0 7.5rem; /* Décalage à droite pour le menu flottant */
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -82,7 +82,7 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-left: 0.5rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
@@ -102,28 +102,60 @@
             text-overflow: ellipsis;
         }
 
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
+        /* ===== MENU FLOTTANT (remplace la sidebar) ===== */
+        .floating-menu {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
+            top: 10px;
+            left: 12px;
+            z-index: 1200;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bordeaux);
+            color: #fff;
+            border: none;
+            padding: 0.55rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(122, 34, 34, 0.25);
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .floating-menu-btn:hover {
+            background-color: var(--bordeaux-dark);
+            box-shadow: 0 3px 12px rgba(122, 34, 34, 0.35);
+        }
+
+        .floating-menu-btn svg {
+            flex-shrink: 0;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 300px;
+            max-height: calc(100vh - 90px);
             overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            padding: 0.75rem;
         }
 
-        .sidebar-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
+        .floating-menu-panel.open {
+            display: block;
         }
 
-        .btn-home {
+        .floating-menu .btn-home {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -132,119 +164,121 @@
             background-color: var(--bordeaux);
             color: #fff;
             border: none;
-            padding: 0.85rem 1rem;
+            padding: 0.7rem 1rem;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             text-decoration: none;
             transition: background-color 0.2s;
+            margin-bottom: 0.75rem;
         }
 
-        .btn-home svg {
+        .floating-menu .btn-home svg {
             position: absolute;
-            left: 1rem;
+            left: 0.85rem;
         }
 
-        .btn-home:hover {
+        .floating-menu .btn-home:hover {
             background-color: var(--bordeaux-dark);
         }
 
-        .sidebar-info-section {
-            padding: 1rem 1.25rem;
+        .floating-menu .sidebar-info-section {
+            padding: 0.5rem 0.25rem 0.75rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.65rem;
             border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
         }
 
-        .sidebar-card {
+        .floating-menu .sidebar-card {
             background-color: #FAF6EF;
             border: 1px solid var(--border-color);
             border-radius: 6px;
-            padding: 0.85rem;
+            padding: 0.7rem;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            font-size: 0.85rem;
+            gap: 0.4rem;
+            font-size: 0.8rem;
             color: var(--accent-color);
             text-align: justify;
         }
 
-        .sidebar-card.editor-card {
+        .floating-menu .sidebar-card.editor-card {
             flex-direction: row;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.6rem;
             text-align: left;
         }
 
-        .editor-info h4 {
-            font-size: 0.9rem;
+        .floating-menu .editor-info h4 {
+            font-size: 0.85rem;
             color: var(--primary-color);
-            margin-bottom: 0.15rem;
+            margin-bottom: 0.1rem;
         }
 
-        .editor-info p {
-            font-size: 0.78rem;
+        .floating-menu .editor-info p {
+            font-size: 0.72rem;
             color: var(--accent-color);
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
-        .sidebar-nav {
-            padding: 1.25rem 1rem;
+        .floating-menu .sidebar-nav {
+            padding: 0.5rem 0.15rem;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            flex: 1;
+            gap: 0.5rem;
         }
 
-        .nav-section-label {
-            font-size: 0.8rem;
+        .floating-menu .nav-section-label {
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             color: var(--bordeaux);
             letter-spacing: 0.05em;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.2rem;
             padding-left: 0.25rem;
         }
 
-        .nav-section-toggle {
+        .floating-menu .nav-section-toggle {
             display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
             background: transparent;
             border: 1px solid transparent;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             color: var(--bordeaux);
             letter-spacing: 0.05em;
-            margin-top: 0.75rem;
-            margin-bottom: 0.15rem;
-            padding: 0.45rem 0.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.1rem;
+            padding: 0.4rem 0.45rem;
             border-radius: 5px;
             cursor: pointer;
             text-align: left;
             transition: background-color 0.2s, border-color 0.2s;
         }
 
-        .nav-section-toggle:hover {
+        .floating-menu .nav-section-toggle:hover {
             background-color: #eae3d5;
             border-color: #dcd3c4;
         }
 
-        .nav-btn {
+        .floating-menu .nav-btn {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
+            gap: 0.5rem;
             width: 100%;
             background: transparent;
             border: 1px solid var(--border-color);
             color: var(--primary-color);
-            padding: 0.75rem 1rem;
+            padding: 0.6rem 0.85rem;
             border-radius: 6px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             cursor: pointer;
             text-align: left;
@@ -252,51 +286,52 @@
             transition: all 0.2s ease;
         }
 
-        .nav-btn:hover {
+        .floating-menu .nav-btn:hover {
             background-color: #eae3d5;
             border-color: var(--hover-border);
         }
 
-        .submenu {
+        .floating-menu .submenu {
             display: none;
             flex-direction: column;
-            gap: 0.4rem;
-            padding-left: 0.85rem;
-            margin-top: -0.15rem;
-            margin-bottom: 0.4rem;
+            gap: 0.3rem;
+            padding-left: 0.7rem;
+            margin-top: -0.1rem;
+            margin-bottom: 0.3rem;
         }
 
-        .submenu.open {
+        .floating-menu .submenu.open {
             display: flex;
         }
 
-        .submenu-item {
-            font-size: 0.82rem;
+        .floating-menu .submenu-item {
+            font-size: 0.78rem;
             color: var(--accent-color);
             text-decoration: none;
-            padding: 0.4rem 0.75rem;
+            padding: 0.35rem 0.65rem;
             border-radius: 4px;
             transition: background-color 0.15s, color 0.15s;
             border-left: 2px solid #d4c5b9;
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
-        .submenu-item:hover, .submenu-item.active {
+        .floating-menu .submenu-item:hover,
+        .floating-menu .submenu-item.active {
             background-color: #eae3d5;
             color: var(--bordeaux);
             border-left-color: var(--bordeaux);
             font-weight: 600;
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal (plus de sidebar) */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.5rem 2.5rem 4rem 2.5rem;
         }
 
@@ -1017,12 +1052,10 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+            .top-navbar { padding: 0 1rem 0 6.5rem; grid-template-columns: 1fr auto; }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
+            .floating-menu-panel { width: 280px; }
         }
 
         @media (max-width: 860px) {
@@ -1041,97 +1074,133 @@
     <header class="top-navbar">
 <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
         <div class="header-actions">
-            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                Visionner la vidéo de présentation
+<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
+    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    Proposer un projet ou un article
+</button>
+            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Éditeurs et coéditeurs
             </button>
-            <button class="btn-header secondary" onclick="openProposalModal('article')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet de captation ou un article
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              Sociofinancement
             </button>
-            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Télécharger le numéro
-            </button>
+
+<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="16" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+  </svg>
+  À propos
+</button>
         </div>
         <div class="top-navbar-location" id="locationIndicator">Travail des personnes autistes en épicerie</div>
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
+    <!-- Menu flottant (remplace la sidebar) -->
+    <div class="floating-menu" id="floatingMenu">
+        <button type="button" class="floating-menu-btn" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floatingMenuPanel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <span>MENU</span>
+        </button>
+        <div class="floating-menu-panel" id="floatingMenuPanel">
             <a href="https://inclusionsociale.com/#article-travail-autistes" class="btn-home">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 ACCUEIL
             </a>
-        </div>
 
-        <div class="sidebar-info-section">
-            <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
+            <div class="sidebar-info-section">
+                <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
+                </div>
+
+                <div class="sidebar-card editor-card">
+                    <div class="editor-info">
+                        <h4>Éditeurs</h4>
+                        <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                        <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="sidebar-card editor-card">
-                <div class="editor-info">
-                    <h4>Éditeurs</h4>
-                    <p><b>François Routhier &amp; Pierre Fraser</b></p>
-                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+            <div class="sidebar-nav">
+                <div class="nav-section-label">NAVIGATION SUR LE SITE</div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal;">
+                        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                <line x1="7" y1="2" x2="7" y2="22"></line>
+                                <line x1="17" y1="2" x2="17" y2="22"></line>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <line x1="2" y1="7" x2="7" y2="7"></line>
+                                <line x1="2" y1="17" x2="7" y2="17"></line>
+                                <line x1="17" y1="17" x2="22" y2="17"></line>
+                                <line x1="17" y1="7" x2="22" y2="7"></line>
+                            </svg>
+                        </span>
+                        <span>Articles et vidéos</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                        <span>Tournages en cours</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Sociofinancement</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        <span>À propos</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>Contact</span>
+                    </a>
+                </div>
+
+                <!-- Menu déployable NAVIGATION DANS LA PAGE -->
+                <div>
+                    <button class="nav-section-toggle" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" aria-expanded="true">
+                        <span>NAVIGATION DANS LA PAGE</span>
+                        <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="transform: rotate(180deg); transition: transform 0.2s;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="submenu open" id="pageNavSubmenu">
+                        <a href="#top-page" class="submenu-item" onclick="scrollToTopPage(event)">Présentation</a>
+                        <a href="#sec-introduction" class="submenu-item" onclick="scrollToSection(event, 'sec-introduction')">Introduction</a>
+                        <a href="#sec-projet" class="submenu-item" onclick="scrollToSection(event, 'sec-projet')">1. Présentation du projet</a>
+                        <a href="#sec-visite" class="submenu-item" onclick="scrollToSection(event, 'sec-visite')">2. Visite à l’épicerie à travers le regard d’une personne autiste</a>
+                        <a href="#sec-references" class="submenu-item" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a>
+                        <a href="#sec-notes" class="submenu-item" onclick="scrollToSection(event, 'sec-notes')">Notes de bas de page</a>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="sidebar-nav">
-            <div class="nav-section-label">NAVIGATION SUR LE SITE</div>
-
-            <div>
-                <button class="nav-btn" onclick="toggleSubmenu(event, 'accessibilitySubmenu', 'submenuArrow')">
-                    <span>Penser l'accessibilité</span>
-                    <svg id="submenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="accessibilitySubmenu">
-                    <a href="https://inclusionsociale.com/#theme-1" class="submenu-item">1. Espace urbain &amp; transports</a>
-                    <a href="https://inclusionsociale.com/#theme-2" class="submenu-item">2. Éducation &amp; institutions</a>
-                    <a href="https://inclusionsociale.com/#theme-3" class="submenu-item">3. Travail, autonomie &amp; loisirs</a>
-                    <a href="https://inclusionsociale.com/#theme-4" class="submenu-item">4. Expérience vécue &amp; stigmates</a>
-                </div>
-            </div>
-
-            <div>
-                <button class="nav-btn" onclick="toggleSubmenu(event, 'bilansSubmenu', 'bilansSubmenuArrow')">
-                    <span>Bilans</span>
-                    <svg id="bilansSubmenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="bilansSubmenu">
-                    <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" class="submenu-item">Mentorat actif, un plus tard</a>
-                </div>
-            </div>
-
-            <!-- Bouton Tournages en cours non gras -->
-            <div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
-                    <span>Tournages en cours</span>
-                </a>
-            </div>
-
-            <!-- Menu déployable NAVIGATION DANS LA PAGE -->
-            <div>
-                <button class="nav-section-toggle" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" aria-expanded="true">
-                    <span>NAVIGATION DANS LA PAGE</span>
-                    <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="transform: rotate(180deg); transition: transform 0.2s;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu open" id="pageNavSubmenu">
-                    <a href="#top-page" class="submenu-item" onclick="scrollToTopPage(event)">Présentation</a>
-                    <a href="#sec-introduction" class="submenu-item" onclick="scrollToSection(event, 'sec-introduction')">Introduction</a>
-                    <a href="#sec-projet" class="submenu-item" onclick="scrollToSection(event, 'sec-projet')">1. Présentation du projet</a>
-                    <a href="#sec-visite" class="submenu-item" onclick="scrollToSection(event, 'sec-visite')">2. Visite à l’épicerie à travers le regard d’une personne autiste</a>
-                    <a href="#sec-references" class="submenu-item" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a>
-                    <a href="#sec-notes" class="submenu-item" onclick="scrollToSection(event, 'sec-notes')">Notes de bas de page</a>
-                </div>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Zone de contenu dynamique à droite -->
+    <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
         <main class="article-container">
             <article>
@@ -1476,7 +1545,7 @@
                     <figure class="concept-map-card" aria-label="Carte conceptuelle interactive : Architecture du dispositif d'adaptation mutuelle">
                         <div class="concept-map-header">
                             <span class="concept-map-title">Carte conceptuelle 1 — Architecture du dispositif d’adaptation mutuelle (Cirris &amp; IGA)</span>
-                            <span class="concept-map-hint">Cliquez sur un nœud du schéma pour explorer les composantes</span>
+                            <span class="concept-map-hint">Survolez un nœud du schéma pour explorer les composantes</span>
                         </div>
                         <div class="concept-svg-wrapper">
                             <svg viewBox="0 0 920 330" role="img" aria-label="Diagramme interactif de l'adaptation mutuelle en épicerie">
@@ -1497,7 +1566,7 @@
                                 <line x1="745" y1="165" x2="785" y2="165" stroke="#7a2222" stroke-width="2.2" marker-end="url(#arrow-bordeaux)"/>
 
                                 <!-- Nœud 1 : Constat & Captation -->
-                                <g class="svg-node active" onclick="selectConcept1(this, 'Terrain de recherche : 12 employés filmés sur 21 tâches dans 7 départements', 'Face à un taux d’emploi rémunéré de seulement 14 % à 33 % chez les personnes autistes, l’équipe du Cirris a filmé 12 employés d’une épicerie IGA (2021) réalisant 21 tâches concrètes réparties dans 7 départements clés.')">
+                                <g class="svg-node active" onclick="selectConcept1(this, 'Terrain de recherche : 12 employés filmés sur 21 tâches dans 7 départements', 'Face à un taux d’emploi rémunéré de seulement 14 % à 33 % chez les personnes autistes, l’équipe du Cirris a filmé 12 employés d’une épicerie IGA (2021) réalisant 21 tâches concrètes réparties dans 7 départements clés.')" onmouseover="selectConcept1(this, 'Terrain de recherche : 12 employés filmés sur 21 tâches dans 7 départements', 'Face à un taux d’emploi rémunéré de seulement 14 % à 33 % chez les personnes autistes, l’équipe du Cirris a filmé 12 employés d’une épicerie IGA (2021) réalisant 21 tâches concrètes réparties dans 7 départements clés.')">
                                     <rect x="20" y="105" width="195" height="120" rx="10" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <text x="117" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2222">TERRAIN &amp; CAPTATION</text>
                                     <text x="117" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">12 employés IGA</text>
@@ -1506,7 +1575,7 @@
                                 </g>
 
                                 <!-- Nœud 2 : Volet Personnes autistes -->
-                                <g class="svg-node" onclick="selectConcept1(this, 'Volet 1 — 21 capsules pédagogiques pour les personnes autistes', 'Montées avec iMovie (narration + texte superposé), ces 21 capsules dévoilent la réalité concrète des tâches et des stimuli. Chaque capsule se conclut par des questions d’auto-évaluation pour repérer les intérêts et les irritants sensoriels.')">
+                                <g class="svg-node" onclick="selectConcept1(this, 'Volet 1 — 21 capsules pédagogiques pour les personnes autistes', 'Montées avec iMovie (narration + texte superposé), ces 21 capsules dévoilent la réalité concrète des tâches et des stimuli. Chaque capsule se conclut par des questions d’auto-évaluation pour repérer les intérêts et les irritants sensoriels.')" onmouseover="selectConcept1(this, 'Volet 1 — 21 capsules pédagogiques pour les personnes autistes', 'Montées avec iMovie (narration + texte superposé), ces 21 capsules dévoilent la réalité concrète des tâches et des stimuli. Chaque capsule se conclut par des questions d’auto-évaluation pour repérer les intérêts et les irritants sensoriels.')">
                                     <rect x="300" y="35" width="215" height="115" rx="10" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <text x="407" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2222">PRÉPARATION DU TRAVAILLEUR</text>
                                     <text x="407" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">21 capsules Autistes</text>
@@ -1515,7 +1584,7 @@
                                 </g>
 
                                 <!-- Nœud 3 : Volet Mentors -->
-                                <g class="svg-node" onclick="selectConcept1(this, 'Volet 2 — 21 capsules pédagogiques pour les mentors en épicerie', 'Destinées aux collègues et gestionnaires-mentors, ces 21 capsules expliquent les particularités cognitives et sensorielles de l’autisme propres à chaque poste et proposent des outils concrets d’accompagnement.')">
+                                <g class="svg-node" onclick="selectConcept1(this, 'Volet 2 — 21 capsules pédagogiques pour les mentors en épicerie', 'Destinées aux collègues et gestionnaires-mentors, ces 21 capsules expliquent les particularités cognitives et sensorielles de l’autisme propres à chaque poste et proposent des outils concrets d’accompagnement.')" onmouseover="selectConcept1(this, 'Volet 2 — 21 capsules pédagogiques pour les mentors en épicerie', 'Destinées aux collègues et gestionnaires-mentors, ces 21 capsules expliquent les particularités cognitives et sensorielles de l’autisme propres à chaque poste et proposent des outils concrets d’accompagnement.')">
                                     <rect x="300" y="180" width="215" height="115" rx="10" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <text x="407" y="207" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2222">PRÉPARATION DU MILIEU</text>
                                     <text x="407" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">21 capsules Mentors</text>
@@ -1524,7 +1593,7 @@
                                 </g>
 
                                 <!-- Nœud 4 : Validation tripartite -->
-                                <g class="svg-node" onclick="selectConcept1(this, 'Validation tripartite rigoureuse', 'Les 42 capsules et questionnaires ont été validés en trois temps : (1) 5 chercheuses interdisciplinaires, (2) 1 gestionnaire et 2 jeunes adultes autistes en formation à l’emploi, (3) 2 intervenantes spécialisées en transition vers la vie adulte.')">
+                                <g class="svg-node" onclick="selectConcept1(this, 'Validation tripartite rigoureuse', 'Les 42 capsules et questionnaires ont été validés en trois temps : (1) 5 chercheuses interdisciplinaires, (2) 1 gestionnaire et 2 jeunes adultes autistes en formation à l’emploi, (3) 2 intervenantes spécialisées en transition vers la vie adulte.')" onmouseover="selectConcept1(this, 'Validation tripartite rigoureuse', 'Les 42 capsules et questionnaires ont été validés en trois temps : (1) 5 chercheuses interdisciplinaires, (2) 1 gestionnaire et 2 jeunes adultes autistes en formation à l’emploi, (3) 2 intervenantes spécialisées en transition vers la vie adulte.')">
                                     <rect x="600" y="95" width="145" height="140" rx="10" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <text x="672" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2222">VALIDATION</text>
                                     <text x="672" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">5 chercheuses</text>
@@ -1534,7 +1603,7 @@
                                 </g>
 
                                 <!-- Nœud 5 : Finalité -->
-                                <g class="svg-node" onclick="selectConcept1(this, 'Finalité : Adaptation mutuelle et épicerie inclusive', 'L’inclusion ne repose pas uniquement sur l’effort individuel de la personne autiste : elle résulte d’un ajustement réciproque entre la familiarisation du travailleur et la transformation des pratiques des mentors.')">
+                                <g class="svg-node" onclick="selectConcept1(this, 'Finalité : Adaptation mutuelle et épicerie inclusive', 'L’inclusion ne repose pas uniquement sur l’effort individuel de la personne autiste : elle résulte d’un ajustement réciproque entre la familiarisation du travailleur et la transformation des pratiques des mentors.')" onmouseover="selectConcept1(this, 'Finalité : Adaptation mutuelle et épicerie inclusive', 'L’inclusion ne repose pas uniquement sur l’effort individuel de la personne autiste : elle résulte d’un ajustement réciproque entre la familiarisation du travailleur et la transformation des pratiques des mentors.')">
                                     <rect x="790" y="105" width="115" height="120" rx="10" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.5"/>
                                     <text x="847" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">ADAPTATION</text>
                                     <text x="847" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">MUTUELLE</text>
@@ -1583,7 +1652,7 @@
                     <figure class="concept-map-card" aria-label="Carte conceptuelle interactive : Parcours des 7 départements, irritants et adaptations">
                         <div class="concept-map-header">
                             <span class="concept-map-title">Carte conceptuelle 2 — Cartographie des 7 départements&nbsp;: stimuli, forces et adaptations</span>
-                            <span class="concept-map-hint">Sélectionnez un département pour afficher les défis sensoriels et les solutions concrètes</span>
+                            <span class="concept-map-hint">Survolez un département pour afficher les défis sensoriels et les solutions concrètes</span>
                         </div>
                         <div class="concept-svg-wrapper">
                             <svg viewBox="0 0 920 295" role="img" aria-label="Cartographie interactive des 7 départements de l'épicerie">
@@ -1592,7 +1661,7 @@
                                 <path d="M 85 85 L 210 215 L 460 215 L 710 215 L 835 85" fill="none" stroke="#e5ddd0" stroke-width="2" stroke-dasharray="5,5"/>
 
                                 <!-- Dept 1 : Fruits & légumes -->
-                                <g class="svg-node active" onclick="selectConcept2(this, '1. Fruits et légumes — Gestion sonore et repérage spatial', 'Stimuli : Bruit ambiant des paniers, conversations et bips des caisses proches ; éclairage des néons ; déstabilisation lors du déplacement des produits. Adaptations : Coquilles insonorisantes ou réducteurs de bruit discrets, lunettes de soleil, horaires stables (8h30), respect de la concentration.')">
+                                <g class="svg-node active" onmouseover="selectConcept2(this, '1. Fruits et légumes — Gestion sonore et repérage spatial', 'Stimuli : Bruit ambiant des paniers, conversations et bips des caisses proches ; éclairage des néons ; déstabilisation lors du déplacement des produits. Adaptations : Coquilles insonorisantes ou réducteurs de bruit discrets, lunettes de soleil, horaires stables (8h30), respect de la concentration.')">
                                     <rect x="25" y="30" width="120" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="85" cy="52" r="12" fill="#7a2222"/>
                                     <text x="85" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
@@ -1602,7 +1671,7 @@
                                 </g>
 
                                 <!-- Dept 2 : Boulangerie & Pâtisserie -->
-                                <g class="svg-node" onclick="selectConcept2(this, '2. Boulangerie et pâtisserie — Scénarios sociaux et chocs thermiques', 'Stimuli : Questions imprévues des clients (délai de traitement cognitif) et alternance froid (croissants congelés) / chaud (four). Adaptations : Gants de laine propres comme isolant thermique, recours rassurant à un collègue pour enrichir son répertoire de réponses.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '2. Boulangerie et pâtisserie — Scénarios sociaux et chocs thermiques', 'Stimuli : Questions imprévues des clients (délai de traitement cognitif) et alternance froid (croissants congelés) / chaud (four). Adaptations : Gants de laine propres comme isolant thermique, recours rassurant à un collègue pour enrichir son répertoire de réponses.')">
                                     <rect x="275" y="30" width="120" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="335" cy="52" r="12" fill="#7a2222"/>
                                     <text x="335" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
@@ -1612,7 +1681,7 @@
                                 </g>
 
                                 <!-- Dept 3 : Prêt-à-manger -->
-                                <g class="svg-node" onclick="selectConcept2(this, '3. Prêt-à-manger — Soutiens visuels et économie cognitive', 'Environnement plus à l’abri du bruit pour préparer pizzas, sandwichs et jambon à l’ananas. Adaptations : Cartable de recettes imagées avec flèches séquentielles et liste imagée des codes près de la balance étiqueteuse pour réduire la fatigue mentale.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '3. Prêt-à-manger — Soutiens visuels et économie cognitive', 'Environnement plus à l’abri du bruit pour préparer pizzas, sandwichs et jambon à l’ananas. Adaptations : Cartable de recettes imagées avec flèches séquentielles et liste imagée des codes près de la balance étiqueteuse pour réduire la fatigue mentale.')">
                                     <rect x="525" y="30" width="120" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="585" cy="52" r="12" fill="#7a2222"/>
                                     <text x="585" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
@@ -1622,7 +1691,7 @@
                                 </g>
 
                                 <!-- Dept 4 : Poissonnerie -->
-                                <g class="svg-node" onclick="selectConcept2(this, '4. Poissonnerie — Haute intensité multisensorielle', 'Stimuli : Lumière blanche intense, froid, odeurs marquées (homard/moules) et textures mouillées/visqueuses. Adaptations : Port de gants et techniques de manipulation, masque chirurgical avec odeur agréable, ventilation accrue, recettes et codes imagés.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '4. Poissonnerie — Haute intensité multisensorielle', 'Stimuli : Lumière blanche intense, froid, odeurs marquées (homard/moules) et textures mouillées/visqueuses. Adaptations : Port de gants et techniques de manipulation, masque chirurgical avec odeur agréable, ventilation accrue, recettes et codes imagés.')">
                                     <rect x="775" y="30" width="120" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="835" cy="52" r="12" fill="#7a2222"/>
                                     <text x="835" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
@@ -1631,7 +1700,7 @@
                                 </g>
 
                                 <!-- Dept 5 : Charcuterie & Fromages -->
-                                <g class="svg-node" onclick="selectConcept2(this, '5. Charcuterie et fromages — Exposition centrale et hyposensibilité', 'Îlot central exposé au bruit et aux interactions continues au comptoir. Atout sensoriel documenté : une personne autiste hyposensible au froid peut intervenir efficacement dans le réfrigérateur de la boucherie sans inconfort thermique.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '5. Charcuterie et fromages — Exposition centrale et hyposensibilité', 'Îlot central exposé au bruit et aux interactions continues au comptoir. Atout sensoriel documenté : une personne autiste hyposensible au froid peut intervenir efficacement dans le réfrigérateur de la boucherie sans inconfort thermique.')">
                                     <rect x="150" y="160" width="125" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="212" cy="182" r="12" fill="#7a2222"/>
                                     <text x="212" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
@@ -1641,7 +1710,7 @@
                                 </g>
 
                                 <!-- Dept 6 : Les Allées -->
-                                <g class="svg-node" onclick="selectConcept2(this, '6. Les allées — Rigueur méthodique et repères visuels', 'Stimuli : Vibrations du chariot et froissement des sachets de pâtes. Forces : Rigueur d’alignement, rotation méthodique des stocks. Adaptations : Photo plastifiée du résultat attendu accrochée au chariot, tri préalable par hauteur d’étagère, coquilles.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '6. Les allées — Rigueur méthodique et repères visuels', 'Stimuli : Vibrations du chariot et froissement des sachets de pâtes. Forces : Rigueur d’alignement, rotation méthodique des stocks. Adaptations : Photo plastifiée du résultat attendu accrochée au chariot, tri préalable par hauteur d’étagère, coquilles.')">
                                     <rect x="398" y="160" width="125" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="460" cy="182" r="12" fill="#7a2222"/>
                                     <text x="460" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
@@ -1650,7 +1719,7 @@
                                 </g>
 
                                 <!-- Dept 7 : Les Caisses & Salle de repos -->
-                                <g class="svg-node" onclick="selectConcept2(this, '7. Les caisses (& salle de repos) — Procédures structurées et mentorat', 'Contrairement aux préjugés, le travail à la caisse repose sur des séquences prévisibles (« Avez-vous vos sacs ? »). Adaptations : Essai accompagné par un mentor, préparation de réponses types, transfert aux collègues pour l’imprévu, salle de repos sombre et calme.')">
+                                <g class="svg-node" onmouseover="selectConcept2(this, '7. Les caisses (& salle de repos) — Procédures structurées et mentorat', 'Contrairement aux préjugés, le travail à la caisse repose sur des séquences prévisibles (« Avez-vous vos sacs ? »). Adaptations : Essai accompagné par un mentor, préparation de réponses types, transfert aux collègues pour l’imprévu, salle de repos sombre et calme.')">
                                     <rect x="645" y="160" width="130" height="105" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
                                     <circle cx="710" cy="182" r="12" fill="#7a2222"/>
                                     <text x="710" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
@@ -1792,6 +1861,23 @@
                 track.scrollBy({ left: direction * 500, behavior: 'smooth' });
             }
         }
+
+        function toggleFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.querySelector('.floating-menu-btn');
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        // Fermer le menu flottant si on clique ailleurs
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('floatingMenu');
+            const panel = document.getElementById('floatingMenuPanel');
+            if (menu && panel && !menu.contains(event.target) && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                document.querySelector('.floating-menu-btn').setAttribute('aria-expanded', 'false');
+            }
+        });
 
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
