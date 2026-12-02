@@ -46,47 +46,13 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            padding: 0 1.25rem 0 135px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding: 0.2rem 1rem;
-            border-right: 1px solid var(--border-color);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.1rem;
-            text-decoration: none;
-            overflow: hidden;
-        }
-
-        .top-navbar-logo {
-            max-height: 30px;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .top-navbar-sublabel {
-            font-size: 0.62rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            line-height: 1.1;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            white-space: nowrap;
+            gap: 1rem;
         }
 
         .top-navbar-location {
@@ -95,23 +61,80 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
+            margin-right: 1.25rem;
+            white-space: nowrap;
         }
 
-        /* Colonne latérale gauche permanente */
-        aside.sidebar {
+        /* Menu flottant dans le coin supérieur gauche */
+        .floating-menu-wrapper {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
+            top: 10px;
+            left: 14px;
+            z-index: 1300;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            height: 40px;
+            padding: 0 0.9rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        .floating-menu-toggle .menu-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1250;
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        .floating-menu-panel {
+            position: fixed;
+            top: calc(var(--topbar-height) + 6px);
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 20px);
             background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
+            border: 1px solid #d8cfc0;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+            display: none;
             flex-direction: column;
-            z-index: 1000;
+            z-index: 1300;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-y: auto;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
         }
 
         .sidebar-header {
@@ -219,9 +242,15 @@
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            gap: 0.65rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            padding-left: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .header-actions::-webkit-scrollbar {
+            display: none;
         }
 
         .btn-header {
@@ -254,12 +283,12 @@
 
         /* Conteneur principal */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.25rem 2.5rem;
         }
 
@@ -604,61 +633,42 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
-            .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
+            .top-navbar { padding: 0 0.75rem 0 130px; }
+            .btn-header { padding: 0.42rem 0.7rem; font-size: 0.78rem; white-space: nowrap; }
+            .main-wrapper { padding: 1.5rem; }
         }
 
         @media (max-width: 900px) {
             .kpi-grid { grid-template-columns: 1fr; }
             .charts-grid { grid-template-columns: 1fr; }
+            .top-navbar-location { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .floating-menu-wrapper { top: 10px; left: 10px; }
+            .top-navbar { padding: 0 0.5rem 0 122px; }
+            .btn-header { padding: 0.38rem 0.6rem; font-size: 0.74rem; }
+            .main-wrapper { padding: 1.15rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Barre horizontale permanente supérieure -->
-    <header class="top-navbar">
-        <a href="https://inclusionsociale.com" class="top-navbar-title" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
-            <img
-                src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
-                alt="Logo Inclusion sociale"
-                class="top-navbar-logo"
-            >
-            <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
-        </a> 
-        <div class="header-actions">
-            <button class="btn-header secondary" onclick="openProposalModal('article')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet de captation ou un article
-            </button>
+    <!-- Menu flottant coin supérieur gauche -->
+    <div class="floating-menu-wrapper">
+        <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span class="menu-label">MENU</span>
+        </button>
+    </div>
 
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
 
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              À propos
-            </button>
-        </div>
-        <div class="top-navbar-location" id="locationIndicator">Statistiques</div>
-    </header>
-
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL')">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -735,7 +745,37 @@
                 </a>
             </div>
         </div>
-    </aside>
+    </nav>
+
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="header-actions">
+            <button class="btn-header secondary" onclick="openProposalModal('article')">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Proposer un projet de captation ou un article
+            </button>
+
+            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Éditeurs et coéditeurs
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              Sociofinancement
+            </button>
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              À propos
+            </button>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Statistiques</div>
+    </header>
 
     <!-- Zone principale de statistiques -->
     <div class="main-wrapper">
@@ -1140,8 +1180,43 @@
             closeProposalModal();
         }
 
+        function toggleFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            const isOpen = panel.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            if (panel) panel.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
         window.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') closeProposalModal();
+            if (event.key === 'Escape') {
+                closeProposalModal();
+                closeFloatingMenu();
+            }
+        });
+
+        // Déclenchement au survol de la souris sur les éléments d'une carte conceptuelle (si présents)
+        document.addEventListener('DOMContentLoaded', function() {
+            const conceptNodes = document.querySelectorAll('.concept-node, .map-node, [data-concept], svg g[onclick]');
+            conceptNodes.forEach(function(node) {
+                node.addEventListener('mouseenter', function() {
+                    if (typeof node.click === 'function') {
+                        node.click();
+                    } else {
+                        node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+                    }
+                });
+            });
         });
 
         function updateDateTags() {
