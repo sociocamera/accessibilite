@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
-    <title>Co-conception d’une bibliothèque scolaire inclusive | Revue de Sociologie Visuelle</title>
+    <title>Co-conception d’une bibliothèque scolaire inclusive</title>
     <meta name="description" content="Co-conception d’une bibliothèque scolaire inclusive par Ernesto Morales, Julie Ruel et collaborateurs. Numéro spécial de la Revue de Sociologie Visuelle dirigé par François Routhier et Pierre Fraser.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, bibliothèque scolaire inclusive, handicap, CIRRIS, PSVI">
     <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
@@ -66,12 +66,13 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            padding: 0 1.5rem 0 145px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            gap: 1rem;
         }
 
         .top-navbar-title {
@@ -79,11 +80,12 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-right: 1.25rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
             align-items: center;
+            white-space: nowrap;
         }
 
         .top-navbar-location {
@@ -92,23 +94,74 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
+            margin-right: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
+        /* Bouton menu flottant coin supérieur gauche */
+        .floating-menu-btn {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            padding: 0 14px;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            z-index: 1300;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-btn:hover {
+            background-color: #5e1a1a;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1200;
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        /* Panneau du menu flottant déployable */
+        aside.floating-drawer {
             position: fixed;
             top: var(--topbar-height);
             left: 0;
             width: var(--sidebar-width);
+            max-width: 90vw;
             height: calc(100vh - var(--topbar-height));
             background-color: #f5f0e6;
             border-right: 1px solid var(--border-color);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.14);
             display: flex;
             flex-direction: column;
-            z-index: 1000;
+            z-index: 1250;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-y: auto;
+            transform: translateX(-105%);
+            transition: transform 0.28s ease;
+        }
+
+        aside.floating-drawer.open {
+            transform: translateX(0);
         }
 
         .sidebar-header {
@@ -268,21 +321,21 @@
             border-left-color: #7a2222;
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur sous la topbar (élargi de 20%) */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.5rem 2rem 4rem 2rem;
             align-items: center;
         }
 
         .article-container {
             width: 100%;
-            max-width: 1060px;
+            max-width: 1272px;
             margin: 0 auto;
         }
 
@@ -680,9 +733,28 @@
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            padding-left: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-read-more {
+            display: inline-block;
+            margin-top: 0.45rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .btn-read-more:hover {
+            color: #5e1a1a;
         }
 
         .btn-header {
@@ -785,14 +857,17 @@
             border: none;
         }
 
-        @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+        @media (max-width: 1280px) {
+            .top-navbar { padding: 0 1rem 0 135px; }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; width: 100%; }
+            .top-navbar-location { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .header-actions { gap: 0.4rem; }
+            .btn-header { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
             .meta-grid, .abstract-grid { grid-template-columns: 1fr; }
+            .main-wrapper { padding: 2rem 1rem 3rem 1rem; }
         }
     </style>
 </head>
@@ -829,8 +904,20 @@
         <div class="top-navbar-location" id="locationIndicator">Co-conception d’une bibliothèque scolaire inclusive</div>
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Bouton Menu Flottant dans le coin supérieur gauche -->
+    <button class="floating-menu-btn" id="floatingMenuBtn" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floatingDrawer" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>MENU</span>
+    </button>
+
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+
+    <!-- Menu flottant déployable (remplace la sidebar) -->
+    <aside class="floating-drawer" id="floatingDrawer" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com/#article-biblio-inclusive" class="btn-home">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -916,14 +1003,14 @@
                     <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="transform: rotate(180deg);"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </button>
                 <div class="submenu open" id="pageNavSubmenu">
-                    <a href="#top-presentation" class="submenu-item">Présentation</a>
-                    <a href="#sec-introduction" class="submenu-item">Introduction</a>
-                    <a href="#sec-besoins" class="submenu-item">1. Les besoins de l’école l’Envol</a>
-                    <a href="#sec-methodologie" class="submenu-item">2. Méthodologie</a>
-                    <a href="#sec-resultats" class="submenu-item">3. Résultats</a>
-                    <a href="#sec-discussion" class="submenu-item">4. Discussion</a>
-                    <a href="#sec-conclusion" class="submenu-item">Conclusion</a>
-                    <a href="#sec-references" class="submenu-item">Références bibliographiques</a>
+                    <a href="#top-presentation" class="submenu-item" onclick="closeFloatingMenu()">Présentation</a>
+                    <a href="#sec-introduction" class="submenu-item" onclick="closeFloatingMenu()">Introduction</a>
+                    <a href="#sec-besoins" class="submenu-item" onclick="closeFloatingMenu()">1. Les besoins de l’école l’Envol</a>
+                    <a href="#sec-methodologie" class="submenu-item" onclick="closeFloatingMenu()">2. Méthodologie</a>
+                    <a href="#sec-resultats" class="submenu-item" onclick="closeFloatingMenu()">3. Résultats</a>
+                    <a href="#sec-discussion" class="submenu-item" onclick="closeFloatingMenu()">4. Discussion</a>
+                    <a href="#sec-conclusion" class="submenu-item" onclick="closeFloatingMenu()">Conclusion</a>
+                    <a href="#sec-references" class="submenu-item" onclick="closeFloatingMenu()">Références bibliographiques</a>
                 </div>
             </div>
 
@@ -982,9 +1069,10 @@
                 <!-- Case 1 : Résumé en français -->
                 <div class="abstract-box">
                     <div class="box-label">Résumé</div>
-                    <p>
-                        Plusieurs organisations internationales et gouvernementales reconnaissent le rôle important occupé par les bibliothèques scolaires dans les activités d’enseignement et d’apprentissage de l’ensemble de la communauté scolaire. Au Québec, le ministère de l’Éducation<a class="footnote-ref" id="fnref1" href="#fn1">1</a> considère que les bibliothèques scolaires complètent et soutiennent l’atteinte des objectifs pédagogiques poursuivis par les écoles. Ces bibliothèques contribuent à la formation des jeunes lecteurs par le développement du plaisir de lire et de l’habitude à lire pour la vie<a class="footnote-ref" id="fnref2" href="#fn2">2</a>. Les bibliothèques scolaires soutiennent aussi l’acquisition de compétences disciplinaires et transversales essentielles à la réussite scolaire<a class="footnote-ref" id="fnref3" href="#fn3">3</a>. Une bibliothèque est un lieu de développement culturel, de détente et d’émerveillement, d’apprentissage diversifié, de connaissances du monde et de soi, de développement du sens critique, de différenciation, de recherche, ainsi que d’intimité et de liberté<a class="footnote-ref" id="fnref4" href="#fn4">4</a>-<a class="footnote-ref" id="fnref5" href="#fn5">5</a>. Pour jouer ces rôles importants, les bibliothèques scolaires doivent être inclusives, c’est-à-dire être capables d’accueillir et de servir l’ensemble des élèves, peu importe le niveau de leurs aptitudes et la nature de leurs incapacités<a class="footnote-ref" id="fnref6" href="#fn6">6</a>. La réalisation d’un tel projet demande aux bibliothécaires de se questionner sur la qualité et l’impact que peuvent avoir&nbsp;: (i) les politiques et les procédures employées&nbsp;; (ii) les lieux et les équipements offerts&nbsp;; (iii) les sources d’information et leurs formats&nbsp;; (iv) les compétences et les attitudes du personnel&nbsp;; (v) les activités d’enseignement et d’apprentissage offertes aux élèves handicapés ou en difficulté d’adaptation ou d’apprentissage<a class="footnote-ref" id="fnref7" href="#fn7">7</a>.
+                    <p id="abstract-fr-text">
+                        Plusieurs organisations internationales et gouvernementales reconnaissent le rôle important occupé par les bibliothèques scolaires dans les activités d’enseignement et d’apprentissage de l’ensemble de la communauté scolaire. Au Québec, le ministère de l’Éducation<a class="footnote-ref" id="fnref1" href="#fn1">1</a> considère que les bibliothèques scolaires complètent et soutiennent l’atteinte des objectifs pédagogiques poursuivis par les écoles. Ces bibliothèques contribuent à la formation des jeunes lecteurs par le développement du plaisir<span id="abstract-fr-dots">...</span><span id="abstract-fr-more" style="display: none;"> de lire et de l’habitude à lire pour la vie<a class="footnote-ref" id="fnref2" href="#fn2">2</a>. Les bibliothèques scolaires soutiennent aussi l’acquisition de compétences disciplinaires et transversales essentielles à la réussite scolaire<a class="footnote-ref" id="fnref3" href="#fn3">3</a>. Une bibliothèque est un lieu de développement culturel, de détente et d’émerveillement, d’apprentissage diversifié, de connaissances du monde et de soi, de développement du sens critique, de différenciation, de recherche, ainsi que d’intimité et de liberté<a class="footnote-ref" id="fnref4" href="#fn4">4</a>-<a class="footnote-ref" id="fnref5" href="#fn5">5</a>. Pour jouer ces rôles importants, les bibliothèques scolaires doivent être inclusives, c’est-à-dire être capables d’accueillir et de servir l’ensemble des élèves, peu importe le niveau de leurs aptitudes et la nature de leurs incapacités<a class="footnote-ref" id="fnref6" href="#fn6">6</a>. La réalisation d’un tel projet demande aux bibliothécaires de se questionner sur la qualité et l’impact que peuvent avoir&nbsp;: (i) les politiques et les procédures employées&nbsp;; (ii) les lieux et les équipements offerts&nbsp;; (iii) les sources d’information et leurs formats&nbsp;; (iv) les compétences et les attitudes du personnel&nbsp;; (v) les activités d’enseignement et d’apprentissage offertes aux élèves handicapés ou en difficulté d’adaptation ou d’apprentissage<a class="footnote-ref" id="fnref7" href="#fn7">7</a>.</span>
                     </p>
+                    <button type="button" class="btn-read-more" id="abstract-fr-btn" onclick="toggleAbstract('fr')">Lire plus...</button>
                     <div class="abstract-keywords">
                         <strong>Mots-clés :</strong> Accessibilité universelle&nbsp;; aménagement physique&nbsp;; élèves ayant des incapacités&nbsp;; salle de classe&nbsp;; environnement capacitant&nbsp;; obstacles environnementaux.
                     </div>
@@ -993,9 +1081,10 @@
                 <!-- Case 2 : Résumé en anglais -->
                 <div class="abstract-box" lang="en">
                     <div class="box-label">Abstract</div>
-                    <p>
-                        Several international and governmental organizations recognize the important role played by school libraries in the teaching and learning activities of the entire school community. In Quebec, the Ministry of Education considers that school libraries complement and support the achievement of the educational objectives pursued by schools. These libraries contribute to the development of young readers by fostering the pleasure of reading and lifelong reading habits. School libraries also support the acquisition of disciplinary and cross-curricular competencies essential to academic success. A library is a place for cultural development, relaxation and wonder, diversified learning, knowledge of the world and of oneself, development of critical thinking, differentiation, research, as well as intimacy and freedom. To fulfill these vital roles, school libraries must be inclusive—that is, capable of welcoming and serving all students, regardless of their level of ability or the nature of their disabilities. Carrying out such a project requires librarians to examine the quality and impact of: (i) the policies and procedures used; (ii) the spaces and equipment provided; (iii) information sources and their formats; (iv) staff skills and attitudes; and (v) teaching and learning activities offered to students with disabilities or learning and adjustment difficulties.
+                    <p id="abstract-en-text">
+                        Several international and governmental organizations recognize the important role played by school libraries in the teaching and learning activities of the entire school community. In Quebec, the Ministry of Education considers that school libraries complement and support the achievement of the educational objectives pursued by schools. These libraries contribute to the development of young readers by fostering the pleasure of reading<span id="abstract-en-dots">...</span><span id="abstract-en-more" style="display: none;"> and lifelong reading habits. School libraries also support the acquisition of disciplinary and cross-curricular competencies essential to academic success. A library is a place for cultural development, relaxation and wonder, diversified learning, knowledge of the world and of oneself, development of critical thinking, differentiation, research, as well as intimacy and freedom. To fulfill these vital roles, school libraries must be inclusive—that is, capable of welcoming and serving all students, regardless of their level of ability or the nature of their disabilities. Carrying out such a project requires librarians to examine the quality and impact of: (i) the policies and procedures used; (ii) the spaces and equipment provided; (iii) information sources and their formats; (iv) staff skills and attitudes; and (v) teaching and learning activities offered to students with disabilities or learning and adjustment difficulties.</span>
                     </p>
+                    <button type="button" class="btn-read-more" id="abstract-en-btn" onclick="toggleAbstract('en')">Lire plus...</button>
                     <div class="abstract-keywords">
                         <strong>Keywords:</strong> Universal accessibility; physical layout; students with disabilities; classroom; enabling environment; environmental barriers.
                     </div>
@@ -1060,14 +1149,14 @@
                         <path d="M 460 72 L 755 135" stroke="#7a2222" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
 
                         <!-- Nœud central -->
-                        <g class="svg-node active" onclick="selectConceptNode('map-enjeux', 0, this)">
+                        <g class="svg-node active" onclick="selectConceptNode('map-enjeux', 0, this)" onmouseenter="selectConceptNode('map-enjeux', 0, this)">
                             <rect x="275" y="16" width="370" height="56" rx="8" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.5"/>
                             <text x="460" y="40" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">DIAGNOSTIC : BIBLIOTHÈQUE NON INCLUSIVE</text>
                             <text x="460" y="59" text-anchor="middle" fill="#f5e6e6" font-size="11.5">École spécialisée de l’Envol (120 élèves, 4 à 21 ans)</text>
                         </g>
 
                         <!-- Branche 1 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 1, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 1, this)" onmouseenter="selectConceptNode('map-enjeux', 1, this)">
                             <rect x="30" y="138" width="270" height="96" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="165" y="165" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">1. Contenu &amp; Collections</text>
                             <text x="165" y="186" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Livres désuets pour les 16-21 ans</text>
@@ -1076,7 +1165,7 @@
                         </g>
 
                         <!-- Branche 2 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 2, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 2, this)" onmouseenter="selectConceptNode('map-enjeux', 2, this)">
                             <rect x="325" y="138" width="270" height="96" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="460" y="165" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">2. Lien Classe-Bibliothèque</text>
                             <text x="460" y="186" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Usage limité au dépôt et aux films</text>
@@ -1085,7 +1174,7 @@
                         </g>
 
                         <!-- Branche 3 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 3, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-enjeux', 3, this)" onmouseenter="selectConceptNode('map-enjeux', 3, this)">
                             <rect x="620" y="138" width="270" height="96" rx="8" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
                             <text x="755" y="165" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">3. Environnement Physique</text>
                             <text x="755" y="186" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Mobilier, éclairage et signalisation</text>
@@ -1123,7 +1212,7 @@
                         <line x1="665" y1="95" x2="692" y2="95" stroke="#7a2222" stroke-width="2" marker-end="url(#arrow2)"/>
 
                         <!-- Étape 1 -->
-                        <g class="svg-node active" onclick="selectConceptNode('map-methodo', 0, this)">
+                        <g class="svg-node active" onclick="selectConceptNode('map-methodo', 0, this)" onmouseenter="selectConceptNode('map-methodo', 0, this)">
                             <rect x="20" y="30" width="195" height="130" rx="8" fill="#7a2222" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="117" y="56" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">ÉTAPE 1</text>
                             <text x="117" y="76" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Recension des écrits</text>
@@ -1133,7 +1222,7 @@
                         </g>
 
                         <!-- Étape 2 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 1, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 1, this)" onmouseenter="selectConceptNode('map-methodo', 1, this)">
                             <rect x="245" y="30" width="195" height="130" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="342" y="56" text-anchor="middle" fill="#7a2222" font-size="11" font-weight="700">ÉTAPE 2</text>
                             <text x="342" y="76" text-anchor="middle" fill="#1a202c" font-size="13" font-weight="700">Entrevues individuelles</text>
@@ -1143,7 +1232,7 @@
                         </g>
 
                         <!-- Étape 3 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 2, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 2, this)" onmouseenter="selectConceptNode('map-methodo', 2, this)">
                             <rect x="470" y="30" width="195" height="130" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="567" y="56" text-anchor="middle" fill="#7a2222" font-size="11" font-weight="700">ÉTAPE 3</text>
                             <text x="567" y="76" text-anchor="middle" fill="#1a202c" font-size="13" font-weight="700">Groupe nominal</text>
@@ -1153,7 +1242,7 @@
                         </g>
 
                         <!-- Étape 4 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 3, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-methodo', 3, this)" onmouseenter="selectConceptNode('map-methodo', 3, this)">
                             <rect x="695" y="30" width="205" height="130" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="797" y="56" text-anchor="middle" fill="#7a2222" font-size="11" font-weight="700">ÉTAPE 4</text>
                             <text x="797" y="76" text-anchor="middle" fill="#1a202c" font-size="13" font-weight="700">Co-conception (Codesign)</text>
@@ -1463,35 +1552,35 @@
                         <line x1="625" y1="156" x2="625" y2="182" stroke="#7a2222" stroke-width="2"/>
 
                         <!-- Haut 1 : Le Zoo -->
-                        <g class="svg-node active" onclick="selectConceptNode('map-rue', 0, this)">
+                        <g class="svg-node active" onclick="selectConceptNode('map-rue', 0, this)" onmouseenter="selectConceptNode('map-rue', 0, this)">
                             <rect x="35" y="18" width="220" height="70" rx="8" fill="#7a2222" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="145" y="45" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">🦁 Le Zoo</text>
                             <text x="145" y="66" text-anchor="middle" fill="#f5e6e6" font-size="11.5">Animaux, nature, écosystèmes</text>
                         </g>
 
                         <!-- Haut 2 : Le Garage -->
-                        <g class="svg-node" onclick="selectConceptNode('map-rue', 1, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-rue', 1, this)" onmouseenter="selectConceptNode('map-rue', 1, this)">
                             <rect x="350" y="18" width="220" height="70" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="460" y="45" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">🚒 Le Garage</text>
                             <text x="460" y="66" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Moyens de transport, construction</text>
                         </g>
 
                         <!-- Haut 3 : La Maison (ex-Clinique) -->
-                        <g class="svg-node" onclick="selectConceptNode('map-rue', 2, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-rue', 2, this)" onmouseenter="selectConceptNode('map-rue', 2, this)">
                             <rect x="665" y="18" width="220" height="70" rx="8" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
                             <text x="775" y="45" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">🏠 La Maison (ex-Clinique)</text>
                             <text x="775" y="66" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Hygiène, santé, alimentation</text>
                         </g>
 
                         <!-- Bas 1 : Le Théâtre & Agence de voyage -->
-                        <g class="svg-node" onclick="selectConceptNode('map-rue', 3, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-rue', 3, this)" onmouseenter="selectConceptNode('map-rue', 3, this)">
                             <rect x="145" y="182" width="300" height="70" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="295" y="209" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">🎭 Théâtre &amp; Agence de voyage</text>
                             <text x="295" y="230" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Animation du livre, culture, fêtes et découvertes</text>
                         </g>
 
                         <!-- Bas 2 : Zones modulables et de retrait -->
-                        <g class="svg-node" onclick="selectConceptNode('map-rue', 4, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-rue', 4, this)" onmouseenter="selectConceptNode('map-rue', 4, this)">
                             <rect x="475" y="182" width="300" height="70" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="625" y="209" text-anchor="middle" fill="#7a2222" font-size="13" font-weight="700">🛋️ Espaces de retrait &amp; Tiroirs</text>
                             <text x="625" y="230" text-anchor="middle" fill="#2b2b2b" font-size="11.5">Régulation sensorielle, postes audio, accès contrôlé</text>
@@ -1535,7 +1624,7 @@
                         </text>
 
                         <!-- Pilier 1 -->
-                        <g class="svg-node active" onclick="selectConceptNode('map-piliers', 0, this)">
+                        <g class="svg-node active" onclick="selectConceptNode('map-piliers', 0, this)" onmouseenter="selectConceptNode('map-piliers', 0, this)">
                             <rect x="45" y="20" width="195" height="142" rx="8" fill="#7a2222" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="142" y="48" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Zonage &amp; Retrait</text>
                             <text x="142" y="72" text-anchor="middle" fill="#f5e6e6" font-size="11">Aires prévisibles</text>
@@ -1545,7 +1634,7 @@
                         </g>
 
                         <!-- Pilier 2 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 1, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 1, this)" onmouseenter="selectConceptNode('map-piliers', 1, this)">
                             <rect x="258" y="20" width="195" height="142" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="355" y="48" text-anchor="middle" fill="#7a2222" font-size="12.5" font-weight="700">Éclairage Adaptatif</text>
                             <text x="355" y="72" text-anchor="middle" fill="#2b2b2b" font-size="11">Lumière naturelle priorisée</text>
@@ -1555,7 +1644,7 @@
                         </g>
 
                         <!-- Pilier 3 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 2, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 2, this)" onmouseenter="selectConceptNode('map-piliers', 2, this)">
                             <rect x="471" y="20" width="195" height="142" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="568" y="48" text-anchor="middle" fill="#7a2222" font-size="12.5" font-weight="700">Matériaux &amp; Hygiène</text>
                             <text x="568" y="72" text-anchor="middle" fill="#2b2b2b" font-size="11">Linoléum, verre trempé</text>
@@ -1565,7 +1654,7 @@
                         </g>
 
                         <!-- Pilier 4 -->
-                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 3, this)">
+                        <g class="svg-node" onclick="selectConceptNode('map-piliers', 3, this)" onmouseenter="selectConceptNode('map-piliers', 3, this)">
                             <rect x="684" y="20" width="195" height="142" rx="8" fill="#FAF6EF" stroke="#cbbba6" stroke-width="1.5"/>
                             <text x="781" y="48" text-anchor="middle" fill="#7a2222" font-size="12.5" font-weight="700">Mobilier &amp; Sécurité</text>
                             <text x="781" y="72" text-anchor="middle" fill="#2b2b2b" font-size="11">Coins arrondis</text>
@@ -1914,10 +2003,49 @@
             closeProposalModal();
         }
 
+        function toggleFloatingMenu() {
+            const drawer = document.getElementById('floatingDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const isOpen = drawer.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            sendLog("Menu flottant", isOpen ? "Ouvert" : "Fermé");
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (!drawer) return;
+            drawer.classList.remove('open');
+            backdrop.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAbstract(lang) {
+            const dots = document.getElementById('abstract-' + lang + '-dots');
+            const more = document.getElementById('abstract-' + lang + '-more');
+            const btn = document.getElementById('abstract-' + lang + '-btn');
+            const isHidden = more.style.display === 'none';
+            if (isHidden) {
+                dots.style.display = 'none';
+                more.style.display = 'inline';
+                btn.textContent = 'Lire moins';
+                sendLog("Résumé", lang.toUpperCase() + " — Lire plus");
+            } else {
+                dots.style.display = 'inline';
+                more.style.display = 'none';
+                btn.textContent = 'Lire plus...';
+                sendLog("Résumé", lang.toUpperCase() + " — Lire moins");
+            }
+        }
+
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closeFloatingMenu();
             }
         });
     </script>
