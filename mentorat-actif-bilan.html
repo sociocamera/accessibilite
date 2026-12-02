@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
-    <title>Le Mentorat Actif, un an plus tard | Revue de Sociologie Visuelle</title>
+    <title>Mentorat Actif, un an plus tard | Revue de Sociologie Visuelle</title>
     <meta name="description" content="Bilan des changements observés un an après l’implantation du Mentorat Actif dans les organismes de parrainage civique du Québec.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, mentorat actif, parrainage civique, CIRRIS, PSVI">
     <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
@@ -58,7 +58,6 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
         }
@@ -87,10 +86,12 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            padding-left: 165px;
+            padding-right: 1.5rem;
+            gap: 1rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -100,11 +101,13 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-right: 1.25rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
             align-items: center;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .top-navbar-location {
@@ -113,23 +116,72 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
+        /* Menu flottant dans le coin supérieur gauche */
+        .floating-menu-wrapper {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
+            top: 10px;
+            left: 14px;
+            z-index: 1300;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            height: 40px;
+            padding: 0 0.95rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        .floating-menu-panel {
+            position: fixed;
+            top: calc(var(--topbar-height) + 6px);
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 20px);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+            display: none;
+            flex-direction: column;
             overflow-y: auto;
+            z-index: 1290;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 1250;
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
         }
 
         .sidebar-header {
@@ -277,17 +329,21 @@
             border-left-style: dashed;
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur sous la topbar */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2rem;
             font-family: 'Inter', sans-serif;
             color: #2c2925;
+        }
+
+        .main-wrapper > main {
+            max-width: 1268px !important; /* Élargi de 10 % par rapport à 1152px (max-w-6xl) */
         }
 
         .main-wrapper .academic-text {
@@ -301,9 +357,22 @@
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            gap: 0.65rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-left: 0.25rem;
+            flex: 1;
+        }
+
+        .header-actions::-webkit-scrollbar {
+            display: none;
+        }
+
+        .header-actions .btn-header {
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .btn-header {
@@ -456,12 +525,14 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+            .top-navbar { padding-left: 155px; padding-right: 0.75rem; }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; width: 100%; }
+        }
+
+        @media (max-width: 640px) {
+            .top-navbar { padding-left: 145px; padding-right: 0.5rem; gap: 0.5rem; }
+            .top-navbar-location { display: none; }
+            .main-wrapper { padding: 1rem; }
         }
     </style>
 </head>
@@ -471,24 +542,46 @@
     <header class="top-navbar">
         <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div> 
         <div class="header-actions">
-            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                Visionner la vidéo de présentation
+<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
+    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    Proposer un projet ou un article
+</button>
+            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Éditeurs et coéditeurs
             </button>
-            <button class="btn-header secondary" onclick="openProposalModal('article')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet de captation ou un article
+
+            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              Sociofinancement
             </button>
-            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Télécharger le numéro
-            </button>
+
+<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
+  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="16" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+  </svg>
+  À propos
+</button>
         </div>
         <div class="top-navbar-location" id="locationIndicator">Mentorat Actif</div> 
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Menu flottant coin supérieur gauche -->
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+    <div class="floating-menu-wrapper">
+        <button type="button" class="floating-menu-toggle" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>MENU</span>
+        </button>
+    </div>
+
+    <div class="floating-menu-panel" id="floatingMenuPanel" role="navigation" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com/#mentorat" class="btn-home">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -513,34 +606,60 @@
         <div class="sidebar-nav">
             <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
 
-            <div>
-                <button class="nav-btn" onclick="toggleSubmenu(event, 'accessibilitySubmenu', 'submenuArrow')">
-                    <span>Penser l'accessibilité</span>
-                    <svg id="submenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="accessibilitySubmenu">
-                    <a href="https://inclusionsociale.com/#theme-1" class="submenu-item">1. Espace urbain & transports</a>
-                    <a href="https://inclusionsociale.com/#theme-2" class="submenu-item">2. Éducation & institutions</a>
-                    <a href="https://inclusionsociale.com/#theme-3" class="submenu-item">3. Travail, autonomie & loisirs</a>
-                    <a href="https://inclusionsociale.com/#theme-4" class="submenu-item">4. Expérience vécue & stigmates</a>
-                </div>
-            </div>
+<div>
+    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                <line x1="7" y1="2" x2="7" y2="22"></line>
+                <line x1="17" y1="2" x2="17" y2="22"></line>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <line x1="2" y1="7" x2="7" y2="7"></line>
+                <line x1="2" y1="17" x2="7" y2="17"></line>
+                <line x1="17" y1="17" x2="22" y2="17"></line>
+                <line x1="17" y1="7" x2="22" y2="7"></line>
+            </svg>
+        </span>
+        <span>Articles et vidéos</span>
+    </a>
+</div>
 
-            <div>
-                <button class="nav-btn" onclick="toggleSubmenu(event, 'bilansSubmenu', 'bilansSubmenuArrow')">
-                    <span>Bilans</span>
-                    <svg id="bilansSubmenuArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transform: rotate(180deg);"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu open" id="bilansSubmenu">
-                    <a href="https://inclusionsociale.com/mentorat-actif-bilan.html" class="submenu-item">Mentorat actif, un plus tard</a>
-                </div>
-            </div>
             <!-- Bouton Tournages en cours non gras -->
-            <div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal;">
+
+<div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
                     <span>Tournages en cours</span>
                 </a>
             </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
+                </a>
+            </div>
+
 
             <div>
                 <button class="nav-btn" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-top: 0.75rem; margin-bottom: 0.25rem;">
@@ -562,7 +681,7 @@
                 </nav>
             </div>
         </div>
-    </aside>
+    </div>
 
     <!-- Zone de contenu dynamique à droite (Contenu transféré de mentorat-actif-bilan.html) -->
     <div class="main-wrapper">
@@ -581,32 +700,63 @@
                 </p>
             </section>
 
-            <!-- Trois cases des autrices côte-à-côte juste au-dessus d'Introduction -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- Author 1: Monique Maltais -->
-                <div class="flex items-start space-x-3 bg-cream p-3 rounded-lg border border-academic-border shadow-xs">
-                    <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Maltais_Monique.jpg" alt="Monique Maltais" class="w-12 h-12 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/7A2222/ffffff?text=MM'">
-                    <div class="text-xs">
-                        <h3 class="font-bold text-academic-text">Monique Maltais</h3>
-                        <p class="text-academic-muted mt-0.5 leading-relaxed">Anciennement coordonnatrice du Centre de parrainage civique de Québec, Responsable de l’application du Mentorat Actif au Regroupement québécois du parrainage civique.</p>
+            <!-- Autrices, Citation, Résumé et Abstract juste au-dessus d'Introduction -->
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Case unique des autrices avec photos circulaires, noms dessous, et section Affiliations -->
+                    <div class="bg-cream p-5 rounded-xl border border-academic-border shadow-xs flex flex-col justify-between space-y-5">
+                        <div class="flex flex-wrap items-start justify-around gap-4">
+                            <div class="flex flex-col items-center text-center w-28">
+                                <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Maltais_Monique.jpg" alt="Monique Maltais" class="w-16 h-16 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/7A2222/ffffff?text=MM'">
+                                <span class="mt-2 text-xs font-bold text-academic-text leading-snug">Monique Maltais<sup>1</sup></span>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center w-28">
+                                <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Milot_Elise.jpg" alt="Élise Milot" class="w-16 h-16 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/5c4033/ffffff?text=EM'">
+                                <span class="mt-2 text-xs font-bold text-academic-text leading-snug">Élise Milot<sup>2</sup></span>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center w-28">
+                                <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Ouellet_Laurence.jpg" alt="Laurence Ouellet" class="w-16 h-16 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/3b4d61/ffffff?text=LO'">
+                                <span class="mt-2 text-xs font-bold text-academic-text leading-snug">Laurence Ouellet<sup>3</sup></span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-academic-border/70 pt-3 space-y-2 text-xs">
+                            <h3 class="font-bold uppercase tracking-wider text-burgundy-dark">Affiliations</h3>
+                            <p class="text-academic-muted leading-relaxed"><strong class="text-academic-text">1</strong> Centre de parrainage civique de Québec. <strong class="text-academic-text">2</strong> École de travail social et de criminologie de l’Université Laval & Chaire Autodétermination et Handicap. <strong class="text-academic-text">3</strong> Chaire Autodétermination et Handicap, UQTR.</p>
+                        </div>
+                    </div>
+
+                    <!-- Case à droite : Citer cet article -->
+                    <div class="bg-cream p-5 rounded-xl border border-academic-border shadow-xs flex flex-col justify-center space-y-3">
+                        <h3 class="font-bold uppercase tracking-wider text-xs text-burgundy-dark">Citer cet article</h3>
+                        <p class="academic-text text-sm text-academic-text leading-relaxed">
+                            Maltais, M., Milot, É. (2026), « Le Mentorat Actif, un an plus tard », Sociologie Visuelle, n° 5, François Routhier et Pierre Fraser (éds.), Québec : Photo|Société.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Author 2: Élise Milot -->
-                <div class="flex items-start space-x-3 bg-cream p-3 rounded-lg border border-academic-border shadow-xs">
-                    <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Milot_Elise.jpg" alt="Élise Milot" class="w-12 h-12 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/5c4033/ffffff?text=EM'">
-                    <div class="text-xs">
-                        <h3 class="font-bold text-academic-text">Élise Milot</h3>
-                        <p class="text-academic-muted mt-0.5 leading-relaxed">Professeure titulaire à l’École de travail social et de criminologie de l’Université Laval et cotitulaire de la Chaire Autodétermination et Handicap.</p>
+                <!-- Deux cases côte-à-côte : Résumé et Abstract -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-cream-card p-5 rounded-xl border border-academic-border shadow-xs space-y-2.5">
+                        <h3 class="font-bold uppercase tracking-wider text-xs text-burgundy-dark">Résumé</h3>
+                        <p class="academic-text text-sm text-academic-text leading-relaxed text-justify">
+                            Issu d’une recherche-action menée avec l’Université Laval et le Regroupement québécois du parrainage civique, le Mentorat Actif mobilise un groupe communautaire déjà engagé pour accueillir et soutenir la participation sociale d’une personne ayant des besoins particuliers, en complément du jumelage dyadique traditionnel. Un an après son implantation, les organismes se sont approprié l’approche, créé ou adapté des outils locaux et consacré des ressources dédiées, soutenus<span id="resume-ellipsis">…</span><span id="resume-more" class="hidden"> par des rencontres collectives trimestrielles et l’accompagnement individualisé de Monique Maltais fondé sur la confiance. Cette première année marque une évolution graduelle des pratiques et une vision renouvelée de l’inclusion fondée sur l’adaptation des milieux et la responsabilité collective.</span>
+                        </p>
+                        <button type="button" id="resume-toggle-btn" onclick="toggleAbstract('resume', 'Lire plus', 'Lire moins')" class="text-xs font-semibold text-burgundy hover:text-burgundy-dark underline bg-transparent p-0">
+                            Lire plus
+                        </button>
                     </div>
-                </div>
 
-                <!-- Author 3: Laurence Ouellet -->
-                <div class="flex items-start space-x-3 bg-cream p-3 rounded-lg border border-academic-border shadow-xs">
-                    <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Ouellet_Laurence.jpg" alt="Laurence Ouellet" class="w-12 h-12 rounded-full object-cover border border-burgundy/30 flex-shrink-0" onerror="this.src='https://placehold.co/120x120/3b4d61/ffffff?text=LO'">
-                    <div class="text-xs">
-                        <h3 class="font-bold text-academic-text">Laurence Ouellet</h3>
-                        <p class="text-academic-muted mt-0.5 leading-relaxed">Agente de recherche, Chaire Autodétermination et Handicap, UQTR.</p>
+                    <div class="bg-cream-card p-5 rounded-xl border border-academic-border shadow-xs space-y-2.5">
+                        <h3 class="font-bold uppercase tracking-wider text-xs text-burgundy-dark">Abstract</h3>
+                        <p class="academic-text text-sm text-academic-text leading-relaxed text-justify" lang="en">
+                            Developed through an action-research project with Université Laval and the Regroupement québécois du parrainage civique, Active Mentoring mobilizes an existing community group to welcome and support the social participation of a person with support needs, complementing traditional one-to-one matching. One year after implementation, organizations have adopted the approach, adapted or created tailored local tools, and committed dedicated resources, supported by quarterly peer meetings and trust-based<span id="abstract-ellipsis">…</span><span id="abstract-more" class="hidden"> individualized guidance from Monique Maltais. Findings from this first year point to a gradual evolution in practice and a renewed vision of inclusion centered on environmental adaptation and collective responsibility.</span>
+                        </p>
+                        <button type="button" id="abstract-toggle-btn" onclick="toggleAbstract('abstract', 'Lire plus', 'Lire moins')" class="text-xs font-semibold text-burgundy hover:text-burgundy-dark underline bg-transparent p-0">
+                            Lire plus
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1530,6 +1680,84 @@
     </div>
 
     <script>
+        // Définition de l'URL du script et fonction d'envoi des données
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+
+        function sendLog(type, target) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: target })
+            }).catch(error => {
+                console.error("Erreur lors de l'enregistrement du log :", error);
+            });
+        }
+
+        function toggleFloatingMenu(event) {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const isOpen = panel.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            if (panel) panel.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAbstract(prefix, moreLabel, lessLabel) {
+            const moreEl = document.getElementById(prefix + '-more');
+            const ellipsisEl = document.getElementById(prefix + '-ellipsis');
+            const btnEl = document.getElementById(prefix + '-toggle-btn');
+            const isHidden = moreEl.classList.contains('hidden');
+            if (isHidden) {
+                moreEl.classList.remove('hidden');
+                ellipsisEl.classList.add('hidden');
+                btnEl.textContent = lessLabel;
+            } else {
+                moreEl.classList.add('hidden');
+                ellipsisEl.classList.remove('hidden');
+                btnEl.textContent = moreLabel;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            sendLog("Ouverture", "Mentorat Actif");
+
+            // Survol des éléments des cartes conceptuelles = même comportement que le clic
+            document.querySelectorAll('.svg-interactive-node').forEach(function(node) {
+                node.addEventListener('mouseenter', function() {
+                    const fig = this.getAttribute('data-fig');
+                    const nodeKey = this.getAttribute('data-node');
+                    if (fig && nodeKey) {
+                        selectConceptNode('fig' + fig, nodeKey, this);
+                    } else if (this.id && this.id.startsWith('fig4-step-')) {
+                        const stepNum = parseInt(this.id.replace('fig4-step-', ''), 10);
+                        const presets = { 1: 25, 2: 50, 3: 75, 4: 100 };
+                        if (presets[stepNum]) {
+                            setCyclePreset(presets[stepNum]);
+                        }
+                    }
+                });
+            });
+
+            // Fermer le menu flottant lorsqu'on clique sur un lien de navigation interne
+            document.querySelectorAll('#floatingMenuPanel a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeFloatingMenu();
+                });
+            });
+        });
+
         /* Données des cartes conceptuelles interactives (Figures 1, 2, 3, 5, 6) */
         const conceptualDetails = {
             fig1: {
@@ -1840,6 +2068,7 @@
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closeFloatingMenu();
             }
         });
     </script>
