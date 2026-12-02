@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
-    <title>Plaidoyer pour une recherche militante | Revue de Sociologie Visuelle</title>
+    <title>Plaidoyer pour une recherche militante</title>
     <meta name="description" content="Plaidoyer pour une recherche militante par Marie-Eve Veilleux. Numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, handicap, recherche militante, Marie-Eve Veilleux, CIRRIS, PSVI">
     <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
@@ -37,7 +37,6 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
         }
@@ -57,6 +56,58 @@
             min-height: 100vh;
         }
 
+        /* Menu flottant dans le coin supérieur gauche */
+        .floating-menu-wrapper {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            height: 40px;
+            padding: 0 0.9rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: fixed;
+            top: calc(var(--topbar-height) + 6px);
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 20px);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1240;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
         /* Barre horizontale permanente supérieure : toute la largeur de la page */
         .top-navbar {
             position: fixed;
@@ -66,10 +117,11 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            padding: 0 1.25rem 0 140px;
+            gap: 0.75rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -79,11 +131,13 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-right: 1rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
             align-items: center;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .top-navbar-location {
@@ -92,27 +146,13 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
-        }
-
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
-            position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow-y: auto;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .sidebar-header {
-            padding: 1.5rem;
+            padding: 1.15rem 1.25rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -147,7 +187,7 @@
             padding: 1rem 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.85rem;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -184,10 +224,10 @@
         }
 
         .sidebar-nav {
-            padding: 1.25rem 1rem;
+            padding: 1.15rem 1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.65rem;
             flex: 1;
         }
 
@@ -243,22 +283,28 @@
             border-left-color: var(--primary-color);
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur sous la topbar */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2rem 2.5rem 4rem;
         }
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            gap: 0.65rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .header-actions::-webkit-scrollbar {
+            display: none;
         }
 
         .btn-header {
@@ -366,7 +412,7 @@
            ===================================================================== */
         .article-container {
             width: 100%;
-            max-width: 1060px;
+            max-width: 1272px;
             margin: 0 auto;
         }
 
@@ -540,6 +586,25 @@
             padding-top: 0.5rem;
             margin-bottom: 0 !important;
             text-align: left !important;
+        }
+
+        .btn-read-more {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.3rem;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .btn-read-more:hover {
+            color: #5e1a1a;
         }
 
         /* Barre des versions linguistiques déployables (EN / ES) */
@@ -838,11 +903,10 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+            .top-navbar { padding: 0 0.75rem 0 132px; }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
+            .top-navbar-location { display: none; }
+            .btn-header { padding: 0.42rem 0.7rem; font-size: 0.8rem; white-space: nowrap; }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem 1.25rem 3rem; }
         }
     </style>
@@ -879,106 +943,113 @@
         <div class="top-navbar-location" id="locationIndicator">Plaidoyer pour une recherche militante</div>
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com/#article-recherche-militante" class="btn-home">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
-            </a>
-        </div>
+    <!-- Menu flottant déployable dans le coin supérieur gauche -->
+    <div class="floating-menu-wrapper" id="floatingMenuWrapper">
+        <button type="button" class="floating-menu-toggle" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>MENU</span>
+        </button>
 
-        <div class="sidebar-info-section">
-            <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
+        <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+            <div class="sidebar-header">
+                <a href="https://inclusionsociale.com/#article-recherche-militante" class="btn-home">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    ACCUEIL
+                </a>
             </div>
 
-            <div class="sidebar-card editor-card">
-                <div class="editor-info">
-                    <h4>Éditeurs</h4>
-                    <p><b>François Routhier & Pierre Fraser</b></p>
-                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+            <div class="sidebar-info-section">
+                <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
                 </div>
-            </div>
-        </div>
 
-        <div class="sidebar-nav">
-            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
-
-<div>
-    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                <line x1="7" y1="2" x2="7" y2="22"></line>
-                <line x1="17" y1="2" x2="17" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="2" y1="7" x2="7" y2="7"></line>
-                <line x1="2" y1="17" x2="7" y2="17"></line>
-                <line x1="17" y1="17" x2="22" y2="17"></line>
-                <line x1="17" y1="7" x2="22" y2="7"></line>
-            </svg>
-        </span>
-        <span>Articles et vidéos</span>
-    </a>
-</div>
-
-            <!-- Bouton Tournages en cours non gras -->
-
-<div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-                    <span>Tournages en cours</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                    <span>Sociofinancement</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                    <span>À propos</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <span>Contact</span>
-                </a>
-            </div>
-
-
-            <!-- NAVIGATION DANS LA PAGE -->
-            <div>
-                <button class="page-nav-toggle" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')">
-                    <span>NAVIGATION DANS LA PAGE</span>
-                    <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="transform: rotate(180deg); transition: transform 0.2s;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu open" id="pageNavSubmenu" style="margin-top: 0.35rem;">
-                    <a href="#presentation" class="submenu-item">Présentation</a>
-                    <a href="#sec-introduction" class="submenu-item">Introduction</a>
-                    <a href="#sec-jonathan-marchand" class="submenu-item">1. Le cas Jonathan Marchand</a>
-                    <a href="#sec-recherche-militante" class="submenu-item">2. La recherche militante</a>
-                    <a href="#sec-conclusion" class="submenu-item">Conclusion</a>
-                    <a href="#sec-references" class="submenu-item">Références bibliographiques</a>
-                    <a href="#sec-notes" class="submenu-item">Notes de bas de page</a>
+                <div class="sidebar-card editor-card">
+                    <div class="editor-info">
+                        <h4>Éditeurs</h4>
+                        <p><b>François Routhier & Pierre Fraser</b></p>
+                        <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                    </div>
                 </div>
             </div>
 
-        </div>
-    </aside>
+            <div class="sidebar-nav">
+                <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                <line x1="7" y1="2" x2="7" y2="22"></line>
+                                <line x1="17" y1="2" x2="17" y2="22"></line>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <line x1="2" y1="7" x2="7" y2="7"></line>
+                                <line x1="2" y1="17" x2="7" y2="17"></line>
+                                <line x1="17" y1="17" x2="22" y2="17"></line>
+                                <line x1="17" y1="7" x2="22" y2="7"></line>
+                            </svg>
+                        </span>
+                        <span>Articles et vidéos</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                        <span>Tournages en cours</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Sociofinancement</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        <span>À propos</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>Contact</span>
+                    </a>
+                </div>
+
+                <!-- NAVIGATION DANS LA PAGE -->
+                <div>
+                    <button class="page-nav-toggle" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')">
+                        <span>NAVIGATION DANS LA PAGE</span>
+                        <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="transform: rotate(180deg); transition: transform 0.2s;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="submenu open" id="pageNavSubmenu" style="margin-top: 0.35rem;">
+                        <a href="#presentation" class="submenu-item" onclick="closeFloatingMenu()">Présentation</a>
+                        <a href="#sec-introduction" class="submenu-item" onclick="closeFloatingMenu()">Introduction</a>
+                        <a href="#sec-jonathan-marchand" class="submenu-item" onclick="closeFloatingMenu()">1. Le cas Jonathan Marchand</a>
+                        <a href="#sec-recherche-militante" class="submenu-item" onclick="closeFloatingMenu()">2. La recherche militante</a>
+                        <a href="#sec-conclusion" class="submenu-item" onclick="closeFloatingMenu()">Conclusion</a>
+                        <a href="#sec-references" class="submenu-item" onclick="closeFloatingMenu()">Références bibliographiques</a>
+                        <a href="#sec-notes" class="submenu-item" onclick="closeFloatingMenu()">Notes de bas de page</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
 
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="presentation" style="scroll-margin-top: 60px;">
@@ -1021,7 +1092,8 @@
                     <div class="whitish-box abstract-box">
                         <span class="meta-box-label">Résumé</span>
                         <p>
-                            Au Québec, la situation sociale des personnes handicapées stagne depuis des décennies. Les avancées dans un domaine s’accompagnent souvent de reculs dans d’autres domaines, résultat d’une succession de décisions politiques néolibérales et capacitistes. Que ce soit pour accéder à l’emploi, au logement, aux transports, à de l’aide humaine ou aux commerces de proximité, les barrières que doivent franchir les personnes handicapées pour participer pleinement à notre société sont encore trop nombreuses et tenaces. Malgré l’adoption de la <em>Loi canadienne sur l’accessibilité</em> il y a deux ans, et alors que les provinces canadiennes adoptent des lois beaucoup plus contraignantes pour éradiquer les obstacles à l’accessibilité, la question ne semble pas effleurer l’esprit de nos décideuses et décideurs et est encore bien marginale dans le discours public au Québec.
+                            Au Québec, la situation sociale des personnes handicapées stagne depuis des décennies. Les avancées dans un domaine s’accompagnent souvent de reculs dans d’autres domaines, résultat d’une succession de décisions politiques néolibérales et capacitistes. Que ce soit pour accéder à l’emploi, au logement, aux transports, à<span id="absFrDots">...</span><span id="absFrMore" style="display: none;"> de l’aide humaine ou aux commerces de proximité, les barrières que doivent franchir les personnes handicapées pour participer pleinement à notre société sont encore trop nombreuses et tenaces. Malgré l’adoption de la <em>Loi canadienne sur l’accessibilité</em> il y a deux ans, et alors que les provinces canadiennes adoptent des lois beaucoup plus contraignantes pour éradiquer les obstacles à l’accessibilité, la question ne semble pas effleurer l’esprit de nos décideuses et décideurs et est encore bien marginale dans le discours public au Québec.</span>
+                            <button type="button" class="btn-read-more" onclick="toggleAbstract('absFrMore', 'absFrDots', this, 'Lire plus', 'Lire moins')">Lire plus</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Mots clés :</strong> Recherche militante ; handicap ; posture scientifique.
@@ -1032,7 +1104,8 @@
                     <div class="whitish-box abstract-box" lang="en">
                         <span class="meta-box-label">Abstract</span>
                         <p>
-                            In Quebec, the social situation of people with disabilities has stagnated for decades. Advances in one area are often accompanied by setbacks in other areas, the result of a succession of neoliberal and ableist political decisions. Whether accessing employment, housing, transportation, human assistance, or local businesses, the barriers that people with disabilities must overcome to participate fully in our society remain far too numerous and persistent. Despite the adoption of the <em>Accessible Canada Act</em> two years ago, and while other Canadian provinces are enacting much more binding legislation to eradicate accessibility barriers, the issue barely crosses the minds of our decision-makers and remains quite marginal in public discourse in Quebec.
+                            In Quebec, the social situation of people with disabilities has stagnated for decades. Advances in one area are often accompanied by setbacks in other areas, the result of a succession of neoliberal and ableist political decisions. Whether accessing employment, housing, transportation, human assistance, or local businesses, the barriers that people with disabilities must overcome to participate fully in our society remain<span id="absEnDots">...</span><span id="absEnMore" style="display: none;"> far too numerous and persistent. Despite the adoption of the <em>Accessible Canada Act</em> two years ago, and while other Canadian provinces are enacting much more binding legislation to eradicate accessibility barriers, the issue barely crosses the minds of our decision-makers and remains quite marginal in public discourse in Quebec.</span>
+                            <button type="button" class="btn-read-more" onclick="toggleAbstract('absEnMore', 'absEnDots', this, 'Lire plus', 'Lire moins')">Lire plus</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Keywords:</strong> Activist research; disability; scientific stance.
@@ -1092,7 +1165,8 @@
                     <section class="whitish-box abstract-box" style="margin-bottom: 2rem;" aria-label="Abstract">
                         <span class="meta-box-label">Abstract</span>
                         <p>
-                            In Quebec, the social situation of people with disabilities has stagnated for decades. Advances in one area are often accompanied by setbacks in other areas, the result of a succession of neoliberal and ableist political decisions. Whether accessing employment, housing, transportation, human assistance, or local businesses, the barriers that people with disabilities must overcome to participate fully in our society remain far too numerous and persistent. Despite the adoption of the <em>Accessible Canada Act</em> two years ago, and while other Canadian provinces are enacting much more binding legislation to eradicate accessibility barriers, the issue barely crosses the minds of our decision-makers and remains quite marginal in public discourse in Quebec.
+                            In Quebec, the social situation of people with disabilities has stagnated for decades. Advances in one area are often accompanied by setbacks in other areas, the result of a succession of neoliberal and ableist political decisions. Whether accessing employment, housing, transportation, human assistance, or local businesses, the barriers that people with disabilities must overcome to participate fully in our society remain<span id="absEnDrawerDots">...</span><span id="absEnDrawerMore" style="display: none;"> far too numerous and persistent. Despite the adoption of the <em>Accessible Canada Act</em> two years ago, and while other Canadian provinces are enacting much more binding legislation to eradicate accessibility barriers, the issue barely crosses the minds of our decision-makers and remains quite marginal in public discourse in Quebec.</span>
+                            <button type="button" class="btn-read-more" onclick="toggleAbstract('absEnDrawerMore', 'absEnDrawerDots', this, 'Lire plus', 'Lire moins')">Lire plus</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Keywords:</strong> Activist research; disability; scientific stance.
@@ -1133,28 +1207,28 @@
                                 <path d="M 320 185 L 145 185 L 145 123" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowSlateEn)"/>
                                 <text x="232" y="177" font-size="10" fill="#4a5568" text-anchor="middle">underutilized knowledge</text>
 
-                                <g class="svg-node active" onclick="selectConcept1En(0, this)">
+                                <g class="svg-node active" onclick="selectConcept1En(0, this)" onmouseenter="selectConcept1En(0, this)">
                                     <rect x="35" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="145" y="60" font-size="12.5" font-weight="700" fill="#7a2222" text-anchor="middle">1. Decision-Makers</text>
                                     <text x="145" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Neoliberal logic, economic</text>
                                     <text x="145" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">imperatives &amp; ableist biases</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1En(1, this)">
+                                <g class="svg-node" onclick="selectConcept1En(1, this)" onmouseenter="selectConcept1En(1, this)">
                                     <rect x="325" y="32" width="230" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">2. Case-by-Case Management</text>
                                     <text x="440" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Burden shifted onto individuals</text>
                                     <text x="440" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">rather than institutions</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1En(2, this)">
+                                <g class="svg-node" onclick="selectConcept1En(2, this)" onmouseenter="selectConcept1En(2, this)">
                                     <rect x="625" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="735" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">3. Social Stagnation</text>
                                     <text x="735" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Persistent barriers (employment,</text>
                                     <text x="735" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">human assistance, housing, transit)</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1En(3, this)">
+                                <g class="svg-node" onclick="selectConcept1En(3, this)" onmouseenter="selectConcept1En(3, this)">
                                     <rect x="325" y="145" width="230" height="80" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="172" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">4. Counter-Powers &amp; Research</text>
                                     <text x="440" y="191" font-size="11" fill="#2b2b2b" text-anchor="middle">Underfunded organizations &amp; gap</text>
@@ -1197,7 +1271,7 @@
                                 <text x="440" y="121" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DYNAMIC</text>
                                 <text x="440" y="135" font-size="9.5" fill="#fde8e8" text-anchor="middle">not a status</text>
 
-                                <g class="svg-node active" onclick="selectConcept2En(0, this)">
+                                <g class="svg-node active" onclick="selectConcept2En(0, this)" onmouseenter="selectConcept2En(0, this)">
                                     <rect x="30" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <rect x="30" y="25" width="250" height="36" rx="9" fill="#e9e1d2"/>
                                     <text x="155" y="48" font-size="12" font-weight="700" fill="#1a202c" text-anchor="middle">Stance “Facing Activism”</text>
@@ -1209,7 +1283,7 @@
                                     <text x="155" y="202" font-size="10.5" font-weight="700" fill="#718096" text-anchor="middle">Aim: Descriptive knowledge / status quo</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept2En(1, this)">
+                                <g class="svg-node" onclick="selectConcept2En(1, this)" onmouseenter="selectConcept2En(1, this)">
                                     <rect x="600" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <rect x="600" y="25" width="250" height="36" rx="9" fill="#7a2222"/>
                                     <text x="725" y="48" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Stance “With Activism”</text>
@@ -1221,7 +1295,7 @@
                                     <text x="725" y="202" font-size="10.5" font-weight="700" fill="#7a2222" text-anchor="middle">Aim: Actionable knowledge &amp; emancipation</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept2En(2, this)">
+                                <g class="svg-node" onclick="selectConcept2En(2, this)" onmouseenter="selectConcept2En(2, this)">
                                     <rect x="315" y="178" width="250" height="58" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="201" font-size="11.5" font-weight="700" fill="#7a2222" text-anchor="middle">5 Key Reflexive Questions</text>
                                     <text x="440" y="219" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Training • Funding • Power • Impact</text>
@@ -1328,7 +1402,8 @@
                     <section class="whitish-box abstract-box" style="margin-bottom: 2rem;" aria-label="Resumen">
                         <span class="meta-box-label">Resumen</span>
                         <p>
-                            En Quebec, la situación social de las personas con discapacidad lleva décadas estancada. Los avances en un ámbito suelen ir acompañados de retrocesos en otros ámbitos, resultado de una sucesión de decisiones políticas neoliberales y capacitistas. Ya sea para acceder al empleo, a la vivienda, al transporte, a la asistencia humana o a los comercios de proximidad, las barreras que deben superar las personas con discapacidad para participar plenamente en nuestra sociedad siguen siendo demasiado numerosas y persistentes. A pesar de la adopción de la <em>Ley Canadiense de Accesibilidad</em> hace dos años, y mientras las provincias canadienses aprueban leyes mucho más vinculantes para erradicar los obstáculos a la accesibilidad, la cuestión parece no pasar por la mente de quienes toman las decisiones y sigue siendo muy marginal en el discurso público en Quebec.
+                            En Quebec, la situación social de las personas con discapacidad lleva décadas estancada. Los avances en un ámbito suelen ir acompañados de retrocesos en otros ámbitos, resultado de una sucesión de decisiones políticas neoliberales y capacitistas. Ya sea para acceder al empleo, a la vivienda, al transporte, a la asistencia humana o a los comercios de proximidad, las barreras que deben superar las personas<span id="absEsDrawerDots">...</span><span id="absEsDrawerMore" style="display: none;"> con discapacidad para participar plenamente en nuestra sociedad siguen siendo demasiado numerosas y persistentes. A pesar de la adopción de la <em>Ley Canadiense de Accesibilidad</em> hace dos años, y mientras las provincias canadienses aprueban leyes mucho más vinculantes para erradicar los obstáculos a la accesibilidad, la cuestión parece no pasar por la mente de quienes toman las decisiones y sigue siendo muy marginal en el discurso público en Quebec.</span>
+                            <button type="button" class="btn-read-more" onclick="toggleAbstract('absEsDrawerMore', 'absEsDrawerDots', this, 'Lire plus', 'Lire moins')">Lire plus</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Palabras clave:</strong> Investigación militante; discapacidad; postura científica.
@@ -1369,28 +1444,28 @@
                                 <path d="M 320 185 L 145 185 L 145 123" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowSlateEs)"/>
                                 <text x="232" y="177" font-size="10" fill="#4a5568" text-anchor="middle">saberes infrautilizados</text>
 
-                                <g class="svg-node active" onclick="selectConcept1Es(0, this)">
+                                <g class="svg-node active" onclick="selectConcept1Es(0, this)" onmouseenter="selectConcept1Es(0, this)">
                                     <rect x="35" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="145" y="60" font-size="12.5" font-weight="700" fill="#7a2222" text-anchor="middle">1. Responsables políticos</text>
                                     <text x="145" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Lógica neoliberal, imperativos</text>
                                     <text x="145" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">económicos y sesgos capacitistas</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1Es(1, this)">
+                                <g class="svg-node" onclick="selectConcept1Es(1, this)" onmouseenter="selectConcept1Es(1, this)">
                                     <rect x="325" y="32" width="230" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">2. Gestión caso por caso</text>
                                     <text x="440" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Carga trasladada a los individuos</text>
                                     <text x="440" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">en lugar de las instituciones</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1Es(2, this)">
+                                <g class="svg-node" onclick="selectConcept1Es(2, this)" onmouseenter="selectConcept1Es(2, this)">
                                     <rect x="625" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="735" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">3. Estancamiento social</text>
                                     <text x="735" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Barreras persistentes (empleo,</text>
                                     <text x="735" y="95" font-size="11" fill="#2b2b2b" text-anchor="middle">asistencia, vivienda, transporte)</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept1Es(3, this)">
+                                <g class="svg-node" onclick="selectConcept1Es(3, this)" onmouseenter="selectConcept1Es(3, this)">
                                     <rect x="325" y="145" width="230" height="80" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="172" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">4. Contrapoderes e investigación</text>
                                     <text x="440" y="191" font-size="11" fill="#2b2b2b" text-anchor="middle">Organizaciones subfinanciadas y</text>
@@ -1433,7 +1508,7 @@
                                 <text x="440" y="121" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DINÁMICA</text>
                                 <text x="440" y="135" font-size="9.5" fill="#fde8e8" text-anchor="middle">no un estatus</text>
 
-                                <g class="svg-node active" onclick="selectConcept2Es(0, this)">
+                                <g class="svg-node active" onclick="selectConcept2Es(0, this)" onmouseenter="selectConcept2Es(0, this)">
                                     <rect x="30" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <rect x="30" y="25" width="250" height="36" rx="9" fill="#e9e1d2"/>
                                     <text x="155" y="48" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">Postura «Frente al activismo»</text>
@@ -1445,7 +1520,7 @@
                                     <text x="155" y="202" font-size="10.5" font-weight="700" fill="#718096" text-anchor="middle">Fin: Saber descriptivo / statu quo</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept2Es(1, this)">
+                                <g class="svg-node" onclick="selectConcept2Es(1, this)" onmouseenter="selectConcept2Es(1, this)">
                                     <rect x="600" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <rect x="600" y="25" width="250" height="36" rx="9" fill="#7a2222"/>
                                     <text x="725" y="48" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Postura «Con el activismo»</text>
@@ -1457,7 +1532,7 @@
                                     <text x="725" y="202" font-size="10.5" font-weight="700" fill="#7a2222" text-anchor="middle">Fin: Saberes de acción y emancipación</text>
                                 </g>
 
-                                <g class="svg-node" onclick="selectConcept2Es(2, this)">
+                                <g class="svg-node" onclick="selectConcept2Es(2, this)" onmouseenter="selectConcept2Es(2, this)">
                                     <rect x="315" y="178" width="250" height="58" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                     <text x="440" y="201" font-size="11.5" font-weight="700" fill="#7a2222" text-anchor="middle">5 preguntas reflexivas clave</text>
                                     <text x="440" y="219" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Formación • Financiación • Poder • Impacto</text>
@@ -1563,7 +1638,7 @@
                             <text x="232" y="177" font-size="10" fill="#4a5568" text-anchor="middle">savoirs sous-utilisés</text>
 
                             <!-- Nœud 1 -->
-                            <g class="svg-node active" onclick="selectConcept1(0, this)">
+                            <g class="svg-node active" onclick="selectConcept1(0, this)" onmouseenter="selectConcept1(0, this)">
                                 <rect x="35" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <text x="145" y="60" font-size="12.5" font-weight="700" fill="#7a2222" text-anchor="middle">1. Décideuses &amp; décideurs</text>
                                 <text x="145" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Logique néolibérale, impératifs</text>
@@ -1571,7 +1646,7 @@
                             </g>
 
                             <!-- Nœud 2 -->
-                            <g class="svg-node" onclick="selectConcept1(1, this)">
+                            <g class="svg-node" onclick="selectConcept1(1, this)" onmouseenter="selectConcept1(1, this)">
                                 <rect x="325" y="32" width="230" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <text x="440" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">2. Gestion au cas par cas</text>
                                 <text x="440" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Fardeau reporté sur les individus</text>
@@ -1579,7 +1654,7 @@
                             </g>
 
                             <!-- Nœud 3 -->
-                            <g class="svg-node" onclick="selectConcept1(2, this)">
+                            <g class="svg-node" onclick="selectConcept1(2, this)" onmouseenter="selectConcept1(2, this)">
                                 <rect x="625" y="32" width="220" height="86" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <text x="735" y="60" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">3. Stagnation sociale</text>
                                 <text x="735" y="79" font-size="11" fill="#2b2b2b" text-anchor="middle">Barrières tenaces (emploi, aide</text>
@@ -1587,7 +1662,7 @@
                             </g>
 
                             <!-- Nœud 4 (bas) -->
-                            <g class="svg-node" onclick="selectConcept1(3, this)">
+                            <g class="svg-node" onclick="selectConcept1(3, this)" onmouseenter="selectConcept1(3, this)">
                                 <rect x="325" y="145" width="230" height="80" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <text x="440" y="172" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">4. Contre-pouvoirs &amp; recherche</text>
                                 <text x="440" y="191" font-size="11" fill="#2b2b2b" text-anchor="middle">Organismes sous-financés &amp; écart</text>
@@ -1634,7 +1709,7 @@
                             <text x="440" y="135" font-size="9.5" fill="#fde8e8" text-anchor="middle">non un statut</text>
 
                             <!-- Colonne gauche : Posture "face au militantisme" -->
-                            <g class="svg-node active" onclick="selectConcept2(0, this)">
+                            <g class="svg-node active" onclick="selectConcept2(0, this)" onmouseenter="selectConcept2(0, this)">
                                 <rect x="30" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <rect x="30" y="25" width="250" height="36" rx="9" fill="#e9e1d2"/>
                                 <text x="155" y="48" font-size="12.5" font-weight="700" fill="#1a202c" text-anchor="middle">Posture « Face au militantisme »</text>
@@ -1647,7 +1722,7 @@
                             </g>
 
                             <!-- Colonne droite : Posture "avec le militantisme" -->
-                            <g class="svg-node" onclick="selectConcept2(1, this)">
+                            <g class="svg-node" onclick="selectConcept2(1, this)" onmouseenter="selectConcept2(1, this)">
                                 <rect x="600" y="25" width="250" height="205" rx="9" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <rect x="600" y="25" width="250" height="36" rx="9" fill="#7a2222"/>
                                 <text x="725" y="48" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Posture « Avec le militantisme »</text>
@@ -1660,7 +1735,7 @@
                             </g>
 
                             <!-- Nœud central interactif -->
-                            <g class="svg-node" onclick="selectConcept2(2, this)">
+                            <g class="svg-node" onclick="selectConcept2(2, this)" onmouseenter="selectConcept2(2, this)">
                                 <rect x="315" y="178" width="250" height="58" rx="8" fill="#FAF6EF" stroke="#cbbba0" stroke-width="1.5"/>
                                 <text x="440" y="201" font-size="11.5" font-weight="700" fill="#7a2222" text-anchor="middle">5 questions réflexives clés</text>
                                 <text x="440" y="219" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Formation • Financement • Pouvoir • Impact</text>
@@ -1787,6 +1862,37 @@
         window.addEventListener('DOMContentLoaded', function() {
             sendLog("Ouverture", "Recherche militante");
         });
+
+        function toggleFloatingMenu(event) {
+            event.stopPropagation();
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (panel) panel.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('floatingMenuWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closeFloatingMenu();
+            }
+        });
+
+        function toggleAbstract(moreId, dotsId, btn, moreLabel, lessLabel) {
+            const moreEl = document.getElementById(moreId);
+            const dotsEl = document.getElementById(dotsId);
+            const isHidden = moreEl.style.display === 'none';
+            moreEl.style.display = isHidden ? 'inline' : 'none';
+            if (dotsEl) dotsEl.style.display = isHidden ? 'none' : 'inline';
+            btn.textContent = isHidden ? lessLabel : moreLabel;
+        }
 
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
@@ -1937,6 +2043,7 @@
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closeFloatingMenu();
             }
         });
 
