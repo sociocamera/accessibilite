@@ -57,6 +57,69 @@
             min-height: 100vh;
         }
 
+        /* Bouton flottant MENU dans le coin supérieur gauche */
+        .floating-menu-trigger {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            z-index: 1300;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            padding: 0 0.9rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-trigger:hover {
+            background-color: #5e1a1a;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1240;
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        /* Panneau flottant déployable contenant l'ancien menu latéral */
+        .floating-menu-drawer {
+            position: fixed;
+            top: 58px;
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - 74px);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            display: none;
+            flex-direction: column;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+        }
+
+        .floating-menu-drawer.open {
+            display: flex;
+        }
+
         /* Barre horizontale permanente supérieure : toute la largeur de la page */
         .top-navbar {
             position: fixed;
@@ -66,10 +129,11 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            display: flex;
             align-items: center;
-            padding: 0;
+            justify-content: space-between;
+            padding: 0 1.5rem 0 135px;
+            gap: 1rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -79,11 +143,12 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 1.5rem;
+            padding-right: 1rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
             align-items: center;
+            white-space: nowrap;
         }
 
         .top-navbar-location {
@@ -92,23 +157,10 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 2.5rem;
-        }
-
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
-            position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
-            background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow-y: auto;
+            margin-left: auto;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .sidebar-header {
@@ -267,29 +319,48 @@
             opacity: 0.8;
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur sous la topbar */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.5rem 2rem 4rem 2rem;
             align-items: center;
         }
 
         .article-container {
             width: 100%;
-            max-width: 1060px;
+            max-width: 1272px;
             margin: 0 auto;
         }
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            padding-left: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: transparent;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .read-more-btn:hover {
+            color: #5e1a1a;
         }
 
         .btn-header {
@@ -852,15 +923,27 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+            .top-navbar {
+                padding: 0 0.75rem 0 128px;
+                overflow-x: auto;
+            }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; width: 100%; }
+            .top-navbar-location { display: none; }
+            .header-actions {
+                flex-wrap: nowrap;
+                gap: 0.5rem;
+            }
+            .btn-header {
+                padding: 0.4rem 0.65rem;
+                font-size: 0.78rem;
+                white-space: nowrap;
+            }
         }
 
         @media (max-width: 900px) {
+            .main-wrapper {
+                padding: 1.75rem 1rem 3rem 1rem;
+            }
             .meta-boxes-grid,
             .abstract-grid,
             .figure-card,
@@ -876,34 +959,35 @@
     <header class="top-navbar">
         <div class="top-navbar-title">Revue Sociologie Visuelle</div>
         <div class="header-actions">
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-    Proposer un projet ou un article
-</button>
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
+            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Visionner la vidéo de présentation
             </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
+            <button class="btn-header secondary" onclick="openProposalModal('article')">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Proposer un projet de captation ou un article
             </button>
-
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="12" y1="16" x2="12" y2="12"></line>
-    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-  </svg>
-  À propos
-</button>
-</div>
+            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Télécharger le numéro
+            </button>
+        </div>
         <div class="top-navbar-location" id="locationIndicator">Co-conception d’une salle de classe inclusive</div>
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Bouton flottant MENU dans le coin supérieur gauche -->
+    <button type="button" class="floating-menu-trigger" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuDrawer" onclick="toggleFloatingMenu(event)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>MENU</span>
+    </button>
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+
+    <!-- Menu flottant déployable -->
+    <nav class="floating-menu-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com/#article-classe-inclusive" class="btn-home">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -989,22 +1073,22 @@
                     <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="#7a2222" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </button>
                 <div class="submenu" id="pageNavSubmenu">
-                    <a href="#top-page" class="submenu-item" onclick="scrollToTopPage(event)">Présentation</a>
-                    <a href="#introduction" class="submenu-item">Introduction</a>
-                    <a href="#besoins-milieu" class="submenu-item">1. Besoins exprimés par le milieu scolaire</a>
-                    <a href="#perspective-conceptuelle" class="submenu-item">Une perspective conceptuelle à considérer</a>
-                    <a href="#objectifs-recherche" class="submenu-item">Objectifs de recherche</a>
-                    <a href="#methodologie" class="submenu-item">2. Méthodologie</a>
-                    <a href="#resultats" class="submenu-item">3. Résultats</a>
-                    <a href="#classe-inclusive-synthese" class="submenu-item">De quoi avons-nous besoin ?</a>
-                    <a href="#discussion" class="submenu-item">4. Discussion</a>
-                    <a href="#conclusion" class="submenu-item">Conclusion</a>
-                    <a href="#references" class="submenu-item">Références bibliographiques</a>
+                    <a href="#top-page" class="submenu-item" onclick="scrollToTopPage(event); closeFloatingMenu();">Présentation</a>
+                    <a href="#introduction" class="submenu-item" onclick="closeFloatingMenu()">Introduction</a>
+                    <a href="#besoins-milieu" class="submenu-item" onclick="closeFloatingMenu()">1. Besoins exprimés par le milieu scolaire</a>
+                    <a href="#perspective-conceptuelle" class="submenu-item" onclick="closeFloatingMenu()">Une perspective conceptuelle à considérer</a>
+                    <a href="#objectifs-recherche" class="submenu-item" onclick="closeFloatingMenu()">Objectifs de recherche</a>
+                    <a href="#methodologie" class="submenu-item" onclick="closeFloatingMenu()">2. Méthodologie</a>
+                    <a href="#resultats" class="submenu-item" onclick="closeFloatingMenu()">3. Résultats</a>
+                    <a href="#classe-inclusive-synthese" class="submenu-item" onclick="closeFloatingMenu()">De quoi avons-nous besoin ?</a>
+                    <a href="#discussion" class="submenu-item" onclick="closeFloatingMenu()">4. Discussion</a>
+                    <a href="#conclusion" class="submenu-item" onclick="closeFloatingMenu()">Conclusion</a>
+                    <a href="#references" class="submenu-item" onclick="closeFloatingMenu()">Références bibliographiques</a>
                 </div>
             </div>
 
         </div>
-    </aside>
+    </nav>
 
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="top-page">
@@ -1055,8 +1139,9 @@
                     <div class="whitish-box">
                         <div class="abstract-label">Résumé (Français)</div>
                         <p class="abstract-body">
-                            Au Québec, le réseau des écoles publiques compte 3&nbsp;300 établissements, dont 3&nbsp;000 doivent être rénovés. La majorité de ces écoles (69&nbsp;%) ont été construites entre 1948 et 1973. Ainsi, plusieurs centres de services scolaires (CSS) et directions d’école devront planifier et effectuer d’importants travaux visant le maintien, l’agrandissement ou la construction de nouvelles infrastructures scolaires au cours des années à venir. Ces travaux pourraient contribuer à implanter des milieux scolaires plus inclusifs. Des salles de classe inclusives répondent aux besoins de tous les élèves en général tout en répondant aux besoins des élèves handicapés ou en difficulté d’adaptation ou d’apprentissage (EHDAA) en particulier. Or, les connaissances sur les meilleures pratiques en matière d’aménagement de salles de classe inclusives sont peu connues par les CSS, par les directions des écoles ou par les architectes responsables de déployer les aménagements scolaires. Cet article présente les résultats d’une recherche réalisée en partenariat avec les écoles spécialisées de l’Envol et Joseph-Paquin du CSS des Premières-Seigneuries situé dans l’arrondissement Charlesbourg de la ville de Québec. Elle a été réalisée à la suite d’une première recherche portant sur l’aménagement d’une bibliothèque inclusive, dont les résultats sont présentés dans un autre article de cette revue<sup><a href="#fn1" class="fn-ref">1</a></sup>. Le présent projet a été financé par le consortium Société inclusive.
+                            Au Québec, le réseau des écoles publiques compte 3&nbsp;300 établissements, dont 3&nbsp;000 doivent être rénovés. La majorité de ces écoles (69&nbsp;%) ont été construites entre 1948 et 1973. Ainsi, plusieurs centres de services scolaires (CSS) et directions d’école devront planifier et effectuer d’importants travaux visant le maintien, l’agrandissement ou la construction de nouvelles infrastructures scolaires au cours des années à venir<span id="abstract-fr-dots">…</span><span id="abstract-fr-more" style="display: none;"> Ces travaux pourraient contribuer à implanter des milieux scolaires plus inclusifs. Des salles de classe inclusives répondent aux besoins de tous les élèves en général tout en répondant aux besoins des élèves handicapés ou en difficulté d’adaptation ou d’apprentissage (EHDAA) en particulier. Or, les connaissances sur les meilleures pratiques en matière d’aménagement de salles de classe inclusives sont peu connues par les CSS, par les directions des écoles ou par les architectes responsables de déployer les aménagements scolaires. Cet article présente les résultats d’une recherche réalisée en partenariat avec les écoles spécialisées de l’Envol et Joseph-Paquin du CSS des Premières-Seigneuries situé dans l’arrondissement Charlesbourg de la ville de Québec. Elle a été réalisée à la suite d’une première recherche portant sur l’aménagement d’une bibliothèque inclusive, dont les résultats sont présentés dans un autre article de cette revue<sup><a href="#fn1" class="fn-ref">1</a></sup>. Le présent projet a été financé par le consortium Société inclusive.</span>
                         </p>
+                        <button type="button" class="read-more-btn" id="abstract-fr-btn" onclick="toggleAbstract('fr')">Lire plus</button>
                         <div class="abstract-keywords">
                             <strong>Mots-clés :</strong> Accessibilité universelle ; aménagement physique ; élèves ayant des incapacités ; salle de classe ; environnement capacitant ; obstacles environnementaux.
                         </div>
@@ -1065,8 +1150,9 @@
                     <div class="whitish-box">
                         <div class="abstract-label">Abstract (English)</div>
                         <p class="abstract-body">
-                            In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments. Inclusive classrooms address the needs of all students while specifically supporting students with disabilities or adjustment and learning difficulties (EHDAA). However, best practices in inclusive classroom design remain largely unfamiliar to school administrators and architects. This article presents the findings of a participatory co-design study conducted in partnership with two specialized schools—l’Envol and Joseph-Paquin—within the CSS des Premières-Seigneuries in Quebec City (Charlesbourg), building upon an earlier study on inclusive school libraries<sup><a href="#fn1" class="fn-ref">1</a></sup>. Funded by the <em>Société inclusive</em> consortium, the study identifies enabling spatial configurations, sensory-adaptable lighting, and modular furniture prototypes co-created with students and school staff.
+                            In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments<span id="abstract-en-dots">…</span><span id="abstract-en-more" style="display: none;"> Inclusive classrooms address the needs of all students while specifically supporting students with disabilities or adjustment and learning difficulties (EHDAA). However, best practices in inclusive classroom design remain largely unfamiliar to school administrators and architects. This article presents the findings of a participatory co-design study conducted in partnership with two specialized schools—l’Envol and Joseph-Paquin—within the CSS des Premières-Seigneuries in Quebec City (Charlesbourg), building upon an earlier study on inclusive school libraries<sup><a href="#fn1" class="fn-ref">1</a></sup>. Funded by the <em>Société inclusive</em> consortium, the study identifies enabling spatial configurations, sensory-adaptable lighting, and modular furniture prototypes co-created with students and school staff.</span>
                         </p>
+                        <button type="button" class="read-more-btn" id="abstract-en-btn" onclick="toggleAbstract('en')">Lire plus</button>
                         <div class="abstract-keywords">
                             <strong>Keywords:</strong> Universal accessibility; physical layout; students with disabilities; inclusive classroom; enabling environment; environmental barriers.
                         </div>
@@ -1137,7 +1223,7 @@
                                 <path d="M 525 190 C 570 190, 580 255, 625 255" fill="none" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowBordeaux)"/>
 
                                 <!-- Nœud 1 : Capabilités (Sen) -->
-                                <g class="svg-node active" onclick="selectConceptNode('map1', 'sen', this)">
+                                <g class="svg-node active" onclick="selectConceptNode('map1', 'sen', this)" onmouseenter="selectConceptNode('map1', 'sen', this)">
                                     <rect x="20" y="105" width="200" height="110" rx="10" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
                                     <text x="120" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2222">CAPABILITÉS (A. Sen)</text>
                                     <text x="120" y="160" text-anchor="middle" font-size="11.5" fill="#2b2b2b">Compétences internes</text>
@@ -1146,7 +1232,7 @@
                                 </g>
 
                                 <!-- Nœud 2 : Environnement capacitant (Falzon) -->
-                                <g class="svg-node" onclick="selectConceptNode('map1', 'falzon', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map1', 'falzon', this)" onmouseenter="selectConceptNode('map1', 'falzon', this)">
                                     <rect x="320" y="95" width="205" height="130" rx="12" fill="#f7ecec" stroke="#7a2222" stroke-width="2.2"/>
                                     <text x="422" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a2222">ENVIRONNEMENT</text>
                                     <text x="422" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a2222">CAPACITANT (Falzon)</text>
@@ -1156,7 +1242,7 @@
                                 </g>
 
                                 <!-- Nœud 3 : Critère Préventif -->
-                                <g class="svg-node" onclick="selectConceptNode('map1', 'preventif', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map1', 'preventif', this)" onmouseenter="selectConceptNode('map1', 'preventif', this)">
                                     <rect x="630" y="25" width="210" height="80" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="735" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">1. Critère PRÉVENTIF</text>
                                     <text x="735" y="73" text-anchor="middle" font-size="11" fill="#2b2b2b">Éviter la surcharge sensorielle</text>
@@ -1164,7 +1250,7 @@
                                 </g>
 
                                 <!-- Nœud 4 : Critère Universel -->
-                                <g class="svg-node" onclick="selectConceptNode('map1', 'universel', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map1', 'universel', this)" onmouseenter="selectConceptNode('map1', 'universel', this)">
                                     <rect x="630" y="120" width="210" height="80" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="735" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">2. Critère UNIVERSEL</text>
                                     <text x="735" y="168" text-anchor="middle" font-size="11" fill="#2b2b2b">Compenser les incapacités</text>
@@ -1172,7 +1258,7 @@
                                 </g>
 
                                 <!-- Nœud 5 : Critère Développemental -->
-                                <g class="svg-node" onclick="selectConceptNode('map1', 'developpemental', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map1', 'developpemental', this)" onmouseenter="selectConceptNode('map1', 'developpemental', this)">
                                     <rect x="630" y="215" width="210" height="80" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="735" y="243" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">3. Critère DÉVELOPPEMENTAL</text>
                                     <text x="735" y="263" text-anchor="middle" font-size="11" fill="#2b2b2b">Soutenir l’autodétermination</text>
@@ -1225,7 +1311,7 @@
                                 <line x1="545" y1="125" x2="588" y2="125" stroke="#7a2222" stroke-width="2.5" marker-end="url(#arrowStep)"/>
 
                                 <!-- Étape 1 -->
-                                <g class="svg-node active" onclick="selectConceptNode('map2', 'etape1', this)">
+                                <g class="svg-node active" onclick="selectConceptNode('map2', 'etape1', this)" onmouseenter="selectConceptNode('map2', 'etape1', this)">
                                     <rect x="15" y="30" width="240" height="190" rx="10" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
                                     <rect x="15" y="30" width="240" height="36" rx="10" fill="#7a2222"/>
                                     <text x="135" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 1 : Entrevues (n = 18)</text>
@@ -1237,7 +1323,7 @@
                                 </g>
 
                                 <!-- Étape 2 -->
-                                <g class="svg-node" onclick="selectConceptNode('map2', 'etape2', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map2', 'etape2', this)" onmouseenter="selectConceptNode('map2', 'etape2', this)">
                                     <rect x="305" y="30" width="240" height="190" rx="10" fill="#FAF6EF" stroke="#b89f8d" stroke-width="2"/>
                                     <rect x="305" y="30" width="240" height="36" rx="10" fill="#5e1a1a"/>
                                     <text x="425" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 2 : Groupes nominaux (n = 60)</text>
@@ -1249,7 +1335,7 @@
                                 </g>
 
                                 <!-- Étape 3 -->
-                                <g class="svg-node" onclick="selectConceptNode('map2', 'etape3', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map2', 'etape3', this)" onmouseenter="selectConceptNode('map2', 'etape3', this)">
                                     <rect x="595" y="30" width="250" height="190" rx="10" fill="#FAF6EF" stroke="#b89f8d" stroke-width="2"/>
                                     <rect x="595" y="30" width="250" height="36" rx="10" fill="#7a2222"/>
                                     <text x="720" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 3 : Co-conception (2 phases)</text>
@@ -1386,7 +1472,7 @@
                                 <text x="430" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2222" letter-spacing="1">ENVELOPPE FLEXIBLE : ÉCLAIRAGE DE ZONE RÉGLABLE + INSONORISATION + VENTILATION SILENCIEUSE</text>
 
                                 <!-- Zone 1 : Immersion & Littératie -->
-                                <g class="svg-node active" onclick="selectConceptNode('map3', 'zoneImmersion', this)">
+                                <g class="svg-node active" onclick="selectConceptNode('map3', 'zoneImmersion', this)" onmouseenter="selectConceptNode('map3', 'zoneImmersion', this)">
                                     <rect x="40" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#7a2222" stroke-width="2"/>
                                     <text x="162" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Littératie &amp; Immersion</text>
                                     <text x="162" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">TBI + Double projection murale</text>
@@ -1395,7 +1481,7 @@
                                 </g>
 
                                 <!-- Zone 2 : Travail modulaire & Équipe -->
-                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneModulaire', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneModulaire', this)" onmouseenter="selectConceptNode('map3', 'zoneModulaire', this)">
                                     <rect x="307" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="430" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Travail Modulaire</text>
                                     <text x="430" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">Bureaux ajustables (ressort)</text>
@@ -1404,7 +1490,7 @@
                                 </g>
 
                                 <!-- Zone 3 : Régulation sensorielle & Coin noir -->
-                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneSensorielle', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneSensorielle', this)" onmouseenter="selectConceptNode('map3', 'zoneSensorielle', this)">
                                     <rect x="575" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="697" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Régulation Sensorielle</text>
                                     <text x="697" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">Coin noir (hypo-stimulation)</text>
@@ -1413,7 +1499,7 @@
                                 </g>
 
                                 <!-- Zone 4 : Mouvement & Détente -->
-                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneMouvement', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneMouvement', this)" onmouseenter="selectConceptNode('map3', 'zoneMouvement', this)">
                                     <rect x="40" y="175" width="380" height="95" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="230" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Mouvement, Lecture &amp; Détente</text>
                                     <text x="230" y="224" text-anchor="middle" font-size="11" fill="#2b2b2b">Hamac, canapé 3 places, tapis, vélo stationnaire, piste avec écouteurs</text>
@@ -1421,7 +1507,7 @@
                                 </g>
 
                                 <!-- Zone 5 : Autonomie & Soins personnels -->
-                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneAutonomie', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map3', 'zoneAutonomie', this)" onmouseenter="selectConceptNode('map3', 'zoneAutonomie', this)">
                                     <rect x="440" y="175" width="380" height="95" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="630" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Vie Quotidienne, Rangement &amp; Hygiène</text>
                                     <text x="630" y="224" text-anchor="middle" font-size="11" fill="#2b2b2b">Double rangement (accès élève vs enseignant) + Coin hygiène adapté</text>
@@ -1737,7 +1823,7 @@
                                 <path d="M 550 140 L 645 215" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowMob)"/>
 
                                 <!-- Noyau central -->
-                                <g class="svg-node active" onclick="selectConceptNode('map4', 'noyau', this)">
+                                <g class="svg-node active" onclick="selectConceptNode('map4', 'noyau', this)" onmouseenter="selectConceptNode('map4', 'noyau', this)">
                                     <rect x="310" y="85" width="240" height="110" rx="12" fill="#f7ecec" stroke="#7a2222" stroke-width="2.5"/>
                                     <text x="430" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2222">MODÈLE SIMPLE DE BASE</text>
                                     <text x="430" y="142" text-anchor="middle" font-size="11" fill="#2b2b2b">Économique, robuste, évolutif</text>
@@ -1746,7 +1832,7 @@
                                 </g>
 
                                 <!-- Module 1 : Régulation motrice -->
-                                <g class="svg-node" onclick="selectConceptNode('map4', 'motrice', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map4', 'motrice', this)" onmouseenter="selectConceptNode('map4', 'motrice', this)">
                                     <rect x="20" y="20" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="127" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Régulation motrice &amp; posture</text>
                                     <text x="127" y="68" text-anchor="middle" font-size="11" fill="#2b2b2b">Ressort mécanique (assis/debout)</text>
@@ -1754,7 +1840,7 @@
                                 </g>
 
                                 <!-- Module 2 : Ergonomie cognitive -->
-                                <g class="svg-node" onclick="selectConceptNode('map4', 'cognitive', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map4', 'cognitive', this)" onmouseenter="selectConceptNode('map4', 'cognitive', this)">
                                     <rect x="20" y="175" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="127" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Ergonomie de tâche &amp; intimité</text>
                                     <text x="127" y="223" text-anchor="middle" font-size="11" fill="#2b2b2b">Plateau inclinable (dessin/écriture)</text>
@@ -1762,7 +1848,7 @@
                                 </g>
 
                                 <!-- Module 3 : Mobilier d'appoint -->
-                                <g class="svg-node" onclick="selectConceptNode('map4', 'appoint', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map4', 'appoint', this)" onmouseenter="selectConceptNode('map4', 'appoint', this)">
                                     <rect x="625" y="20" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="732" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Mobilier d’appoint &amp; ancrage</text>
                                     <text x="732" y="68" text-anchor="middle" font-size="11" fill="#2b2b2b">Cloison mobile avec ancrage</text>
@@ -1770,7 +1856,7 @@
                                 </g>
 
                                 <!-- Module 4 : Panneau séparateur -->
-                                <g class="svg-node" onclick="selectConceptNode('map4', 'separateur', this)">
+                                <g class="svg-node" onclick="selectConceptNode('map4', 'separateur', this)" onmouseenter="selectConceptNode('map4', 'separateur', this)">
                                     <rect x="625" y="175" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"/>
                                     <text x="732" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Panneau séparateur apaisant</text>
                                     <text x="732" y="223" text-anchor="middle" font-size="11" fill="#2b2b2b">Hauteur calibrée (supervision)</text>
@@ -2124,10 +2210,41 @@ ${desc}`);
             closeProposalModal();
         }
 
+        function toggleFloatingMenu(event) {
+            if (event) event.stopPropagation();
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const isOpen = drawer.classList.toggle('open');
+            backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAbstract(lang) {
+            const dots = document.getElementById('abstract-' + lang + '-dots');
+            const more = document.getElementById('abstract-' + lang + '-more');
+            const btn = document.getElementById('abstract-' + lang + '-btn');
+            if (!more || !btn) return;
+            const isHidden = more.style.display === 'none';
+            more.style.display = isHidden ? 'inline' : 'none';
+            if (dots) dots.style.display = isHidden ? 'none' : 'inline';
+            btn.textContent = isHidden ? 'Lire moins' : 'Lire plus';
+        }
+
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closeFloatingMenu();
             }
         });
     </script>
