@@ -36,7 +36,6 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
         }
@@ -52,6 +51,34 @@
             min-height: 100vh;
         }
 
+        /* Bouton menu flottant dans le coin supérieur gauche */
+        .floating-menu-trigger {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            padding: 0 0.85rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            z-index: 1300;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .floating-menu-trigger:hover {
+            background-color: #5e1a1a;
+        }
+
         /* Barre horizontale permanente supérieure : toute la largeur de la page */
         .top-navbar {
             position: fixed;
@@ -62,9 +89,9 @@
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: var(--sidebar-width) 1fr auto;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            padding: 0;
+            padding-left: 130px; /* Décalage pour éviter tout chevauchement avec le bouton MENU flottant */
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -113,20 +140,27 @@
             margin-right: 2.5rem;
         }
 
-        /* Colonne latérale gauche permanente sous la barre fixe du haut */
-        aside.sidebar {
+        /* Panneau du menu flottant déployable */
+        .floating-menu-panel {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
-            width: var(--sidebar-width);
-            height: calc(100vh - var(--topbar-height));
+            top: 58px;
+            left: 14px;
+            width: 320px;
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - 72px);
             background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            display: flex;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            display: none;
             flex-direction: column;
-            z-index: 1000;
+            z-index: 1250;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-y: auto;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
         }
 
         .sidebar-header {
@@ -268,22 +302,28 @@
             border-left-color: var(--primary-color);
         }
 
-        /* Conteneur principal à droite, décalé pour laisser place à la sidebar et topbar */
+        /* Conteneur principal pleine largeur sous la topbar */
         .main-wrapper {
-            margin-left: var(--sidebar-width);
+            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
-            width: calc(100% - var(--sidebar-width));
+            width: 100%;
             padding: 2.5rem 3rem;
         }
 
         .header-actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 2rem;
+            padding-left: 1.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .header-actions::-webkit-scrollbar {
+            display: none;
         }
 
         .btn-header {
@@ -318,12 +358,30 @@
            STYLES DE LA SECTION SOCIOFINANCEMENT (ZONE DYNAMIQUE)
            ========================================================= */
         .crowdfunding-container {
-            max-width: 1120px;
+            max-width: 1288px;
             margin: 0 auto;
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 2.25rem;
+        }
+
+        .btn-read-more {
+            display: inline-block;
+            margin-top: 0.4rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .btn-read-more:hover {
+            color: #5e1a1a;
         }
 
         .cf-header {
@@ -704,11 +762,8 @@
         }
 
         @media (max-width: 1200px) {
-            :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: 1fr auto; }
+            .top-navbar { left: 0; padding: 0 1rem 0 125px; grid-template-columns: 1fr auto; }
             .top-navbar-title { display: none; }
-            aside.sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-            aside.sidebar.mobile-open { transform: translateX(0); }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
             .cf-grid { grid-template-columns: 1fr; }
             .cf-right-column { position: static; }
@@ -763,8 +818,18 @@
         <div class="top-navbar-location" id="locationIndicator">Sociofinancement</div>
     </header>
 
-    <!-- Colonne latérale gauche permanente -->
-    <aside class="sidebar">
+    <!-- Bouton menu flottant dans le coin supérieur gauche -->
+    <button type="button" class="floating-menu-trigger" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>MENU</span>
+    </button>
+
+    <!-- Menu flottant déployable -->
+    <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
         <div class="sidebar-header">
             <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL')">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -841,7 +906,7 @@
                 </a>
             </div>
         </div>
-    </aside>
+    </nav>
 
     <!-- Zone de contenu dynamique à droite : Page de Sociofinancement -->
     <div class="main-wrapper">
@@ -860,16 +925,17 @@
                 <!-- Colonne gauche : Pourquoi contribuer -->
                 <article class="cf-narrative">
                     <h2>Pourquoi votre contribution est essentielle</h2>
-                    <p>
-                        Au-delà du soutien matériel, ce qui importe avant tout dans cette démarche, c'est le <strong>transfert de connaissances</strong> que la plateforme rend possible. Trop souvent, les résultats de la recherche demeurent confinés dans des revues spécialisées payantes et inaccessibles au grand public, aux personnes directement concernées, aux intervenants communautaires et aux décideurs municipaux.
-                    </p>
-                    <p>
-                        En associant des textes scientifiques en libre accès à des capsules documentaires, <em>Inclusion sociale et accessibilité</em> transforme ainsi des savoirs complexes en outils concrets de compréhension et d'action collective. Chaque contribution permet de maintenir cette passerelle ouverte entre le milieu de la recherche et la cité.
-                    </p>
-                    <p>
-                        Nous vous remercions grandement à l'avance pour votre support à ce projet d'envergure.
-                    </p>
-
+                    <div class="cf-summary-container" data-word-limit="65">
+                        <p>
+                            Au-delà du soutien matériel, ce qui importe avant tout dans cette démarche, c'est le <strong>transfert de connaissances</strong> que la plateforme rend possible. Trop souvent, les résultats de la recherche demeurent confinés dans des revues spécialisées payantes et inaccessibles au grand public, aux personnes directement concernées, aux intervenants communautaires et aux décideurs municipaux.
+                        </p>
+                        <p>
+                            En associant des textes scientifiques en libre accès à des capsules documentaires, <em>Inclusion sociale et accessibilité</em> transforme ainsi des savoirs complexes en outils concrets de compréhension et d'action collective. Chaque contribution permet de maintenir cette passerelle ouverte entre le milieu de la recherche et la cité.
+                        </p>
+                        <p>
+                            Nous vous remercions grandement à l'avance pour votre support à ce projet d'envergure.
+                        </p>
+                    </div>
                 </article>
 
                 <!-- Colonne droite : Jauge de progression, bouton PayPal et piliers du projet -->
@@ -897,7 +963,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                             </svg>
-                            <span>Contribuer au projet</span>
+                            <span>Contribuer au sociofinancement</span>
                         </a>
 
                         <p class="cf-payment-note">
@@ -926,7 +992,7 @@
             <!-- Section inférieure : Liste des contributions et contributeurs -->
             <section class="cf-contributors-section" aria-labelledby="contributorsHeading">
                 <div class="cf-contributors-header">
-                    <h2 id="contributorsHeading">Liste des contributions et contributeurs</h2>
+                    <h2 id="contributorsHeading">Sociofinancement - Liste des contributions et contributeurs</h2>
                     <span class="cf-badge-count" id="cfTableBadge">0 contribution enregistrée</span>
                 </div>
 
@@ -1011,10 +1077,10 @@
                 amount: 500
             },
             {
-                name: "Pierre Fraser (Photo|Société)",
+                name: "Photo|Société",
                 note: "Production documentaire et mise en ligne",
                 date: "22 octobre 2026",
-                amount: 250
+                amount: 500
             },
             {
                 name: "Contribution citoyenne (Québec)",
@@ -1124,7 +1190,102 @@
             });
         }
 
+
+        function toggleFloatingMenu(event) {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (!panel || !btn) return;
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen) {
+                sendLog("Ouverture menu flottant", "MENU");
+            }
+        }
+
+        document.addEventListener('click', function(event) {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuBtn');
+            if (panel && panel.classList.contains('open')) {
+                if (!panel.contains(event.target) && (!btn || !btn.contains(event.target))) {
+                    panel.classList.remove('open');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        /* Survol sur les éléments d'une carte conceptuelle : déclenche l'affichage comme au clic */
+        function initConceptMapHover() {
+            const selectors = [
+                '.concept-node', '.node', '.map-node', '.concept-item',
+                'svg [data-concept]', 'svg [data-id]', 'svg g[onclick]',
+                '.concept-map [onclick]', '#conceptMap [onclick]', '.svg-concept-map g'
+            ];
+            const elements = document.querySelectorAll(selectors.join(','));
+            elements.forEach(el => {
+                if (el.dataset.hoverBound) return;
+                el.dataset.hoverBound = 'true';
+                el.addEventListener('mouseenter', function() {
+                    this.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+                });
+            });
+        }
+
+        /* Raccourcir les résumés à 65 mots avec bouton "Lire plus" */
+        function initSummaryReadMore() {
+            const containers = document.querySelectorAll('.cf-summary-container, .article-summary, .summary-text');
+            containers.forEach(container => {
+                if (container.dataset.readMoreInit) return;
+                container.dataset.readMoreInit = 'true';
+
+                const maxWords = parseInt(container.dataset.wordLimit || '65', 10);
+                const fullHTML = container.innerHTML;
+                const plainText = container.textContent.replace(/\s+/g, ' ').trim();
+                const words = plainText.split(' ');
+
+                if (words.length <= maxWords) return;
+
+                const truncatedText = words.slice(0, maxWords).join(' ') + '…';
+
+                const shortDiv = document.createElement('div');
+                shortDiv.className = 'summary-short';
+                const p = document.createElement('p');
+                p.textContent = truncatedText;
+                shortDiv.appendChild(p);
+
+                const fullDiv = document.createElement('div');
+                fullDiv.className = 'summary-full';
+                fullDiv.style.display = 'none';
+                fullDiv.innerHTML = fullHTML;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-read-more';
+                btn.textContent = 'Lire plus';
+
+                btn.addEventListener('click', function() {
+                    const isExpanded = fullDiv.style.display !== 'none';
+                    if (isExpanded) {
+                        fullDiv.style.display = 'none';
+                        shortDiv.style.display = 'block';
+                        btn.textContent = 'Lire plus';
+                    } else {
+                        shortDiv.style.display = 'none';
+                        fullDiv.style.display = 'block';
+                        btn.textContent = 'Lire moins';
+                    }
+                });
+
+                container.innerHTML = '';
+                container.appendChild(shortDiv);
+                container.appendChild(fullDiv);
+                container.appendChild(btn);
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
+            initConceptMapHover();
+            initSummaryReadMore();
             populateTableFromData();
             updateCrowdfundingMetrics();
 
@@ -1246,6 +1407,12 @@
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                const panel = document.getElementById('floatingMenuPanel');
+                const btn = document.getElementById('floatingMenuBtn');
+                if (panel && panel.classList.contains('open')) {
+                    panel.classList.remove('open');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
             }
         });
     </script>
