@@ -337,7 +337,7 @@
 
         .article-container {
             width: 100%;
-            max-width: 1060px;
+            max-width: 1187px;
             margin: 0 auto;
         }
 
@@ -542,6 +542,33 @@
             text-align: left;
         }
 
+        .abstract-more-btn {
+            display: inline-block;
+            margin-top: 0.65rem;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--bordeaux);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .abstract-more-btn:hover {
+            color: var(--bordeaux-dark);
+        }
+
+        .abstract-continuation {
+            display: none;
+        }
+
+        .abstract-continuation.open {
+            display: inline;
+        }
+
         .keywords-line {
             margin-top: 0.85rem;
             padding-top: 0.65rem;
@@ -640,7 +667,8 @@
         }
 
         .netflix-card {
-            flex: 0 0 235px;
+            flex: 0 0 calc((100% - 2rem) / 3);
+            min-width: 260px;
             background-color: var(--bg-color);
             border: 1px solid #e3dcd0;
             border-radius: 7px;
@@ -651,8 +679,14 @@
             flex-direction: column;
         }
 
+        .netflix-card.is-playing {
+            cursor: default;
+            transform: none !important;
+            border-color: var(--bordeaux);
+        }
+
         .netflix-card:hover {
-            transform: translateY(-4px) scale(1.02);
+            transform: translateY(-4px) scale(1.015);
             border-color: var(--bordeaux);
             box-shadow: 0 8px 18px rgba(122, 34, 34, 0.12);
         }
@@ -660,12 +694,69 @@
         .netflix-thumb-wrapper {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            height: 235px;
             background: linear-gradient(135deg, #f2ede4 0%, #e6dfd3 100%);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .netflix-inline-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+            display: block;
+        }
+
+        .netflix-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.55rem;
+        }
+
+        .btn-cinema-mode {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: #f3ede2;
+            color: var(--bordeaux);
+            border: 1px solid #dcd2c2;
+            border-radius: 4px;
+            padding: 0.28rem 0.6rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cinema-mode:hover {
+            background-color: var(--bordeaux);
+            color: #fff;
+            border-color: var(--bordeaux);
+        }
+
+        .btn-reset-thumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1px solid #dcd2c2;
+            border-radius: 4px;
+            padding: 0.28rem 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset-thumb:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
         }
 
         .netflix-thumb-wrapper img {
@@ -1007,6 +1098,12 @@
             border: 1px solid #d4c5b9;
         }
 
+        .modal-container.cinema-modal {
+            max-width: 95vw;
+            width: 95vw;
+            height: 92vh;
+        }
+
         .modal-header {
             padding: 1.25rem 1.5rem;
             background: var(--modal-header-bg);
@@ -1277,8 +1374,9 @@
                     <div class="abstract-box">
                         <div class="meta-box-label">Résumé (Français)</div>
                         <p>
-                            Suivez-nous dans cette visite d’une épicerie où nous verrons, de l’intérieur, le travail des personnes autistes et les adaptations qui peuvent être mises en place rendant ce milieu de travail plus inclusif<sup><a href="#sdfootnote1" class="footnote-ref">1</a></sup>. Avec la contribution de plusieurs partenaires sur le territoire de la Ville de Québec, des chercheurs du <em>Centre interdisciplinaire de recherche en réadaptation et intégration sociale</em> (Cirris) ont conçu et validé des vidéos pédagogiques permettant à des personnes autistes de se familiariser avec plusieurs tâches en épicerie en vue d’une intégration socioprofessionnelle. Des vidéos ont également été conçues pour les mentors employés en épicerie les informant sur les caractéristiques de l’autisme et les manières de faciliter la réalisation de différentes tâches de travail concrètes par les personnes autistes. Pour ce faire, douze employés d’une épicerie IGA ont été filmés effectuant 21 tâches (préparation de pizza, placement des produits, etc.) dans 7 départements (fruits et légumes, prêt-à-manger, etc.). Ensuite, des vidéos pédagogiques ont été préparées avec iMovie. Ainsi du texte et la narration ont été superposés aux vidéos afin de préciser les actions des tâches présentées à l’écran. Chaque vidéo est suivie de quelques questions afin de vérifier la compréhension de la personne autiste et de l’amener à exprimer son intérêt et les irritants potentiels observés dans la vidéo. La validation des vidéos a été réalisée auprès de 5 chercheuses de domaines différents, de la directrice d’un <a href="https://www.ffjd.ca/ce-que-nous-faisons/maison-mere-mallet/services-offerts/soupe-populaire" target="_blank" rel="noopener noreferrer">organisme de formation au travail</a><sup><a href="#sdfootnote2" class="footnote-ref">2</a></sup>, de deux jeunes autistes en formation à l’emploi et de deux intervenantes dans <a href="https://www.integrationtsa.com/" target="_blank" rel="noopener noreferrer">un autre organisme d’intégration au travail</a><sup><a href="#sdfootnote3" class="footnote-ref">3</a></sup>. Ces vidéos pédagogiques suivies de questions constituent un matériel de familiarisation pour les jeunes adultes autistes et les épiceries inclusives. Elles sont disponibles à l’adresse suivante&nbsp;: <a href="https://fredericsdumont.wixsite.com/ptsa" target="_blank" rel="noopener noreferrer">https://fredericsdumont.wixsite.com/ptsa</a>.
+                            Suivez-nous dans cette visite d’une épicerie où nous verrons, de l’intérieur, le travail des personnes autistes et les adaptations qui peuvent être mises en place rendant ce milieu de travail plus inclusif<sup><a href="#sdfootnote1" class="footnote-ref">1</a></sup>. Avec la contribution de plusieurs partenaires sur le territoire de la Ville de Québec, des chercheurs du <em>Centre interdisciplinaire de recherche en réadaptation et intégration sociale</em> (Cirris) ont conçu et validé des vidéos<span class="abstract-ellipsis" id="abstractEllipsisFr">…</span><span class="abstract-continuation" id="abstractMoreFr"> pédagogiques permettant à des personnes autistes de se familiariser avec plusieurs tâches en épicerie en vue d’une intégration socioprofessionnelle. Des vidéos ont également été conçues pour les mentors employés en épicerie les informant sur les caractéristiques de l’autisme et les manières de faciliter la réalisation de différentes tâches de travail concrètes par les personnes autistes. Pour ce faire, douze employés d’une épicerie IGA ont été filmés effectuant 21 tâches (préparation de pizza, placement des produits, etc.) dans 7 départements (fruits et légumes, prêt-à-manger, etc.). Ensuite, des vidéos pédagogiques ont été préparées avec iMovie. Ainsi du texte et la narration ont été superposés aux vidéos afin de préciser les actions des tâches présentées à l’écran. Chaque vidéo est suivie de quelques questions afin de vérifier la compréhension de la personne autiste et de l’amener à exprimer son intérêt et les irritants potentiels observés dans la vidéo. La validation des vidéos a été réalisée auprès de 5 chercheuses de domaines différents, de la directrice d’un <a href="https://www.ffjd.ca/ce-que-nous-faisons/maison-mere-mallet/services-offerts/soupe-populaire" target="_blank" rel="noopener noreferrer">organisme de formation au travail</a><sup><a href="#sdfootnote2" class="footnote-ref">2</a></sup>, de deux jeunes autistes en formation à l’emploi et de deux intervenantes dans <a href="https://www.integrationtsa.com/" target="_blank" rel="noopener noreferrer">un autre organisme d’intégration au travail</a><sup><a href="#sdfootnote3" class="footnote-ref">3</a></sup>. Ces vidéos pédagogiques suivies de questions constituent un matériel de familiarisation pour les jeunes adultes autistes et les épiceries inclusives. Elles sont disponibles à l’adresse suivante&nbsp;: <a href="https://fredericsdumont.wixsite.com/ptsa" target="_blank" rel="noopener noreferrer">https://fredericsdumont.wixsite.com/ptsa</a>.</span>
                         </p>
+                        <button type="button" class="abstract-more-btn" id="btnAbstractFr" aria-expanded="false" onclick="toggleAbstract('abstractMoreFr', 'abstractEllipsisFr', this, 'Suite du résumé', 'Réduire le résumé')">Suite du résumé</button>
                         <div class="keywords-line">
                             <strong>Mots-clés&nbsp;:</strong> Autiste&nbsp;; emploi&nbsp;; intégration socioprofessionnelle&nbsp;; adaptation&nbsp;; inclusion&nbsp;; vidéo pédagogique&nbsp;; validation.
                         </div>
@@ -1287,8 +1385,9 @@
                     <div class="abstract-box" lang="en">
                         <div class="meta-box-label">Abstract (English)</div>
                         <p>
-                            Follow us on this tour of a grocery store where we observe, from the inside, the work of autistic individuals and the workplace accommodations that can be implemented to foster a more inclusive environment. With the collaboration of several partners across the Quebec City area, researchers at the <em>Centre interdisciplinaire de recherche en réadaptation et intégration sociale</em> (Cirris) designed and validated educational videos enabling autistic individuals to familiarize themselves with concrete grocery store tasks ahead of socioprofessional integration. Complementary videos were also produced for employee mentors to inform them about autism characteristics and practical ways to support autistic coworkers across specific tasks. Twelve employees at an IGA grocery store were filmed performing 21 tasks (such as pizza preparation and shelf stocking) across 7 departments (produce, ready-to-eat, etc.), and edited in iMovie with overlaid text and voice narration. Each video concludes with reflective questions assessing comprehension while inviting the viewer to express personal interest and identify potential sensory or cognitive irritants. Validation was conducted with five interdisciplinary researchers, the director of a vocational training organization, two autistic young adults in employment training, and two practitioners from a specialized job-integration agency. Together, these educational videos and reflection prompts provide an accessible familiarization toolkit for young autistic adults and inclusive grocery stores.
+                            Follow us on this tour of a grocery store where we observe, from the inside, the work of autistic individuals and the workplace accommodations that can be implemented to foster a more inclusive environment. With the collaboration of several partners across the Quebec City area, researchers at the <em>Centre interdisciplinaire de recherche en réadaptation et intégration sociale</em> (Cirris) designed and validated educational videos enabling autistic<span class="abstract-ellipsis" id="abstractEllipsisEn">…</span><span class="abstract-continuation" id="abstractMoreEn"> individuals to familiarize themselves with concrete grocery store tasks ahead of socioprofessional integration. Complementary videos were also produced for employee mentors to inform them about autism characteristics and practical ways to support autistic coworkers across specific tasks. Twelve employees at an IGA grocery store were filmed performing 21 tasks (such as pizza preparation and shelf stocking) across 7 departments (produce, ready-to-eat, etc.), and edited in iMovie with overlaid text and voice narration. Each video concludes with reflective questions assessing comprehension while inviting the viewer to express personal interest and identify potential sensory or cognitive irritants. Validation was conducted with five interdisciplinary researchers, the director of a vocational training organization, two autistic young adults in employment training, and two practitioners from a specialized job-integration agency. Together, these educational videos and reflection prompts provide an accessible familiarization toolkit for young autistic adults and inclusive grocery stores.</span>
                         </p>
+                        <button type="button" class="abstract-more-btn" id="btnAbstractEn" aria-expanded="false" onclick="toggleAbstract('abstractMoreEn', 'abstractEllipsisEn', this, 'Suite du résumé', 'Réduire le résumé')">Rest of the abstract</button>
                         <div class="keywords-line">
                             <strong>Keywords:</strong> Autistic; employment; socioprofessional integration; accommodation; inclusion; educational video; validation.
                         </div>
@@ -1311,8 +1410,8 @@
 
                     <div class="netflix-track" id="videoSliderTrack">
                         <!-- Vidéo 01 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '01. Préparation des ananas', 'https://drive.google.com/file/d/1jKWRGryfgjiKXrFL_fUkwaihdaqbPMnF/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1jKWRGryfgjiKXrFL_fUkwaihdaqbPMnF/preview?autoplay=1" data-video-title="01. Préparation des ananas">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">01</span>
                                 <img src="https://lh3.googleusercontent.com/d/1-W4JVxegR9Tc_pCK7lLpcdEPfKL6cUjr" alt="01. Préparation des ananas" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1-W4JVxegR9Tc_pCK7lLpcdEPfKL6cUjr&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1323,12 +1422,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">01. Préparation des ananas</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 02 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '02. Personnaliser des gâteaux d\'anniversaire', 'https://drive.google.com/file/d/1NLW4g9U1nJ_DGcqnPNw-9hDXdfvxNxEh/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1NLW4g9U1nJ_DGcqnPNw-9hDXdfvxNxEh/preview?autoplay=1" data-video-title="02. Personnaliser des gâteaux d'anniversaire">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">02</span>
                                 <img src="https://lh3.googleusercontent.com/d/1_LL4EkYaqxSVP3xDZu6mS9eJYpFQ6gD3" alt="02. Personnaliser des gâteaux d'anniversaire" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1_LL4EkYaqxSVP3xDZu6mS9eJYpFQ6gD3&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1339,12 +1444,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">02. Personnaliser des gâteaux d'anniversaire</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 03 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '03. Cuisson des croissants', 'https://drive.google.com/file/d/1PU9ybn0m0jebnp-S5pd-H7Fj931Mjc8n/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1PU9ybn0m0jebnp-S5pd-H7Fj931Mjc8n/preview?autoplay=1" data-video-title="03. Cuisson des croissants">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">03</span>
                                 <img src="https://lh3.googleusercontent.com/d/1ziIw_a8Gk3Aq9V3aqIpxVzr0poqTkpLZ" alt="03. Cuisson des croissants" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ziIw_a8Gk3Aq9V3aqIpxVzr0poqTkpLZ&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1355,12 +1466,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">03. Cuisson des croissants</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 04 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '04. Préparation du menu du jour', 'https://drive.google.com/file/d/1P4IR2kU52eTdNXt2-zPxcBvZj1l6GF3e/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1P4IR2kU52eTdNXt2-zPxcBvZj1l6GF3e/preview?autoplay=1" data-video-title="04. Préparation du menu du jour">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">04</span>
                                 <img src="https://lh3.googleusercontent.com/d/11TTqt9I3yeLkVCE4ZoZszIv_Q4hM48iZ" alt="04. Préparation du menu du jour" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=11TTqt9I3yeLkVCE4ZoZszIv_Q4hM48iZ&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1371,12 +1488,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">04. Préparation du menu du jour</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 05 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '05. Familiarisation à la préparation de sandwichs', 'https://drive.google.com/file/d/1hFSv7aO19BtuktmAbUczc9xXjKeIyQ5a/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1hFSv7aO19BtuktmAbUczc9xXjKeIyQ5a/preview?autoplay=1" data-video-title="05. Familiarisation à la préparation de sandwichs">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">05</span>
                                 <img src="https://lh3.googleusercontent.com/d/1IIL5UKonM0NzWut1SmQfMXDibd41-KlW" alt="05. Familiarisation à la préparation de sandwichs" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1IIL5UKonM0NzWut1SmQfMXDibd41-KlW&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1387,12 +1510,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">05. Familiarisation à la préparation de sandwichs</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 06 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '06. Préparation de pizza', 'https://drive.google.com/file/d/1MxEFaSTAQ5oDBkExw5hp5_AR5V-eV1tD/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1MxEFaSTAQ5oDBkExw5hp5_AR5V-eV1tD/preview?autoplay=1" data-video-title="06. Préparation de pizza">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">06</span>
                                 <img src="https://lh3.googleusercontent.com/d/1rPbaOnUswwDsQvGJWAoYg5TpEce8dqf1" alt="06. Préparation de pizza" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1rPbaOnUswwDsQvGJWAoYg5TpEce8dqf1&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1403,12 +1532,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">06. Préparation de pizza</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 07 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '07. Emballage du saumon', 'https://drive.google.com/file/d/16HjiwNAAz8hDjmlXMbKp8O4t1vXuYuAi/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/16HjiwNAAz8hDjmlXMbKp8O4t1vXuYuAi/preview?autoplay=1" data-video-title="07. Emballage du saumon">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">07</span>
                                 <img src="https://lh3.googleusercontent.com/d/1tFaGTjgzqCXJTNa1z-XRFZ55Z5iKYPD_" alt="07. Emballage du saumon" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1tFaGTjgzqCXJTNa1z-XRFZ55Z5iKYPD_&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1419,12 +1554,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">07. Emballage du saumon</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 08 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '08. Cuisson et préparation des homards', 'https://drive.google.com/file/d/1Dn6Ijq-5XMmyiERlDoJFLibPimoNyQeu/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1Dn6Ijq-5XMmyiERlDoJFLibPimoNyQeu/preview?autoplay=1" data-video-title="08. Cuisson et préparation des homards">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">08</span>
                                 <img src="https://lh3.googleusercontent.com/d/1EqqMkJF495K9v21r-NpcpEHUPqX1rWrL" alt="08. Cuisson et préparation des homards" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1EqqMkJF495K9v21r-NpcpEHUPqX1rWrL&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1435,12 +1576,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">08. Cuisson et préparation des homards</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 09 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '09. Préparation de la salade de goberge', 'https://drive.google.com/file/d/13gyHVyY-b64iI8y32n3BG19TfA3rLAE6/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/13gyHVyY-b64iI8y32n3BG19TfA3rLAE6/preview?autoplay=1" data-video-title="09. Préparation de la salade de goberge">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">09</span>
                                 <img src="https://lh3.googleusercontent.com/d/1KDWIYzHeU4k0DJwi5e1xqzk4ffSCuAYt" alt="09. Préparation de la salade de goberge" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1KDWIYzHeU4k0DJwi5e1xqzk4ffSCuAYt&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1451,12 +1598,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">09. Préparation de la salade de goberge</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 10 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '10. Placement des produits dans les allées en épicerie', 'https://drive.google.com/file/d/1tRqkOykDlonArNYVCVCY_MgGACBiqQN8/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1tRqkOykDlonArNYVCVCY_MgGACBiqQN8/preview?autoplay=1" data-video-title="10. Placement des produits dans les allées en épicerie">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">10</span>
                                 <img src="https://lh3.googleusercontent.com/d/1CE8Y920VBnu_stCU2gmeisf_7BfbyGk8" alt="10. Placement des produits dans les allées en épicerie" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1CE8Y920VBnu_stCU2gmeisf_7BfbyGk8&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1467,12 +1620,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">10. Placement des produits dans les allées en épicerie</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 11 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '11. Arrangement des produits (facing)', 'https://drive.google.com/file/d/1ngkEM80qpQxN3N1hAroT7MU8SGYJt9n2/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1ngkEM80qpQxN3N1hAroT7MU8SGYJt9n2/preview?autoplay=1" data-video-title="11. Arrangement des produits (facing)">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">11</span>
                                 <img src="https://lh3.googleusercontent.com/d/18SHHmuVkxLxJHMHV4SeSuzcIeEa7Wfth" alt="11. Arrangement des produits (facing)" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=18SHHmuVkxLxJHMHV4SeSuzcIeEa7Wfth&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1483,12 +1642,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">11. Arrangement des produits (facing)</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 12 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '12. Service aux clients', 'https://drive.google.com/file/d/1DY0gdwT-dmr6S2fnxqLkuiX2jeymKnlp/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1DY0gdwT-dmr6S2fnxqLkuiX2jeymKnlp/preview?autoplay=1" data-video-title="12. Service aux clients">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">12</span>
                                 <img src="https://lh3.googleusercontent.com/d/1i_7Zgwg0q87R4TXvuv-A9wgfGkg7xEel" alt="12. Service aux clients" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1i_7Zgwg0q87R4TXvuv-A9wgfGkg7xEel&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1499,12 +1664,18 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">12. Service aux clients</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Vidéo 13 -->
-                        <div class="netflix-card" role="button" tabindex="0" onclick="openModal('video', '13. Emballage en épicerie', 'https://drive.google.com/file/d/1DjI3bcH91gjsUnTpuLKjWMWZi3c1_fij/preview?autoplay=1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                            <div class="netflix-thumb-wrapper">
+                        <div class="netflix-card" data-video-url="https://drive.google.com/file/d/1DjI3bcH91gjsUnTpuLKjWMWZi3c1_fij/preview?autoplay=1" data-video-title="13. Emballage en épicerie">
+                            <div class="netflix-thumb-wrapper" role="button" tabindex="0" onclick="playInlineVideo(this.closest('.netflix-card'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(this.closest('.netflix-card'));}">
                                 <span class="netflix-badge-num">13</span>
                                 <img src="https://lh3.googleusercontent.com/d/1bYhV40LTfBvcvx3u6uYi7WHUnxMJlhnG" alt="13. Emballage en épicerie" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1bYhV40LTfBvcvx3u6uYi7WHUnxMJlhnG&sz=w600'">
                                 <div class="netflix-play-overlay">
@@ -1515,6 +1686,12 @@
                             </div>
                             <div class="netflix-card-body">
                                 <div class="netflix-card-title">13. Emballage en épicerie</div>
+                                <div class="netflix-card-footer">
+                                    <button type="button" class="btn-cinema-mode" onclick="openCinemaModal(event, this.closest('.netflix-card'))">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                        Mode cinéma
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1855,11 +2032,117 @@
     </div>
 
     <script>
+        function toggleAbstract(moreId, ellipsisId, btn, expandLabel, collapseLabel) {
+            const moreEl = document.getElementById(moreId);
+            const ellipsisEl = document.getElementById(ellipsisId);
+            if (!moreEl || !btn) return;
+            const isOpen = moreEl.classList.toggle('open');
+            if (ellipsisEl) {
+                ellipsisEl.style.display = isOpen ? 'none' : 'inline';
+            }
+            btn.textContent = isOpen ? collapseLabel : expandLabel;
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
         function scrollVideoSlider(direction) {
             const track = document.getElementById('videoSliderTrack');
             if (track) {
-                track.scrollBy({ left: direction * 500, behavior: 'smooth' });
+                const firstCard = track.querySelector('.netflix-card');
+                const step = firstCard ? (firstCard.offsetWidth + 16) * 3 : track.clientWidth;
+                track.scrollBy({ left: direction * step, behavior: 'smooth' });
             }
+        }
+
+        function restoreVideoThumbnail(card) {
+            if (!card) return;
+            const thumbWrapper = card.querySelector('.netflix-thumb-wrapper');
+            if (thumbWrapper && card.dataset.originalThumb) {
+                thumbWrapper.innerHTML = card.dataset.originalThumb;
+            }
+            card.classList.remove('is-playing');
+            const resetBtn = card.querySelector('.btn-reset-thumb');
+            if (resetBtn) resetBtn.remove();
+            if (card._videoEndTimer) {
+                clearTimeout(card._videoEndTimer);
+                card._videoEndTimer = null;
+            }
+        }
+
+        function playInlineVideo(card) {
+            if (!card || card.classList.contains('is-playing')) return;
+
+            // Réafficher la vignette des autres vidéos éventuellement en cours
+            document.querySelectorAll('.netflix-card.is-playing').forEach(otherCard => {
+                if (otherCard !== card) {
+                    restoreVideoThumbnail(otherCard);
+                }
+            });
+
+            const thumbWrapper = card.querySelector('.netflix-thumb-wrapper');
+            const url = card.getAttribute('data-video-url');
+            const title = card.getAttribute('data-video-title') || '';
+            if (!thumbWrapper || !url) return;
+
+            if (!card.dataset.originalThumb) {
+                card.dataset.originalThumb = thumbWrapper.innerHTML;
+            }
+
+            card.classList.add('is-playing');
+            thumbWrapper.innerHTML = '';
+
+            const iframe = document.createElement('iframe');
+            iframe.className = 'netflix-inline-iframe';
+            iframe.src = url;
+            iframe.title = title;
+            iframe.setAttribute('allow', 'autoplay; fullscreen');
+            iframe.setAttribute('allowfullscreen', 'true');
+            thumbWrapper.appendChild(iframe);
+
+            const footer = card.querySelector('.netflix-card-footer');
+            if (footer && !footer.querySelector('.btn-reset-thumb')) {
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'btn-reset-thumb';
+                resetBtn.textContent = 'Vignette';
+                resetBtn.title = 'Réafficher la vignette';
+                resetBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    restoreVideoThumbnail(card);
+                };
+                footer.appendChild(resetBtn);
+            }
+        }
+
+        // Écoute des événements de fin de lecture postMessage (Google Drive / YouTube / lecteur vidéo)
+        window.addEventListener('message', function(event) {
+            const playingCard = document.querySelector('.netflix-card.is-playing');
+            if (!playingCard) return;
+            try {
+                const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+                if (data && (
+                    (data.event === 'onStateChange' && data.info === 0) ||
+                    data.state === 'ended' ||
+                    data.type === 'ended' ||
+                    data.event === 'ended'
+                )) {
+                    restoreVideoThumbnail(playingCard);
+                }
+            } catch (e) {
+                if (typeof event.data === 'string' && event.data.indexOf('ended') !== -1) {
+                    restoreVideoThumbnail(playingCard);
+                }
+            }
+        });
+
+        function openCinemaModal(event, card) {
+            if (event) event.stopPropagation();
+            if (!card) return;
+            const title = card.getAttribute('data-video-title') || '';
+            const url = card.getAttribute('data-video-url') || '';
+            if (card.classList.contains('is-playing')) {
+                restoreVideoThumbnail(card);
+            }
+            openModal('video', title, url, true);
         }
 
         function toggleFloatingMenu() {
@@ -1946,10 +2229,19 @@
             });
         }
 
-        function openModal(type, title, url) {
+        function openModal(type, title, url, cinemaMode) {
             const modal = document.getElementById('mediaModal');
+            const modalContainer = modal.querySelector('.modal-container');
             const modalTitle = document.getElementById('modalTitle');
             const modalBodyContent = document.getElementById('modalBodyContent');
+
+            if (modalContainer) {
+                if (cinemaMode) {
+                    modalContainer.classList.add('cinema-modal');
+                } else {
+                    modalContainer.classList.remove('cinema-modal');
+                }
+            }
 
             modalTitle.textContent = title;
             modalBodyContent.innerHTML = '';
@@ -1964,6 +2256,7 @@
                 iframe.className = 'video-frame';
                 iframe.src = url;
                 iframe.setAttribute('allow', 'autoplay; fullscreen');
+                iframe.setAttribute('allowfullscreen', 'true');
                 modalBodyContent.appendChild(iframe);
             }
 
@@ -1973,6 +2266,10 @@
 
         function closeModal() {
             const modal = document.getElementById('mediaModal');
+            const modalContainer = modal.querySelector('.modal-container');
+            if (modalContainer) {
+                modalContainer.classList.remove('cinema-modal');
+            }
             modal.style.display = 'none';
             document.getElementById('modalBodyContent').innerHTML = '';
             document.body.style.overflow = 'auto';
