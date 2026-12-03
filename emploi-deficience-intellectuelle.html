@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none';">
+    <title>Emploi et déficience intellectuelle — Inclusion Sociale</title>
+    <meta name="description" content="Dossier thématique consacré à l'intégration en emploi des adultes ayant une déficience intellectuelle : regards croisés sur les parcours professionnels d'Alexis et Simon.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, emploi, déficience intellectuelle, travail, Alexis, Simon">
+    <link rel="canonical" href="https://inclusionsociale.com/emploi-deficience-intellectuelle.html">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --drawer-width: 320px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222;
+            --bordeaux: #7a2222;
+            --bordeaux-dark: #5e1a1a;
+            --concept-bg: #FDFBF7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =====================================================================
+           BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+           ===================================================================== */
+        .floating-menu-toggle {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            z-index: 1300;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+            border: 1px solid var(--bordeaux-dark);
+            border-radius: 8px;
+            padding: 0 0.95rem 0 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 32, 44, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: var(--bordeaux-dark);
+            box-shadow: 0 6px 16px rgba(26, 32, 44, 0.22);
+        }
+
+        .floating-menu-toggle:active {
+            transform: scale(0.98);
+        }
+
+        .floating-menu-label {
+            line-height: 1;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 20, 26, 0.42);
+            z-index: 1200;
+            backdrop-filter: blur(1px);
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        aside.floating-drawer {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 14px;
+            width: var(--drawer-width);
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 22px);
+            background-color: #f5f0e6;
+            border: 1px solid #d5cab8;
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgba(26, 32, 44, 0.24);
+            display: flex;
+            flex-direction: column;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.98);
+            transform-origin: top left;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        }
+
+        aside.floating-drawer.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* =====================================================================
+           BARRE SUPÉRIEURE FIXE (INTACTE)
+           ===================================================================== */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            min-height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 1.5rem 0.45rem 142px;
+            z-index: 1100;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .top-navbar-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            padding-right: 1.25rem;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            white-space: nowrap;
+        }
+
+        .top-navbar-location {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 340px;
+        }
+
+        .sidebar-header {
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            background-color: #7a2222;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-home svg { position: absolute; left: 1rem; }
+        .btn-home:hover { background-color: #5e1a1a; }
+
+        .sidebar-info-section {
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .sidebar-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .sidebar-nav {
+            padding: 1.15rem 1.25rem 1.35rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.65rem;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.72rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.82rem;
+            transition: background-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #f2ede4;
+            border-color: var(--hover-border);
+        }
+
+        /* =====================================================================
+           ZONE PRINCIPALE DE CONTENU (GÉNÉRIQUE / MODULAIRE)
+           ===================================================================== */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 2rem 2.5rem;
+        }
+
+        .dynamic-zone {
+            width: 100%;
+            max-width: 1254px;
+            margin: 0 auto;
+        }
+
+        .article-container {
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem 0 3rem 0;
+        }
+
+        .article-header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ded4c5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--accent-color);
+        }
+
+        .article-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid #ded4c5;
+        }
+
+        .article-title-block h1 {
+            font-size: 2.15rem;
+            line-height: 1.2;
+            color: #192930;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .title-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .author-info-box,
+        .cite-info-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 6px;
+            padding: 1.1rem 1.25rem;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text-color);
+        }
+
+        .author-info-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.85rem;
+        }
+
+        .author-round-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--bordeaux);
+            flex-shrink: 0;
+        }
+
+        .author-details-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-details-affiliations {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: var(--accent-color);
+        }
+
+        .cite-box-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--bordeaux);
+            margin-bottom: 0.45rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .cite-box-text {
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: var(--text-color);
+        }
+
+        .abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .abstract-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 1.25rem 1.4rem;
+            text-align: justify;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .abstract-box p {
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .article-body p {
+            text-align: justify;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 1.15rem;
+        }
+
+        .article-body p.lettrine::first-letter {
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.88;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin-right: 0.55rem;
+            margin-top: 0.12rem;
+            padding-right: 0.1rem;
+        }
+
+        h2.subchapter-title {
+            color: var(--bordeaux) !important;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #decbc7;
+            scroll-margin-top: calc(var(--topbar-height) + 48px);
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INTERACTIVE & LECTEUR VIDÉO (MODULAIRE)
+           ===================================================================== */
+        .concept-map-card {
+            background-color: var(--concept-bg);
+            border: 1px solid #dfd5c5;
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin: 2.25rem 0;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.05);
+        }
+
+        .concept-map-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid #e6dccd;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-map-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #e2c6c2;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concept-map-badge:hover,
+        .concept-map-badge:focus {
+            background-color: #f0e0dc;
+            border-color: var(--bordeaux);
+            box-shadow: 0 2px 8px rgba(122, 34, 34, 0.12);
+        }
+
+        .concept-map-hint {
+            font-size: 0.84rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .interactive-concept-split {
+            display: grid;
+            grid-template-columns: 1.18fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .concept-pane-left,
+        .concept-pane-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
+
+        .concept-hub-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            background: linear-gradient(135deg, #7a2222 0%, #5e1a1a 100%);
+            color: #ffffff;
+            padding: 0.85rem 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(122, 34, 34, 0.16);
+            text-align: left;
+        }
+
+        .concept-hub-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-hub-text h3 {
+            font-family: "Georgia", serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 0.15rem 0;
+            line-height: 1.25;
+        }
+
+        .concept-hub-text p {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            color: #f5ece9;
+            margin: 0;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .concept-nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .concept-topic-card {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background-color: #FDFBF7;
+            border: 1.5px solid #dfd5c5;
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .concept-topic-card.span-full {
+            grid-column: 1 / -1;
+            max-width: 78%;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .concept-topic-card:hover {
+            border-color: #7a2222;
+            background-color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(122, 34, 34, 0.08);
+        }
+
+        .concept-topic-card.active {
+            border-color: #7a2222;
+            border-width: 2px;
+            background-color: #f9efed;
+            box-shadow: 0 4px 14px rgba(122, 34, 34, 0.12);
+        }
+
+        .topic-infographic-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background-color: #f4ede3;
+            border: 1px solid #e2d5c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-topic-card.active .topic-infographic-thumb {
+            background-color: #ffffff;
+            border-color: #d8b4b0;
+        }
+
+        .topic-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+
+        .topic-card-relation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+        }
+
+        .topic-card-title {
+            font-family: "Georgia", serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .topic-card-sub {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.35;
+        }
+
+        .concept-detail-bar {
+            padding: 1.05rem 1.2rem;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .detail-topic-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .detail-topic-heading {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        .detail-srt-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .concept-detail-bar p.srt-text-body {
+            margin: 0;
+            text-align: left;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            color: #2b2b2b;
+        }
+
+        .concept-video-top-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-video-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background-color: var(--bordeaux);
+            padding: 0.22rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .concept-nav-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .concept-nav-arrow-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            border: 1px solid #bfe0ce;
+            background-color: #e6f3ec;
+            color: #2f6f4e;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+        }
+
+        .concept-nav-arrow-btn:hover {
+            background-color: var(--bordeaux);
+            border-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .concept-nav-arrow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .concept-autoplay-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #2f6f4e;
+            background-color: #e6f3ec;
+            border: 1px solid #bfe0ce;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .concept-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #192930;
+            border: 1px solid #d4c5b9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .concept-video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .concept-video-caption {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            line-height: 1.55;
+        }
+
+        .concept-video-themes-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 0.95rem 1.05rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .concept-themes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .concept-themes-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .concept-themes-source {
+            font-size: 0.73rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .concept-themes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .concept-theme-row {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            line-height: 1.48;
+            font-size: 0.85rem;
+            color: #2b2b2b;
+        }
+
+        .concept-theme-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .concept-theme-desc {
+            color: var(--accent-color);
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        
+        /* =====================================================================
+           CARTE CONCEPTUELLE INFOGRAPHIQUE INTERACTIVE (SOUS LA SOUS-CASE DE SYNTHÈSE)
+           ===================================================================== */
+        .infographic-cmap-wrapper {
+            background-color: #FDFBF7;
+            border: 1px solid #dfd5c5;
+            border-top: 3px solid var(--bordeaux);
+            border-radius: 10px;
+            padding: 1.05rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+            box-shadow: 0 3px 10px rgba(26, 32, 44, 0.04);
+        }
+
+        .infographic-cmap-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid #ece3d5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .infographic-cmap-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .infographic-cmap-instruction {
+            font-size: 0.76rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .infographic-cmap-stage {
+            position: relative;
+            background: radial-gradient(circle at 50% 42%, #ffffff 0%, #FAF6EF 100%);
+            border: 1px solid #e6dccd;
+            border-radius: 9px;
+            padding: 1rem 0.9rem 1.05rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .infographic-cmap-center-node {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #7a2222 0%, #5e1a1a 100%);
+            color: #ffffff;
+            border: 2px solid #f2dcd8;
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem 0.55rem 0.65rem;
+            box-shadow: 0 5px 14px rgba(122, 34, 34, 0.2);
+            max-width: 100%;
+        }
+
+        .infographic-center-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #FAF6EF;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .infographic-center-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .infographic-center-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #f4d6d1;
+        }
+
+        .infographic-center-label {
+            font-family: "Georgia", serif;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .infographic-connectors-svg {
+            width: 100%;
+            height: 28px;
+            display: block;
+            overflow: visible;
+        }
+
+        .infographic-nodes-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .infographic-node-card {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background-color: #FDFBF7;
+            border: 1.5px solid #dcd0bf;
+            border-radius: 9px;
+            padding: 0.65rem 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+        }
+
+        .infographic-node-card:hover,
+        .infographic-node-card:focus-visible,
+        .infographic-node-card.active {
+            border-color: var(--bordeaux);
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(122, 34, 34, 0.13);
+            outline: none;
+        }
+
+        .infographic-node-card.active {
+            background-color: #f9efed;
+            border-width: 2px;
+        }
+
+        .infographic-scene-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 8px;
+            background-color: #f4ede3;
+            border: 1px solid #e1d4c5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .infographic-node-card.active .infographic-scene-box,
+        .infographic-node-card:hover .infographic-scene-box {
+            background-color: #ffffff;
+            border-color: #d8b4b0;
+        }
+
+        .infographic-node-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.16rem;
+            min-width: 0;
+        }
+
+        .infographic-node-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+        }
+
+        .infographic-node-title {
+            font-family: "Georgia", serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.25;
+        }
+
+        .infographic-node-tag {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.73rem;
+            color: var(--accent-color);
+            line-height: 1.3;
+        }
+
+        .infographic-hover-inspector {
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            padding: 0.9rem 1.05rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .infographic-inspector-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .infographic-inspector-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--bordeaux);
+        }
+
+        .infographic-inspector-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2f6f4e;
+            background-color: #e6f3ec;
+            border: 1px solid #bfe0ce;
+            padding: 0.16rem 0.52rem;
+            border-radius: 999px;
+        }
+
+        .infographic-inspector-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #2b2b2b;
+            margin: 0 0 0.55rem 0;
+            text-align: left;
+        }
+
+        .infographic-inspector-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .infographic-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: #FDFBF7;
+            border: 1px solid #dfd5c5;
+            border-radius: 5px;
+            padding: 0.2rem 0.55rem;
+        }
+
+        @media (max-width: 640px) {
+            .infographic-nodes-row {
+                grid-template-columns: 1fr;
+            }
+            .infographic-connectors-svg {
+                display: none;
+            }
+        }
+
+        /* =====================================================================
+           MODALES (INTRODUCTION & MODE CINÉMA)
+           ===================================================================== */
+        .intro-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.5);
+            z-index: 2500;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .intro-modal-overlay.open {
+            display: flex;
+        }
+
+        .intro-modal {
+            max-width: 640px;
+            width: 100%;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 5px solid var(--bordeaux);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(26, 32, 44, 0.22);
+            padding: 1.5rem 1.75rem;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .intro-modal-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+            margin-bottom: 0.85rem;
+            padding-right: 2rem;
+        }
+
+        .intro-modal p {
+            margin: 0;
+            text-align: justify;
+            font-size: 1.02rem;
+            line-height: 1.75;
+        }
+
+        .intro-modal-close {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        .intro-modal-close:hover {
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+        }
+
+        .cinema-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #FDFBF7;
+            color: var(--bordeaux);
+            border: 1.5px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.3rem 0.7rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cinema-mode-btn:hover {
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.86);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem;
+        }
+
+        .cinema-modal-overlay.open {
+            display: flex;
+        }
+
+        .cinema-modal-container {
+            width: 96vw;
+            max-width: 1520px;
+            height: 92vh;
+            background-color: #15191e;
+            border: 1px solid #38414d;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .cinema-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.35rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .cinema-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cinema-modal-close {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .cinema-modal-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .cinema-modal-stage {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background-color: #0b0e12;
+            position: relative;
+        }
+
+        .cinema-modal-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .cinema-modal-footer {
+            padding: 0.75rem 1.35rem;
+            background-color: #1c2229;
+            color: #e6ecf2;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            border-top: 1px solid #2e3742;
+        }
+
+        .video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #192930;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            border: none;
+            padding: 0;
+            transition: filter 0.2s ease;
+        }
+
+        .video-poster-overlay::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 22, 28, 0.28);
+            transition: background 0.2s ease;
+        }
+
+        .video-poster-overlay:hover::before {
+            background: rgba(15, 22, 28, 0.16);
+        }
+
+        .video-player-icon-btn {
+            position: relative;
+            z-index: 2;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-poster-overlay:hover .video-player-icon-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        .video-player-icon-btn svg {
+            margin-left: 4px;
+        }
+
+        /* =====================================================================
+           RESPONSIVE
+           ===================================================================== */
+        @media (max-width: 1200px) {
+            .top-navbar-location { display: none; }
+            .main-wrapper { padding: 1.5rem 1.25rem; }
+            .title-info-grid { grid-template-columns: 1fr; }
+            .abstract-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 1024px) {
+            .interactive-concept-split { grid-template-columns: 1fr; }
+            .top-navbar {
+                padding-left: 138px;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                padding: 0.5rem 0.85rem 0.5rem 136px;
+                flex-wrap: wrap;
+            }
+            .top-navbar-title {
+                border-right: none;
+                padding-right: 0;
+                font-size: 0.88rem;
+            }
+            .header-actions {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.25rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .main-wrapper {
+                margin-top: 94px;
+                padding: 1.25rem 0.95rem;
+            }
+            .article-title-block h1 {
+                font-size: 1.65rem;
+            }
+            .concept-map-card {
+                padding: 1.1rem 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .concept-nodes-grid { grid-template-columns: 1fr; }
+            .concept-topic-card.span-full { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         1. BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+         ===================================================================== -->
+    <button type="button"
+            class="floating-menu-toggle"
+            id="floatingMenuBtn"
+            aria-expanded="false"
+            aria-controls="floatingMenuDrawer"
+            onclick="toggleFloatingMenu()">
+        <svg id="floatingMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="floating-menu-label">MENU</span>
+    </button>
+
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+
+    <aside class="floating-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
+        <div class="sidebar-header">
+            <a href="https://inclusionsociale.com/#article-prejuges-difference" class="btn-home" onclick="closeFloatingMenu()">ACCUEIL</a>
+        </div>
+        <div class="sidebar-info-section">
+            <div class="sidebar-card editor-card">
+                <div class="editor-info">
+                    <h4>Éditeurs</h4>
+                    <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.35rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    <span>Tournages en cours</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         2. BARRE FIXE DU HAUT (INTACTE)
+         ===================================================================== -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <div class="top-navbar-title">
+                <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
+                <span>INCLUSION SOCIALE</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">Proposer un projet ou un article</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">Éditeurs et coéditeurs</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">Sociofinancement</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">À propos</button>
+            </div>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Emploi et déficience intellectuelle</div>
+    </header>
+
+    <!-- =====================================================================
+         3. CONTENU PRINCIPAL (GÉNÉRIQUE / À PERSONNALISER PAR PROJET)
+         ===================================================================== -->
+    <div class="main-wrapper">
+        <main class="dynamic-zone">
+            <section id="zone-dynamique">
+                <article class="article-container">
+                    <div class="article-header-meta">
+                        <span>Inclusion professionnelle &amp; Milieux de travail</span>
+                        <span>Revue <em>Sociologie Visuelle</em></span>
+                    </div>
+
+                    <div class="article-hero">
+                        <div class="article-title-block">
+                            <h1>Emploi et déficience intellectuelle</h1>
+                            <div class="title-info-grid">
+                                <div class="author-info-box">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <img src="https://lh3.googleusercontent.com/d/1RD0fMwl-l94c4k_j-ksONRvzAAMHxvdt" alt="Martin Caouette" class="author-round-avatar">
+                                        <img src="https://lh3.googleusercontent.com/d/1x65kgvKRqRf-jjMPfbsTx63MsFKlaOCW" alt="Sarah Pellerin" class="author-round-avatar">
+                                        <img src="https://lh3.googleusercontent.com/d/1vG7uOG-f2jFfI8ZYkIL4em_iYK_1sLmH" alt="Michèle Lafontaine" class="author-round-avatar">
+                                    </div>
+                                    <div>
+                                        <div class="author-details-name">
+                                            Martin CAOUETTE<sup style="font-weight: normal;">2-3</sup> | Sarah PELLERIN<sup style="font-weight: normal;">2-3</sup> | Michèle LAFONTAINE<sup style="font-weight: normal;">1</sup>
+                                        </div>
+                                        <div class="author-details-affiliations">
+                                            <strong>Affiliations :</strong><br>
+                                            <sup>1</sup> «&nbsp;J’ai mon appart’&nbsp;», présidente du CA. <sup>2</sup> Chaire Autodétermination et Handicap. <sup>3</sup> UQTR, Département de psychoéducation et travail social.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="cite-info-box">
+                                    <div class="cite-box-title">Citer cet article</div>
+                                    <div class="cite-box-text">
+                                        Caouette, M., Pellerin, S., Lafontaine, M. (2023), «&nbsp;Rôles et défis des acteurs impliqués dans le développement des appartements supervisés <em>J’ai mon appart’</em> pour des adultes ayant une déficience intellectuelle ou autistes&nbsp;», <em>Sociologie Visuelle</em>, n° 4, François Routhier et Pierre Fraser (éds.), Québec&nbsp;: Photo|Société, pp. 121-137.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résumés bilingues -->
+                    <div class="abstract-grid">
+                        <div class="abstract-box">
+                            <p><strong>Résumé. —</strong> Au-delà de l’accès à un logement autonome, la participation citoyenne des adultes ayant une déficience intellectuelle s’incarne pleinement dans l’exercice d’un emploi rémunéré en milieu régulier. À travers les témoignages croisés recueillis auprès d’Alexis, commis au département des produits laitiers dans une épicerie, et de l’employeur de Simon, préposé à la plonge dans un restaurant à grand volume, cette capsule interactive met en lumière les leviers concrets de l’inclusion professionnelle : accompagnement psychosocial, ajustement des routines, droit à l’essai et reconnaissance des compétences.</p>
+                        </div>
+                        <div class="abstract-box" lang="en-CA">
+                            <p><strong>Abstract. —</strong> Beyond access to independent housing, full citizenship for adults with intellectual disabilities is realized through paid employment in mainstream workplaces. Through cross-perspectives gathered from Alexis, a dairy clerk in a grocery store, and the employer of Simon, a dishwasher in a high-volume restaurant, this interactive capsule highlights the concrete drivers of workplace inclusion: psychosocial support, routine adjustments, trial opportunities, and recognition of skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="article-body">
+                        <!-- =========================================================
+                             MODULE INTERACTIF : CARTE CONCEPTUELLE + VIDÉOS DRIVE
+                             (Généré dynamiquement depuis PROJECT_CONFIG.topics)
+                             ========================================================= -->
+                        <div class="concept-map-card" id="carte-conceptuelle-projet">
+                            <div class="concept-map-header">
+                                <span class="concept-map-badge"
+                                      id="introBadge"
+                                      role="button"
+                                      tabindex="0"
+                                      aria-haspopup="dialog"
+                                      aria-expanded="false"
+                                      aria-controls="introModal"
+                                      title="Cliquez pour lire l’introduction">
+                                    Alexis et Simon au travail
+                                </span>
+                                <span class="concept-map-hint">Cliquez sur un thème pour lire sa synthèse, puis cliquez sur la vidéo pour la lancer</span>
+                            </div>
+
+                            <div class="interactive-concept-split">
+                                <!-- CASE 1 (GAUCHE) : GRILLE DES THÈMES + SYNTHÈSE -->
+                                <div class="concept-pane-left">
+                                    <div class="concept-hub-banner">
+                                        <div class="concept-hub-icon" aria-hidden="true">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="8" cy="8" r="3.5"></circle>
+                                                <path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path>
+                                                <circle cx="17" cy="9" r="3"></circle>
+                                                <path d="M14.5 19c.4-2.3 2.2-4 4.5-4 1.2 0 2.3.5 3 1.3"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="concept-hub-text">
+                                            <h3>L’intégration en emploi en milieu ordinaire : routines, accompagnement et confiance</h3>
+                                            <p>Regards croisés sur deux parcours professionnels réussis — entre adaptation des tâches, soutien spécialisé et valorisation des compétences au quotidien.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Les boutons de thèmes sont injectés automatiquement par renderTopicCards() -->
+                                    <div class="concept-nodes-grid" id="concept-nodes-grid" role="tablist" aria-label="Thèmes du dossier"></div>
+
+                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
+
+                                    <!-- CARTE CONCEPTUELLE INTERACTIVE LIÉE À LA VIDÉO AFFICHÉE -->
+                                    <div class="infographic-cmap-wrapper" id="infographic-concept-map" aria-label="Carte conceptuelle interactive liée à la vidéo">
+                                        <div class="infographic-cmap-header">
+                                            <span class="infographic-cmap-title">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <circle cx="12" cy="5" r="3"></circle>
+                                                    <circle cx="5" cy="19" r="3"></circle>
+                                                    <circle cx="19" cy="19" r="3"></circle>
+                                                    <line x1="10.4" y1="7.5" x2="6.6" y2="16.5"></line>
+                                                    <line x1="13.6" y1="7.5" x2="17.4" y2="16.5"></line>
+                                                </svg>
+                                                <span>Carte conceptuelle interactive</span>
+                                            </span>
+                                            <span class="infographic-cmap-instruction">Survolez un élément infographique pour explorer ses détails</span>
+                                        </div>
+
+                                        <div class="infographic-cmap-stage" id="infographic-cmap-stage"></div>
+
+                                        <div class="infographic-hover-inspector" id="infographic-hover-inspector" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + THÈMES -->
+                                <div class="concept-pane-right">
+                                    <div class="concept-video-top-strip">
+                                        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                                            <span class="concept-video-tag" id="concept-video-badge">Vidéo 1/2</span>
+                                            <div class="concept-nav-arrows" role="group" aria-label="Navigation dans les capsules">
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="prev-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(-1)"
+                                                        aria-label="Thème précédent"
+                                                        title="Thème précédent">&#8249;</button>
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="next-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(1)"
+                                                        aria-label="Thème suivant"
+                                                        title="Thème suivant">&#8250;</button>
+                                            </div>
+                                            <span class="concept-autoplay-badge" id="concept-interviewer-badge">Témoignages de terrain</span>
+                                        </div>
+                                        <button type="button" class="cinema-mode-btn" id="open-cinema-btn" onclick="openCurrentVideoInCinemaModal()" title="Ouvrir la vidéo dans une très grande fenêtre modale">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                                <path d="M7 4v16"></path>
+                                                <path d="M17 4v16"></path>
+                                                <path d="M2 8h5"></path>
+                                                <path d="M2 16h5"></path>
+                                                <path d="M17 8h5"></path>
+                                                <path d="M17 16h5"></path>
+                                            </svg>
+                                            <span>Ouvrir en mode cinéma</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- 1. Cadre vidéo Google Drive -->
+                                    <div class="concept-video-frame-wrap">
+                                        <iframe id="concept-video-iframe"
+                                                src=""
+                                                title="Lecture vidéo"
+                                                allow="autoplay; fullscreen"
+                                                allowfullscreen></iframe>
+                                    </div>
+
+                                    <!-- 2. Question / légende sous la vidéo -->
+                                    <div class="concept-video-caption" id="concept-video-caption"></div>
+
+                                    <!-- 3. Principaux thèmes abordés dans la vidéo -->
+                                    <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
+                                        <div class="concept-themes-header">
+                                            <span class="concept-themes-title">Principaux thèmes abordés dans la vidéo</span>
+                                            <span class="concept-themes-source" id="concept-themes-source">Source : Capsule 1</span>
+                                        </div>
+                                        <div class="concept-themes-list" id="concept-themes-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modale d’introduction (clic sur le badge) -->
+    <div class="intro-modal-overlay" id="introModalOverlay" role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
+        <div class="intro-modal" id="introModal">
+            <button type="button" class="intro-modal-close" id="introModalClose" aria-label="Fermer">&times;</button>
+            <div class="intro-modal-title" id="introModalTitle">Alexis et Simon au travail — Présentation</div>
+            <p>Cette carte conceptuelle met en parallèle deux expériences concrètes d’intégration professionnelle en milieu ordinaire : celle d’<strong>Alexis</strong>, qui évolue avec rigueur et assiduité au département des produits laitiers d’une épicerie, et celle de <strong>Simon</strong>, employé depuis près de trois ans à la plonge dans un restaurant à fort achalandage. À travers la parole des collègues, des gestionnaires et des travailleurs eux-mêmes, ces deux capsules illustrent comment la structuration des routines, l’ouverture à l’essai et l’appui ponctuel d’intervenantes spécialisées favorisent une inclusion durable et valorisante.</p>
+        </div>
+    </div>
+
+    <!-- Très grande fenêtre modale : Mode cinéma -->
+    <div class="cinema-modal-overlay" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle" onclick="closeCinemaModalOnOutside(event)">
+        <div class="cinema-modal-container">
+            <div class="cinema-modal-header">
+                <div class="cinema-modal-title-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="M7 4v16"></path>
+                        <path d="M17 4v16"></path>
+                        <path d="M2 8h5"></path>
+                        <path d="M2 16h5"></path>
+                        <path d="M17 8h5"></path>
+                        <path d="M17 16h5"></path>
+                    </svg>
+                    <h3 class="cinema-modal-title" id="cinemaModalTitle">Mode cinéma</h3>
+                </div>
+                <button type="button" class="cinema-modal-close" onclick="closeCinemaModal()" aria-label="Fermer le mode cinéma">&times;</button>
+            </div>
+            <div class="cinema-modal-stage" id="cinemaModalStage"></div>
+            <div class="cinema-modal-footer" id="cinemaModalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           CONFIGURATION CENTRALE DU PROJET & LIAISON GOOGLE SHEETS
+           Feuille cible : Log_Accessibilite_Stats
+           URL : https://docs.google.com/spreadsheets/d/1NfE64rkU8xLpKguNMM5rm7wgXHNWNxm2PXkOY4yXVwk/edit
+           Colonnes enregistrées : Date | Heure | Type | Élément-Titre
+           ===================================================================== */
+        const PROJECT_CONFIG = {
+            // 1. Paramètres de journalisation vers Log_Accessibilite_Stats
+            statsSpreadsheetId: "1NfE64rkU8xLpKguNMM5rm7wgXHNWNxm2PXkOY4yXVwk",
+            gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec",
+            pageLogTitle: "Emploi et déficience intellectuelle — Alexis et Simon",
+
+            // 2. Données des capsules / thèmes de la carte conceptuelle (2 axes : Alexis et Simon)
+            topics: [
+                {
+                    relation: "1 · Axe premier",
+                    title: "Alexis",
+                    subtitle: "Rigueur, routine et autonomie au département laitier",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M20 4L33 9.5V19.5C33 27.8 20 35 20 35C20 35 7 27.8 7 19.5V9.5L20 4Z" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><circle cx="20" cy="16" r="3.5" fill="#7a2222"/><path d="M13.5 26C13.5 22.2 26.5 22.2 26.5 26" stroke="#7a2222" stroke-width="2" stroke-linecap="round"/></svg>',
+                    srtPill: "Synthèse · Vidéo 01",
+                    srtFile: "Emploi d'Alexis",
+                    conceptMap: {
+                        centerKicker: "Capsule vidéo 01 · Épicerie",
+                        centerTitle: "Alexis — Commis aux produits laitiers",
+                        centerSvg: '<svg width="30" height="30" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="11" r="5" fill="#7a2222"/><path d="M9 29c0-5 4-8 9-8s9 3 9 8" fill="#7a2222"/><rect x="13" y="22" width="10" height="7" rx="1.5" fill="#FAF6EF" stroke="#5e1a1a" stroke-width="1.4"/><line x1="15.5" y1="25" x2="20.5" y2="25" stroke="#7a2222" stroke-width="1.4"/></svg>',
+                        nodes: [
+                            {
+                                id: "alexis-personne",
+                                category: "Personne · Travailleur",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>',
+                                title: "Alexis au rayon laitier",
+                                subtitle: "Assiduité, rigueur & service client",
+                                badge: "Acteur central",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="14" height="32" rx="2" fill="#e8dfd1" stroke="#7a2222" stroke-width="1.6"/><line x1="8" y1="16" x2="18" y2="16" stroke="#7a2222" stroke-width="1.4"/><line x1="8" y1="24" x2="18" y2="24" stroke="#7a2222" stroke-width="1.4"/><line x1="8" y1="32" x2="18" y2="32" stroke="#7a2222" stroke-width="1.4"/><circle cx="31" cy="15" r="4.5" fill="#7a2222"/><path d="M23 36c0-4.8 3.5-8 8-8s8 3.2 8 8" fill="#7a2222"/><rect x="27" y="29" width="8" height="7" rx="1" fill="#FDFBF7"/></svg>',
+                                detailTitle: "Alexis : posture professionnelle et autonomie acquise",
+                                detailText: "Commis au département des produits laitiers, Alexis se distingue par sa ponctualité exemplaire, sa persévérance et le soin apporté à chaque tâche. Il maîtrise désormais l’ensemble du rayon, oriente spontanément les clients (notamment vers les yogourts) et détient les acquis nécessaires pour former de nouveaux collègues.",
+                                pills: ["Ponctualité constante", "Orientation des clients", "Capacité de mentorat"]
+                            },
+                            {
+                                id: "alexis-objet",
+                                category: "Objet · Équipement",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H6"/></svg>',
+                                title: "Le chariot (« buggy »)",
+                                subtitle: "Régulation de la cadence en allée",
+                                badge: "Outil de travail",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M8 14h5l4 17h18l4-12H15" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="13" width="6" height="6" rx="1" fill="#d9b8b4" stroke="#7a2222" stroke-width="1.3"/><rect x="27" y="12" width="6" height="7" rx="1" fill="#e8dfd1" stroke="#7a2222" stroke-width="1.3"/><circle cx="19" cy="36" r="3" fill="#192930"/><circle cx="33" cy="36" r="3" fill="#192930"/><path d="M7 22h4M6 26h5" stroke="#2f6f4e" stroke-width="1.8" stroke-linecap="round"/></svg>',
+                                detailTitle: "Le chariot de manutention (« buggy ») : ajuster le rythme",
+                                detailText: "Au fil des déplacements dans les allées de l’épicerie, la vitesse de poussée du chariot (« buggy ») a représenté un point d’attention concret. Grâce à une rétroaction bienveillante, Alexis a appris à modérer sa cadence et à sécuriser ses manœuvres tout en maintenant son efficacité de mise en rayon.",
+                                pills: ["Manutention sécuritaire", "Modération de la vitesse", "Réapprovisionnement laitier"]
+                            },
+                            {
+                                id: "alexis-soutien",
+                                category: "Personne · Soutien",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+                                title: "Marie-Pierre (travailleuse sociale)",
+                                subtitle: "Médiation et concertation d’équipe",
+                                badge: "Accompagnement",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="16" cy="17" r="4.2" fill="#2f6f4e"/><path d="M9 35c0-4.2 3-7 7-7s7 2.8 7 7" fill="#2f6f4e"/><circle cx="32" cy="17" r="4.2" fill="#7a2222"/><path d="M25 35c0-4.2 3-7 7-7s7 2.8 7 7" fill="#7a2222"/><path d="M20 11c2.5-2.5 5.5-2.5 8 0" stroke="#7a2222" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="9" r="1.5" fill="#7a2222"/></svg>',
+                                detailTitle: "Médiation psychosociale et résolution concertée",
+                                detailText: "L’intervention ponctuelle de Marie-Pierre, travailleuse sociale, a permis de réunir l’équipe et Alexis afin d’analyser calmement les situations délicates (comme la gestion du chariot). Ce pont entre le milieu clinique et l’employeur a débouché sur des repères clairs et durables.",
+                                pills: ["Médiation en milieu de travail", "Communication équipe-intervenante", "Solutions durables"]
+                            },
+                            {
+                                id: "alexis-contexte",
+                                category: "Contexte · Milieu",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+                                title: "Routines & gestion des imprévus",
+                                subtitle: "Structuration du travail en épicerie",
+                                badge: "Environnement",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" fill="#FDFBF7" stroke="#7a2222" stroke-width="1.8"/><line x1="8" y1="18" x2="40" y2="18" stroke="#7a2222" stroke-width="1.6"/><path d="M15 25l3 3 6-6" stroke="#2f6f4e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="27" y1="25" x2="34" y2="25" stroke="#7a2222" stroke-width="1.8" stroke-linecap="round"/><path d="M15 32l3 3 6-6" stroke="#2f6f4e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="27" y1="32" x2="34" y2="32" stroke="#7a2222" stroke-width="1.8" stroke-linecap="round"/></svg>',
+                                detailTitle: "Contexte d’épicerie : repères stables et adaptation",
+                                detailText: "Dans l’environnement animé d’un supermarché, des séquences de travail prévisibles rassurent Alexis et maximisent sa performance. Avec le temps, il a gagné en maturité pour accueillir les imprévus hors routine sans perdre ses moyens.",
+                                pills: ["Repères prévisibles", "Gestion des imprévus", "Épicerie en milieu régulier"]
+                            }
+                        ]
+                    },
+                    heading: "1. Alexis au travail : rigueur, ajustement des routines et maîtrise du poste",
+                    videoId: "13SMqOss1zdDrJ69lmmjcp16LUglVMlns",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1uktEx6IH5MPxACsp-WZjiRM-_yI1hmT_",
+                    srtSummary: "Ce témoignage met en lumière le parcours d’<strong>Alexis</strong> en épicerie, marqué par sa <strong>rigueur</strong>, sa <strong>persévérance</strong> et sa <strong>ponctualité</strong> exemplaire. Si les débuts et la gestion des imprévus hors routine ont exigé des ajustements — notamment pour modérer sa cadence avec le chariot (« buggy ») grâce à la médiation d’une <strong>travailleuse sociale</strong> —, Alexis fait aujourd’hui preuve d’une grande maturité professionnelle. Il maîtrise l’ensemble du <strong>département des produits laitiers</strong>, renseigne aisément la clientèle et possède désormais les compétences pour former de nouveaux collègues.",
+                    caption: "<strong>Alexis au travail :</strong> Échanges sur le terrain autour de l’apprentissage des routines, de l’ajustement en équipe et de l’autonomie acquise au rayon des produits laitiers.",
+                    srtThemes: [
+                        {
+                            label: "Rigueur, persévérance et assiduité",
+                            desc: "Engagement constant d’Alexis, ponctualité remarquable et application soignée dans chacune des tâches confiées."
+                        },
+                        {
+                            label: "Gestion de la routine et des imprévus",
+                            desc: "Besoin de repères stables au départ et apprentissage progressif de l’adaptation lorsque le travail sort du cadre habituel."
+                        },
+                        {
+                            label: "Soutien psychosocial et résolution concertée",
+                            desc: "Intervention de la travailleuse sociale Marie-Pierre pour analyser en équipe la vitesse de déplacement avec le chariot et trouver des solutions durables."
+                        },
+                        {
+                            label: "Maîtrise du rayon laitier et service à la clientèle",
+                            desc: "Orientation autonome des clients (recherche du yogourt) et niveau de compétence permettant de former de nouveaux employés."
+                        }
+                    ]
+                },
+                {
+                    relation: "2 · Deuxième axe",
+                    title: "Simon",
+                    subtitle: "Embauche en restauration, tâches systématiques et droit à l’essai",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="21" r="11" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 2.5"/><line x1="20" y1="21" x2="27" y2="14" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="21" r="2.5" fill="#7a2222"/></svg>',
+                    srtPill: "Synthèse · Vidéo 02",
+                    srtFile: "Emploi de Simon",
+                    conceptMap: {
+                        centerKicker: "Capsule vidéo 02 · Restauration",
+                        centerTitle: "Simon — Préposé à la plonge",
+                        centerSvg: '<svg width="30" height="30" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="11" r="5" fill="#7a2222"/><path d="M9 29c0-5 4-8 9-8s9 3 9 8" fill="#7a2222"/><path d="M11 24h14" stroke="#FAF6EF" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="27" r="2.2" fill="#FAF6EF"/></svg>',
+                        nodes: [
+                            {
+                                id: "simon-personne",
+                                category: "Personne · Travailleur",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>',
+                                title: "Simon en poste depuis ~3 ans",
+                                subtitle: "Stabilité, endurance & constance",
+                                badge: "Maintien en emploi",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="5" fill="#7a2222"/><path d="M14 36c0-5.5 4.5-9 10-9s10 3.5 10 9" fill="#7a2222"/><path d="M17 28h14v8H17z" fill="#e8dfd1" stroke="#5e1a1a" stroke-width="1.3"/><circle cx="36" cy="14" r="6" fill="#2f6f4e"/><path d="M33.5 14l1.8 1.8 3.5-3.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                                detailTitle: "Simon : près de trois ans de stabilité professionnelle",
+                                detailText: "Recruté dès la préouverture du restaurant en 2023, Simon occupe avec constance son poste à la plonge depuis près de trois ans. Son intégration réussie témoigne d’un maintien durable en emploi au sein d’une brigade de restauration exigeante.",
+                                pills: ["Embauché en 2023", "Près de 3 ans d’ancienneté", "Intégration durable"]
+                            },
+                            {
+                                id: "simon-objet",
+                                category: "Objet · Poste de travail",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><line x1="7" y1="7" x2="9" y2="7"/></svg>',
+                                title: "La plonge, vaisselle & chaudrons",
+                                subtitle: "Opérations cycliques et structurées",
+                                badge: "Tâches systématiques",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="9" y="11" width="30" height="26" rx="3" fill="#FDFBF7" stroke="#7a2222" stroke-width="1.8"/><line x1="9" y1="18" x2="39" y2="18" stroke="#7a2222" stroke-width="1.5"/><circle cx="14" cy="14.5" r="1.2" fill="#2f6f4e"/><circle cx="18" cy="14.5" r="1.2" fill="#7a2222"/><circle cx="24" cy="27.5" r="6" stroke="#7a2222" stroke-width="1.8"/><path d="M21 27.5c1.5-2 4.5-2 6 0" stroke="#2f6f4e" stroke-width="1.6" stroke-linecap="round"/></svg>',
+                                detailTitle: "L’espace plonge : un cadre systématique favorable à la réussite",
+                                detailText: "Le nettoyage de la vaisselle, des chaudrons et le chargement du lave-vaisselle obéissent à des séquences systématiques et prévisibles. Cette logique opérationnelle claire correspond directement aux forces de Simon et soutient son efficacité quotidienne.",
+                                pills: ["Vaisselle & chaudrons", "Séquences prévisibles", "Cadre structuré"]
+                            },
+                            {
+                                id: "simon-employeur",
+                                category: "Personnes · Alliance",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+                                title: "Gestionnaire & intervenante",
+                                subtitle: "CV, mise en situation et droit à l’essai",
+                                badge: "Ouverture d’embauche",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><rect x="10" y="9" width="16" height="21" rx="2" fill="#FDFBF7" stroke="#7a2222" stroke-width="1.7"/><line x1="13" y1="15" x2="23" y2="15" stroke="#7a2222" stroke-width="1.5"/><line x1="13" y1="20" x2="23" y2="20" stroke="#7a2222" stroke-width="1.5"/><line x1="13" y1="25" x2="19" y2="25" stroke="#7a2222" stroke-width="1.5"/><circle cx="33" cy="25" r="7" fill="#2f6f4e"/><path d="M29.8 25l2.2 2.2 4.2-4.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                                detailTitle: "Le droit à l’essai : dépasser l’hésitation initiale",
+                                detailText: "Lors du dépôt du CV avant l’ouverture, le gestionnaire a d’abord éprouvé une hésitation légitime. L’accompagnement par l’intervenante lors d’un essai pratique a immédiatement levé les doutes, illustrant l’importance de laisser à chaque personne la chance de démontrer ses compétences sur le terrain.",
+                                pills: ["Essai pratique accompagné", "Dépassement des préjugés", "Collaboration employeur-intervenante"]
+                            },
+                            {
+                                id: "simon-contexte",
+                                category: "Contexte · Cadence",
+                                categoryIcon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+                                title: "Restaurant à grand volume",
+                                subtitle: "600 à 700 clients par jour",
+                                badge: "Milieu compétitif",
+                                sceneSvg: '<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M8 22L24 11l16 11v16H8V22z" fill="#f4ede3" stroke="#7a2222" stroke-width="1.8" stroke-linejoin="round"/><rect x="19" y="27" width="10" height="11" fill="#7a2222"/><rect x="13" y="23" width="4" height="4" fill="#2f6f4e"/><rect x="31" y="23" width="4" height="4" fill="#2f6f4e"/><text x="24" y="20" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#7a2222">600-700</text></svg>',
+                                detailTitle: "Un restaurant accueillant 600 à 700 clients par jour",
+                                detailText: "Loin d’un milieu protégé, Simon évolue au cœur d’un restaurant à très fort achalandage (600 à 700 couverts quotidiens). Son poste à la plonge constitue un maillon indispensable au roulement fluide de la cuisine et de la salle à manger.",
+                                pills: ["600 à 700 clients/jour", "Maillon essentiel de la cuisine", "Milieu régulier exigeant"]
+                            }
+                        ]
+                    },
+                    heading: "2. Simon au travail : intégration à la plonge et ouverture de l’employeur",
+                    videoId: "1qb3SK40_nGhPNZ6G2QRhr-_ZlG1JFbMa",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1G5jyWgn4YYpL8htIKjwau7QqXP8jHivY",
+                    srtSummary: "Le récit de l’embauche de <strong>Simon</strong> illustre comment un restaurant à grand volume (600 à 700 clients par jour) a su intégrer durablement un travailleur depuis sa préouverture en 2023. Accompagné de son <strong>intervenante</strong> lors d’un <strong>essai pratique</strong> concluant, Simon occupe depuis près de trois ans le poste à la <strong>plonge</strong>. Malgré une hésitation initiale, le gestionnaire souligne combien le caractère <strong>systématique et structuré</strong> des opérations de lavage favorise la réussite de Simon, rappelant l’importance d’offrir à chacun la chance de faire ses preuves en situation réelle.",
+                    caption: "<strong>Simon au travail :</strong> Retour d’expérience du gestionnaire sur le recrutement lors de la préouverture du restaurant, le rôle de l’intervenante et la stabilité en emploi depuis près de trois ans.",
+                    srtThemes: [
+                        {
+                            label: "Recrutement en préouverture et rôle de l’intervenante",
+                            desc: "Présentation du CV avant l’ouverture du restaurant en 2023 et accompagnement par une intervenante lors de la mise en situation initiale."
+                        },
+                        {
+                            label: "Adéquation entre le poste de plonge et le profil de Simon",
+                            desc: "Exécution d’opérations cycliques et prévisibles (vaisselle, chaudrons, lave-vaisselle) au sein d’un établissement accueillant 600 à 700 clients par jour."
+                        },
+                        {
+                            label: "Dépassement des hésitations par le droit à l’essai",
+                            desc: "Passage d’une appréhension de départ à une politique d’ouverture offrant à chaque candidat l’occasion de démontrer ses capacités sur le terrain."
+                        },
+                        {
+                            label: "Maintien durable en emploi",
+                            desc: "Intégration réussie et stabilité professionnelle de Simon au sein de l’équipe depuis près de trois ans."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        /* =====================================================================
+           JOURNALISATION VERS GOOGLE SHEETS (Log_Accessibilite_Stats)
+           Format des colonnes : Date (YYYY-MM-DD) | Heure (HH:MM:SS) | Type | Élément-Titre
+           ===================================================================== */
+        function sendLog(type, elementTitre) {
+            const url = PROJECT_CONFIG.gasWebAppUrl;
+            if (!url || url.indexOf("VOTRE_ID_DE_DEPLOIEMENT") !== -1) {
+                return;
+            }
+
+            fetch(url, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: elementTitre })
+            }).catch(function(error) {
+                console.error("Erreur lors de l'enregistrement du log :", error);
+            });
+        }
+
+        /* =====================================================================
+           GESTION DU MENU FLOTTANT DÉPLOYABLE (INTACTE)
+           ===================================================================== */
+        function toggleFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+            if (!drawer || !btn) return;
+
+            const isOpen = drawer.classList.toggle('open');
+            if (backdrop) backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            if (icon) {
+                icon.innerHTML = isOpen
+                    ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                    : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (icon) {
+                icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        /* =====================================================================
+           RENDU ET NAVIGATION DE LA CARTE CONCEPTUELLE INTERACTIVE
+           ===================================================================== */
+        let currentConceptIndex = 0;
+
+        function renderTopicCards() {
+            const grid = document.getElementById('concept-nodes-grid');
+            const topics = PROJECT_CONFIG.topics || [];
+            if (!grid || !topics.length) return;
+
+            const isOddTotal = (topics.length % 2 === 1);
+
+            grid.innerHTML = topics.map(function(topic, idx) {
+                const isLastOdd = isOddTotal && (idx === topics.length - 1);
+                const classes = 'concept-topic-card' + (idx === 0 ? ' active' : '') + (isLastOdd ? ' span-full' : '');
+                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectConceptTopic(' + idx + ', true, false)">' +
+                    '<div class="topic-infographic-thumb" aria-hidden="true">' + (topic.iconSvg || '') + '</div>' +
+                    '<div class="topic-card-content">' +
+                        '<span class="topic-card-relation">' + topic.relation + '</span>' +
+                        '<span class="topic-card-title">' + topic.title + '</span>' +
+                        '<span class="topic-card-sub">' + topic.subtitle + '</span>' +
+                    '</div>' +
+                '</button>';
+            }).join('');
+        }
+
+        function navigateConceptTopic(delta) {
+            const total = PROJECT_CONFIG.topics.length;
+            if (!total) return;
+            const nextIndex = (currentConceptIndex + delta + total) % total;
+            selectConceptTopic(nextIndex, true, false);
+        }
+
+
+        let activeInfographicNodeIndex = 0;
+
+        function updateInfographicInspector(topicIndex, nodeIndex) {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[topicIndex];
+            if (!topic || !topic.conceptMap || !Array.isArray(topic.conceptMap.nodes)) return;
+
+            const nodes = topic.conceptMap.nodes;
+            const node = nodes[nodeIndex] || nodes[0];
+            if (!node) return;
+
+            activeInfographicNodeIndex = nodeIndex;
+
+            nodes.forEach(function(_, i) {
+                const el = document.getElementById('infographic-node-' + i);
+                if (el) {
+                    const isSelected = (i === nodeIndex);
+                    el.classList.toggle('active', isSelected);
+                    el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                }
+            });
+
+            const inspector = document.getElementById('infographic-hover-inspector');
+            if (inspector) {
+                const pillsHtml = (node.pills || []).map(function(pill) {
+                    return '<span class="infographic-pill">' +
+                        '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7a2222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+                        '<span>' + pill + '</span>' +
+                    '</span>';
+                }).join('');
+
+                inspector.innerHTML =
+                    '<div class="infographic-inspector-top">' +
+                        '<span class="infographic-inspector-title">' + (node.categoryIcon || '') + '<span>' + node.detailTitle + '</span></span>' +
+                        '<span class="infographic-inspector-badge">' + node.badge + '</span>' +
+                    '</div>' +
+                    '<p class="infographic-inspector-desc">' + node.detailText + '</p>' +
+                    '<div class="infographic-inspector-pills">' + pillsHtml + '</div>';
+            }
+        }
+
+        function renderInfographicConceptMap(topicIndex) {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[topicIndex];
+            const stageEl = document.getElementById('infographic-cmap-stage');
+            if (!stageEl || !topic || !topic.conceptMap) return;
+
+            const cmap = topic.conceptMap;
+            const nodes = cmap.nodes || [];
+
+            const nodesHtml = nodes.map(function(node, idx) {
+                return '<button type="button" class="infographic-node-card' + (idx === 0 ? ' active' : '') + '" id="infographic-node-' + idx + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" onmouseenter="updateInfographicInspector(' + topicIndex + ', ' + idx + ')" onfocus="updateInfographicInspector(' + topicIndex + ', ' + idx + ')" onclick="updateInfographicInspector(' + topicIndex + ', ' + idx + ')">' +
+                    '<div class="infographic-scene-box" aria-hidden="true">' + (node.sceneSvg || '') + '</div>' +
+                    '<div class="infographic-node-info">' +
+                        '<span class="infographic-node-type">' + (node.categoryIcon || '') + '<span>' + node.category + '</span></span>' +
+                        '<span class="infographic-node-title">' + node.title + '</span>' +
+                        '<span class="infographic-node-tag">' + node.subtitle + '</span>' +
+                    '</div>' +
+                '</button>';
+            }).join('');
+
+            stageEl.innerHTML =
+                '<div class="infographic-cmap-center-node">' +
+                    '<div class="infographic-center-avatar" aria-hidden="true">' + (cmap.centerSvg || '') + '</div>' +
+                    '<div class="infographic-center-meta">' +
+                        '<span class="infographic-center-kicker">' + cmap.centerKicker + '</span>' +
+                        '<span class="infographic-center-label">' + cmap.centerTitle + '</span>' +
+                    '</div>' +
+                '</div>' +
+                '<svg class="infographic-connectors-svg" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">' +
+                    '<line x1="200" y1="0" x2="200" y2="14" stroke="#7a2222" stroke-width="2"/>' +
+                    '<line x1="100" y1="14" x2="300" y2="14" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>' +
+                    '<line x1="100" y1="14" x2="100" y2="28" stroke="#7a2222" stroke-width="2"/>' +
+                    '<line x1="300" y1="14" x2="300" y2="28" stroke="#7a2222" stroke-width="2"/>' +
+                    '<circle cx="200" cy="14" r="3.5" fill="#7a2222"/>' +
+                    '<circle cx="100" cy="14" r="3" fill="#2f6f4e"/>' +
+                    '<circle cx="300" cy="14" r="3" fill="#2f6f4e"/>' +
+                '</svg>' +
+                '<div class="infographic-nodes-row">' + nodesHtml + '</div>';
+
+            updateInfographicInspector(topicIndex, 0);
+        }
+
+        function selectConceptTopic(index, forceReload, autoPlay) {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[index];
+            if (!topic) return;
+
+            const total = topics.length;
+            const badgeText = 'Vidéo ' + (index + 1) + '/' + total;
+
+            for (let i = 0; i < total; i++) {
+                const node = document.getElementById('node-topic-' + i);
+                if (node) {
+                    const isActive = (i === index);
+                    node.classList.toggle('active', isActive);
+                    node.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                }
+            }
+
+            const detailEl = document.getElementById('concept-detail-bar');
+            if (detailEl) {
+                detailEl.innerHTML =
+                    '<div class="detail-topic-header">' +
+                        '<span class="detail-topic-heading">' + topic.heading + '</span>' +
+                        '<span class="detail-srt-pill">' + topic.srtPill + '</span>' +
+                    '</div>' +
+                    '<p class="srt-text-body">' + topic.srtSummary + '</p>';
+            }
+
+            renderInfographicConceptMap(index);
+
+            if (currentConceptIndex !== index || forceReload) {
+                currentConceptIndex = index;
+                const badgeEl = document.getElementById('concept-video-badge');
+                const iframeEl = document.getElementById('concept-video-iframe');
+                const captionEl = document.getElementById('concept-video-caption');
+                const sourceEl = document.getElementById('concept-themes-source');
+                const listEl = document.getElementById('concept-themes-list');
+
+                if (badgeEl) badgeEl.textContent = badgeText;
+                if (iframeEl) {
+                    const frameWrap = iframeEl.parentElement;
+                    const existingPoster = frameWrap ? frameWrap.querySelector('.video-poster-overlay') : null;
+                    if (existingPoster) existingPoster.remove();
+
+                    const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                    if (!autoPlay && topic.posterUrl && frameWrap) {
+                        iframeEl.src = '';
+                        const overlay = document.createElement('button');
+                        overlay.type = 'button';
+                        overlay.className = 'video-poster-overlay';
+                        overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                        overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                        overlay.innerHTML =
+                            '<span class="video-player-icon-btn" aria-hidden="true">' +
+                                '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                                    '<polygon points="6,4 20,12 6,20"></polygon>' +
+                                '</svg>' +
+                            '</span>';
+                        overlay.addEventListener('click', function() {
+                            iframeEl.src = videoSrc;
+                            overlay.remove();
+                            sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                        });
+                        frameWrap.appendChild(overlay);
+                    } else {
+                        iframeEl.src = videoSrc;
+                        sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                    }
+                }
+                if (captionEl) captionEl.innerHTML = topic.caption;
+                if (sourceEl) sourceEl.textContent = topic.srtFile;
+                if (listEl && Array.isArray(topic.srtThemes)) {
+                    listEl.innerHTML = topic.srtThemes.map(function(item) {
+                        return '<div class="concept-theme-row">' +
+                            '<span class="concept-theme-label">' + item.label + '</span>' +
+                            '<span class="concept-theme-desc">' + item.desc + '</span>' +
+                        '</div>';
+                    }).join('');
+                }
+            }
+        }
+
+        function stopInlineConceptVideo() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const iframeEl = document.getElementById('concept-video-iframe');
+            if (!iframeEl || !topic) return;
+
+            iframeEl.src = '';
+
+            const frameWrap = iframeEl.parentElement;
+            if (topic.posterUrl && frameWrap && !frameWrap.querySelector('.video-poster-overlay')) {
+                const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                const overlay = document.createElement('button');
+                overlay.type = 'button';
+                overlay.className = 'video-poster-overlay';
+                overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                overlay.innerHTML =
+                    '<span class="video-player-icon-btn" aria-hidden="true">' +
+                        '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                            '<polygon points="6,4 20,12 6,20"></polygon>' +
+                        '</svg>' +
+                    '</span>';
+                overlay.addEventListener('click', function() {
+                    iframeEl.src = videoSrc;
+                    overlay.remove();
+                    sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                });
+                frameWrap.appendChild(overlay);
+            }
+        }
+
+        function openCurrentVideoInCinemaModal() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const modal = document.getElementById('cinemaModal');
+            const titleEl = document.getElementById('cinemaModalTitle');
+            const stageEl = document.getElementById('cinemaModalStage');
+            const captionEl = document.getElementById('cinemaModalCaption');
+
+            if (!modal || !topic) return;
+
+            stopInlineConceptVideo();
+            sendLog('Clic Vidéo (Mode cinéma)', topic.title + ' — Vidéo');
+
+            const badgeText = 'Vidéo ' + (currentConceptIndex + 1) + '/' + topics.length;
+            if (titleEl) {
+                titleEl.textContent = 'Mode cinéma — ' + badgeText + ' · ' + topic.title;
+            }
+            if (stageEl) {
+                stageEl.innerHTML = '<iframe src="https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1" title="' + topic.title.replace(/"/g, '&quot;') + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+            }
+            if (captionEl) {
+                captionEl.innerHTML = topic.caption;
+            }
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCinemaModal() {
+            const modal = document.getElementById('cinemaModal');
+            const stageEl = document.getElementById('cinemaModalStage');
+            if (modal) modal.classList.remove('open');
+            if (stageEl) stageEl.innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeCinemaModalOnOutside(event) {
+            const modal = document.getElementById('cinemaModal');
+            if (event.target === modal) closeCinemaModal();
+        }
+
+        /* =====================================================================
+           MODALE D'INTRODUCTION
+           ===================================================================== */
+        function openIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.add('open');
+            if (badge) badge.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.remove('open');
+            if (badge) badge.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = 'auto';
+        }
+
+        function initIntroModal() {
+            const badge = document.getElementById('introBadge');
+            const overlay = document.getElementById('introModalOverlay');
+            const closeBtn = document.getElementById('introModalClose');
+
+            if (!badge || !overlay) return;
+
+            badge.addEventListener('click', function(e) {
+                e.preventDefault();
+                openIntroModal();
+            });
+            badge.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openIntroModal();
+                }
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeIntroModal);
+            }
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeIntroModal();
+            });
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeCinemaModal();
+                closeFloatingMenu();
+                closeIntroModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderTopicCards();
+            selectConceptTopic(0, true, false);
+            initIntroModal();
+            sendLog('Ouverture de page', PROJECT_CONFIG.pageLogTitle);
+        });
+    </script>
+</body>
+</html>
