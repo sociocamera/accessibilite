@@ -879,7 +879,7 @@
                 <div class="chart-panel">
                     <div class="chart-panel-header">
                         <h2>Medium utilisé</h2>
-                        <p>Répartition des consultations par appareil (cellules H3:I5)</p>
+                        <p>Répartition des consultations par appareil</p>
                     </div>
                     <div class="chart-canvas-wrapper" id="gaugeChartContainer">
                         <!-- Tarte statistique générée dynamiquement en SVG -->
@@ -1089,7 +1089,7 @@
 
             btnRefresh.disabled = true;
             statusDot.className = 'status-dot';
-            statusText.textContent = 'Lecture des cellules F2:F4 et E6:F17...';
+            statusText.textContent = 'Lecture des données en cours...';
             errorBox.style.display = 'none';
 
             try {
@@ -1145,7 +1145,7 @@
                 console.error('Erreur lors de la récupération des statistiques :', err);
                 statusDot.className = 'status-dot error';
                 statusText.textContent = 'Erreur de lecture';
-                errorBox.innerHTML = `<strong>Impossible de lire les cellules du chiffrier.</strong> Vérifiez que le script des statistiques est bien déployé avec l'accès « Tout le monde ».<br><small>Détail technique : ${err.message}</small>`;
+                errorBox.innerHTML = `<strong>Impossible de lire les données.</strong> Vérifiez que la lecture des statistiques est bien déployée.<br><small>Détail technique : ${err.message}</small>`;
                 errorBox.style.display = 'block';
             } finally {
                 btnRefresh.disabled = false;
