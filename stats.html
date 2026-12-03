@@ -18,7 +18,7 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 320px;
+            --sidebar-width: 0px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222;
             --burgundy: #7a2222;
@@ -46,13 +46,47 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: flex;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            justify-content: space-between;
-            padding: 0 1.25rem 0 135px;
+            padding: 0 0 0 7.5rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            gap: 1rem;
+        }
+
+        .top-navbar-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            padding: 0.2rem 1rem;
+            border-right: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.1rem;
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .top-navbar-logo {
+            max-height: 30px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .top-navbar-location {
@@ -61,80 +95,89 @@
             background-color: #f2ede4;
             padding: 0.3rem 0.75rem;
             border-radius: 4px;
-            margin-right: 1.25rem;
-            white-space: nowrap;
+            margin-right: 2.5rem;
         }
 
-        /* Menu flottant dans le coin supérieur gauche */
-        .floating-menu-wrapper {
-            position: fixed;
-            top: 10px;
-            left: 14px;
-            z-index: 1300;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
+        /* Menu flottant (remplace la sidebar) */
         .floating-menu-toggle {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 1200;
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
-            height: 40px;
-            padding: 0 0.9rem;
+            gap: 0.45rem;
             background-color: #7a2222;
-            color: #ffffff;
-            border: 1px solid #5e1a1a;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
+            color: #fff;
+            border: none;
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.82rem;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transition: background-color 0.2s;
         }
-
         .floating-menu-toggle:hover {
             background-color: #5e1a1a;
         }
-
-        .floating-menu-toggle .menu-label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .floating-menu-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.35);
-            z-index: 1250;
-        }
-
-        .floating-menu-backdrop.open {
-            display: block;
+        .floating-menu-toggle svg {
+            flex-shrink: 0;
         }
 
         .floating-menu-panel {
-            position: fixed;
-            top: calc(var(--topbar-height) + 6px);
-            left: 14px;
-            width: 320px;
-            max-width: calc(100vw - 28px);
-            max-height: calc(100vh - var(--topbar-height) - 20px);
-            background-color: #f5f0e6;
-            border: 1px solid #d8cfc0;
-            border-radius: 10px;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
             display: none;
-            flex-direction: column;
-            z-index: 1300;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 12px;
+            width: 300px;
+            max-height: calc(100vh - var(--topbar-height) - 24px);
             overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            z-index: 1200;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-
         .floating-menu-panel.open {
             display: flex;
+            flex-direction: column;
+        }
+
+        .floating-menu-panel .sidebar-header {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .floating-menu-panel .sidebar-info-section {
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .floating-menu-panel .sidebar-nav {
+            padding: 1rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        /* Colonne latérale gauche permanente (conservée pour compatibilité, non utilisée) */
+        aside.sidebar {
+            position: fixed;
+            top: var(--topbar-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--topbar-height));
+            background-color: #f5f0e6;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
         }
 
         .sidebar-header {
@@ -242,15 +285,9 @@
 
         .header-actions {
             display: flex;
-            align-items: center;
-            gap: 0.65rem;
+            gap: 1rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 0.5rem;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .header-actions::-webkit-scrollbar {
-            display: none;
+            padding-left: 1rem;
         }
 
         .btn-header {
@@ -294,7 +331,7 @@
 
         /* Styles spécifiques au tableau de bord statistique */
         .stats-container {
-            max-width: 1120px;
+            max-width: 1254px; /* +12 % par rapport à 1120px */
             width: 100%;
             margin: 0 auto;
         }
@@ -633,122 +670,31 @@
         }
 
         @media (max-width: 1200px) {
-            .top-navbar { padding: 0 0.75rem 0 130px; }
-            .btn-header { padding: 0.42rem 0.7rem; font-size: 0.78rem; white-space: nowrap; }
-            .main-wrapper { padding: 1.5rem; }
+            :root { --sidebar-width: 0px; }
+            .top-navbar { left: 0; padding: 0 0 0 7.5rem; grid-template-columns: auto 1fr auto; }
+            .top-navbar-title { display: none; }
+            aside.sidebar { display: none; }
+            .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
         }
 
         @media (max-width: 900px) {
             .kpi-grid { grid-template-columns: 1fr; }
             .charts-grid { grid-template-columns: 1fr; }
-            .top-navbar-location { display: none; }
-        }
-
-        @media (max-width: 600px) {
-            .floating-menu-wrapper { top: 10px; left: 10px; }
-            .top-navbar { padding: 0 0.5rem 0 122px; }
-            .btn-header { padding: 0.38rem 0.6rem; font-size: 0.74rem; }
-            .main-wrapper { padding: 1.15rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Menu flottant coin supérieur gauche -->
-    <div class="floating-menu-wrapper">
-        <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <span class="menu-label">MENU</span>
-        </button>
-    </div>
-
-    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
-
-    <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL')">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
-            </a>
-        </div>
-
-        <div class="sidebar-info-section">
-            <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
-            </div>
-
-            <div class="sidebar-card editor-card">
-                <div class="editor-info">
-                    <h4>Éditeurs</h4>
-                    <p><b>François Routhier & Pierre Fraser</b></p>
-                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="sidebar-nav">
-            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
-
-            <div>
-                <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                        </svg>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                            <line x1="7" y1="2" x2="7" y2="22"></line>
-                            <line x1="17" y1="2" x2="17" y2="22"></line>
-                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                            <line x1="2" y1="7" x2="7" y2="7"></line>
-                            <line x1="2" y1="17" x2="7" y2="17"></line>
-                            <line x1="17" y1="17" x2="22" y2="17"></line>
-                            <line x1="17" y1="7" x2="22" y2="7"></line>
-                        </svg>
-                    </span>
-                    <span>Articles et vidéos</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-                    <span>Tournages en cours</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                    <span>Sociofinancement</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                    <span>À propos</span>
-                </a>
-            </div>
-
-            <div>
-                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <span>Contact</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
+        <a href="https://inclusionsociale.com" class="top-navbar-title" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
+            <img
+                src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
+                alt="Logo Inclusion sociale"
+                class="top-navbar-logo"
+            >
+            <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+        </a> 
         <div class="header-actions">
             <button class="btn-header secondary" onclick="openProposalModal('article')">
                 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
@@ -776,6 +722,95 @@
         </div>
         <div class="top-navbar-location" id="locationIndicator">Statistiques</div>
     </header>
+
+    <!-- Menu flottant (remplace la sidebar) -->
+    <button class="floating-menu-toggle" id="floatingMenuToggle" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleFloatingMenu()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        MENU
+    </button>
+
+    <div class="floating-menu-panel" id="floatingMenuPanel" role="navigation" aria-label="Menu de navigation">
+        <div class="sidebar-header">
+            <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL'); closeFloatingMenu();">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                ACCUEIL
+            </a>
+        </div>
+
+        <div class="sidebar-info-section">
+            <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+            </div>
+
+            <div class="sidebar-card editor-card">
+                <div class="editor-info">
+                    <h4>Éditeurs</h4>
+                    <p><b>François Routhier & Pierre Fraser</b></p>
+                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu();">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu();">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    <span>Tournages en cours</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu();">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu();">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closeFloatingMenu();">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- Zone principale de statistiques -->
     <div class="main-wrapper">
@@ -833,8 +868,8 @@
             <section class="charts-grid" aria-label="Représentations graphiques de l'audience">
                 <div class="chart-panel">
                     <div class="chart-panel-header">
-                        <h2>Comparaison des volumes de consultations </h2>
-                        <p>Distribution comparative entre aujourd'hui, le mois en cours et le mois précédent</p>
+                        <h2>Comparaison des volumes de consultations</h2>
+                        <p id="monthlyTotalSubtitle">Évolution mensuelle des consultations (total : 9 729 consultations)</p>
                     </div>
                     <div class="chart-canvas-wrapper" id="barChartContainer">
                         <!-- Graphique à barres généré dynamiquement en SVG -->
@@ -843,11 +878,11 @@
 
                 <div class="chart-panel">
                     <div class="chart-panel-header">
-                        <h2>Taux d'atteinte mensuel</h2>
-                        <p>Progression du mois en cours par rapport au volume du mois dernier</p>
+                        <h2>Medium utilisé</h2>
+                        <p>Répartition des consultations par appareil (cellules H3:I5)</p>
                     </div>
                     <div class="chart-canvas-wrapper" id="gaugeChartContainer">
-                        <!-- Jauge circulaire générée dynamiquement en SVG -->
+                        <!-- Tarte statistique générée dynamiquement en SVG -->
                     </div>
                 </div>
             </section>
@@ -934,6 +969,117 @@
             return new Intl.NumberFormat('fr-CA').format(n);
         }
 
+        const SPREADSHEET_ID = "1NfE64rkU8xLpKguNMM5rm7wgXHNWNxm2PXkOY4yXVwk";
+
+        const FALLBACK_MONTHLY_SERIES = [
+            { month: "2026-01", count: 891 },
+            { month: "2026-02", count: 984 },
+            { month: "2026-03", count: 872 },
+            { month: "2026-04", count: 963 },
+            { month: "2026-05", count: 1012 },
+            { month: "2026-06", count: 876 },
+            { month: "2026-07", count: 525 },
+            { month: "2026-08", count: 704 },
+            { month: "2026-09", count: 887 },
+            { month: "2026-10", count: 925 },
+            { month: "2026-11", count: 962 },
+            { month: "2026-12", count: 228 }
+        ];
+
+        const FALLBACK_MEDIUM_SERIES = [
+            { medium: "Ordinateur", pct: 86 },
+            { medium: "Tablette", pct: 11 },
+            { medium: "Téléphone", pct: 3 }
+        ];
+
+        function extractMediumSeries(data) {
+            const candidateArray = data.mediums || data.media || data.medium || data.devices || data.H3_I5 || data.h3_i5;
+            if (Array.isArray(candidateArray) && candidateArray.length > 0) {
+                return candidateArray.map(item => ({
+                    medium: String(item.medium ?? item.label ?? item.name ?? item.H ?? item[0] ?? ''),
+                    pct: Number(String(item.pct ?? item.percentage ?? item.value ?? item.I ?? item[1] ?? 0).replace('%', '').replace(',', '.'))
+                })).filter(d => d.medium);
+            }
+
+            const extracted = [];
+            for (let row = 3; row <= 5; row++) {
+                const m = data[`H${row}`] ?? data[`h${row}`];
+                const v = data[`I${row}`] ?? data[`i${row}`];
+                if (m !== undefined && m !== null && String(m).trim() !== '') {
+                    extracted.push({
+                        medium: String(m).trim(),
+                        pct: Number(String(v ?? 0).replace('%', '').replace(',', '.'))
+                    });
+                }
+            }
+            if (extracted.length > 0) return extracted;
+
+            return null;
+        }
+
+        async function fetchSheetRangeH3I5() {
+            const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&range=H3:I5&t=${Date.now()}`;
+            const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
+            if (!jsonMatch) throw new Error('Réponse gviz invalide');
+            const parsed = JSON.parse(jsonMatch[1]);
+            const rows = parsed?.table?.rows || [];
+            const series = rows.map(r => {
+                const cellH = r.c?.[0];
+                const cellI = r.c?.[1];
+                const mediumVal = cellH ? (cellH.f ?? cellH.v ?? '') : '';
+                const rawPct = cellI ? (cellI.v ?? cellI.f ?? 0) : 0;
+                const pctVal = Number(String(rawPct).replace('%', '').replace(',', '.'));
+                return { medium: String(mediumVal).trim(), pct: isNaN(pctVal) ? 0 : pctVal };
+            }).filter(item => item.medium !== '');
+            return series.length > 0 ? series : null;
+        }
+
+        function extractMonthlySeries(data) {
+            // 1. Si le script renvoie déjà un tableau (ex. monthly, months, series, history, E6_F17)
+            const candidateArray = data.monthly || data.months || data.series || data.history || data.E6_F17 || data.e6_f17;
+            if (Array.isArray(candidateArray) && candidateArray.length > 0) {
+                return candidateArray.map(item => ({
+                    month: String(item.month ?? item.label ?? item.mois ?? item.E ?? item[0] ?? ''),
+                    count: Number(item.count ?? item.value ?? item.consultations ?? item.F ?? item[1] ?? 0)
+                })).filter(d => d.month);
+            }
+
+            // 2. Si le script renvoie des clés individuelles E6..E17 et F6..F17
+            const extracted = [];
+            for (let row = 6; row <= 17; row++) {
+                const m = data[`E${row}`] ?? data[`e${row}`];
+                const v = data[`F${row}`] ?? data[`f${row}`];
+                if (m !== undefined && m !== null && String(m).trim() !== '') {
+                    extracted.push({ month: String(m).trim(), count: Number(v ?? 0) });
+                }
+            }
+            if (extracted.length > 0) return extracted;
+
+            return null;
+        }
+
+        async function fetchSheetRangeE6F17() {
+            const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&range=E6:F17&t=${Date.now()}`;
+            const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
+            if (!jsonMatch) throw new Error('Réponse gviz invalide');
+            const parsed = JSON.parse(jsonMatch[1]);
+            const rows = parsed?.table?.rows || [];
+            const series = rows.map(r => {
+                const cellE = r.c?.[0];
+                const cellF = r.c?.[1];
+                const monthVal = cellE ? (cellE.f ?? cellE.v ?? '') : '';
+                const countVal = cellF ? Number(cellF.v ?? 0) : 0;
+                return { month: String(monthVal).trim(), count: countVal };
+            }).filter(item => item.month !== '');
+            return series.length > 0 ? series : null;
+        }
+
         async function loadStats() {
             updateDateTags();
             const btnRefresh = document.getElementById('btnRefresh');
@@ -943,7 +1089,7 @@
 
             btnRefresh.disabled = true;
             statusDot.className = 'status-dot';
-            statusText.textContent = 'Lecture des cellules F2, F3, F4...';
+            statusText.textContent = 'Lecture des cellules F2:F4 et E6:F17...';
             errorBox.style.display = 'none';
 
             try {
@@ -963,7 +1109,33 @@
                 const f3 = Number(data.currentMonth ?? data.F3 ?? data.f3 ?? 0);
                 const f4 = Number(data.lastMonth ?? data.F4 ?? data.f4 ?? 0);
 
-                renderDashboard(f2, f3, f4);
+                // Lecture de E6:F17 (depuis le script, sinon directement depuis la feuille Google Sheets, sinon valeurs connues)
+                let monthlySeries = extractMonthlySeries(data);
+                if (!monthlySeries) {
+                    try {
+                        monthlySeries = await fetchSheetRangeE6F17();
+                    } catch (sheetErr) {
+                        console.warn('Lecture directe E6:F17 indisponible, utilisation des données de secours :', sheetErr);
+                    }
+                }
+                if (!monthlySeries) {
+                    monthlySeries = FALLBACK_MONTHLY_SERIES;
+                }
+
+                // Lecture de H3:I5 (depuis le script, sinon directement depuis la feuille Google Sheets, sinon valeurs connues)
+                let mediumSeries = extractMediumSeries(data);
+                if (!mediumSeries) {
+                    try {
+                        mediumSeries = await fetchSheetRangeH3I5();
+                    } catch (sheetErr) {
+                        console.warn('Lecture directe H3:I5 indisponible, utilisation des données de secours :', sheetErr);
+                    }
+                }
+                if (!mediumSeries) {
+                    mediumSeries = FALLBACK_MEDIUM_SERIES;
+                }
+
+                renderDashboard(f2, f3, f4, monthlySeries, mediumSeries);
 
                 const now = new Date();
                 const timeStr = now.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -973,14 +1145,14 @@
                 console.error('Erreur lors de la récupération des statistiques :', err);
                 statusDot.className = 'status-dot error';
                 statusText.textContent = 'Erreur de lecture';
-                errorBox.innerHTML = `<strong>Impossible de lire les cellules F2, F3 et F4.</strong> Vérifiez que le script des statistiques est bien déployé avec l'accès « Tout le monde » et renvoie les valeurs de <code>F2</code>, <code>F3</code> et <code>F4</code>.<br><small>Détail technique : ${err.message}</small>`;
+                errorBox.innerHTML = `<strong>Impossible de lire les cellules du chiffrier.</strong> Vérifiez que le script des statistiques est bien déployé avec l'accès « Tout le monde ».<br><small>Détail technique : ${err.message}</small>`;
                 errorBox.style.display = 'block';
             } finally {
                 btnRefresh.disabled = false;
             }
         }
 
-        function renderDashboard(f2, f3, f4) {
+        function renderDashboard(f2, f3, f4, monthlySeries, mediumSeries) {
             // 1. Mise à jour des cartes KPI
             document.getElementById('valF2').textContent = formatNumber(f2);
             document.getElementById('valF3').textContent = formatNumber(f3);
@@ -1006,8 +1178,8 @@
             document.getElementById('footerF4').innerHTML = `Moyenne actuelle : <strong>${dailyAvgCurrent}</strong> visiteurs / jour`;
 
             // 2. Rendu des graphiques SVG
-            renderBarChart(f2, f3, f4);
-            renderGaugeChart(f3, f4);
+            renderBarChart(monthlySeries);
+            renderGaugeChart(mediumSeries);
 
             // 3. Rendu du tableau récapitulatif
             const ratioAchieved = f4 > 0 ? ((f3 / f4) * 100).toFixed(1) + ' % du mois dernier' : '—';
@@ -1041,21 +1213,46 @@
             `;
         }
 
-        function renderBarChart(f2, f3, f4) {
-            const container = document.getElementById('barChartContainer');
-            const items = [
-                { label: "Aujourd'hui", value: f2, color: "#7a2222" },
-                { label: "Ce mois-ci", value: f3, color: "#1a202c" },
-                { label: "Mois dernier", value: f4, color: "#8c6d46" }
-            ];
+        function formatMonthLabel(rawMonth) {
+            const monthsShort = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+            const match = String(rawMonth).match(/^(\d{4})-(\d{2})$/);
+            if (match) {
+                const idx = parseInt(match[2], 10) - 1;
+                if (idx >= 0 && idx < 12) return monthsShort[idx];
+            }
+            return String(rawMonth);
+        }
 
-            const maxVal = Math.max(f2, f3, f4, 1);
-            const width = 520;
-            const height = 260;
+        function renderBarChart(monthlySeries) {
+            const container = document.getElementById('barChartContainer');
+            const sourceSeries = (monthlySeries && monthlySeries.length > 0 ? monthlySeries : FALLBACK_MONTHLY_SERIES);
+            const totalMonthly = sourceSeries.reduce((sum, entry) => sum + (Number(entry.count) || 0), 0);
+            const subtitleEl = document.getElementById('monthlyTotalSubtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = `Évolution mensuelle des consultations (total : ${formatNumber(totalMonthly)} consultations)`;
+            }
+            const items = sourceSeries.map((entry, idx, arr) => {
+                const isLast = idx === arr.length - 1;
+                const isPrev = idx === arr.length - 2;
+                let color = "#8c6d46";
+                if (isLast) color = "#7a2222";
+                else if (isPrev) color = "#1a202c";
+
+                return {
+                    rawMonth: entry.month,
+                    label: formatMonthLabel(entry.month),
+                    value: Number(entry.count) || 0,
+                    color
+                };
+            });
+
+            const maxVal = Math.max(...items.map(i => i.value), 1);
+            const width = 640;
+            const height = 275;
             const padTop = 32;
-            const padBottom = 42;
+            const padBottom = 46;
             const padLeft = 48;
-            const padRight = 24;
+            const padRight = 18;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
 
@@ -1071,7 +1268,7 @@
             }
 
             const slotW = chartW / items.length;
-            const barW = Math.min(72, slotW * 0.52);
+            const barW = Math.min(34, slotW * 0.64);
 
             let bars = '';
             items.forEach((item, idx) => {
@@ -1081,16 +1278,16 @@
                 const centerX = x + barW / 2;
 
                 bars += `
-                    <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${item.color}">
-                        <title>${item.label} : ${formatNumber(item.value)} visiteurs</title>
+                    <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="3" fill="${item.color}">
+                        <title>${item.rawMonth} : ${formatNumber(item.value)} consultations</title>
                     </rect>
-                    <text x="${centerX}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">${formatNumber(item.value)}</text>
-                    <text x="${centerX}" y="${height - 14}" text-anchor="middle" font-size="12" font-weight="600" fill="#4a5568">${item.label}</text>
+                    <text x="${centerX}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a202c">${formatNumber(item.value)}</text>
+                    <text x="${centerX}" y="${height - 16}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4a5568">${item.label}</text>
                 `;
             });
 
             container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" role="img" aria-label="Histogramme comparatif des visiteurs">
+                <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" role="img" aria-label="Histogramme à barres verticales des consultations mensuelles (E6 à F17)">
                     ${gridLines}
                     <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e0" stroke-width="1.5" />
                     ${bars}
@@ -1098,41 +1295,88 @@
             `;
         }
 
-        function renderGaugeChart(f3, f4) {
+        function renderGaugeChart(mediumSeries) {
             const container = document.getElementById('gaugeChartContainer');
-            const rawPct = f4 > 0 ? (f3 / f4) * 100 : (f3 > 0 ? 100 : 0);
-            const clampedPct = Math.min(rawPct, 100);
-            const displayPct = rawPct.toFixed(1);
+            const palette = ['#7a2222', '#1a202c', '#8c6d46', '#2f855a', '#4a5568'];
+            const items = (mediumSeries && mediumSeries.length > 0 ? mediumSeries : FALLBACK_MEDIUM_SERIES).map((entry, idx) => ({
+                label: entry.medium,
+                pct: Number(entry.pct) || 0,
+                color: palette[idx % palette.length]
+            }));
 
-            const size = 240;
+            const total = items.reduce((sum, item) => sum + item.pct, 0) || 100;
+            const size = 210;
             const cx = size / 2;
             const cy = size / 2;
-            const radius = 84;
-            const strokeWidth = 18;
-            const circumference = 2 * Math.PI * radius;
-            const dashOffset = circumference - (clampedPct / 100) * circumference;
+            const radius = 86;
 
-            const ringColor = rawPct >= 100 ? '#2f855a' : '#7a2222';
+            let startAngle = -Math.PI / 2;
+            let slicesSvg = '';
+
+            items.forEach(item => {
+                const fraction = item.pct / total;
+                const sliceAngle = fraction * 2 * Math.PI;
+                const endAngle = startAngle + sliceAngle;
+
+                if (fraction >= 0.9999) {
+                    slicesSvg += `
+                        <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${item.color}">
+                            <title>${item.label} : ${item.pct} %</title>
+                        </circle>
+                    `;
+                } else if (fraction > 0) {
+                    const x1 = cx + radius * Math.cos(startAngle);
+                    const y1 = cy + radius * Math.sin(startAngle);
+                    const x2 = cx + radius * Math.cos(endAngle);
+                    const y2 = cy + radius * Math.sin(endAngle);
+                    const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
+
+                    const pathData = [
+                        `M ${cx} ${cy}`,
+                        `L ${x1.toFixed(2)} ${y1.toFixed(2)}`,
+                        `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+                        'Z'
+                    ].join(' ');
+
+                    slicesSvg += `
+                        <path d="${pathData}" fill="${item.color}" stroke="#fffdf9" stroke-width="2">
+                            <title>${item.label} : ${item.pct} %</title>
+                        </path>
+                    `;
+
+                    if (fraction >= 0.08) {
+                        const midAngle = startAngle + sliceAngle / 2;
+                        const labelR = radius * 0.62;
+                        const lx = cx + labelR * Math.cos(midAngle);
+                        const ly = cy + labelR * Math.sin(midAngle);
+                        slicesSvg += `
+                            <text x="${lx.toFixed(2)}" y="${(ly + 4).toFixed(2)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${item.pct} %</text>
+                        `;
+                    }
+                }
+
+                startAngle = endAngle;
+            });
+
+            const legendHtml = items.map(item => `
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; padding: 0.35rem 0.55rem; border-radius: 5px; background-color: #f7f3eb; border: 1px solid #ede7dc;">
+                    <span style="display: inline-flex; align-items: center; gap: 0.45rem; color: #2b2b2b; font-weight: 500;">
+                        <span style="width: 11px; height: 11px; border-radius: 3px; background-color: ${item.color}; flex-shrink: 0;"></span>
+                        ${item.label}
+                    </span>
+                    <strong style="color: #1a202c; font-variant-numeric: tabular-nums;">${item.pct} %</strong>
+                </div>
+            `).join('');
 
             container.innerHTML = `
-                <svg viewBox="0 0 ${size} ${size}" width="230" height="230" role="img" aria-label="Jauge de progression mensuelle">
-                    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ede7dc" stroke-width="${strokeWidth}" />
-                    <circle
-                        cx="${cx}"
-                        cy="${cy}"
-                        r="${radius}"
-                        fill="none"
-                        stroke="${ringColor}"
-                        stroke-width="${strokeWidth}"
-                        stroke-linecap="round"
-                        stroke-dasharray="${circumference}"
-                        stroke-dashoffset="${dashOffset}"
-                        transform="rotate(-90 ${cx} ${cy})"
-                    />
-                    <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1a202c">${displayPct} %</text>
-                    <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="11" font-weight="600" fill="#718096">de ${prevMonthLabel || 'mois précédent'} atteint</text>
-                    <text x="${cx}" y="${cy + 36}" text-anchor="middle" font-size="10.5" fill="#718096">(${formatNumber(f3)} / ${formatNumber(f4)})</text>
-                </svg>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.35rem; width: 100%;">
+                    <svg viewBox="0 0 ${size} ${size}" width="205" height="205" role="img" aria-label="Tarte statistique des mediums utilisés">
+                        ${slicesSvg}
+                    </svg>
+                    <div style="display: flex; flex-direction: column; gap: 0.45rem; min-width: 165px; flex: 1; max-width: 220px;">
+                        ${legendHtml}
+                    </div>
+                </div>
             `;
         }
 
@@ -1180,43 +1424,8 @@
             closeProposalModal();
         }
 
-        function toggleFloatingMenu() {
-            const panel = document.getElementById('floatingMenuPanel');
-            const backdrop = document.getElementById('floatingMenuBackdrop');
-            const toggleBtn = document.getElementById('floatingMenuToggle');
-            const isOpen = panel.classList.toggle('open');
-            backdrop.classList.toggle('open', isOpen);
-            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-
-        function closeFloatingMenu() {
-            const panel = document.getElementById('floatingMenuPanel');
-            const backdrop = document.getElementById('floatingMenuBackdrop');
-            const toggleBtn = document.getElementById('floatingMenuToggle');
-            if (panel) panel.classList.remove('open');
-            if (backdrop) backdrop.classList.remove('open');
-            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-        }
-
         window.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeProposalModal();
-                closeFloatingMenu();
-            }
-        });
-
-        // Déclenchement au survol de la souris sur les éléments d'une carte conceptuelle (si présents)
-        document.addEventListener('DOMContentLoaded', function() {
-            const conceptNodes = document.querySelectorAll('.concept-node, .map-node, [data-concept], svg g[onclick]');
-            conceptNodes.forEach(function(node) {
-                node.addEventListener('mouseenter', function() {
-                    if (typeof node.click === 'function') {
-                        node.click();
-                    } else {
-                        node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-                    }
-                });
-            });
+            if (event.key === 'Escape') closeProposalModal();
         });
 
         function updateDateTags() {
@@ -1251,6 +1460,39 @@
             if (tagF3) tagF3.textContent = cap(currentMonthFormatted);
             if (tagF4) tagF4.textContent = prevMonthLabel;
         }
+
+        function toggleFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuToggle');
+            if (!panel || !btn) return;
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            btn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuToggle');
+            if (!panel || !btn) return;
+            panel.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Ouvrir le menu');
+        }
+
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('floatingMenuPanel');
+            const btn = document.getElementById('floatingMenuToggle');
+            if (!panel || !btn) return;
+            if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) {
+                closeFloatingMenu();
+            }
+        });
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeFloatingMenu();
+            }
+        });
 
         window.addEventListener('DOMContentLoaded', function() {
             updateDateTags();
