@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none';">
+    <title>Parcours d’inclusion communautaire : quatre récits vécus du Mentorat Actif</title>
+    <meta name="description" content="Exploration interactive de quatre parcours vécus du Mentorat Actif (Dave, Odette, Christine et Denis) au sein des milieux communautaires du Québec : entraide alimentaire, yoga sur chaise et clubs sociaux FADOQ.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, mentorat actif, parrainage civique, participation citoyenne, FADOQ, Entraide Agapè">
+    <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --drawer-width: 320px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222;
+            --bordeaux: #7a2222;
+            --bordeaux-dark: #5e1a1a;
+            --concept-bg: #FDFBF7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =====================================================================
+           BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+           ===================================================================== */
+        .floating-menu-toggle {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            z-index: 1300;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+            border: 1px solid var(--bordeaux-dark);
+            border-radius: 8px;
+            padding: 0 0.95rem 0 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 32, 44, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: var(--bordeaux-dark);
+            box-shadow: 0 6px 16px rgba(26, 32, 44, 0.22);
+        }
+
+        .floating-menu-toggle:active {
+            transform: scale(0.98);
+        }
+
+        .floating-menu-label {
+            line-height: 1;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 20, 26, 0.42);
+            z-index: 1200;
+            backdrop-filter: blur(1px);
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        aside.floating-drawer {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 14px;
+            width: var(--drawer-width);
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 22px);
+            background-color: #f5f0e6;
+            border: 1px solid #d5cab8;
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgba(26, 32, 44, 0.24);
+            display: flex;
+            flex-direction: column;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.98);
+            transform-origin: top left;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        }
+
+        aside.floating-drawer.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* =====================================================================
+           BARRE SUPÉRIEURE FIXE (INTACTE)
+           ===================================================================== */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            min-height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 1.5rem 0.45rem 142px;
+            z-index: 1100;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .top-navbar-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            padding-right: 1.25rem;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            white-space: nowrap;
+        }
+
+        .top-navbar-location {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 340px;
+        }
+
+        .sidebar-header {
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            background-color: #7a2222;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-home svg { position: absolute; left: 1rem; }
+        .btn-home:hover { background-color: #5e1a1a; }
+
+        .sidebar-info-section {
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .sidebar-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .sidebar-nav {
+            padding: 1.15rem 1.25rem 1.35rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.65rem;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.72rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.82rem;
+            transition: background-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #f2ede4;
+            border-color: var(--hover-border);
+        }
+
+        /* =====================================================================
+           ZONE PRINCIPALE DE CONTENU (GÉNÉRIQUE / MODULAIRE)
+           ===================================================================== */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 2rem 2.5rem;
+        }
+
+        .dynamic-zone {
+            width: 100%;
+            max-width: 1254px;
+            margin: 0 auto;
+        }
+
+        .article-container {
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem 0 3rem 0;
+        }
+
+        .article-header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ded4c5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--accent-color);
+        }
+
+        .article-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid #ded4c5;
+        }
+
+        .article-title-block h1 {
+            font-size: 2.15rem;
+            line-height: 1.2;
+            color: #192930;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Grille d'en-tête : Case des autrices + Case Citer cet article */
+        .title-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .authors-showcase-box,
+        .cite-info-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 12px;
+            padding: 1.25rem 1.35rem;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text-color);
+            box-shadow: 0 1px 3px rgba(26, 32, 44, 0.04);
+        }
+
+        .authors-showcase-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .authors-portraits-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+
+        .author-portrait-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 7rem;
+        }
+
+        .author-portrait-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(122, 34, 34, 0.35);
+            flex-shrink: 0;
+        }
+
+        .author-portrait-name {
+            margin-top: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2c2925;
+            line-height: 1.35;
+        }
+
+        .authors-affiliations-block {
+            border-top: 1px solid rgba(227, 218, 203, 0.85);
+            padding-top: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+        }
+
+        .authors-affiliations-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux-dark);
+            font-size: 0.75rem;
+        }
+
+        .authors-affiliations-text {
+            color: #635e57;
+            line-height: 1.5;
+        }
+
+        .authors-affiliations-text strong {
+            color: #2c2925;
+        }
+
+        .cite-info-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .cite-box-title {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .cite-box-text {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #2c2925;
+        }
+
+        .abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .abstract-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 1.25rem 1.4rem;
+            text-align: justify;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .abstract-box p {
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .article-body p {
+            text-align: justify;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 1.15rem;
+        }
+
+        .article-body p.lettrine::first-letter {
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.88;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin-right: 0.55rem;
+            margin-top: 0.12rem;
+            padding-right: 0.1rem;
+        }
+
+        h2.subchapter-title {
+            color: var(--bordeaux) !important;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #decbc7;
+            scroll-margin-top: calc(var(--topbar-height) + 48px);
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INTERACTIVE & LECTEUR VIDÉO (MODULAIRE)
+           ===================================================================== */
+        .concept-map-card {
+            background-color: var(--concept-bg);
+            border: 1px solid #dfd5c5;
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin: 2.25rem 0;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.05);
+        }
+
+        .concept-map-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid #e6dccd;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-map-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #e2c6c2;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concept-map-badge:hover,
+        .concept-map-badge:focus {
+            background-color: #f0e0dc;
+            border-color: var(--bordeaux);
+            box-shadow: 0 2px 8px rgba(122, 34, 34, 0.12);
+        }
+
+        .concept-map-hint {
+            font-size: 0.84rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .interactive-concept-split {
+            display: grid;
+            grid-template-columns: 1.18fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .concept-pane-left,
+        .concept-pane-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
+
+        .concept-hub-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            background: linear-gradient(135deg, #7a2222 0%, #5e1a1a 100%);
+            color: #ffffff;
+            padding: 0.85rem 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(122, 34, 34, 0.16);
+            text-align: left;
+        }
+
+        .concept-hub-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-hub-text h3 {
+            font-family: "Georgia", serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 0.15rem 0;
+            line-height: 1.25;
+        }
+
+        .concept-hub-text p {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            color: #f5ece9;
+            margin: 0;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .concept-nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .concept-topic-card {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background-color: #FDFBF7;
+            border: 1.5px solid #dfd5c5;
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .concept-topic-card.span-full {
+            grid-column: 1 / -1;
+            max-width: 78%;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .concept-topic-card:hover {
+            border-color: #7a2222;
+            background-color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(122, 34, 34, 0.08);
+        }
+
+        .concept-topic-card.active {
+            border-color: #7a2222;
+            border-width: 2px;
+            background-color: #f9efed;
+            box-shadow: 0 4px 14px rgba(122, 34, 34, 0.12);
+        }
+
+        .topic-infographic-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background-color: #f4ede3;
+            border: 1px solid #e2d5c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-topic-card.active .topic-infographic-thumb {
+            background-color: #ffffff;
+            border-color: #d8b4b0;
+        }
+
+        .topic-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+
+        .topic-card-relation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+        }
+
+        .topic-card-title {
+            font-family: "Georgia", serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .topic-card-sub {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.35;
+        }
+
+        .concept-detail-bar {
+            padding: 1.05rem 1.2rem;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .detail-topic-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .detail-topic-heading {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        .detail-srt-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .concept-detail-bar p.srt-text-body {
+            margin: 0;
+            text-align: left;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            color: #2b2b2b;
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INTERACTIVE INFOGRAPHIQUE (SOUS LA SYNTHÈSE)
+           Police identique aux autres cases (0.88rem / 0.85rem / 0.82rem / 1rem)
+           ===================================================================== */
+        .infographic-concept-box {
+            padding: 1.05rem 1.2rem;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-top: 3px solid var(--bordeaux);
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .infographic-concept-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .infographic-concept-title {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 1rem;
+            line-height: 1.35;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .infographic-concept-hint {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .infographic-stage-wrap {
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 0.65rem;
+        }
+
+        .infographic-svg-canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .infographic-svg-node {
+            cursor: pointer;
+            transition: transform 0.18s ease, opacity 0.18s ease;
+        }
+
+        .infographic-svg-node .node-frame {
+            transition: stroke 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease, filter 0.2s ease;
+        }
+
+        .infographic-svg-node:hover .node-frame,
+        .infographic-svg-node:focus .node-frame,
+        .infographic-svg-node.is-active .node-frame {
+            stroke: #7a2222;
+            stroke-width: 2.5;
+            fill: #ffffff;
+            filter: drop-shadow(0 4px 8px rgba(122, 34, 34, 0.15));
+        }
+
+        .infographic-svg-node.is-active .node-pill {
+            fill: #7a2222;
+        }
+
+        .infographic-svg-node.is-active .node-pill-text {
+            fill: #ffffff;
+        }
+
+        .infographic-detail-readout {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .infographic-readout-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+        }
+
+        .infographic-readout-title {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+
+        .infographic-readout-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+            border: 1px solid #e2c6c2;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .infographic-readout-desc {
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: #2b2b2b;
+            margin: 0;
+            text-align: left;
+        }
+
+        .infographic-readout-context {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: var(--accent-color);
+            margin: 0;
+            text-align: left;
+        }
+
+        .concept-video-top-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-video-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background-color: var(--bordeaux);
+            padding: 0.22rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .concept-nav-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .concept-nav-arrow-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            border: 1px solid #bfe0ce;
+            background-color: #e6f3ec;
+            color: #2f6f4e;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+        }
+
+        .concept-nav-arrow-btn:hover {
+            background-color: var(--bordeaux);
+            border-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .concept-nav-arrow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .concept-autoplay-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #2f6f4e;
+            background-color: #e6f3ec;
+            border: 1px solid #bfe0ce;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .concept-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #192930;
+            border: 1px solid #d4c5b9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .concept-video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .concept-video-caption {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            line-height: 1.55;
+        }
+
+        .concept-video-themes-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 0.95rem 1.05rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .concept-themes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .concept-themes-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .concept-themes-source {
+            font-size: 0.73rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .concept-themes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .concept-theme-row {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            line-height: 1.48;
+            font-size: 0.85rem;
+            color: #2b2b2b;
+        }
+
+        .concept-theme-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .concept-theme-desc {
+            color: var(--accent-color);
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        /* =====================================================================
+           MODALES (INTRODUCTION & MODE CINÉMA)
+           ===================================================================== */
+        .intro-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.5);
+            z-index: 2500;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .intro-modal-overlay.open {
+            display: flex;
+        }
+
+        .intro-modal {
+            max-width: 640px;
+            width: 100%;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 5px solid var(--bordeaux);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(26, 32, 44, 0.22);
+            padding: 1.5rem 1.75rem;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .intro-modal-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+            margin-bottom: 0.85rem;
+            padding-right: 2rem;
+        }
+
+        .intro-modal p {
+            margin: 0;
+            text-align: justify;
+            font-size: 1.02rem;
+            line-height: 1.75;
+        }
+
+        .intro-modal-close {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        .intro-modal-close:hover {
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+        }
+
+        .cinema-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #FDFBF7;
+            color: var(--bordeaux);
+            border: 1.5px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.3rem 0.7rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cinema-mode-btn:hover {
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.86);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem;
+        }
+
+        .cinema-modal-overlay.open {
+            display: flex;
+        }
+
+        .cinema-modal-container {
+            width: 96vw;
+            max-width: 1520px;
+            height: 92vh;
+            background-color: #15191e;
+            border: 1px solid #38414d;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .cinema-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.35rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .cinema-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cinema-modal-close {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .cinema-modal-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .cinema-modal-stage {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background-color: #0b0e12;
+            position: relative;
+        }
+
+        .cinema-modal-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .cinema-modal-footer {
+            padding: 0.75rem 1.35rem;
+            background-color: #1c2229;
+            color: #e6ecf2;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            border-top: 1px solid #2e3742;
+        }
+
+        .video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #192930;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            border: none;
+            padding: 0;
+            transition: filter 0.2s ease;
+        }
+
+        .video-poster-overlay::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 22, 28, 0.28);
+            transition: background 0.2s ease;
+        }
+
+        .video-poster-overlay:hover::before {
+            background: rgba(15, 22, 28, 0.16);
+        }
+
+        .video-player-icon-btn {
+            position: relative;
+            z-index: 2;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-poster-overlay:hover .video-player-icon-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        .video-player-icon-btn svg {
+            margin-left: 4px;
+        }
+
+        /* =====================================================================
+           RESPONSIVE
+           ===================================================================== */
+        @media (max-width: 1200px) {
+            .top-navbar-location { display: none; }
+            .main-wrapper { padding: 1.5rem 1.25rem; }
+            .title-info-grid { grid-template-columns: 1fr; }
+            .abstract-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 1024px) {
+            .interactive-concept-split { grid-template-columns: 1fr; }
+            .top-navbar {
+                padding-left: 138px;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                padding: 0.5rem 0.85rem 0.5rem 136px;
+                flex-wrap: wrap;
+            }
+            .top-navbar-title {
+                border-right: none;
+                padding-right: 0;
+                font-size: 0.88rem;
+            }
+            .header-actions {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.25rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .main-wrapper {
+                margin-top: 94px;
+                padding: 1.25rem 0.95rem;
+            }
+            .article-title-block h1 {
+                font-size: 1.65rem;
+            }
+            .concept-map-card {
+                padding: 1.1rem 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .concept-nodes-grid { grid-template-columns: 1fr; }
+            .concept-topic-card.span-full { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         1. BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+         ===================================================================== -->
+    <button type="button"
+            class="floating-menu-toggle"
+            id="floatingMenuBtn"
+            aria-expanded="false"
+            aria-controls="floatingMenuDrawer"
+            onclick="toggleFloatingMenu()">
+        <svg id="floatingMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="floating-menu-label">MENU</span>
+    </button>
+
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+
+    <aside class="floating-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
+        <div class="sidebar-header">
+            <a href="https://inclusionsociale.com/#mentorat" class="btn-home" onclick="closeFloatingMenu()">ACCUEIL</a>
+        </div>
+        <div class="sidebar-info-section">
+            <div class="sidebar-card editor-card">
+                <div class="editor-info">
+                    <h4>Éditeurs</h4>
+                    <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.35rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    <span>Tournages en cours</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         2. BARRE FIXE DU HAUT (INTACTE)
+         ===================================================================== -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <a href="https://inclusionsociale.com" class="top-navbar-title" style="text-decoration: none;" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
+                <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
+                <span>INCLUSION SOCIALE</span>
+            </a>
+            <div class="header-actions">
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">Proposer un projet ou un article</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">Éditeurs et coéditeurs</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">Sociofinancement</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">À propos</button>
+            </div>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Mentorat Actif · Études de cas</div>
+    </header>
+
+    <!-- =====================================================================
+         3. CONTENU PRINCIPAL
+         ===================================================================== -->
+    <div class="main-wrapper">
+        <main class="dynamic-zone">
+            <section id="zone-dynamique">
+                <article class="article-container">
+                    <div class="article-header-meta">
+                        <span>Parrainage civique &amp; participation communautaire · Études de cas vidéo</span>
+                        <span>Revue <em>Sociologie Visuelle</em></span>
+                    </div>
+
+                    <div class="article-hero">
+                        <div class="article-title-block">
+                            <h1>Parcours d’inclusion communautaire :<br>quatre récits vécus du Mentorat Actif</h1>
+                            <div class="title-info-grid">
+                                <!-- Case unique des autrices -->
+                                <div class="authors-showcase-box">
+                                    <div class="authors-portraits-row">
+                                        <div class="author-portrait-item">
+                                            <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Maltais_Monique.jpg" alt="Monique Maltais" class="author-portrait-img">
+                                            <span class="author-portrait-name">Monique Maltais<sup>1</sup></span>
+                                        </div>
+
+                                        <div class="author-portrait-item">
+                                            <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Milot_Elise.jpg" alt="Élise Milot" class="author-portrait-img">
+                                            <span class="author-portrait-name">Élise Milot<sup>2</sup></span>
+                                        </div>
+
+                                        <div class="author-portrait-item">
+                                            <img src="https://raw.githubusercontent.com/sociocamera/mentoratactif/images/Ouellet_Laurence.jpg" alt="Laurence Ouellet" class="author-portrait-img">
+                                            <span class="author-portrait-name">Laurence Ouellet<sup>3</sup></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="authors-affiliations-block">
+                                        <div class="authors-affiliations-title">Affiliations</div>
+                                        <p class="authors-affiliations-text"><strong>1</strong> Centre de parrainage civique de Québec. <strong>2</strong> École de travail social et de criminologie de l’Université Laval &amp; Chaire Autodétermination et Handicap. <strong>3</strong> Chaire Autodétermination et Handicap, UQTR.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Case Citer cet article -->
+                                <div class="cite-info-box">
+                                    <div class="cite-box-title">Citer cet article</div>
+                                    <p class="cite-box-text">
+                                        Maltais, M., Milot, É., Oullet, L. (2026), « Parcours d’inclusion communautaire : quatre récits vécus du Mentorat Actif », <em>Sociologie Visuelle</em>, n° 5, François Routhier et Pierre Fraser (éds.), Québec : Photo|Société.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résumés bilingues -->
+                    <div class="abstract-grid">
+                        <div class="abstract-box">
+                            <p><strong>Résumé. —</strong> À travers quatre capsules documentaires consacrées à Dave, Odette, Christine et Denis, ce dossier présente l’expérience concrète du Mentorat Actif au sein de milieux communautaires accueillants. Qu’il s’agisse de bénévolat en banque alimentaire chez Entraide Agapè, de pratique du yoga sur chaise ou d’activités sociales à la FADOQ (jeux de cartes, ligue de quilles, pétanque et bingo), chaque parcours met en lumière le passage d’un accompagnement rassurant vers une participation citoyenne autonome, portée par l’ouverture et la solidarité des groupes d’accueil.</p>
+                        </div>
+                        <div class="abstract-box" lang="en-CA">
+                            <p><strong>Abstract. —</strong> Through four documentary capsules featuring Dave, Odette, Christine, and Denis, this dossier examines the lived experience of Active Mentoring within welcoming community settings. Whether volunteering at the Entraide Agapè food bank, practicing chair yoga, or taking part in FADOQ social activities (card games, bowling league, pétanque, and bingo), each trajectory highlights the shift from reassuring initial support toward autonomous civic participation sustained by inclusive community groups.</p>
+                        </div>
+                    </div>
+
+                    <div class="article-body">
+                        <!-- =========================================================
+                             MODULE INTERACTIF : CARTE CONCEPTUELLE + VIDÉOS DRIVE
+                             ========================================================= -->
+                        <div class="concept-map-card" id="carte-conceptuelle-projet">
+                            <div class="concept-map-header">
+                                <span class="concept-map-badge"
+                                      id="introBadge"
+                                      role="button"
+                                      tabindex="0"
+                                      aria-haspopup="dialog"
+                                      aria-expanded="false"
+                                      aria-controls="introModal"
+                                      title="Cliquez pour lire l’introduction">
+                                    ÉTUDES DE CAS DU MENTORAT ACTIF — PARCOURS DE DAVE, ODETTE, CHRISTINE ET DENIS
+                                </span>
+                                <span class="concept-map-hint">Cliquez sur un axe pour lire sa synthèse, puis survolez la carte infographique ou lancez la vidéo</span>
+                            </div>
+
+                            <div class="interactive-concept-split">
+                                <!-- CASE 1 (GAUCHE) : GRILLE DES 4 AXES + SYNTHÈSE + CARTE CONCEPTUELLE INFOGRAPHIQUE -->
+                                <div class="concept-pane-left">
+                                    <div class="concept-hub-banner">
+                                        <div class="concept-hub-icon" aria-hidden="true">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="8" cy="8" r="3.5"></circle>
+                                                <path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path>
+                                                <circle cx="17" cy="9" r="3"></circle>
+                                                <path d="M14.5 19c.4-2.3 2.2-4 4.5-4 1.2 0 2.3.5 3 1.3"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="concept-hub-text">
+                                            <h3>L’inclusion en action : quatre trajectoires citoyennes</h3>
+                                            <p>De l’accompagnement de proximité à la pleine participation sociale au sein des groupes communautaires</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Les 4 cases d'axes : Dave, Odette, Christine, Denis -->
+                                    <div class="concept-nodes-grid" id="concept-nodes-grid" role="tablist" aria-label="Axes du dossier : Dave, Odette, Christine, Denis"></div>
+
+                                    <!-- Sous-case de synthèse analytique -->
+                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
+
+                                    <!-- Carte conceptuelle interactive infographique liée à la vidéo affichée -->
+                                    <div class="infographic-concept-box" id="infographic-concept-box" aria-live="polite"></div>
+                                </div>
+
+                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + 5 GRANDS SOUS-THÈMES -->
+                                <div class="concept-pane-right">
+                                    <div class="concept-video-top-strip">
+                                        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                                            <span class="concept-video-tag" id="concept-video-badge">Vidéo 1/4</span>
+                                            <div class="concept-nav-arrows" role="group" aria-label="Navigation dans les capsules">
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="prev-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(-1)"
+                                                        aria-label="Axe précédent"
+                                                        title="Axe précédent">&#8249;</button>
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="next-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(1)"
+                                                        aria-label="Axe suivant"
+                                                        title="Axe suivant">&#8250;</button>
+                                            </div>
+                                            <span class="concept-autoplay-badge" id="concept-interviewer-badge">Capsule documentaire · Mentorat Actif</span>
+                                        </div>
+                                        <button type="button" class="cinema-mode-btn" id="open-cinema-btn" onclick="openCurrentVideoInCinemaModal()" title="Ouvrir la vidéo dans une très grande fenêtre modale">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                                <path d="M7 4v16"></path>
+                                                <path d="M17 4v16"></path>
+                                                <path d="M2 8h5"></path>
+                                                <path d="M2 16h5"></path>
+                                                <path d="M17 8h5"></path>
+                                                <path d="M17 16h5"></path>
+                                            </svg>
+                                            <span>Ouvrir en mode cinéma</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- 1. Cadre vidéo Google Drive -->
+                                    <div class="concept-video-frame-wrap">
+                                        <iframe id="concept-video-iframe"
+                                                src=""
+                                                title="Lecture vidéo"
+                                                allow="autoplay; fullscreen"
+                                                allowfullscreen></iframe>
+                                    </div>
+
+                                    <!-- 2. Mise en contexte sous la vidéo -->
+                                    <div class="concept-video-caption" id="concept-video-caption"></div>
+
+                                    <!-- 3. Principaux thèmes abordés dans la vidéo (5 grands sous-thèmes) -->
+                                    <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
+                                        <div class="concept-themes-header">
+                                            <span class="concept-themes-title">Principaux thèmes abordés</span>
+                                            <span class="concept-themes-source" id="concept-themes-source">Source : Dave</span>
+                                        </div>
+                                        <div class="concept-themes-list" id="concept-themes-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modale d’introduction (clic sur le badge) -->
+    <div class="intro-modal-overlay" id="introModalOverlay" role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
+        <div class="intro-modal" id="introModal">
+            <button type="button" class="intro-modal-close" id="introModalClose" aria-label="Fermer">&times;</button>
+            <div class="intro-modal-title" id="introModalTitle">Introduction aux quatre études de cas</div>
+            <p>Issu d’une recherche-action menée avec l’Université Laval et le Regroupement québécois du parrainage civique, le Mentorat Actif mise sur l’accueil chaleureux d’un groupe communautaire déjà constitué pour soutenir la participation sociale d’une personne ayant des besoins particuliers. Les quatre récits présentés ici — ceux de Dave à la banque alimentaire Entraide Agapè, d’Odette au cours de yoga sur chaise, de Christine aux soirées de cartes de la FADOQ Saint-François-d’Assise et de Denis au sein d’un club FADOQ de quilles et de pétanque — illustrent concrètement comment l’adaptation des milieux, le soutien gradué et la bienveillance collective transforment l’inclusion en expérience vécue.</p>
+        </div>
+    </div>
+
+    <!-- Très grande fenêtre modale : Mode cinéma -->
+    <div class="cinema-modal-overlay" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle" onclick="closeCinemaModalOnOutside(event)">
+        <div class="cinema-modal-container">
+            <div class="cinema-modal-header">
+                <div class="cinema-modal-title-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="M7 4v16"></path>
+                        <path d="M17 4v16"></path>
+                        <path d="M2 8h5"></path>
+                        <path d="M2 16h5"></path>
+                        <path d="M17 8h5"></path>
+                        <path d="M17 16h5"></path>
+                    </svg>
+                    <h3 class="cinema-modal-title" id="cinemaModalTitle">Mode cinéma</h3>
+                </div>
+                <button type="button" class="cinema-modal-close" onclick="closeCinemaModal()" aria-label="Fermer le mode cinéma">&times;</button>
+            </div>
+            <div class="cinema-modal-stage" id="cinemaModalStage"></div>
+            <div class="cinema-modal-footer" id="cinemaModalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+
+        /* =====================================================================
+           CONFIGURATION CENTRALE DU PROJET (DAVE, ODETTE, CHRISTINE, DENIS)
+           ===================================================================== */
+        const PROJECT_CONFIG = {
+            topics: [
+                {
+                    relation: "Axe 1",
+                    title: "Dave",
+                    subtitle: "Bénévolat solidaire à Entraide Agapè",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="7" y="13" width="26" height="19" rx="3" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><path d="M13 13V10C13 8.3 14.3 7 16 7H24C25.7 7 27 8.3 27 10V13" stroke="#7a2222" stroke-width="2"/><path d="M15 22.5L18.5 26L25.5 19" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                    srtPill: "Synthèse · Vidéo 01",
+                    srtFile: "Source : Dave",
+                    heading: "1. Dave : trouver sa place et sa « deuxième famille » à Entraide Agapè",
+                    videoId: "19-u6z7S9mP2RlNq0TIjOM9M14L4AfSsn",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1HtbgKEy6HnxorZNg_YTZBbVf1AhUKZIG",
+                    srtSummary: "Doté d’un tempérament profondément sociable, Dave a choisi de s’engager comme bénévole à la banque alimentaire <strong>Entraide Agapè</strong> dès l’amorce de son parcours en <strong>Mentorat Actif</strong>. Après une rencontre individuelle visant à cerner ses forces et ses besoins, l’équipe lui a confié des tâches concrètes adaptées à son énergie matinale — préparation et distribution du pain, entretien des réfrigérateurs, accueil quotidien. Grâce à une <strong>culture organisationnelle souple et bienveillante</strong> portée par Daniel, Roselyne, Richard et François, ce milieu communautaire est devenu pour lui une véritable <strong>« deuxième famille »</strong> où le don de soi nourrit la fierté et le bien-être.",
+                    caption: "<strong>Étude de cas 1 — Dave :</strong> Comment un accueil personnalisé et une culture du bénévolat dénuée de rigidité permettent-ils à une personne sociable de s’épanouir pleinement à la banque alimentaire Entraide Agapè ?",
+                    srtThemes: [
+                        {
+                            label: "1. Accueil personnalisé et adéquation au milieu",
+                            desc: "Rencontre préalable en face à face pour évaluer la personnalité sociable de Dave et l’orienter vers la banque alimentaire plutôt qu’un milieu calme comme La Ressourcerie."
+                        },
+                        {
+                            label: "2. Tâches concrètes et utilité sociale",
+                            desc: "Participation active dès le matin à la préparation des pains, au remplissage des présentoirs extérieurs et à l’entretien des équipements."
+                        },
+                        {
+                            label: "3. Culture du bénévolat souple et inclusive",
+                            desc: "Absence de protocoles rigides : l’organisme valorise l’engagement volontaire, l’entraide réciproque et la compréhension du parcours de chacun."
+                        },
+                        {
+                            label: "4. Intégration chaleureuse par l’équipe et la direction",
+                            desc: "Soutien quotidien de Roselyne, Daniel, Richard et François, ponctué de salutations matinales, d’humour et de moments festifs collectifs."
+                        },
+                        {
+                            label: "5. Sentiment d’appartenance et estime de soi",
+                            desc: "Entraide Agapè devient une « deuxième famille » et une « deuxième vie » où aider autrui procure joie de vivre et fierté personnelle."
+                        }
+                    ],
+                    infographic: {
+                        title: "Carte infographique · Écosystème d’intégration de Dave",
+                        hint: "Survolez un personnage, un objet ou un contexte pour explorer son rôle",
+                        defaultKey: "dave",
+                        nodes: [
+                            {
+                                key: "dave",
+                                label: "Dave",
+                                role: "Bénévole engagé",
+                                category: "Personne au cœur du parcours",
+                                x: 35, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="72" cy="30" r="10" fill="#7a2222"/><path d="M55 52c0-9 34-9 34 0" fill="#7a2222"/><circle cx="69" cy="28" r="1.3" fill="#fff"/><circle cx="75" cy="28" r="1.3" fill="#fff"/><path d="M69 33q3 3 6 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+                                title: "Dave — Un bénévole sociable et enthousiaste",
+                                desc: "Animé par le désir de « donner son temps à du monde », Dave arrive chaque matin avec le sourire et salue toute l’équipe. Son besoin d’interaction sociale trouve un terrain idéal à la banque alimentaire.",
+                                context: "Repère vidéo : « Le but de tout ça, pour moi, ici, c’est le monde, c’est ma joie de vivre. »"
+                            },
+                            {
+                                key: "pains",
+                                label: "Pains & frigos",
+                                role: "Tâches concrètes",
+                                category: "Objets & gestes du quotidien",
+                                x: 205, y: 24, w: 145, h: 102,
+                                icon: '<rect x="52" y="22" width="40" height="26" rx="5" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><path d="M60 35h24M64 29h16M64 41h16" stroke="#7a2222" stroke-width="2" stroke-linecap="round"/>',
+                                title: "Les pains, la cage extérieure et les réfrigérateurs",
+                                desc: "Préparer les pains, ouvrir la cage de distribution extérieure et prêter main-forte pour laver les réfrigérateurs : ces gestes tangibles rendent son utilité immédiatement visible pour les usagers.",
+                                context: "Contexte opérationnel : La distribution alimentaire exige une mobilisation matinale dès 10 h."
+                            },
+                            {
+                                key: "equipe",
+                                label: "Daniel & l’équipe",
+                                role: "Accueil bienveillant",
+                                category: "Acteurs du milieu communautaire",
+                                x: 375, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="62" cy="30" r="8" fill="#192930"/><path d="M49 50c0-7 26-7 26 0" fill="#192930"/><circle cx="84" cy="30" r="8" fill="#7a2222"/><path d="M71 50c0-7 26-7 26 0" fill="#7a2222"/>',
+                                title: "Roselyne, Daniel, Richard et François",
+                                desc: "La coordinatrice qui mène l’entretien initial adapte le poste à la personnalité de Dave, tandis que le directeur Daniel et les collègues cultivent la bonne humeur et sensibilisent les unités à l’accueil sans jugement.",
+                                context: "Pratique inclusive : Privilégier la compréhension du parcours plutôt que la rigidité."
+                            },
+                            {
+                                key: "agape",
+                                label: "Entraide Agapè",
+                                role: "Deuxième famille",
+                                category: "Contexte communautaire",
+                                x: 115, y: 142, w: 320, h: 86,
+                                icon: '<path d="M36 48L54 32L72 48V66H36V48Z" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><path d="M50 66V54H58V66" stroke="#7a2222" stroke-width="2"/>',
+                                title: "Contexte : La banque alimentaire Entraide Agapè",
+                                desc: "Un milieu vivant et animé où l’entraide matérielle, les camarades de travail et les fêtes collectives (comme le party de Noël du 5 décembre) transforment le bénévolat en véritable « deuxième vie ».",
+                                context: "Effet du Mentorat Actif : L’inclusion naît de la chimie collective et de la reconnaissance mutuelle."
+                            }
+                        ]
+                    }
+                },
+                {
+                    relation: "Axe 2",
+                    title: "Odette",
+                    subtitle: "Apprivoiser le groupe par le yoga sur chaise",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="11" r="4" fill="#7a2222"/><path d="M12 22C14.5 18.5 25.5 18.5 28 22" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round"/><path d="M14 23V32M26 23V32M12 27H28" stroke="#192930" stroke-width="2" stroke-linecap="round"/></svg>',
+                    srtPill: "Synthèse · Vidéo 02",
+                    srtFile: "Source : Odette",
+                    heading: "2. Odette : surmonter la timidité grâce à un soutien discret et au yoga sur chaise",
+                    videoId: "1lflbo4yNfwLWGhbHSFw_0bvwMLGgRULJ",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1oP7Iu4kbWISiaZ0RNzmFkgau6nurPQA5",
+                    srtSummary: "Sur la suggestion de Catryne du service de parrainage, Odette a rejoint un cours de <strong>yoga sur chaise</strong> afin de briser sa grande timidité en groupe. Au départ très anxieuse, elle a bénéficié de la <strong>présence discrète et rassurante de sa complice et marraine Jeanne</strong>, assise tout près pour l’accompagner pas à pas sans s’imposer. L’accueil attentionné de l’enseignante <strong>Johanne</strong> — attentive à ses notes, à ses questions et même à l’organisation de son transport — a permis à Odette de gagner en confiance, d’impressionner le groupe par sa qualité de présence et de tisser une amitié durable.",
+                    caption: "<strong>Étude de cas 2 — Odette :</strong> Comment l’accompagnement discret d’une complice et l’accueil bienveillant d’une enseignante de yoga permettent-ils à une personne timide de s’épanouir en groupe ?",
+                    srtThemes: [
+                        {
+                            label: "1. Écoute du désir initial et mise en lien",
+                            desc: "Catryne (parrainage civique) capte l’envie d’Odette de participer à une activité et met en place le projet de Mentorat Actif."
+                        },
+                        {
+                            label: "2. Présence discrète et graduée de la complice",
+                            desc: "Jeanne accompagne Odette pas à pas lors des premières séances, restant à proximité par de simples regards rassurants pour apprivoiser l’anxiété."
+                        },
+                        {
+                            label: "3. Pédagogie accueillante et soutien logistique",
+                            desc: "Johanne, enseignante depuis 25 ans, valorise la prise de notes d’Odette, répond à ses questions et veille même à la coordination de son transport."
+                        },
+                        {
+                            label: "4. Qualité de présence et réciprocité dans le groupe",
+                            desc: "L’assiduité, l’attention et la générosité d’Odette touchent profondément l’enseignante et suscitent un accueil chaleureux des autres participants."
+                        },
+                        {
+                            label: "5. Du soutien ponctuel au lien d’amitié durable",
+                            desc: "Une fois la barrière de la timidité franchie, Jeanne devient officiellement sa marraine et partage avec elle des sorties amicales."
+                        }
+                    ],
+                    infographic: {
+                        title: "Carte infographique · Parcours d’apprivoisement d’Odette",
+                        hint: "Survolez un personnage, un objet ou un contexte pour explorer son rôle",
+                        defaultKey: "odette",
+                        nodes: [
+                            {
+                                key: "odette",
+                                label: "Odette",
+                                role: "Participante attentive",
+                                category: "Personne au cœur du parcours",
+                                x: 35, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="72" cy="30" r="10" fill="#7a2222"/><path d="M55 52c0-9 34-9 34 0" fill="#7a2222"/><path d="M66 33q6 4 12 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+                                title: "Odette — De la timidité à une qualité de présence remarquable",
+                                desc: "Très timide lors de ses premières venues en groupe malgré son amour des gens, Odette s’applique avec sérieux, prend des notes et rayonne par sa générosité et son écoute.",
+                                context: "Témoignage de Johanne : « Elle a une qualité de présence que j’ai rarement vue chez bien des élèves. »"
+                            },
+                            {
+                                key: "jeanne",
+                                label: "Jeanne (marraine)",
+                                role: "Présence discrète",
+                                category: "Accompagnement de proximité",
+                                x: 205, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="63" cy="30" r="8" fill="#7a2222"/><path d="M50 50c0-7 26-7 26 0" fill="#7a2222"/><circle cx="83" cy="31" r="7" fill="#192930"/><path d="M72 50c0-6 22-6 22 0" fill="#192930"/>',
+                                title: "Jeanne — Complice rassurante devenue marraine",
+                                desc: "Assise à proximité sans s’imposer, Jeanne vérifie d’un simple coup d’œil le confort d’Odette. Une fois la confiance acquise, leur complicité se prolonge en lien de parrainage et en sorties amicales.",
+                                context: "Posture clé : Être simplement une présence disponible (« Si elle a besoin, moi, je suis là »)."
+                            },
+                            {
+                                key: "cahier",
+                                label: "Notes & transport",
+                                role: "Repères & logistique",
+                                category: "Objets & soutiens concrets",
+                                x: 375, y: 24, w: 145, h: 102,
+                                icon: '<rect x="55" y="21" width="34" height="28" rx="3" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><line x1="62" y1="29" x2="82" y2="29" stroke="#7a2222" stroke-width="1.8"/><line x1="62" y1="35" x2="82" y2="35" stroke="#7a2222" stroke-width="1.8"/><line x1="62" y1="41" x2="75" y2="41" stroke="#7a2222" stroke-width="1.8"/>',
+                                title: "Le carnet de notes et la validation du transport",
+                                desc: "La prise de notes valorisée par l’enseignante aide Odette à s’approprier les postures, tandis que les appels de validation du transport lèvent les obstacles pratiques à sa participation.",
+                                context: "Attention globale : L’inclusion passe aussi par la sécurisation des déplacements."
+                            },
+                            {
+                                key: "yoga",
+                                label: "Yoga sur chaise (Johanne)",
+                                role: "Milieu accueillant",
+                                category: "Contexte communautaire",
+                                x: 115, y: 142, w: 320, h: 86,
+                                icon: '<circle cx="54" cy="40" r="6" fill="#7a2222"/><path d="M43 53c3-4 19-4 22 0" stroke="#7a2222" stroke-width="2" fill="none"/><path d="M45 56h18M47 56v9M61 56v9" stroke="#192930" stroke-width="2" stroke-linecap="round"/>',
+                                title: "Contexte : Atelier de yoga sur chaise animé par Johanne",
+                                desc: "Un cadre calme et bienveillant où l’enseignante adapte les mouvements (épaules, tête) et accueille Odette avec chaleur, transformant l’appréhension initiale en bonheur partagé.",
+                                context: "Effet du Mentorat Actif : L’ouverture du milieu communautaire démultiplie la confiance en soi."
+                            }
+                        ]
+                    }
+                },
+                {
+                    relation: "Axe 3",
+                    title: "Christine",
+                    subtitle: "Autonomie et jeu de cartes à la FADOQ",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="9" y="8" width="16" height="22" rx="2.5" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><rect x="16" y="11" width="16" height="22" rx="2.5" fill="#ffffff" stroke="#192930" stroke-width="2"/><path d="M24 18L27 22L24 26L21 22L24 18Z" fill="#7a2222"/></svg>',
+                    srtPill: "Synthèse · Vidéo 03",
+                    srtFile: "Source : Christine",
+                    heading: "3. Christine : gagner en autonomie autour des tables de cartes à la FADOQ",
+                    videoId: "18tLmYkZn1d2oGzv3Qbq8w8gI5IwiS6UI",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1UnZJ8bxyxuy32BKO0KkB3XcnsiecrE0w",
+                    srtSummary: "Accueillie à bras ouverts au club de cartes de la <strong>FADOQ Saint-François-d’Assise</strong>, Christine a su apprivoiser un jeu exigeant malgré sa timidité initiale et l’insécurité liée à sa <strong>surdité</strong>. Au départ, un accompagnement ciblé a permis de lui expliquer les règles et de relayer les annonces des joueurs (« C’est ton tour », « Pique demandée »). Le défi du <strong>tirage hebdomadaire de nouveaux partenaires</strong> s’est transformé en levier d’intégration : soutenue par l’humour et la patience des membres, Christine est devenue <strong>« maître de son jeu »</strong>, souriante et pleinement autonome.",
+                    caption: "<strong>Étude de cas 3 — Christine :</strong> Comment le jeu de cartes hebdomadaire à la FADOQ Saint-François-d’Assise favorise-t-il l’autonomie et l’aisance sociale malgré la barrière d’une surdité ?",
+                    srtThemes: [
+                        {
+                            label: "1. Accueil spontané du club FADOQ",
+                            desc: "Ouverture immédiate des responsables de la FADOQ Saint-François-d’Assise, animés par le plaisir de faire sourire et de rassembler les membres."
+                        },
+                        {
+                            label: "2. Adaptation à la surdité et réduction de l’anxiété",
+                            desc: "Accompagnement initial pour pallier les difficultés auditives, reformuler les annonces de jeu et sécuriser Christine face aux réactions du groupe."
+                        },
+                        {
+                            label: "3. Apprentissage d’un jeu de cartes complexe",
+                            desc: "Patience remarquable des joueurs qui accompagnent l’apprentissage des règles et des annonces (« Pique, toujours pique demandée »)."
+                        },
+                        {
+                            label: "4. Rotation hebdomadaire des partenaires comme levier",
+                            desc: "Le tirage au sort des équipes chaque semaine permet à Christine de rencontrer de nouveaux partenaires et de s’adapter avec aisance."
+                        },
+                        {
+                            label: "5. Autonomie, humour et maîtrise de son jeu",
+                            desc: "Les blagues des membres installent un climat de réconfort ; Christine échange désormais directement avec tous et se sent maître de son jeu."
+                        }
+                    ],
+                    infographic: {
+                        title: "Carte infographique · Dynamique d’inclusion de Christine",
+                        hint: "Survolez un personnage, un objet ou un contexte pour explorer son rôle",
+                        defaultKey: "christine",
+                        nodes: [
+                            {
+                                key: "christine",
+                                label: "Christine",
+                                role: "Joueuse autonome",
+                                category: "Personne au cœur du parcours",
+                                x: 35, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="72" cy="30" r="10" fill="#7a2222"/><path d="M55 52c0-9 34-9 34 0" fill="#7a2222"/><path d="M67 33q5 4 10 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+                                title: "Christine — Maître de son jeu et souriante",
+                                desc: "D’abord intimidée en raison de sa surdité et de la complexité du jeu, Christine a rapidement pris confiance. Elle sourit davantage, s’adapte chaque semaine et assume pleinement ses décisions de jeu.",
+                                context: "Observation du responsable : « Elle se sent plus autonome, plus responsable d’elle-même, parce qu’elle est maître de son jeu. »"
+                            },
+                            {
+                                key: "cartes",
+                                label: "Jeu & tirage d’équipes",
+                                role: "Support ludique",
+                                category: "Objets & règles du jeu",
+                                x: 205, y: 24, w: 145, h: 102,
+                                icon: '<rect x="54" y="21" width="18" height="26" rx="2.5" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><rect x="68" y="24" width="18" height="26" rx="2.5" fill="#fff" stroke="#192930" stroke-width="2"/><path d="M77 33l3 4-3 4-3-4 3-4z" fill="#7a2222"/>',
+                                title: "Les cartes et la rotation hebdomadaire des partenaires",
+                                desc: "Le jeu de cartes structure les échanges autour de repères clairs (atouts, points, annonces). Le tirage au sort hebdomadaire des équipes multiplie les rencontres au sein du club.",
+                                context: "Défi relevé : Changer de partenaire chaque semaine s’est révélé un puissant moteur d’intégration."
+                            },
+                            {
+                                key: "guide",
+                                label: "Accompagnement relais",
+                                role: "Passerelle auditive",
+                                category: "Soutien transitoire",
+                                x: 375, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="62" cy="30" r="8" fill="#192930"/><path d="M49 50c0-7 26-7 26 0" fill="#192930"/><path d="M76 28c4 0 7 3 7 6s-3 6-7 6" stroke="#7a2222" stroke-width="2" fill="none" stroke-linecap="round"/>',
+                                title: "Le relais initial face à la surdité",
+                                desc: "Au début, l’accompagnatrice reformulait les paroles des joueurs (« C’est ça qu’ils ont dit, c’est ton tour ») pour éviter toute insécurité liée à la surdité, avant de s’effacer progressivement.",
+                                context: "Transition réussie : Une fois les habitudes prises, Christine et les membres communiquent directement."
+                            },
+                            {
+                                key: "fadoq_cartes",
+                                label: "FADOQ Saint-François-d’Assise",
+                                role: "Accueil & humour",
+                                category: "Contexte communautaire",
+                                x: 115, y: 142, w: 320, h: 86,
+                                icon: '<circle cx="44" cy="42" r="7" fill="#7a2222"/><circle cx="64" cy="42" r="7" fill="#192930"/><path d="M33 58c0-6 22-6 22 0M53 58c0-6 22-6 22 0" stroke="#7a2222" stroke-width="2" fill="none"/>',
+                                title: "Contexte : Les membres de la FADOQ Saint-François-d’Assise",
+                                desc: "Un groupe chaleureux qui mise sur les blagues, la patience et la convivialité pour mettre Christine à l’aise et l’accueillir « avec un grand cœur ».",
+                                context: "Effet du Mentorat Actif : L’humour partagé dissipe la peur du regard d’autrui."
+                            }
+                        ]
+                    }
+                },
+                {
+                    relation: "Axe 4",
+                    title: "Denis",
+                    subtitle: "Vie associative, quilles et pétanque à la FADOQ",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="16" cy="24" r="9" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><circle cx="14" cy="21" r="1.4" fill="#7a2222"/><circle cx="18" cy="21" r="1.4" fill="#7a2222"/><circle cx="16" cy="25" r="1.4" fill="#7a2222"/><circle cx="29" cy="27" r="5" fill="#192930"/><circle cx="29" cy="14" r="2.2" fill="#7a2222"/></svg>',
+                    srtPill: "Synthèse · Vidéo 04",
+                    srtFile: "Source : Denis",
+                    heading: "4. Denis : briser l’isolement et effacer la différence par les loisirs collectifs",
+                    videoId: "1yZkbaBHXP0uFKO4ZRm_qbalqnzji4_5f",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1TtQDNpBNAtAr2_pXynQzW3GqorvlCIJo",
+                    srtSummary: "Après un accident l’ayant contraint à réapprendre à parler et à marcher, Denis s’est heurté à des refus liés à sa lenteur avant d’être accueilli <strong>« les bras ouverts »</strong> au club <strong>FADOQ</strong> dirigé par <strong>Diane Morin</strong>, grâce aux démarches de sa sœur <strong>Lise</strong>. Membre à part entière d’une <strong>ligue de quilles de 40 joueurs</strong>, amateur de <strong>pétanque</strong> et de <strong>bingo</strong> — où il a même initié sa sœur aux règles du jeu —, Denis a brisé l’isolement de son domicile pour vivre une véritable <strong>amitié entre copains et copines</strong> où sa différence devient invisible.",
+                    caption: "<strong>Étude de cas 4 — Denis :</strong> Comment l’ouverture d’un club FADOQ (quilles, pétanque, bingo) permet-elle à Denis de sortir de l’isolement après un accident et d’être reconnu comme un joueur à part entière ?",
+                    srtThemes: [
+                        {
+                            label: "1. Parcours de réadaptation et accueil sans préjugés",
+                            desc: "Après avoir réappris à marcher et à parler suite à un accident, Denis trouve à la FADOQ un milieu qui dépasse les refus liés à sa lenteur."
+                        },
+                        {
+                            label: "2. Démarche familiale et carte de membre",
+                            desc: "Sa sœur Lise contacte la directrice Diane Morin ; une première visite aboutit à son adhésion officielle et à la remise de sa carte de membre."
+                        },
+                        {
+                            label: "3. Participation active aux quilles, à la pétanque et au bingo",
+                            desc: "Intégration réussie dans une ligue de quilles de 40 joueurs, parties de pétanque et soirées de bingo où Denis guide lui-même sa sœur."
+                        },
+                        {
+                            label: "4. Briser l’isolement par la sociabilité quotidienne",
+                            desc: "Fin de la solitude à la maison : plaisir de rencontrer du monde, de « placoter » et de cultiver des liens d’amitié entre copains et copines."
+                        },
+                        {
+                            label: "5. Invisibilisation de la différence et ouverture des clubs",
+                            desc: "Les membres le reconnaissent comme un joueur comme les autres, illustrant comment l’écoute des besoins enrichit la vie associative."
+                        }
+                    ],
+                    infographic: {
+                        title: "Carte infographique · Réseau de participation de Denis",
+                        hint: "Survolez un personnage, un objet ou un contexte pour explorer son rôle",
+                        defaultKey: "denis",
+                        nodes: [
+                            {
+                                key: "denis",
+                                label: "Denis",
+                                role: "Joueur & ami sociable",
+                                category: "Personne au cœur du parcours",
+                                x: 35, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="72" cy="30" r="10" fill="#7a2222"/><path d="M55 52c0-9 34-9 34 0" fill="#7a2222"/><path d="M67 33q5 4 10 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+                                title: "Denis — Un joueur reconnu comme tous les autres",
+                                desc: "Sociable et enthousiaste, Denis se mêle à tous les membres. Au bingo, c’est lui qui maîtrise les jeux et apprend à sa sœur comment y jouer, inversant le regard d’aide.",
+                                context: "Témoignage du club : « Tout le monde le reconnaît comme un autre joueur. On n’en voit pas la différence. »"
+                            },
+                            {
+                                key: "loisirs",
+                                label: "Quilles, pétanque, bingo",
+                                role: "Activités collectives",
+                                category: "Objets & pratiques partagées",
+                                x: 205, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="65" cy="36" r="10" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><circle cx="63" cy="33" r="1.4" fill="#7a2222"/><circle cx="67" cy="33" r="1.4" fill="#7a2222"/><circle cx="65" cy="37" r="1.4" fill="#7a2222"/><circle cx="83" cy="39" r="5" fill="#192930"/>',
+                                title: "La ligue de quilles (40 joueurs), la pétanque et le bingo",
+                                desc: "Des activités variées et adaptées qui permettent de « placoter ensemble » et de vivre des expériences d’amitié régulières hors de l’isolement du domicile.",
+                                context: "Réciprocité : Au bingo, Denis devient le guide expérimenté auprès de sa propre sœur."
+                            },
+                            {
+                                key: "lise_diane",
+                                label: "Lise & Diane Morin",
+                                role: "Alliées de l’accueil",
+                                category: "Soutien familial et direction",
+                                x: 375, y: 24, w: 145, h: 102,
+                                icon: '<circle cx="62" cy="30" r="8" fill="#192930"/><path d="M49 50c0-7 26-7 26 0" fill="#192930"/><circle cx="84" cy="30" r="8" fill="#7a2222"/><path d="M71 50c0-7 26-7 26 0" fill="#7a2222"/>',
+                                title: "Sa sœur Lise et la directrice Diane Morin",
+                                desc: "Lise prend l’initiative de contacter la directrice Diane Morin et accompagne Denis lors de sa première visite, qui débouche sur un accueil chaleureux et l’obtention de sa carte de membre.",
+                                context: "Accueil : « J’ai été accueilli les bras ouverts. On m’a donné ma carte de membre ici. »"
+                            },
+                            {
+                                key: "fadoq_denis",
+                                label: "Club FADOQ & vie associative",
+                                role: "Inclusion par l’écoute",
+                                category: "Contexte communautaire",
+                                x: 115, y: 142, w: 320, h: 86,
+                                icon: '<rect x="36" y="34" width="36" height="24" rx="4" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><line x1="43" y1="43" x2="65" y2="43" stroke="#7a2222" stroke-width="2"/><line x1="43" y1="50" x2="58" y2="50" stroke="#192930" stroke-width="2"/>',
+                                title: "Contexte : Un club ouvert à la diversité des besoins",
+                                desc: "En écoutant les différences et en adaptant ses activités, le club FADOQ brise l’isolement social et rayonne par le bouche-à-oreille positif de ses membres heureux.",
+                                context: "Effet du Mentorat Actif : Plus les clubs s’ouvrent, plus les activités se diversifient pour tous."
+                            }
+                        ]
+                    }
+                }
+            ]
+        };
+
+        function sendLog(type, target) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: target })
+            }).catch(error => {
+                console.error("Erreur lors de l'enregistrement du log :", error);
+            });
+        }
+
+        /* =====================================================================
+           GESTION DU MENU FLOTTANT DÉPLOYABLE (INTACTE)
+           ===================================================================== */
+        function toggleFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+            if (!drawer || !btn) return;
+
+            const isOpen = drawer.classList.toggle('open');
+            if (backdrop) backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            if (icon) {
+                icon.innerHTML = isOpen
+                    ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                    : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (icon) {
+                icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INFOGRAPHIQUE INTERACTIVE (SOUS LA SYNTHÈSE)
+           ===================================================================== */
+        function renderInfographicMap(topic, activeNodeKey) {
+            const box = document.getElementById('infographic-concept-box');
+            if (!box || !topic || !topic.infographic) return;
+
+            const info = topic.infographic;
+            const nodes = info.nodes || [];
+            const selectedKey = activeNodeKey || info.defaultKey || (nodes[0] && nodes[0].key);
+            const activeNode = nodes.find(function(n) { return n.key === selectedKey; }) || nodes[0];
+            const svgFont = '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+
+            const svgNodesMarkup = nodes.map(function(node) {
+                const isActive = (node.key === activeNode.key);
+                const isWide = node.w > 200;
+                const centerX = Math.round(node.w / 2);
+
+                if (isWide) {
+                    return '<g class="infographic-svg-node' + (isActive ? ' is-active' : '') + '" ' +
+                        'transform="translate(' + node.x + ',' + node.y + ')" ' +
+                        'tabindex="0" role="button" aria-label="' + node.label.replace(/"/g, '&quot;') + '" ' +
+                        'data-node-key="' + node.key + '">' +
+                        '<rect class="node-frame" x="0" y="0" width="' + node.w + '" height="' + node.h + '" rx="8" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>' +
+                        '<g transform="translate(0, -10)">' + node.icon + '</g>' +
+                        '<text x="96" y="34" font-family="' + svgFont + '" font-size="13.5" font-weight="700" fill="#1a202c">' + node.label + '</text>' +
+                        '<text x="96" y="54" font-family="' + svgFont + '" font-size="12" fill="#4a5568">' + node.role + ' · ' + node.category + '</text>' +
+                        '<rect class="node-pill" x="96" y="62" width="142" height="18" rx="4" fill="#f5ece9"/>' +
+                        '<text class="node-pill-text" x="167" y="74" font-family="' + svgFont + '" font-size="10.5" font-weight="700" fill="#7a2222" text-anchor="middle">Milieu d’intégration</text>' +
+                    '</g>';
+                }
+
+                return '<g class="infographic-svg-node' + (isActive ? ' is-active' : '') + '" ' +
+                    'transform="translate(' + node.x + ',' + node.y + ')" ' +
+                    'tabindex="0" role="button" aria-label="' + node.label.replace(/"/g, '&quot;') + '" ' +
+                    'data-node-key="' + node.key + '">' +
+                    '<rect class="node-frame" x="0" y="0" width="' + node.w + '" height="' + node.h + '" rx="8" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>' +
+                    node.icon +
+                    '<text x="' + centerX + '" y="70" font-family="' + svgFont + '" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">' + node.label + '</text>' +
+                    '<rect class="node-pill" x="14" y="78" width="' + (node.w - 28) + '" height="17" rx="4" fill="#f5ece9"/>' +
+                    '<text class="node-pill-text" x="' + centerX + '" y="90" font-family="' + svgFont + '" font-size="10.5" font-weight="600" fill="#7a2222" text-anchor="middle">' + node.role + '</text>' +
+                '</g>';
+            }).join('');
+
+            box.innerHTML =
+                '<div class="infographic-concept-header">' +
+                    '<span class="infographic-concept-title">' +
+                        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                            '<circle cx="12" cy="5" r="3"></circle>' +
+                            '<circle cx="5" cy="19" r="3"></circle>' +
+                            '<circle cx="19" cy="19" r="3"></circle>' +
+                            '<line x1="10.5" y1="7.5" x2="6.5" y2="16.5"></line>' +
+                            '<line x1="13.5" y1="7.5" x2="17.5" y2="16.5"></line>' +
+                        '</svg>' +
+                        '<span>' + info.title + '</span>' +
+                    '</span>' +
+                    '<span class="infographic-concept-hint">' + info.hint + '</span>' +
+                '</div>' +
+                '<div class="infographic-stage-wrap">' +
+                    '<svg viewBox="0 0 555 245" class="infographic-svg-canvas" role="group" aria-label="' + info.title.replace(/"/g, '&quot;') + '">' +
+                        '<rect x="0" y="0" width="555" height="245" rx="6" fill="#FAF6EF"/>' +
+                        '<line x1="180" y1="75" x2="205" y2="75" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>' +
+                        '<line x1="350" y1="75" x2="375" y2="75" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>' +
+                        '<path d="M 107 126 L 107 185 L 115 185" stroke="#7a2222" stroke-width="1.8" fill="none"/>' +
+                        '<line x1="277" y1="126" x2="277" y2="142" stroke="#7a2222" stroke-width="1.8"/>' +
+                        '<path d="M 447 126 L 447 185 L 435 185" stroke="#7a2222" stroke-width="1.8" fill="none"/>' +
+                        svgNodesMarkup +
+                    '</svg>' +
+                '</div>' +
+                '<div class="infographic-detail-readout" id="infographic-detail-readout">' +
+                    '<div class="infographic-readout-top">' +
+                        '<span class="infographic-readout-title">' + activeNode.title + '</span>' +
+                        '<span class="infographic-readout-badge">' + activeNode.category + '</span>' +
+                    '</div>' +
+                    '<p class="infographic-readout-desc">' + activeNode.desc + '</p>' +
+                    '<p class="infographic-readout-context">' + activeNode.context + '</p>' +
+                '</div>';
+
+            box.querySelectorAll('.infographic-svg-node').forEach(function(nodeEl) {
+                const nodeKey = nodeEl.getAttribute('data-node-key');
+                const activateNode = function() {
+                    updateInfographicSelection(topic, nodeKey);
+                };
+                nodeEl.addEventListener('mouseenter', activateNode);
+                nodeEl.addEventListener('focus', activateNode);
+                nodeEl.addEventListener('click', activateNode);
+            });
+        }
+
+        function updateInfographicSelection(topic, nodeKey) {
+            const box = document.getElementById('infographic-concept-box');
+            if (!box || !topic || !topic.infographic) return;
+
+            const nodes = topic.infographic.nodes || [];
+            const activeNode = nodes.find(function(n) { return n.key === nodeKey; });
+            if (!activeNode) return;
+
+            box.querySelectorAll('.infographic-svg-node').forEach(function(el) {
+                el.classList.toggle('is-active', el.getAttribute('data-node-key') === nodeKey);
+            });
+
+            const readout = document.getElementById('infographic-detail-readout');
+            if (readout) {
+                readout.innerHTML =
+                    '<div class="infographic-readout-top">' +
+                        '<span class="infographic-readout-title">' + activeNode.title + '</span>' +
+                        '<span class="infographic-readout-badge">' + activeNode.category + '</span>' +
+                    '</div>' +
+                    '<p class="infographic-readout-desc">' + activeNode.desc + '</p>' +
+                    '<p class="infographic-readout-context">' + activeNode.context + '</p>';
+            }
+        }
+
+        /* =====================================================================
+           RENDU ET NAVIGATION DE LA CARTE CONCEPTUELLE INTERACTIVE
+           ===================================================================== */
+        let currentConceptIndex = 0;
+
+        function renderTopicCards() {
+            const grid = document.getElementById('concept-nodes-grid');
+            const topics = PROJECT_CONFIG.topics || [];
+            if (!grid || !topics.length) return;
+
+            const isOddTotal = (topics.length % 2 === 1);
+
+            grid.innerHTML = topics.map(function(topic, idx) {
+                const isLastOdd = isOddTotal && (idx === topics.length - 1);
+                const classes = 'concept-topic-card' + (idx === 0 ? ' active' : '') + (isLastOdd ? ' span-full' : '');
+                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectConceptTopic(' + idx + ', true, false)">' +
+                    '<div class="topic-infographic-thumb" aria-hidden="true">' + (topic.iconSvg || '') + '</div>' +
+                    '<div class="topic-card-content">' +
+                        '<span class="topic-card-relation">' + topic.relation + '</span>' +
+                        '<span class="topic-card-title">' + topic.title + '</span>' +
+                        '<span class="topic-card-sub">' + topic.subtitle + '</span>' +
+                    '</div>' +
+                '</button>';
+            }).join('');
+        }
+
+        function navigateConceptTopic(delta) {
+            const total = PROJECT_CONFIG.topics.length;
+            if (!total) return;
+            const nextIndex = (currentConceptIndex + delta + total) % total;
+            selectConceptTopic(nextIndex, true, false);
+        }
+
+        function selectConceptTopic(index, forceReload, autoPlay) {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[index];
+            if (!topic) return;
+
+            const total = topics.length;
+            const badgeText = 'Vidéo ' + (index + 1) + '/' + total;
+
+            for (let i = 0; i < total; i++) {
+                const node = document.getElementById('node-topic-' + i);
+                if (node) {
+                    const isActive = (i === index);
+                    node.classList.toggle('active', isActive);
+                    node.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                }
+            }
+
+            const detailEl = document.getElementById('concept-detail-bar');
+            if (detailEl) {
+                detailEl.innerHTML =
+                    '<div class="detail-topic-header">' +
+                        '<span class="detail-topic-heading">' + topic.heading + '</span>' +
+                        '<span class="detail-srt-pill">' + topic.srtPill + '</span>' +
+                    '</div>' +
+                    '<p class="srt-text-body">' + topic.srtSummary + '</p>';
+            }
+
+            renderInfographicMap(topic);
+
+            if (currentConceptIndex !== index || forceReload) {
+                currentConceptIndex = index;
+                const badgeEl = document.getElementById('concept-video-badge');
+                const interviewerEl = document.getElementById('concept-interviewer-badge');
+                const iframeEl = document.getElementById('concept-video-iframe');
+                const captionEl = document.getElementById('concept-video-caption');
+                const sourceEl = document.getElementById('concept-themes-source');
+                const listEl = document.getElementById('concept-themes-list');
+
+                if (badgeEl) badgeEl.textContent = badgeText;
+                if (interviewerEl) interviewerEl.textContent = 'Étude de cas · ' + topic.title;
+                if (iframeEl) {
+                    const frameWrap = iframeEl.parentElement;
+                    const existingPoster = frameWrap ? frameWrap.querySelector('.video-poster-overlay') : null;
+                    if (existingPoster) existingPoster.remove();
+
+                    const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                    if (!autoPlay && topic.posterUrl && frameWrap) {
+                        iframeEl.src = '';
+                        const overlay = document.createElement('button');
+                        overlay.type = 'button';
+                        overlay.className = 'video-poster-overlay';
+                        overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                        overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                        overlay.innerHTML =
+                            '<span class="video-player-icon-btn" aria-hidden="true">' +
+                                '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                                    '<polygon points="6,4 20,12 6,20"></polygon>' +
+                                '</svg>' +
+                            '</span>';
+                        overlay.addEventListener('click', function() {
+                            iframeEl.src = videoSrc;
+                            overlay.remove();
+                            sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                        });
+                        frameWrap.appendChild(overlay);
+                    } else {
+                        iframeEl.src = videoSrc;
+                        sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                    }
+                }
+                if (captionEl) captionEl.innerHTML = topic.caption;
+                if (sourceEl) sourceEl.textContent = topic.srtFile;
+                if (listEl && Array.isArray(topic.srtThemes)) {
+                    listEl.innerHTML = topic.srtThemes.map(function(item) {
+                        return '<div class="concept-theme-row">' +
+                            '<span class="concept-theme-label">' + item.label + '</span>' +
+                            '<span class="concept-theme-desc">' + item.desc + '</span>' +
+                        '</div>';
+                    }).join('');
+                }
+            }
+        }
+
+        function stopInlineConceptVideo() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const iframeEl = document.getElementById('concept-video-iframe');
+            if (!iframeEl || !topic) return;
+
+            iframeEl.src = '';
+
+            const frameWrap = iframeEl.parentElement;
+            if (topic.posterUrl && frameWrap && !frameWrap.querySelector('.video-poster-overlay')) {
+                const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                const overlay = document.createElement('button');
+                overlay.type = 'button';
+                overlay.className = 'video-poster-overlay';
+                overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                overlay.innerHTML =
+                    '<span class="video-player-icon-btn" aria-hidden="true">' +
+                        '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                            '<polygon points="6,4 20,12 6,20"></polygon>' +
+                        '</svg>' +
+                    '</span>';
+                overlay.addEventListener('click', function() {
+                    iframeEl.src = videoSrc;
+                    overlay.remove();
+                    sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                });
+                frameWrap.appendChild(overlay);
+            }
+        }
+
+        function openCurrentVideoInCinemaModal() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const modal = document.getElementById('cinemaModal');
+            const titleEl = document.getElementById('cinemaModalTitle');
+            const stageEl = document.getElementById('cinemaModalStage');
+            const captionEl = document.getElementById('cinemaModalCaption');
+
+            if (!modal || !topic) return;
+
+            stopInlineConceptVideo();
+            sendLog('Clic Vidéo (Mode cinéma)', topic.title + ' — Vidéo');
+
+            const badgeText = 'Vidéo ' + (currentConceptIndex + 1) + '/' + topics.length;
+            if (titleEl) {
+                titleEl.textContent = 'Mode cinéma — ' + badgeText + ' · ' + topic.title;
+            }
+            if (stageEl) {
+                stageEl.innerHTML = '<iframe src="https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1" title="' + topic.title.replace(/"/g, '&quot;') + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+            }
+            if (captionEl) {
+                captionEl.innerHTML = topic.caption;
+            }
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCinemaModal() {
+            const modal = document.getElementById('cinemaModal');
+            const stageEl = document.getElementById('cinemaModalStage');
+            if (modal) modal.classList.remove('open');
+            if (stageEl) stageEl.innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeCinemaModalOnOutside(event) {
+            const modal = document.getElementById('cinemaModal');
+            if (event.target === modal) closeCinemaModal();
+        }
+
+        /* =====================================================================
+           MODALE D'INTRODUCTION
+           ===================================================================== */
+        function openIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.add('open');
+            if (badge) badge.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.remove('open');
+            if (badge) badge.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = 'auto';
+        }
+
+        function initIntroModal() {
+            const badge = document.getElementById('introBadge');
+            const overlay = document.getElementById('introModalOverlay');
+            const closeBtn = document.getElementById('introModalClose');
+
+            if (!badge || !overlay) return;
+
+            badge.addEventListener('click', function(e) {
+                e.preventDefault();
+                openIntroModal();
+            });
+            badge.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openIntroModal();
+                }
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeIntroModal);
+            }
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeIntroModal();
+            });
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeCinemaModal();
+                closeFloatingMenu();
+                closeIntroModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderTopicCards();
+            selectConceptTopic(0, true, false);
+            initIntroModal();
+            sendLog("Ouverture", document.title || "Carte conceptuelle — Mentorat Actif");
+        });
+    </script>
+</body>
+</html>
