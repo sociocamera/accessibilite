@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none';">
+    <title>Défis et enjeux de mobilité pour les femmes en situation de handicap</title>
+    <meta name="description" content="Entretiens de Pierre Fraser avec Marie-Andrée et Morgane Bouësseau (Accès transports viables) sur la perspective intersectionnelle de la mobilité urbaine, l'immobilité genrée en hiver et le projet Rues sans peur.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, mobilité intersectionnelle, immobilité genrée, insécurité urbaine, Accès transports viables, Rues sans peur">
+    <link rel="canonical" href="https://inclusionsociale.com/mobilite-intersectionnelle.html">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --drawer-width: 320px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222;
+            --bordeaux: #7a2222;
+            --bordeaux-dark: #5e1a1a;
+            --concept-bg: #FDFBF7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =====================================================================
+           BOUTON FLOTTANT & TIROIR DE NAVIGATION
+           ===================================================================== */
+        .floating-menu-toggle {
+            position: fixed;
+            top: 10px;
+            left: 14px;
+            height: 40px;
+            z-index: 1300;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+            border: 1px solid var(--bordeaux-dark);
+            border-radius: 8px;
+            padding: 0 0.95rem 0 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 32, 44, 0.16);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: var(--bordeaux-dark);
+            box-shadow: 0 6px 16px rgba(26, 32, 44, 0.22);
+        }
+
+        .floating-menu-toggle:active {
+            transform: scale(0.98);
+        }
+
+        .floating-menu-label {
+            line-height: 1;
+        }
+
+        .floating-menu-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 20, 26, 0.42);
+            z-index: 1200;
+            backdrop-filter: blur(1px);
+        }
+
+        .floating-menu-backdrop.open {
+            display: block;
+        }
+
+        aside.floating-drawer {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 14px;
+            width: var(--drawer-width);
+            max-width: calc(100vw - 28px);
+            max-height: calc(100vh - var(--topbar-height) - 22px);
+            background-color: #f5f0e6;
+            border: 1px solid #d5cab8;
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgba(26, 32, 44, 0.24);
+            display: flex;
+            flex-direction: column;
+            z-index: 1250;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.98);
+            transform-origin: top left;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        }
+
+        aside.floating-drawer.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* =====================================================================
+           BARRE SUPÉRIEURE FIXE
+           ===================================================================== */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            min-height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 1.5rem 0.45rem 142px;
+            z-index: 1100;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .top-navbar-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.02em;
+            padding-right: 1.25rem;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            white-space: nowrap;
+        }
+
+        .top-navbar-location {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 340px;
+        }
+
+        .sidebar-header {
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            background-color: #7a2222;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-home svg { position: absolute; left: 1rem; }
+        .btn-home:hover { background-color: #5e1a1a; }
+
+        .sidebar-info-section {
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .sidebar-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .sidebar-nav {
+            padding: 1.15rem 1.25rem 1.35rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.65rem;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.72rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.82rem;
+            transition: background-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #f2ede4;
+            border-color: var(--hover-border);
+        }
+
+        /* =====================================================================
+           ZONE PRINCIPALE DE CONTENU
+           ===================================================================== */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 2rem 2.5rem;
+        }
+
+        .dynamic-zone {
+            width: 100%;
+            max-width: 1254px;
+            margin: 0 auto;
+        }
+
+        .article-container {
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem 0 3rem 0;
+        }
+
+        .article-header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ded4c5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--accent-color);
+        }
+
+        .article-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid #ded4c5;
+        }
+
+        .article-title-block h1 {
+            font-size: 2.15rem;
+            line-height: 1.2;
+            color: #192930;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Cases Auteurs et Citer cet article récupérées de handicaps-et-transports-urbains.html */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .whitish-box {
+            background-color: #FCF9F4;
+            border: 1px solid #e5ddd0;
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #3a3a3a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .authors-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            gap: 1.25rem;
+            text-align: center;
+        }
+
+        .author-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .author-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #7a2222;
+            margin-bottom: 0.65rem;
+            background-color: #eae3d5;
+        }
+
+        .author-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1a202c;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-affiliation {
+            font-size: 0.8rem;
+            color: #5a6270;
+            font-style: italic;
+        }
+
+        .citation-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .citation-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            margin-bottom: 0.5rem;
+        }
+
+        .abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .abstract-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 1.25rem 1.4rem;
+            text-align: justify;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .abstract-box p {
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .article-body p {
+            text-align: justify;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 1.15rem;
+        }
+
+        .article-body p.lettrine::first-letter {
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.88;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin-right: 0.55rem;
+            margin-top: 0.12rem;
+            padding-right: 0.1rem;
+        }
+
+        h2.subchapter-title {
+            color: var(--bordeaux) !important;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #decbc7;
+            scroll-margin-top: calc(var(--topbar-height) + 48px);
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INTERACTIVE & LECTEUR VIDÉO
+           ===================================================================== */
+        .concept-map-card {
+            background-color: var(--concept-bg);
+            border: 1px solid #dfd5c5;
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin: 2.25rem 0;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.05);
+        }
+
+        .concept-map-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid #e6dccd;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-map-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #e2c6c2;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concept-map-badge:hover,
+        .concept-map-badge:focus {
+            background-color: #f0e0dc;
+            border-color: var(--bordeaux);
+            box-shadow: 0 2px 8px rgba(122, 34, 34, 0.12);
+        }
+
+        .concept-map-hint {
+            font-size: 0.84rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .interactive-concept-split {
+            display: grid;
+            grid-template-columns: 1.18fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .concept-pane-left,
+        .concept-pane-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
+
+        .concept-hub-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            background: linear-gradient(135deg, #7a2222 0%, #5e1a1a 100%);
+            color: #ffffff;
+            padding: 0.85rem 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(122, 34, 34, 0.16);
+            text-align: left;
+        }
+
+        .concept-hub-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-hub-text h3 {
+            font-family: "Georgia", serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 0.15rem 0;
+            line-height: 1.25;
+        }
+
+        .concept-hub-text p {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            color: #f5ece9;
+            margin: 0;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .concept-nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .concept-topic-card {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background-color: #FDFBF7;
+            border: 1.5px solid #dfd5c5;
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .concept-topic-card.span-full {
+            grid-column: 1 / -1;
+            max-width: 78%;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .concept-topic-card:hover {
+            border-color: #7a2222;
+            background-color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(122, 34, 34, 0.08);
+        }
+
+        .concept-topic-card.active {
+            border-color: #7a2222;
+            border-width: 2px;
+            background-color: #f9efed;
+            box-shadow: 0 4px 14px rgba(122, 34, 34, 0.12);
+        }
+
+        .topic-infographic-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background-color: #f4ede3;
+            border: 1px solid #e2d5c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .concept-topic-card.active .topic-infographic-thumb {
+            background-color: #ffffff;
+            border-color: #d8b4b0;
+        }
+
+        .topic-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+
+        .topic-card-relation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+        }
+
+        .topic-card-title {
+            font-family: "Georgia", serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .topic-card-sub {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            line-height: 1.35;
+        }
+
+        .concept-detail-bar {
+            padding: 1.05rem 1.2rem;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .detail-topic-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .detail-topic-heading {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        .detail-srt-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .concept-detail-bar p.srt-text-body {
+            margin: 0;
+            text-align: left;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            color: #2b2b2b;
+        }
+
+        /* =====================================================================
+           CARTE CONCEPTUELLE INFOGRAPHIQUE INTERACTIVE (SOUS LA SYNTHÈSE)
+           Police identique aux autres cases (0.85rem - 0.94rem)
+           ===================================================================== */
+        .infographic-concept-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 1.05rem 1.2rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .infographic-concept-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .infographic-concept-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .infographic-concept-subtitle {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .infographic-scene-wrap {
+            width: 100%;
+            background-color: #FAF6EF;
+            border: 1px solid #e5ddd0;
+            border-radius: 8px;
+            padding: 0.65rem;
+            overflow: hidden;
+        }
+
+        .infographic-scene-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .infographic-hotspot {
+            cursor: pointer;
+            transition: transform 0.18s ease, opacity 0.18s ease;
+        }
+
+        .infographic-hotspot:hover .hotspot-card-bg,
+        .infographic-hotspot:focus .hotspot-card-bg {
+            stroke: #7a2222;
+            stroke-width: 2.2;
+            fill: #ffffff;
+        }
+
+        .infographic-hotspot.active .hotspot-card-bg {
+            stroke: #7a2222;
+            stroke-width: 2.5;
+            fill: #f9efed;
+        }
+
+        .infographic-hotspot.active .hotspot-badge-circle {
+            fill: #7a2222;
+        }
+
+        .infographic-hotspot.active .hotspot-badge-text {
+            fill: #ffffff;
+        }
+
+        .infographic-readout {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: #2b2b2b;
+            transition: background-color 0.2s ease;
+        }
+
+        .infographic-readout-title {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .infographic-readout-desc {
+            font-size: 0.85rem;
+            color: #2b2b2b;
+            line-height: 1.55;
+            margin: 0;
+            text-align: left;
+        }
+
+        .concept-video-top-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .concept-video-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background-color: var(--bordeaux);
+            padding: 0.22rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .concept-nav-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .concept-nav-arrow-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            border: 1px solid #bfe0ce;
+            background-color: #e6f3ec;
+            color: #2f6f4e;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+        }
+
+        .concept-nav-arrow-btn:hover {
+            background-color: var(--bordeaux);
+            border-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .concept-nav-arrow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .concept-autoplay-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #2f6f4e;
+            background-color: #e6f3ec;
+            border: 1px solid #bfe0ce;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .concept-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #192930;
+            border: 1px solid #d4c5b9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .concept-video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .concept-video-caption {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            line-height: 1.55;
+        }
+
+        .concept-video-themes-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 0.95rem 1.05rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .concept-themes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .concept-themes-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .concept-themes-source {
+            font-size: 0.73rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .concept-themes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .concept-theme-row {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            line-height: 1.48;
+            font-size: 0.85rem;
+            color: #2b2b2b;
+        }
+
+        .concept-theme-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .concept-theme-desc {
+            color: var(--accent-color);
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        /* =====================================================================
+           MODALES (INTRODUCTION & MODE CINÉMA)
+           ===================================================================== */
+        .intro-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.5);
+            z-index: 2500;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .intro-modal-overlay.open {
+            display: flex;
+        }
+
+        .intro-modal {
+            max-width: 640px;
+            width: 100%;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 5px solid var(--bordeaux);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(26, 32, 44, 0.22);
+            padding: 1.5rem 1.75rem;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .intro-modal-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+            margin-bottom: 0.85rem;
+            padding-right: 2rem;
+        }
+
+        .intro-modal p {
+            margin: 0;
+            text-align: justify;
+            font-size: 1.02rem;
+            line-height: 1.75;
+        }
+
+        .intro-modal-close {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        .intro-modal-close:hover {
+            color: var(--bordeaux);
+            background-color: #f5ece9;
+        }
+
+        .cinema-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #FDFBF7;
+            color: var(--bordeaux);
+            border: 1.5px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.3rem 0.7rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cinema-mode-btn:hover {
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.86);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem;
+        }
+
+        .cinema-modal-overlay.open {
+            display: flex;
+        }
+
+        .cinema-modal-container {
+            width: 96vw;
+            max-width: 1520px;
+            height: 92vh;
+            background-color: #15191e;
+            border: 1px solid #38414d;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .cinema-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.35rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .cinema-modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .cinema-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cinema-modal-close {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .cinema-modal-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .cinema-modal-stage {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background-color: #0b0e12;
+            position: relative;
+        }
+
+        .cinema-modal-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .cinema-modal-footer {
+            padding: 0.75rem 1.35rem;
+            background-color: #1c2229;
+            color: #e6ecf2;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            border-top: 1px solid #2e3742;
+        }
+
+        .video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #192930;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            border: none;
+            padding: 0;
+            transition: filter 0.2s ease;
+        }
+
+        .video-poster-overlay::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 22, 28, 0.28);
+            transition: background 0.2s ease;
+        }
+
+        .video-poster-overlay:hover::before {
+            background: rgba(15, 22, 28, 0.16);
+        }
+
+        .video-player-icon-btn {
+            position: relative;
+            z-index: 2;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-poster-overlay:hover .video-player-icon-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        .video-player-icon-btn svg {
+            margin-left: 4px;
+        }
+
+
+        .pdf-doc-trigger {
+            color: var(--bordeaux);
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline;
+            transition: color 0.18s ease, background-color 0.18s ease;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .pdf-doc-trigger svg {
+            display: inline-block;
+            vertical-align: -2px;
+            margin-left: 0.25rem;
+        }
+
+        .pdf-doc-trigger:hover,
+        .pdf-doc-trigger:focus {
+            color: var(--bordeaux-dark);
+            background-color: #f5ece9;
+            outline: none;
+        }
+
+        .pdf-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.72);
+            z-index: 3200;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .pdf-modal-overlay.open {
+            display: flex;
+        }
+
+        .pdf-modal-container {
+            width: 92vw;
+            max-width: 1120px;
+            height: 88vh;
+            background-color: #FDFBF7;
+            border: 1px solid #d5cab8;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .pdf-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+        }
+
+        .pdf-modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .pdf-modal-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pdf-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .pdf-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #ffffff;
+            color: var(--bordeaux);
+            border: 1px solid #ffffff;
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .pdf-download-btn:hover {
+            background-color: #f5ece9;
+            color: var(--bordeaux-dark);
+        }
+
+        .pdf-modal-close {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .pdf-modal-close:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        .pdf-modal-stage {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background-color: #eae3d5;
+            position: relative;
+        }
+
+        .pdf-modal-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* =====================================================================
+           RESPONSIVE
+           ===================================================================== */
+        @media (max-width: 1200px) {
+            .top-navbar-location { display: none; }
+            .main-wrapper { padding: 1.5rem 1.25rem; }
+            .meta-grid { grid-template-columns: 1fr; }
+            .abstract-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 1024px) {
+            .interactive-concept-split { grid-template-columns: 1fr; }
+            .top-navbar {
+                padding-left: 138px;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                padding: 0.5rem 0.85rem 0.5rem 136px;
+                flex-wrap: wrap;
+            }
+            .top-navbar-title {
+                border-right: none;
+                padding-right: 0;
+                font-size: 0.88rem;
+            }
+            .header-actions {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.25rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .main-wrapper {
+                margin-top: 94px;
+                padding: 1.25rem 0.95rem;
+            }
+            .article-title-block h1 {
+                font-size: 1.65rem;
+            }
+            .concept-map-card {
+                padding: 1.1rem 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .concept-nodes-grid { grid-template-columns: 1fr; }
+            .concept-topic-card.span-full { max-width: 100%; }
+            .authors-row { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         1. BOUTON FLOTTANT & TIROIR DE NAVIGATION
+         ===================================================================== -->
+    <button type="button"
+            class="floating-menu-toggle"
+            id="floatingMenuBtn"
+            aria-expanded="false"
+            aria-controls="floatingMenuDrawer"
+            onclick="toggleFloatingMenu()">
+        <svg id="floatingMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="floating-menu-label">MENU</span>
+    </button>
+
+    <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
+
+    <aside class="floating-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
+        <div class="sidebar-header">
+            <a href="https://inclusionsociale.com/#article-prejuges-difference" class="btn-home" onclick="closeFloatingMenu()">ACCUEIL</a>
+        </div>
+        <div class="sidebar-info-section">
+            <div class="sidebar-card editor-card">
+                <div class="editor-info">
+                    <h4>Éditeurs</h4>
+                    <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                    <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.35rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+            <div>
+                <a href="https://inclusionsociale.com/index.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Articles et vidéos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    <span>Tournages en cours</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Sociofinancement</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>À propos</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" onclick="closeFloatingMenu()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         2. BARRE FIXE DU HAUT
+         ===================================================================== -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <a href="https://inclusionsociale.com" class="top-navbar-title" style="text-decoration: none;" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
+                <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
+                <span>INCLUSION SOCIALE</span>
+            </a>
+            <div class="header-actions">
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">Proposer un projet ou un article</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">Éditeurs et coéditeurs</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">Sociofinancement</button>
+                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">À propos</button>
+            </div>
+        </div>
+        <div class="top-navbar-location" id="locationIndicator">Mobilité intersectionnelle et inégalités urbaines</div>
+    </header>
+
+    <!-- =====================================================================
+         3. CONTENU PRINCIPAL
+         ===================================================================== -->
+    <div class="main-wrapper">
+        <main class="dynamic-zone">
+            <section id="zone-dynamique">
+                <article class="article-container">
+                    <div class="article-header-meta">
+                        <span>Mobilité plurielle, genre et accessibilité urbaine</span>
+                        <span>Revue <em>Sociologie Visuelle</em></span>
+                    </div>
+
+                    <div class="article-hero">
+                        <div class="article-title-block">
+                            <h1>Défis et enjeux de mobilité pour les femmes en situation de handicap</h1>
+
+                            <!-- Section récupérée depuis handicaps-et-transports-urbains.html : Auteurs et Citer cet article -->
+                            <div class="meta-grid">
+                                <!-- Case 1 : Deux photos des auteurs côte à côte, noms et affiliations dessous -->
+                                <div class="whitish-box">
+                                    <div class="authors-row">
+                                        <div class="author-card">
+                                            <img src="https://lh3.googleusercontent.com/d/1jJTTeJC8wl8Gs8BrSkfWpqmeiyDcdSrh" alt="Morgane Bouësseau" class="author-photo">
+                                            <div class="author-name">Morgane Bouësseau<sup>1</sup></div>
+                                            <div class="author-affiliation"><sup>1</sup> Accès transports viables</div>
+                                        </div>
+                                        <div class="author-card">
+                                            <img src="https://lh3.googleusercontent.com/d/1s8PwK7H-O2SHeV7nd0fWiqArIarYjFIb" alt="Marie-Andrée Jean" class="author-photo">
+                                            <div class="author-name">Marie-Andrée Jean<sup>1</sup></div>
+                                            <div class="author-affiliation"><sup>1</sup> Accès transports viables</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Case 2 : Citation de l'article -->
+                                <div class="whitish-box citation-box">
+                                    <div class="citation-label">Citer cet article</div>
+                                    <p>Bouësseau, M., Jean, M.-A. (2026), «&nbsp;Défis et enjeux de mobilité pour les femmes en situation de handicap&nbsp;», <i>Sociologie Visuelle</i>, n° 5, François Routhier et Pierre Fraser (éds.), Québec&nbsp;: Photo|Société.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résumés bilingues issus des travaux d'Accès transports viables -->
+                    <div class="abstract-grid">
+                        <div class="abstract-box">
+                            <p><strong>Résumé. —</strong> À partir des enquêtes menées par <em>Accès transports viables</em> — notamment le rapport sur la perspective intersectionnelle de la mobilité (2026) et le projet de recherche-action <span class="pdf-doc-trigger" role="button" tabindex="0" onclick="openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »');}" title="Ouvrir et télécharger le PDF">«&nbsp;Rues sans peur&nbsp;» <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span> — ce dossier vidéo met en lumière les mécanismes invisibilisés de l’immobilité urbaine. En croisant le genre avec le handicap, le statut d’immigration et la précarité financière, Marie-Andrée et Morgane Bouësseau démontrent que les femmes en situation de handicap renoncent plus fréquemment à se déplacer, subissent des répercussions accrues sur leur santé et leur vie sociale, et affrontent des obstacles démultipliés en hiver ainsi qu’une surexposition au harcèlement de rue.</p>
+                        </div>
+                        <div class="abstract-box" lang="en-CA">
+                            <p><strong>Abstract. —</strong> Drawing on empirical research conducted by <em>Accès transports viables</em>—including the 2026 report on an intersectional perspective of mobility and the “Rues sans peur” action-research project—this video dossier sheds light on the hidden mechanisms of urban immobility. By examining how gender intersects with disability, immigration status, and financial precarity, Marie-Andrée and Morgane Bouësseau show that women with disabilities are more likely to forego travel, suffer disproportionate impacts on their health and social life, and face compounded winter barriers as well as heightened exposure to street harassment.</p>
+                        </div>
+                    </div>
+
+                    <div class="article-body">
+                        <!-- =========================================================
+                             MODULE INTERACTIF : CARTE CONCEPTUELLE + VIDÉOS DRIVE
+                             ========================================================= -->
+                        <div class="concept-map-card" id="carte-conceptuelle-projet">
+                            <div class="concept-map-header">
+                                <span class="concept-map-badge"
+                                      id="introBadge"
+                                      role="button"
+                                      tabindex="0"
+                                      aria-haspopup="dialog"
+                                      aria-expanded="false"
+                                      aria-controls="introModal"
+                                      title="Cliquez pour lire l’introduction">
+                                    ENTRETIENS DE PIERRE FRASER AVEC MARIE-ANDRÉE JEAN ET MORGANE BOUËSSEAU (ACCÈS TRANSPORTS VIABLES)
+                                </span>
+                                <span class="concept-map-hint">Cliquez sur un axe pour lire sa synthèse, survolez la carte conceptuelle et lancez la vidéo</span>
+                            </div>
+
+                            <div class="interactive-concept-split">
+                                <!-- CASE 1 (GAUCHE) : GRILLE DES 3 AXES + SYNTHÈSE + CARTE CONCEPTUELLE INFOGRAPHIQUE -->
+                                <div class="concept-pane-left">
+                                    <div class="concept-hub-banner">
+                                        <div class="concept-hub-icon" aria-hidden="true">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="8" cy="8" r="3.5"></circle>
+                                                <path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path>
+                                                <circle cx="17" cy="9" r="3"></circle>
+                                                <path d="M14.5 19c.4-2.3 2.2-4 4.5-4 1.2 0 2.3.5 3 1.3"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="concept-hub-text">
+                                            <h3>Croisement des oppressions et droit à la mobilité urbaine</h3>
+                                            <p>Explorez les trois axes issus des recherches d'Accès transports viables : la perspective intersectionnelle, l'immobilité genrée aggravée par l'hiver et le sentiment d'insécurité dans l'espace public.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Les 3 boutons d'axes injectés automatiquement par renderTopicCards() -->
+                                    <div class="concept-nodes-grid" id="concept-nodes-grid" role="tablist" aria-label="Axes du dossier"></div>
+
+                                    <!-- Sous-case de synthèse de l'axe sélectionné -->
+                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
+
+                                    <!-- CARTE CONCEPTUELLE INTERACTIVE LIÉE À LA VIDÉO AFFICHÉE (APRÈS LA SYNTHÈSE) -->
+                                    <div class="infographic-concept-box" id="dynamic-topic-infographic-map" aria-live="polite">
+                                        <div class="infographic-concept-header">
+                                            <span class="infographic-concept-title" id="infographic-map-title">Carte conceptuelle interactive</span>
+                                            <span class="infographic-concept-subtitle">Passez la souris sur un élément infographique pour afficher son analyse</span>
+                                        </div>
+                                        <div class="infographic-scene-wrap" id="infographic-scene-wrap"></div>
+                                        <div class="infographic-readout" id="infographic-readout"></div>
+                                    </div>
+                                </div>
+
+                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + 5 PRINCIPAUX THÈMES -->
+                                <div class="concept-pane-right">
+                                    <div class="concept-video-top-strip">
+                                        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                                            <span class="concept-video-tag" id="concept-video-badge">Vidéo 1/3</span>
+                                            <div class="concept-nav-arrows" role="group" aria-label="Navigation dans les capsules">
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="prev-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(-1)"
+                                                        aria-label="Axe précédent"
+                                                        title="Axe précédent">&#8249;</button>
+                                                <button type="button"
+                                                        class="concept-nav-arrow-btn"
+                                                        id="next-concept-subcase-btn"
+                                                        onclick="navigateConceptTopic(1)"
+                                                        aria-label="Axe suivant"
+                                                        title="Axe suivant">&#8250;</button>
+                                            </div>
+                                            <span class="concept-autoplay-badge" id="concept-interviewer-badge">Entrevues : Pierre Fraser</span>
+                                        </div>
+                                        <button type="button" class="cinema-mode-btn" id="open-cinema-btn" onclick="openCurrentVideoInCinemaModal()" title="Ouvrir la vidéo dans une très grande fenêtre modale">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                                <path d="M7 4v16"></path>
+                                                <path d="M17 4v16"></path>
+                                                <path d="M2 8h5"></path>
+                                                <path d="M2 16h5"></path>
+                                                <path d="M17 8h5"></path>
+                                                <path d="M17 16h5"></path>
+                                            </svg>
+                                            <span>Ouvrir en mode cinéma</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- 1. Cadre vidéo Google Drive -->
+                                    <div class="concept-video-frame-wrap">
+                                        <iframe id="concept-video-iframe"
+                                                src=""
+                                                title="Lecture vidéo"
+                                                allow="autoplay; fullscreen"
+                                                allowfullscreen></iframe>
+                                    </div>
+
+                                    <!-- 2. Question / légende sous la vidéo -->
+                                    <div class="concept-video-caption" id="concept-video-caption"></div>
+
+                                    <!-- 3. Principaux thèmes abordés dans la vidéo (5 sous-thèmes) -->
+                                    <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
+                                        <div class="concept-themes-header">
+                                            <span class="concept-themes-title">Principaux thèmes abordés</span>
+                                            <span class="concept-themes-source" id="concept-themes-source">Source : Entrevue 1</span>
+                                        </div>
+                                        <div class="concept-themes-list" id="concept-themes-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div> 
+
+    <!-- Modale d’introduction (clic sur le badge) -->
+    <div class="intro-modal-overlay" id="introModalOverlay" role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
+        <div class="intro-modal" id="introModal">
+            <button type="button" class="intro-modal-close" id="introModalClose" aria-label="Fermer">&times;</button>
+            <div class="intro-modal-title" id="introModalTitle">Présentation des entretiens — Accès transports viables</div>
+            <p>Dans cette série d’entretiens réalisés par Pierre Fraser, <strong>Marie-Andrée</strong> (chargée de projet en inclusion sous les projets <em>Rues sans peur</em> et <em>Familles Mobilités</em>) et <strong>Morgane Bouësseau</strong> (co-coordinatrice du programme <em>Mobilité Plurielle</em> chez <em>Accès transports viables</em>) exposent les résultats de leurs recherches récentes menées dans la Capitale-Nationale. Elles analysent comment le croisement du genre, du handicap, du statut migratoire et de la précarité financière façonne l’accès à la ville, révèle une immobilité contrainte particulièrement marquée en hiver et expose les femmes en situation de handicap à un sentiment d’insécurité accru dans l’espace public.</p>
+        </div>
+    </div>
+
+    <!-- Très grande fenêtre modale : Mode cinéma -->
+    <div class="cinema-modal-overlay" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle" onclick="closeCinemaModalOnOutside(event)">
+        <div class="cinema-modal-container">
+            <div class="cinema-modal-header">
+                <div class="cinema-modal-title-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="M7 4v16"></path>
+                        <path d="M17 4v16"></path>
+                        <path d="M2 8h5"></path>
+                        <path d="M2 16h5"></path>
+                        <path d="M17 8h5"></path>
+                        <path d="M17 16h5"></path>
+                    </svg>
+                    <h3 class="cinema-modal-title" id="cinemaModalTitle">Mode cinéma</h3>
+                </div>
+                <button type="button" class="cinema-modal-close" onclick="closeCinemaModal()" aria-label="Fermer le mode cinéma">&times;</button>
+            </div>
+            <div class="cinema-modal-stage" id="cinemaModalStage"></div>
+            <div class="cinema-modal-footer" id="cinemaModalCaption"></div>
+        </div>
+    </div>
+
+    <!-- Fenêtre modale PDF avec icône de téléchargement -->
+    <div class="pdf-modal-overlay" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" onclick="closePdfModalOnOutside(event)">
+        <div class="pdf-modal-container">
+            <div class="pdf-modal-header">
+                <div class="pdf-modal-title-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <h3 class="pdf-modal-title" id="pdfModalTitle">Document PDF</h3>
+                </div>
+                <div class="pdf-modal-actions">
+                    <a id="pdfModalDownloadBtn" class="pdf-download-btn" href="#" target="_blank" rel="noopener noreferrer" download title="Télécharger le fichier PDF">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Télécharger le PDF</span>
+                    </a>
+                    <button type="button" class="pdf-modal-close" onclick="closePdfModal()" aria-label="Fermer la fenêtre PDF">&times;</button>
+                </div>
+            </div>
+            <div class="pdf-modal-stage" id="pdfModalStage"></div>
+        </div>
+    </div>
+
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+
+        /* =====================================================================
+           CONFIGURATION CENTRALE DES 3 AXES, VIDÉOS ET CARTES CONCEPTUELLES
+           ===================================================================== */
+        const PROJECT_CONFIG = {
+            topics: [
+                {
+                    relation: "1 · Premier axe",
+                    title: "Mobilité intersectionnelle",
+                    subtitle: "Croisement des oppressions et outil ADS+",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="15" cy="17" r="7" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><circle cx="25" cy="17" r="7" fill="#f5ece9" fill-opacity="0.75" stroke="#192930" stroke-width="2"/><circle cx="20" cy="25" r="7" fill="#f5ece9" fill-opacity="0.75" stroke="#7a2222" stroke-width="2"/><circle cx="20" cy="19.5" r="2.2" fill="#7a2222"/></svg>',
+                    srtPill: "Synthèse · Vidéo 01",
+                    srtFile: "Source : ATV-Entrevue",
+                    heading: "1. Mobilité intersectionnelle : rendre visibles les réalités à la croisée des oppressions",
+                    videoId: "1QDzrTHcy1myVJ7NYAhAeavlIALnIJ6Xz",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1uWpHjlPgEqCIWv4Y6eHuF_L_hFPGu-Sa",
+                    srtSummary: "Face au manque de données statistiques sur l’<strong>immobilité</strong>, Marie-Andrée et Morgane Bouësseau expliquent comment le rapport d’<em>Accès transports viables</em> croise le <strong>genre</strong> avec d’autres facteurs sociodémographiques tels que le <strong>handicap</strong>, le statut d’<strong>immigration</strong> et la <strong>précarité financière</strong>. À travers des <strong>marches exploratoires</strong> menées avec la population (<em>Rues sans peur</em>, <em>Mobilité Plurielle</em>), l’organisme rend visibles des réalités quotidiennes et nocturnes occultées, tout en proposant un guide adaptant l’<strong>ADS+ (analyse différenciée selon les sexes dans une perspective intersectionnelle)</strong> à l’aménagement urbain afin de dépasser la norme de l’« individu standard ».",
+                    caption: "<strong>Capsule 1 — Mobilité intersectionnelle :</strong> Comment la perspective intersectionnelle et l’analyse différenciée selon les sexes (ADS+) permettent-elles de combler les angles morts des données sur la mobilité et d’aménager une ville accessible à toutes et tous ?",
+                    srtThemes: [
+                        {
+                            label: "1. Combler le déficit statistique sur l’immobilité",
+                            desc: "Produire des données inédites lorsque le genre s’entrecroise avec le handicap, l’immigration ou la précarité financière."
+                        },
+                        {
+                            label: "2. Rendre visibles les réalités à la croisée des oppressions",
+                            desc: "Mettre en lumière les expériences quotidiennes et nocturnes jusqu’ici invisibilisées par l’état des connaissances."
+                        },
+                        {
+                            label: "3. Marches exploratoires et consultation citoyenne",
+                            desc: "Documenter directement sur le terrain le vécu des personnes marginalisées dans la Capitale-Nationale."
+                        },
+                        {
+                            label: "4. Adapter l’ADS+ à l’aménagement et à la mobilité",
+                            desc: "Déployer un guide d’aide à la décision intégrant l’analyse différenciée selon les sexes dans une perspective intersectionnelle."
+                        },
+                        {
+                            label: "5. Dépasser le mythe de l’individu standard",
+                            desc: "Concevoir des milieux de vie accessibles en tout temps sans exiger de préparation préalable des usagères."
+                        }
+                    ],
+                    infographicMap: {
+                        mapTitle: "Architecture de la mobilité intersectionnelle (ADS+)",
+                        items: [
+                            {
+                                id: "inter-personnes",
+                                title: "Personnes à la croisée des oppressions",
+                                desc: "Femmes en situation de handicap, femmes immigrantes ou en situation de précarité financière : leurs besoins spécifiques restent invisibles lorsque les statistiques n'analysent que le genre de façon isolée."
+                            },
+                            {
+                                id: "inter-marches",
+                                title: "Marches exploratoires et terrain",
+                                desc: "Dispositif participatif (projets Rues sans peur et Familles Mobilités) permettant de recueillir directement le vécu quotidien et nocturne des citoyennes dans la Capitale-Nationale."
+                            },
+                            {
+                                id: "inter-ads",
+                                title: "Outil ADS+ appliqué à l’aménagement",
+                                desc: "Guide développé par Accès transports viables adaptant l'Analyse différenciée selon les sexes dans une perspective intersectionnelle pour éclairer les décisions d'urbanisme et de transport."
+                            },
+                            {
+                                id: "inter-ville",
+                                title: "Milieux de vie sans « individu standard »",
+                                desc: "Objectif de transformation urbaine : remplacer la conception pensée pour un usager normatif fictif par une ville accessible en tout temps, sans conditions ni préparation préalable."
+                            }
+                        ],
+                        svgMarkup: `
+                            <svg class="infographic-scene-svg" viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte conceptuelle infographique : Mobilité intersectionnelle">
+                                <!-- Liaisons centrales -->
+                                <path d="M 185 68 L 285 112" stroke="#cbbba8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <path d="M 185 168 L 285 124" stroke="#cbbba8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <path d="M 395 112 L 495 68" stroke="#7a2222" stroke-width="2"/>
+                                <path d="M 395 124 L 495 168" stroke="#7a2222" stroke-width="2"/>
+
+                                <!-- Nœud central fixe : Perspective intersectionnelle -->
+                                <g>
+                                    <rect x="280" y="84" width="120" height="68" rx="12" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.5"/>
+                                    <circle cx="340" cy="103" r="10" fill="rgba(255,255,255,0.18)"/>
+                                    <path d="M335 103h10M340 98v10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                                    <text x="340" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Perspective</text>
+                                    <text x="340" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Intersectionnelle</text>
+                                </g>
+
+                                <!-- Élément 1 (Haut gauche) : Personnes à la croisée des oppressions -->
+                                <g class="infographic-hotspot active" data-idx="0" tabindex="0" role="button" aria-label="Personnes à la croisée des oppressions">
+                                    <rect class="hotspot-card-bg" x="12" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#7a2222" stroke-width="2"/>
+                                    <!-- Infographie : femme en fauteuil + silhouette mère/enfant -->
+                                    <circle cx="44" cy="46" r="6" fill="#7a2222"/>
+                                    <path d="M44 53v13h10l4 9" stroke="#7a2222" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="43" cy="70" r="8.5" stroke="#192930" stroke-width="2" fill="none"/>
+                                    <circle cx="67" cy="48" r="5" fill="#192930"/>
+                                    <path d="M67 54v18M62 61h10" stroke="#192930" stroke-width="2" stroke-linecap="round"/>
+                                    <text x="128" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Croisée des</text>
+                                    <text x="128" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">oppressions</text>
+                                    <text x="128" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Genre · Handicap · Précarité</text>
+                                </g>
+
+                                <!-- Élément 2 (Bas gauche) : Marches exploratoires -->
+                                <g class="infographic-hotspot" data-idx="1" tabindex="0" role="button" aria-label="Marches exploratoires et terrain">
+                                    <rect class="hotspot-card-bg" x="12" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : itinéraire urbain + repère loupe/carte -->
+                                    <path d="M30 186 Q45 156 62 174 T82 154" stroke="#7a2222" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="30" cy="186" r="4" fill="#192930"/>
+                                    <path d="M82 144c-4.5 0-8 3.5-8 8 0 6 8 13 8 13s8-7 8-13c0-4.5-3.5-8-8-8z" fill="#7a2222"/>
+                                    <circle cx="82" cy="152" r="2.5" fill="#ffffff"/>
+                                    <text x="134" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Marches</text>
+                                    <text x="134" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">exploratoires</text>
+                                    <text x="134" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Vécu citoyen · Données</text>
+                                </g>
+
+                                <!-- Élément 3 (Haut droite) : Outil ADS+ -->
+                                <g class="infographic-hotspot" data-idx="2" tabindex="0" role="button" aria-label="Outil ADS+ appliqué à l’aménagement">
+                                    <rect class="hotspot-card-bg" x="486" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : guide / boussole décisionnelle ADS+ -->
+                                    <rect x="504" y="36" width="28" height="36" rx="4" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>
+                                    <line x1="510" y1="46" x2="526" y2="46" stroke="#7a2222" stroke-width="1.8"/>
+                                    <line x1="510" y1="53" x2="526" y2="53" stroke="#192930" stroke-width="1.8"/>
+                                    <line x1="510" y1="60" x2="521" y2="60" stroke="#192930" stroke-width="1.8"/>
+                                    <circle cx="532" cy="68" r="8" fill="#7a2222"/>
+                                    <path d="M529 68h6M532 65v6" stroke="#ffffff" stroke-width="1.6"/>
+                                    <text x="602" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Guide ADS+</text>
+                                    <text x="602" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Aménagement</text>
+                                    <text x="602" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Aide à la décision</text>
+                                </g>
+
+                                <!-- Élément 4 (Bas droite) : Ville accessible en tout temps -->
+                                <g class="infographic-hotspot" data-idx="3" tabindex="0" role="button" aria-label="Milieux de vie sans individu standard">
+                                    <rect class="hotspot-card-bg" x="486" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : bâtiments + espace public ouvert -->
+                                    <rect x="504" y="156" width="14" height="30" rx="2" fill="#192930"/>
+                                    <rect x="521" y="148" width="16" height="38" rx="2" fill="#7a2222"/>
+                                    <line x1="499" y1="186" x2="543" y2="186" stroke="#192930" stroke-width="2.2" stroke-linecap="round"/>
+                                    <text x="604" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Ville accessible</text>
+                                    <text x="604" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">en tout temps</text>
+                                    <text x="604" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Diversité des besoins</text>
+                                </g>
+                            </svg>
+                        `
+                    }
+                },
+                {
+                    relation: "2 · Deuxième axe",
+                    title: "Immobilité genrée",
+                    subtitle: "Renoncement contraint et catalyseur hivernal",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><path d="M20 11v18M12.2 15.5l15.6 9M27.8 15.5l-15.6 9" stroke="#192930" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" fill="#7a2222"/></svg>',
+                    srtPill: "Synthèse · Vidéo 02",
+                    srtFile: "Source : ATV-Morgane",
+                    heading: "2. Immobilité genrée : renoncement contraint et catalyseur hivernal",
+                    videoId: "1qBMejkWfuJ5vw8KzPJGYPDFBwNGR7jCJ",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1enRoqWb2FA0oy0-sDLjjKVhLpnntCe0M",
+                    srtSummary: "Morgane Bouësseau présente les enseignements du <span class='pdf-doc-trigger' role='button' tabindex='0' onclick=\"openPdfModal('1CanHc1yxoG_6_mWs3i7SwIf0fc7VAzL9', 'Rapport 2026 sur la perspective intersectionnelle de la mobilité : les femmes en situation de handicap')\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfModal('1CanHc1yxoG_6_mWs3i7SwIf0fc7VAzL9', 'Rapport 2026 sur la perspective intersectionnelle de la mobilité : les femmes en situation de handicap');}\" title='Ouvrir et télécharger le PDF'>rapport 2026 sur la perspective intersectionnelle de la mobilité : les femmes en situation de handicap <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg></span> renoncent beaucoup plus souvent à se déplacer que les femmes en général et que les hommes en situation de handicap. Cette <strong>immobilité subie</strong>, indépendante de leur volonté, entraîne des conséquences disproportionnées sur leur <strong>bien-être</strong>, leur <strong>vie sociale</strong> et leur <strong>santé</strong>. Surtout, l’<strong>hiver agit comme un catalyseur des inégalités</strong>, démultipliant par deux, trois, voire quatre les obstacles liés à la marche, à l’usage du fauteuil roulant et au transport collectif.",
+                    caption: "<strong>Capsule 2 — Immobilité genrée :</strong> Pourquoi les femmes en situation de handicap renoncent-elles davantage à se déplacer, et comment la saison hivernale démultiplie-t-elle ces inégalités ?",
+                    srtThemes: [
+                        {
+                            label: "1. Le genre comme facteur déterminant de l’immobilité",
+                            desc: "Les femmes en situation de handicap renoncent plus souvent à se déplacer que les femmes sans handicap et les hommes handicapés."
+                        },
+                        {
+                            label: "2. Une immobilité subie et non choisie",
+                            desc: "Le renoncement aux déplacements résulte de barrières environnementales et sociales indépendantes de la volonté des personnes."
+                        },
+                        {
+                            label: "3. Impacts disproportionnés sur la santé et la vie sociale",
+                            desc: "L’immobilité contrainte altère gravement le bien-être psychologique, l’état de santé et la participation sociale."
+                        },
+                        {
+                            label: "4. L’hiver comme catalyseur des inégalités",
+                            desc: "La saison hivernale agit comme un multiplicateur d’obstacles, aggravant les écarts par deux, trois, voire quatre."
+                        },
+                        {
+                            label: "5. Entraves hivernales à la marche et au transport collectif",
+                            desc: "La neige et la glace compromettent l’usage du fauteuil roulant, les déplacements piétons et l’accès aux autobus."
+                        }
+                    ],
+                    infographicMap: {
+                        mapTitle: "Mécanique de l’immobilité genrée et effet hivernal",
+                        items: [
+                            {
+                                id: "immo-renoncement",
+                                title: "Renoncement contraint aux déplacements",
+                                desc: "Selon le rapport 2026 d'Accès transports viables, les femmes en situation de handicap renoncent nettement plus souvent à sortir que les femmes en général et les hommes en situation de handicap."
+                            },
+                            {
+                                id: "immo-sante",
+                                title: "Conséquences sur la santé et le bien-être",
+                                desc: "Subir cette immobilité indépendamment de sa volonté engendre une dégradation disproportionnée de la santé physique, du bien-être psychologique et du lien social."
+                            },
+                            {
+                                id: "immo-hiver",
+                                title: "L’hiver : catalyseur (×2, ×3, ×4)",
+                                desc: "Loin d'être neutre, la saison hivernale agit comme un puissant catalyseur qui démultiplie par deux, trois, voire quatre les inégalités de déplacement déjà présentes le reste de l'année."
+                            },
+                            {
+                                id: "immo-modes",
+                                title: "Marche, fauteuil roulant et autobus entravés",
+                                desc: "L'accumulation de neige et de glace sur les trottoirs et aux arrêts rend la marche, le déplacement en fauteuil roulant et l'accès au transport collectif particulièrement périlleux."
+                            }
+                        ],
+                        svgMarkup: `
+                            <svg class="infographic-scene-svg" viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte conceptuelle infographique : Immobilité genrée">
+                                <!-- Flèches de causalité -->
+                                <line x1="194" y1="62" x2="276" y2="105" stroke="#7a2222" stroke-width="2"/>
+                                <line x1="194" y1="172" x2="276" y2="130" stroke="#7a2222" stroke-width="2"/>
+                                <line x1="404" y1="105" x2="486" y2="62" stroke="#192930" stroke-width="2"/>
+                                <line x1="404" y1="130" x2="486" y2="172" stroke="#192930" stroke-width="2"/>
+
+                                <!-- Nœud central fixe : Immobilité subie -->
+                                <g>
+                                    <rect x="276" y="84" width="128" height="68" rx="12" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.5"/>
+                                    <circle cx="340" cy="103" r="9" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                                    <line x1="334" y1="109" x2="346" y2="97" stroke="#ffffff" stroke-width="1.8"/>
+                                    <text x="340" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Immobilité</text>
+                                    <text x="340" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Genrée Subie</text>
+                                </g>
+
+                                <!-- Élément 1 (Haut gauche) : Renoncement des femmes handicapées -->
+                                <g class="infographic-hotspot active" data-idx="0" tabindex="0" role="button" aria-label="Renoncement contraint aux déplacements">
+                                    <rect class="hotspot-card-bg" x="12" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#7a2222" stroke-width="2"/>
+                                    <!-- Infographie : personne devant porte/maison -->
+                                    <path d="M28 54 L46 38 L64 54 V78 H28 Z" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>
+                                    <circle cx="46" cy="56" r="4.5" fill="#192930"/>
+                                    <path d="M40 72c0-4 12-4 12 0" stroke="#192930" stroke-width="2" fill="none"/>
+                                    <text x="128" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Renoncement</text>
+                                    <text x="128" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">aux trajets</text>
+                                    <text x="128" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Facteur genre déterminant</text>
+                                </g>
+
+                                <!-- Élément 2 (Bas gauche) : Santé, bien-être et vie sociale -->
+                                <g class="infographic-hotspot" data-idx="1" tabindex="0" role="button" aria-label="Conséquences sur la santé et le bien-être">
+                                    <rect class="hotspot-card-bg" x="12" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : cœur santé + lien social -->
+                                    <path d="M46 184 C32 173 28 162 36 155 C41 151 45 154 46 157 C47 154 51 151 56 155 C64 162 60 173 46 184 Z" fill="#7a2222"/>
+                                    <path d="M36 168 h6 l3-5 l4 10 l3-5 h6" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                                    <text x="128" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Santé &amp; Vie</text>
+                                    <text x="128" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">sociale affectées</text>
+                                    <text x="128" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Impacts disproportionnés</text>
+                                </g>
+
+                                <!-- Élément 3 (Haut droite) : Catalyseur hivernal x2 x3 x4 -->
+                                <g class="infographic-hotspot" data-idx="2" tabindex="0" role="button" aria-label="L’hiver : catalyseur (×2, ×3, ×4)">
+                                    <rect class="hotspot-card-bg" x="486" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : flocon + multiplicateur -->
+                                    <circle cx="518" cy="58" r="16" fill="#e6eff5" stroke="#192930" stroke-width="1.6"/>
+                                    <path d="M518 46v24M507 52l22 12M529 52l-22 12" stroke="#192930" stroke-width="1.8" stroke-linecap="round"/>
+                                    <text x="602" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Catalyseur</text>
+                                    <text x="602" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2222">hivernal (×2 à ×4)</text>
+                                    <text x="602" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Inégalités décuplées</text>
+                                </g>
+
+                                <!-- Élément 4 (Bas droite) : Marche, fauteuil et autobus -->
+                                <g class="infographic-hotspot" data-idx="3" tabindex="0" role="button" aria-label="Marche, fauteuil roulant et autobus entravés">
+                                    <rect class="hotspot-card-bg" x="486" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : autobus + banc de neige -->
+                                    <rect x="502" y="152" width="34" height="22" rx="4" fill="#192930"/>
+                                    <rect x="506" y="156" width="10" height="8" rx="1" fill="#FAF6EF"/>
+                                    <rect x="520" y="156" width="12" height="8" rx="1" fill="#FAF6EF"/>
+                                    <circle cx="509" cy="176" r="3.5" fill="#7a2222"/>
+                                    <circle cx="529" cy="176" r="3.5" fill="#7a2222"/>
+                                    <path d="M498 184 Q518 178 540 184" stroke="#7a2222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <text x="604" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Marche, fauteuil</text>
+                                    <text x="604" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">&amp; bus entravés</text>
+                                    <text x="604" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Obstacles neige et glace</text>
+                                </g>
+                            </svg>
+                        `
+                    }
+                },
+                {
+                    relation: "3 · Troisième axe",
+                    title: "Insécurité urbaine",
+                    subtitle: "Harcèlement de rue et infrastructures défaillantes",
+                    iconSvg: '<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M20 5L33 10.5V20C33 28 20 35 20 35C20 35 7 28 7 20V10.5L20 5Z" fill="#f5ece9" stroke="#7a2222" stroke-width="2"/><path d="M20 13v9" stroke="#7a2222" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="26.5" r="1.6" fill="#192930"/></svg>',
+                    srtPill: "Synthèse · Vidéo 03",
+                    srtFile: "Source : ATV-Marie-Andrée",
+                    heading: "3. Insécurité urbaine : harcèlement de rue et absence d’échappatoires",
+                    videoId: "1vP3Eolv3p9dy0pGioNaU8bYUGEmuQ8iX",
+                    posterUrl: "https://lh3.googleusercontent.com/d/1NzSGyFKk3SBSNVDCClGbJYzK0KiRauEw",
+                    srtSummary: "S’appuyant sur la recherche-action <span class='pdf-doc-trigger' role='button' tabindex='0' onclick=\"openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »')\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »');}\" title='Ouvrir et télécharger le PDF'>« Rues sans peur » <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg></span> menée par <em>Accès transports viables</em>, Marie-Andrée met en évidence que les <strong>femmes en situation de handicap</strong> éprouvent un fort <strong>sentiment d’insécurité</strong> jusque dans les quartiers qu’elles connaissent et à proximité immédiate de chez elles. Les données recueillies montrent également que les personnes en situation de handicap subissent davantage de <strong>harcèlement de rue</strong> que le reste de la population et disposent de <strong>moins d’échappatoires</strong> pour se soustraire au danger, étant tributaires d’<strong>infrastructures urbaines</strong> souvent défaillantes (trottoirs, pentes, traverses piétonnes, abribus).",
+                    caption: "<strong>Capsule 3 — Insécurité urbaine :</strong> Quels liens la recherche-action <span class='pdf-doc-trigger' role='button' tabindex='0' onclick=\"openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »')\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »');}\" title='Ouvrir et télécharger le PDF'>« Rues sans peur » <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg></span> révèle-t-elle entre le harcèlement de rue, le sentiment d’insécurité et l’inaccessibilité des infrastructures urbaines ?",
+                    srtThemes: [
+                        {
+                            label: "1. La recherche-action <span class='pdf-doc-trigger' role='button' tabindex='0' onclick=\"openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »')\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfModal('1P0tnfbzwCiNnTJ4u9utdYhpB9HOKtzYO', 'Projet de recherche-action « Rues sans peur »');}\" title='Ouvrir et télécharger le PDF'>« Rues sans peur » <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg></span>",
+                            desc: "Documenter le sentiment d’insécurité dans l’espace public et mesurer ses conséquences concrètes sur les déplacements."
+                        },
+                        {
+                            label: "2. Insécurité au cœur des quartiers familiers",
+                            desc: "Les femmes en situation de handicap éprouvent un fort sentiment d’insécurité même à proximité immédiate de leur domicile."
+                        },
+                        {
+                            label: "3. Surexposition au harcèlement de rue",
+                            desc: "Les personnes en situation de handicap subissent davantage de harcèlement de rue que l’ensemble de la population."
+                        },
+                        {
+                            label: "4. L’absence d’échappatoires face au danger",
+                            desc: "Les limitations motrices et environnementales réduisent la capacité de fuir ou d’éviter rapidement une situation menaçante."
+                        },
+                        {
+                            label: "5. Rôle aggravant des infrastructures défaillantes",
+                            desc: "Trottoirs endommagés, pentes abruptes, traverses piétonnes et abribus inadaptés amplifient la vulnérabilité urbaine."
+                        }
+                    ],
+                    infographicMap: {
+                        mapTitle: "Projet « Rues sans peur » : insécurité et infrastructures",
+                        items: [
+                            {
+                                id: "insec-quartier",
+                                title: "Sentiment d’insécurité près de chez soi",
+                                desc: "Les données du projet Rues sans peur révèlent que les femmes en situation de handicap ressentent un grand sentiment d'insécurité jusque dans les quartiers familiers entourant leur domicile."
+                            },
+                            {
+                                id: "insec-harcelement",
+                                title: "Surexposition au harcèlement de rue",
+                                desc: "Les personnes en situation de handicap vivent statistiquement plus d'épisodes de harcèlement de rue que le reste de la population, particulièrement lors des déplacements en soirée ou la nuit."
+                            },
+                            {
+                                id: "insec-echappatoire",
+                                title: "Moins d’échappatoires face à la menace",
+                                desc: "En cas de harcèlement ou d'agression, les personnes en situation de handicap peuvent moins facilement se sauver ou changer rapidement de trajectoire pour s'échapper."
+                            },
+                            {
+                                id: "insec-infra",
+                                title: "Dépendance aux infrastructures urbaines",
+                                desc: "L'état des trottoirs, l'inclinaison des pentes, la sécurité des traverses piétonnes et l'aménagement des abribus conditionnent directement la possibilité de fuir un danger."
+                            }
+                        ],
+                        svgMarkup: `
+                            <svg class="infographic-scene-svg" viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte conceptuelle infographique : Insécurité urbaine">
+                                <!-- Liaisons -->
+                                <line x1="194" y1="62" x2="276" y2="105" stroke="#7a2222" stroke-width="2"/>
+                                <line x1="194" y1="172" x2="276" y2="130" stroke="#7a2222" stroke-width="2"/>
+                                <line x1="404" y1="105" x2="486" y2="62" stroke="#192930" stroke-width="2"/>
+                                <line x1="404" y1="130" x2="486" y2="172" stroke="#192930" stroke-width="2"/>
+
+                                <!-- Nœud central fixe : Projet Rues sans peur -->
+                                <g>
+                                    <rect x="276" y="84" width="128" height="68" rx="12" fill="#7a2222" stroke="#5e1a1a" stroke-width="1.5"/>
+                                    <path d="M340 94 L350 98.5 V105 C350 110.5 340 115 340 115 C340 115 330 110.5 330 105 V98.5 Z" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.4"/>
+                                    <text x="340" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Recherche-action</text>
+                                    <text x="340" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">« Rues sans peur »</text>
+                                </g>
+
+                                <!-- Élément 1 (Haut gauche) : Quartiers familiers -->
+                                <g class="infographic-hotspot active" data-idx="0" tabindex="0" role="button" aria-label="Sentiment d’insécurité près de chez soi">
+                                    <rect class="hotspot-card-bg" x="12" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#7a2222" stroke-width="2"/>
+                                    <!-- Infographie : lampadaire + quartier résidentiel -->
+                                    <line x1="34" y1="42" x2="34" y2="80" stroke="#192930" stroke-width="2.2"/>
+                                    <circle cx="34" cy="40" r="5" fill="#e6a817"/>
+                                    <path d="M44 60 L56 49 L68 60 V80 H44 Z" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>
+                                    <text x="128" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Insécurité près</text>
+                                    <text x="128" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">du domicile</text>
+                                    <text x="128" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Quartiers pourtant connus</text>
+                                </g>
+
+                                <!-- Élément 2 (Bas gauche) : Harcèlement de rue -->
+                                <g class="infographic-hotspot" data-idx="1" tabindex="0" role="button" aria-label="Surexposition au harcèlement de rue">
+                                    <rect class="hotspot-card-bg" x="12" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : bulle d'interpellation hostile + silhouette -->
+                                    <circle cx="36" cy="176" r="5.5" fill="#192930"/>
+                                    <path d="M29 192c0-5 14-5 14 0" stroke="#192930" stroke-width="2" fill="none"/>
+                                    <rect x="44" y="148" width="26" height="18" rx="4" fill="#7a2222"/>
+                                    <path d="M56 152v6M56 161v1.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                    <text x="130" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Harcèlement</text>
+                                    <text x="130" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">de rue accru</text>
+                                    <text x="130" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Surexposition mesurée</text>
+                                </g>
+
+                                <!-- Élément 3 (Haut droite) : Moins d'échappatoires -->
+                                <g class="infographic-hotspot" data-idx="2" tabindex="0" role="button" aria-label="Moins d’échappatoires face à la menace">
+                                    <rect class="hotspot-card-bg" x="486" y="18" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : trajectoire bloquée / barrière -->
+                                    <path d="M502 68 h22" stroke="#7a2222" stroke-width="2.4" stroke-linecap="round"/>
+                                    <path d="M518 62 l6 6 l-6 6" stroke="#7a2222" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <line x1="531" y1="48" x2="531" y2="82" stroke="#192930" stroke-width="3" stroke-linecap="round"/>
+                                    <text x="602" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Absence</text>
+                                    <text x="602" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">d’échappatoires</text>
+                                    <text x="602" y="79" text-anchor="middle" font-size="10.5" fill="#4a5568">Fuite entravée</text>
+                                </g>
+
+                                <!-- Élément 4 (Bas droite) : Trottoirs, pentes, traverses et abribus -->
+                                <g class="infographic-hotspot" data-idx="3" tabindex="0" role="button" aria-label="Dépendance aux infrastructures urbaines">
+                                    <rect class="hotspot-card-bg" x="486" y="130" width="182" height="86" rx="9" fill="#FDFBF7" stroke="#d5cab8" stroke-width="1.5"/>
+                                    <!-- Infographie : pente + abribus + passage piéton -->
+                                    <path d="M500 184 L522 168 H542" stroke="#7a2222" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                    <path d="M526 168 V152 H540 V168" stroke="#192930" stroke-width="1.8" fill="none"/>
+                                    <text x="604" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Trottoirs, pentes</text>
+                                    <text x="604" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">&amp; abribus</text>
+                                    <text x="604" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Infrastructures critiques</text>
+                                </g>
+                            </svg>
+                        `
+                    }
+                }
+            ]
+        };
+
+        function sendLog(type, target) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: target })
+            }).catch(error => {
+                console.error("Erreur lors de l'enregistrement du log :", error);
+            });
+        }
+
+        /* =====================================================================
+           GESTION DU MENU FLOTTANT DÉPLOYABLE
+           ===================================================================== */
+        function toggleFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+            if (!drawer || !btn) return;
+
+            const isOpen = drawer.classList.toggle('open');
+            if (backdrop) backdrop.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            if (icon) {
+                icon.innerHTML = isOpen
+                    ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                    : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const backdrop = document.getElementById('floatingMenuBackdrop');
+            const btn = document.getElementById('floatingMenuBtn');
+            const icon = document.getElementById('floatingMenuIcon');
+
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (icon) {
+                icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        /* =====================================================================
+           RENDU ET NAVIGATION DE LA CARTE CONCEPTUELLE INTERACTIVE
+           ===================================================================== */
+        let currentConceptIndex = 0;
+
+        function renderTopicCards() {
+            const grid = document.getElementById('concept-nodes-grid');
+            const topics = PROJECT_CONFIG.topics || [];
+            if (!grid || !topics.length) return;
+
+            const isOddTotal = (topics.length % 2 === 1);
+
+            grid.innerHTML = topics.map(function(topic, idx) {
+                const isLastOdd = isOddTotal && (idx === topics.length - 1);
+                const classes = 'concept-topic-card' + (idx === 0 ? ' active' : '') + (isLastOdd ? ' span-full' : '');
+                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectConceptTopic(' + idx + ', true, false)">' +
+                    '<div class="topic-infographic-thumb" aria-hidden="true">' + (topic.iconSvg || '') + '</div>' +
+                    '<div class="topic-card-content">' +
+                        '<span class="topic-card-relation">' + topic.relation + '</span>' +
+                        '<span class="topic-card-title">' + topic.title + '</span>' +
+                        '<span class="topic-card-sub">' + topic.subtitle + '</span>' +
+                    '</div>' +
+                '</button>';
+            }).join('');
+        }
+
+        function renderInfographicConceptMap(topic) {
+            const mapTitleEl = document.getElementById('infographic-map-title');
+            const sceneWrapEl = document.getElementById('infographic-scene-wrap');
+            const readoutEl = document.getElementById('infographic-readout');
+            const infoMap = topic && topic.infographicMap;
+
+            if (!infoMap || !sceneWrapEl || !readoutEl) return;
+
+            if (mapTitleEl) {
+                mapTitleEl.textContent = infoMap.mapTitle;
+            }
+
+            sceneWrapEl.innerHTML = infoMap.svgMarkup;
+
+            function updateReadout(itemIdx) {
+                const item = infoMap.items[itemIdx] || infoMap.items[0];
+                if (!item) return;
+
+                const hotspots = sceneWrapEl.querySelectorAll('.infographic-hotspot');
+                hotspots.forEach(function(hs, i) {
+                    const isCurrent = (i === itemIdx);
+                    hs.classList.toggle('active', isCurrent);
+                    const bgRect = hs.querySelector('.hotspot-card-bg');
+                    if (bgRect) {
+                        bgRect.setAttribute('stroke', isCurrent ? '#7a2222' : '#d5cab8');
+                        bgRect.setAttribute('stroke-width', isCurrent ? '2' : '1.5');
+                    }
+                });
+
+                readoutEl.innerHTML =
+                    '<div class="infographic-readout-title">' +
+                        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                            '<circle cx="12" cy="12" r="10"></circle>' +
+                            '<line x1="12" y1="16" x2="12" y2="12"></line>' +
+                            '<line x1="12" y1="8" x2="12.01" y2="8"></line>' +
+                        '</svg>' +
+                        '<span>' + item.title + '</span>' +
+                    '</div>' +
+                    '<p class="infographic-readout-desc">' + item.desc + '</p>';
+            }
+
+            const hotspots = sceneWrapEl.querySelectorAll('.infographic-hotspot');
+            hotspots.forEach(function(hs) {
+                const idx = parseInt(hs.getAttribute('data-idx'), 10) || 0;
+                hs.addEventListener('mouseenter', function() {
+                    updateReadout(idx);
+                });
+                hs.addEventListener('focus', function() {
+                    updateReadout(idx);
+                });
+                hs.addEventListener('click', function() {
+                    updateReadout(idx);
+                });
+            });
+
+            updateReadout(0);
+        }
+
+        function navigateConceptTopic(delta) {
+            const total = PROJECT_CONFIG.topics.length;
+            if (!total) return;
+            const nextIndex = (currentConceptIndex + delta + total) % total;
+            selectConceptTopic(nextIndex, true, false);
+        }
+
+        function selectConceptTopic(index, forceReload, autoPlay) {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[index];
+            if (!topic) return;
+
+            const total = topics.length;
+            const badgeText = 'Vidéo ' + (index + 1) + '/' + total;
+
+            for (let i = 0; i < total; i++) {
+                const node = document.getElementById('node-topic-' + i);
+                if (node) {
+                    const isActive = (i === index);
+                    node.classList.toggle('active', isActive);
+                    node.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                }
+            }
+
+            const detailEl = document.getElementById('concept-detail-bar');
+            if (detailEl) {
+                detailEl.innerHTML =
+                    '<div class="detail-topic-header">' +
+                        '<span class="detail-topic-heading">' + topic.heading + '</span>' +
+                        '<span class="detail-srt-pill">' + topic.srtPill + '</span>' +
+                    '</div>' +
+                    '<p class="srt-text-body">' + topic.srtSummary + '</p>';
+            }
+
+            renderInfographicConceptMap(topic);
+
+            if (currentConceptIndex !== index || forceReload) {
+                currentConceptIndex = index;
+                const badgeEl = document.getElementById('concept-video-badge');
+                const iframeEl = document.getElementById('concept-video-iframe');
+                const captionEl = document.getElementById('concept-video-caption');
+                const sourceEl = document.getElementById('concept-themes-source');
+                const listEl = document.getElementById('concept-themes-list');
+
+                if (badgeEl) badgeEl.textContent = badgeText;
+                if (iframeEl) {
+                    const frameWrap = iframeEl.parentElement;
+                    const existingPoster = frameWrap ? frameWrap.querySelector('.video-poster-overlay') : null;
+                    if (existingPoster) existingPoster.remove();
+
+                    const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                    if (!autoPlay && topic.posterUrl && frameWrap) {
+                        iframeEl.src = '';
+                        const overlay = document.createElement('button');
+                        overlay.type = 'button';
+                        overlay.className = 'video-poster-overlay';
+                        overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                        overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                        overlay.innerHTML =
+                            '<span class="video-player-icon-btn" aria-hidden="true">' +
+                                '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                                    '<polygon points="6,4 20,12 6,20"></polygon>' +
+                                '</svg>' +
+                            '</span>';
+                        overlay.addEventListener('click', function() {
+                            iframeEl.src = videoSrc;
+                            overlay.remove();
+                            sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                        });
+                        frameWrap.appendChild(overlay);
+                    } else {
+                        iframeEl.src = videoSrc;
+                        sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                    }
+                }
+                if (captionEl) captionEl.innerHTML = topic.caption;
+                if (sourceEl) sourceEl.textContent = topic.srtFile;
+                if (listEl && Array.isArray(topic.srtThemes)) {
+                    listEl.innerHTML = topic.srtThemes.map(function(item) {
+                        return '<div class="concept-theme-row">' +
+                            '<span class="concept-theme-label">' + item.label + '</span>' +
+                            '<span class="concept-theme-desc">' + item.desc + '</span>' +
+                        '</div>';
+                    }).join('');
+                }
+            }
+        }
+
+        function stopInlineConceptVideo() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const iframeEl = document.getElementById('concept-video-iframe');
+            if (!iframeEl || !topic) return;
+
+            iframeEl.src = '';
+
+            const frameWrap = iframeEl.parentElement;
+            if (topic.posterUrl && frameWrap && !frameWrap.querySelector('.video-poster-overlay')) {
+                const videoSrc = 'https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1';
+                const overlay = document.createElement('button');
+                overlay.type = 'button';
+                overlay.className = 'video-poster-overlay';
+                overlay.style.backgroundImage = 'url("' + topic.posterUrl + '")';
+                overlay.setAttribute('aria-label', 'Lire la vidéo : ' + topic.title);
+                overlay.innerHTML =
+                    '<span class="video-player-icon-btn" aria-hidden="true">' +
+                        '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">' +
+                            '<polygon points="6,4 20,12 6,20"></polygon>' +
+                        '</svg>' +
+                    '</span>';
+                overlay.addEventListener('click', function() {
+                    iframeEl.src = videoSrc;
+                    overlay.remove();
+                    sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                });
+                frameWrap.appendChild(overlay);
+            }
+        }
+
+        function openCurrentVideoInCinemaModal() {
+            const topics = PROJECT_CONFIG.topics || [];
+            const topic = topics[currentConceptIndex] || topics[0];
+            const modal = document.getElementById('cinemaModal');
+            const titleEl = document.getElementById('cinemaModalTitle');
+            const stageEl = document.getElementById('cinemaModalStage');
+            const captionEl = document.getElementById('cinemaModalCaption');
+
+            if (!modal || !topic) return;
+
+            stopInlineConceptVideo();
+            sendLog('Clic Vidéo (Mode cinéma)', topic.title + ' — Vidéo');
+
+            const badgeText = 'Vidéo ' + (currentConceptIndex + 1) + '/' + topics.length;
+            if (titleEl) {
+                titleEl.textContent = 'Mode cinéma — ' + badgeText + ' · ' + topic.title;
+            }
+            if (stageEl) {
+                stageEl.innerHTML = '<iframe src="https://drive.google.com/file/d/' + topic.videoId + '/preview?autoplay=1" title="' + topic.title.replace(/"/g, '&quot;') + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+            }
+            if (captionEl) {
+                captionEl.innerHTML = topic.caption;
+            }
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCinemaModal() {
+            const modal = document.getElementById('cinemaModal');
+            const stageEl = document.getElementById('cinemaModalStage');
+            if (modal) modal.classList.remove('open');
+            if (stageEl) stageEl.innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeCinemaModalOnOutside(event) {
+            const modal = document.getElementById('cinemaModal');
+            if (event.target === modal) closeCinemaModal();
+        }
+
+        /* =====================================================================
+           MODALE D'INTRODUCTION
+           ===================================================================== */
+        function openIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.add('open');
+            if (badge) badge.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeIntroModal() {
+            const overlay = document.getElementById('introModalOverlay');
+            const badge = document.getElementById('introBadge');
+            if (!overlay) return;
+            overlay.classList.remove('open');
+            if (badge) badge.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = 'auto';
+        }
+
+        function initIntroModal() {
+            const badge = document.getElementById('introBadge');
+            const overlay = document.getElementById('introModalOverlay');
+            const closeBtn = document.getElementById('introModalClose');
+
+            if (!badge || !overlay) return;
+
+            badge.addEventListener('click', function(e) {
+                e.preventDefault();
+                openIntroModal();
+            });
+            badge.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openIntroModal();
+                }
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeIntroModal);
+            }
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeIntroModal();
+            });
+        }
+
+
+        /* =====================================================================
+           MODALE PDF AVEC TÉLÉCHARGEMENT
+           ===================================================================== */
+        function openPdfModal(fileId, title) {
+            const modal = document.getElementById('pdfModal');
+            const titleEl = document.getElementById('pdfModalTitle');
+            const stageEl = document.getElementById('pdfModalStage');
+            const downloadBtn = document.getElementById('pdfModalDownloadBtn');
+
+            if (!modal || !stageEl) return;
+
+            if (titleEl) {
+                titleEl.textContent = title || 'Document PDF';
+            }
+            if (downloadBtn) {
+                downloadBtn.href = 'https://drive.google.com/uc?export=download&id=' + fileId;
+                downloadBtn.onclick = function() {
+                    sendLog('Téléchargement PDF', title || fileId);
+                };
+            }
+            stageEl.innerHTML = '<iframe src="https://drive.google.com/file/d/' + fileId + '/preview" title="' + (title || 'Document PDF').replace(/"/g, '&quot;') + '" allow="autoplay"></iframe>';
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            sendLog('Ouverture PDF', title || fileId);
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdfModal');
+            const stageEl = document.getElementById('pdfModalStage');
+            if (modal) modal.classList.remove('open');
+            if (stageEl) stageEl.innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closePdfModalOnOutside(event) {
+            const modal = document.getElementById('pdfModal');
+            if (event.target === modal) closePdfModal();
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeCinemaModal();
+                closePdfModal();
+                closeFloatingMenu();
+                closeIntroModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderTopicCards();
+            selectConceptTopic(0, true, false);
+            initIntroModal();
+            sendLog("Ouverture", document.title || "Mobilité intersectionnelle");
+        });
+    </script>
+</body>
+</html>
