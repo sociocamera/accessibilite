@@ -1677,6 +1677,67 @@
             }
         }
 
+
+        /* Menu flottant de navigation interne à gauche de la zone dynamique */
+        .page-side-nav {
+            position: fixed;
+            left: 14px;
+            top: calc(var(--topbar-height) + 1.5rem);
+            width: 215px;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            padding: 0.9rem 0.75rem;
+            box-shadow: 0 6px 18px rgba(26, 32, 44, 0.08);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .page-side-nav-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            padding: 0 0.5rem 0.45rem 0.5rem;
+            border-bottom: 1px solid #d8cfc0;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-side-nav-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.6rem;
+            border-radius: 5px;
+            border-left: 3px solid transparent;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .page-side-nav-link:hover,
+        .page-side-nav-link.active {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        @media (min-width: 1025px) {
+            .main-wrapper {
+                padding-left: 235px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .page-side-nav {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1823,9 +1884,23 @@
     </header>
 
 
+    <!-- Menu flottant de navigation interne à gauche -->
+    <aside class="page-side-nav" id="pageSideNav" aria-label="Navigation dans la page">
+        <div class="page-side-nav-title">Dans cette page</div>
+        <a href="#presentation" class="page-side-nav-link active" data-target="presentation">Présentation</a>
+        <a href="#theme-2" class="page-side-nav-link" data-target="theme-2">Éducation, langues et institutions scolaires</a>
+        <a href="#theme-4" class="page-side-nav-link" data-target="theme-4">Expériences vécues</a>
+        <a href="#theme-3-loisirs" class="page-side-nav-link" data-target="theme-3-loisirs">Loisirs et culture</a>
+        <a href="#theme-1" class="page-side-nav-link" data-target="theme-1">Mobilité</a>
+        <a href="#theme-5" class="page-side-nav-link" data-target="theme-5">Parrainage et mentorat</a>
+        <a href="#theme-4-politiques-publiques" class="page-side-nav-link" data-target="theme-4-politiques-publiques">Politiques publiques</a>
+        <a href="#theme-3-travail" class="page-side-nav-link" data-target="theme-3-travail">Travail en situation de handicap</a>
+        <a href="#theme-3-appartement" class="page-side-nav-link" data-target="theme-3-appartement">Vivre en appartement</a>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper">
-        <header>
+        <header id="presentation" style="scroll-margin-top: var(--topbar-height);">
             <div class="header-container">
                 <div class="header-left">
                     <span class="header-badge">Une initiative conjointe du <a href="https://cirris.ulaval.ca/" target="_blank" rel="noopener noreferrer">Cirris<span class="external-icon">↗</span></a>, de <a href="https://villesinclusives.org/" target="_blank" rel="noopener noreferrer">PSVI<span class="external-icon">↗</span></a> et de la Revue Sociologie Visuelle</span>
@@ -1855,17 +1930,148 @@
 
         <main>
 
-            
-            <!-- Barre de boutons côte-à-côte vers chacune des grandes cases -->
-            <nav class="theme-jump-bar" id="themes-nav" aria-label="Accès rapide aux thématiques">
-                <a href="#theme-2" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Éducation, langues et institutions scolaires')">Éducation, langues et institutions scolaires</a>
-                <a href="#theme-1" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Espace urbain, transports et architecture')">Espace urbain, transports et architecture</a>
-                <a href="#theme-4" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Expériences vécues')">Expériences vécues</a>
-                <a href="#theme-3" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Loisirs et autonomie résidentielle')">Loisirs et autonomie résidentielle</a>
-                <a href="#theme-5" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Parrainage et mentorat')">Parrainage et mentorat</a>
-                <a href="#theme-4-politiques-publiques" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Politiques publiques')">Politiques publiques</a>
-                <a href="#theme-3-travail" class="theme-jump-btn" onclick="sendLog('Clic accès rapide', 'Travail en situation de handicap')">Travail en situation de handicap</a>
-            </nav>
+                        <!-- Grande case 2 : Éducation, langues et institutions scolaires -->
+            <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
+                        <div class="theme-header-right">
+                            <span class="theme-count-badge"></span>
+                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-kelly-anne">
+                            <div class="article-content">
+                                <div class="article-doi">Linguistique et éducation</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">Dans la classe de Kelly-Anne, élève sourde signeure</a></h3>
+                                <a href="https://inclusionsociale.com/kelly-anne.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Élève sourde signeure, langue des signes et salle de classe">
+                                            <rect x="75" y="18" width="170" height="62" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2.5"/>
+                                            <path class="sign-hand-left" d="M122 66 v-22 m5-4 v26 m5-2 v24 m5-4 v20" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path class="sign-hand-right" d="M188 64 l14-16 m4 18 l10-20 m4 22 l6-18" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
+                                            <g class="student-left">
+                                                <circle cx="52" cy="96" r="8" fill="#7a2222"/>
+                                                <path d="M42 107 h20 v26 h-20 z" fill="#7a2222"/>
+                                            </g>
+                                            <g class="student-center">
+                                                <circle cx="160" cy="100" r="7" fill="#4a5568"/>
+                                                <path d="M151 110 h18 v23 h-18 z" fill="#4a5568"/>
+                                            </g>
+                                            <g class="student-right">
+                                                <circle cx="268" cy="96" r="8" fill="#1a202c"/>
+                                                <path d="M258 107 h20 v26 h-20 z" fill="#1a202c"/>
+                                            </g>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LANGUE DES SIGNES &amp; SALLE DE CLASSE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                                <p class="article-summary">Immersion sociolinguistique dans le quotidien d'une élève pratiquant la Langue des Signes Québécoise au sein d'un établissement régulier.</p>
+                                <p class="article-authors">Auteur.e.s : Sylvain Letscher, Audrey Dupont, Rachel Berthiaume et als.</p>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-implants-cochleaires">
+                            <div class="article-content">
+                                <div class="article-doi">Technologie et audition</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">Implants cochléaires : enjeux et défis en milieu scolaire</a></h3>
+                                <a href="https://inclusionsociale.com/implants-cochleaires.html" class="article-infographic-link" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Implant cochléaire, ondes acoustiques et environnement scolaire">
+                                            <circle cx="92" cy="76" r="28" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <g class="implant-processor">
+                                                <rect x="111" y="52" width="12" height="22" rx="4" fill="#7a2222"/>
+                                                <circle cx="117" cy="48" r="6" fill="#1a202c"/>
+                                            </g>
+                                            <path class="wave-arc-1" d="M141 54 q12 14 0 28" fill="none" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path class="wave-arc-2" d="M151 46 q18 22 0 44" fill="none" stroke="#4a5568" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path class="wave-arc-3" d="M161 38 q24 30 0 60" fill="none" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
+                                            <g class="classroom-board">
+                                                <rect x="195" y="84" width="86" height="44" rx="4" fill="#1a202c"/>
+                                                <rect x="205" y="94" width="66" height="24" rx="2" fill="#FAF6EF"/>
+                                                <line x1="238" y1="94" x2="238" y2="118" stroke="#7a2222" stroke-width="2"/>
+                                            </g>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">IMPLANTS COCHLÉAIRES &amp; ACOUSTIQUE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                                <p class="article-summary">Évaluation des dynamiques d'intégration auditive et des adaptations acoustiques requises pour les enfants appareillés.</p>
+                                <p class="article-authors">Auteur.e.s : Normand Boucher, Marie-Ève Schmouth, Maude Gagnon</p>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-biblio-inclusive">
+                            <div class="article-content">
+                                <div class="article-doi">Étude institutionnelle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">Co-conception d'une bibliothèque scolaire inclusive</a></h3>
+                                <a href="https://inclusionsociale.com/bibliotheque-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Bibliothèque scolaire inclusive, rayonnages et usagers">
+                                            <rect x="44" y="28" width="122" height="98" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="44" y1="62" x2="166" y2="62" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="44" y1="94" x2="166" y2="94" stroke="#1a202c" stroke-width="2"/>
+                                            <rect class="book-item book-1" x="54" y="34" width="12" height="26" fill="#7a2222"/>
+                                            <rect class="book-item book-2" x="70" y="38" width="12" height="22" fill="#4a5568"/>
+                                            <rect class="book-item book-3" x="86" y="34" width="14" height="26" fill="#1a202c"/>
+                                            <rect class="book-item book-4" x="56" y="68" width="15" height="24" fill="#4a5568"/>
+                                            <rect class="book-item book-5" x="76" y="66" width="12" height="26" fill="#7a2222"/>
+                                            <g class="reader-left">
+                                                <circle cx="218" cy="74" r="8" fill="#1a202c"/>
+                                                <path d="M208 85 h20 v36 h-20 z" fill="#1a202c"/>
+                                            </g>
+                                            <g class="reader-right">
+                                                <circle cx="256" cy="78" r="8" fill="#7a2222"/>
+                                                <path d="M246 89 h20 v32 h-20 z" fill="#7a2222"/>
+                                            </g>
+                                            <rect class="shared-desk" x="210" y="106" width="54" height="8" rx="2" fill="#d6cbb8" stroke="#7a2222" stroke-width="1.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">BIBLIOTHÈQUE SCOLAIRE &amp; CO-CONCEPTION</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                                <p class="article-summary">Réflexion méthodologique sur l'aménagement participatif des espaces documentaires scolaires ouverts à la diversité fonctionnelle.</p>
+                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
+                            </div>
+                        </article>
+
+                        <article class="article-card" id="article-classe-inclusive">
+                            <div class="article-content">
+                                <div class="article-doi">Pédagogie et espace</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">Co-conception d'une salle de classe inclusive</a></h3>
+                                <a href="https://inclusionsociale.com/classe-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Salle de classe ergonomique, tables accessibles et élèves">
+                                            <g class="pod-left">
+                                                <rect x="44" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#7a2222" stroke-width="2"/>
+                                                <circle cx="72" cy="50" r="7" fill="#1a202c"/>
+                                                <circle cx="112" cy="50" r="7" fill="#7a2222"/>
+                                            </g>
+                                            <g class="pod-right">
+                                                <rect x="180" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                                <circle cx="208" cy="50" r="7" fill="#4a5568"/>
+                                                <circle cx="248" cy="50" r="7" fill="#1a202c"/>
+                                            </g>
+                                            <path class="circulation-axis" d="M160 26 v106" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 4"/>
+                                            <g class="ergo-banner">
+                                                <rect x="86" y="92" width="148" height="28" rx="5" fill="#1a202c"/>
+                                                <text x="160" y="110" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#FAF6EF">ERGONOMIE &amp; CIRCULATION</text>
+                                            </g>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">AMÉNAGEMENT D'UNE CLASSE INCLUSIVE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                                <p class="article-summary">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
+                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
 
             <!-- Grande case 4A : Expériences vécues -->
             <section class="theme-section" id="theme-4" data-title="Expériences vécues">
@@ -2009,11 +2215,11 @@
                 </div>
             </section>
 
-            <!-- Grande case 3A : Loisirs et autonomie résidentielle -->
-            <section class="theme-section" id="theme-3" data-title="Loisirs et autonomie résidentielle">
+            <!-- Grande case 3A-2 : Loisirs et culture -->
+            <section class="theme-section" id="theme-3-loisirs" data-title="Loisirs et culture">
                 <div class="theme-box">
                     <div class="theme-box-header">
-                        <h2 class="theme-title">Loisirs et autonomie résidentielle</h2>
+                        <h2 class="theme-title">Loisirs et culture</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
                             <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
@@ -2025,33 +2231,28 @@
                         </div>
                     </div>
                     <div class="grid-container">
-                        <article class="article-card" id="article-jai-mon-appart">
+                        <article class="article-card" id="article-unir-forces">
                             <div class="article-content">
-                                <div class="article-doi">Autonomie résidentielle</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">« J'ai mon appart' ! » pour adultes DI et autistes</a></h3>
-                                <a href="https://inclusionsociale.com/appart.html" class="article-infographic-link" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">
+                                <div class="article-doi">Action communautaire</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers</a></h3>
+                                <a href="https://inclusionsociale.com/reussite-loisir.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">
                                     <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Appartement autonome, clé du logement et résident">
-                                            <polygon class="house-roof" points="105,60 160,22 215,60" fill="#7a2222"/>
-                                            <rect x="116" y="60" width="88" height="66" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <rect class="house-door" x="148" y="84" width="24" height="42" fill="#1a202c"/>
-                                            <rect class="house-window" x="124" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
-                                            <rect class="house-window" x="178" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
-                                            <g class="resident-fig">
-                                                <circle cx="62" cy="82" r="8" fill="#1a202c"/>
-                                                <path d="M52 93 h20 v33 h-20 z" fill="#1a202c"/>
-                                            </g>
-                                            <g class="house-key">
-                                                <circle cx="256" cy="78" r="10" fill="none" stroke="#7a2222" stroke-width="2.5"/>
-                                                <line x1="266" y1="78" x2="292" y2="78" stroke="#7a2222" stroke-width="2.5"/>
-                                                <line x1="284" y1="78" x2="284" y2="86" stroke="#7a2222" stroke-width="2.5"/>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LOGEMENT INDÉPENDANT &amp; AUTONOMIE</text>
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Plein air, plan d'eau et coalition communautaire">
+                                            <polygon class="mountain-left" points="40,90 95,36 150,90" fill="#d6cbb8" stroke="#4a5568" stroke-width="1.5"/>
+                                            <polygon class="mountain-right" points="120,90 185,28 250,90" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect x="8" y="90" width="304" height="38" rx="4" fill="#dce6ea"/>
+                                            <path class="water-wave" d="M25 104 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#4a5568" stroke-width="2"/>
+                                            <circle class="coalition-node-1" cx="90" cy="120" r="6" fill="#7a2222"/>
+                                            <circle class="coalition-node-2" cx="160" cy="120" r="6" fill="#1a202c"/>
+                                            <circle class="coalition-node-3" cx="230" cy="120" r="6" fill="#7a2222"/>
+                                            <line class="coalition-link" x1="96" y1="120" x2="154" y2="120" stroke="#7a2222" stroke-width="2.5"/>
+                                            <line class="coalition-link" x1="166" y1="120" x2="224" y2="120" stroke="#1a202c" stroke-width="2.5"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">CONCERTATION COMMUNAUTAIRE &amp; PLEIN AIR</text>
                                         </svg>
                                     </div>
                                 </a>
-                                <p class="article-summary">Présentation du projet concernant l'accès à l'autonomie résidentielle pour les adultes présentant une déficience intellectuelle ou un autisme.</p>
-                                <p class="article-authors">Auteur.e.s : Martin Caouette, Sarah Pellerin, Michèle Lafontaine</p>
+                                <p class="article-summary">Coordination des acteurs municipaux et communautaires pour soutenir l'inclusion active dans les programmes de loisirs.</p>
+                                <p class="article-authors">Auteur : Jacques Laberge</p>
                             </div>
                         </article>
 
@@ -2079,31 +2280,6 @@
                                 </a>
                                 <p class="article-summary">Comment repenser l'activité récréative non pas sous l'angle de la simple adaptation, mais à travers l'expérience partagée et l'appartenance.</p>
                                 <p class="article-authors">Auteures : Hélène Carbonneau, Valérie Poulin, Amélie Garban</p>
-                            </div>
-                        </article>
-
-                        <article class="article-card" id="article-unir-forces">
-                            <div class="article-content">
-                                <div class="article-doi">Action communautaire</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/reussite-loisir.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers</a></h3>
-                                <a href="https://inclusionsociale.com/reussite-loisir.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Unir nos forces pour la réussite du loisir des personnes ayant des besoins particuliers')">
-                                    <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Plein air, plan d'eau et coalition communautaire">
-                                            <polygon class="mountain-left" points="40,90 95,36 150,90" fill="#d6cbb8" stroke="#4a5568" stroke-width="1.5"/>
-                                            <polygon class="mountain-right" points="120,90 185,28 250,90" fill="#e6decb" stroke="#1a202c" stroke-width="1.5"/>
-                                            <rect x="8" y="90" width="304" height="38" rx="4" fill="#dce6ea"/>
-                                            <path class="water-wave" d="M25 104 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#4a5568" stroke-width="2"/>
-                                            <circle class="coalition-node-1" cx="90" cy="120" r="6" fill="#7a2222"/>
-                                            <circle class="coalition-node-2" cx="160" cy="120" r="6" fill="#1a202c"/>
-                                            <circle class="coalition-node-3" cx="230" cy="120" r="6" fill="#7a2222"/>
-                                            <line class="coalition-link" x1="96" y1="120" x2="154" y2="120" stroke="#7a2222" stroke-width="2.5"/>
-                                            <line class="coalition-link" x1="166" y1="120" x2="224" y2="120" stroke="#1a202c" stroke-width="2.5"/>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">CONCERTATION COMMUNAUTAIRE &amp; PLEIN AIR</text>
-                                        </svg>
-                                    </div>
-                                </a>
-                                <p class="article-summary">Coordination des acteurs municipaux et communautaires pour soutenir l'inclusion active dans les programmes de loisirs.</p>
-                                <p class="article-authors">Auteur : Jacques Laberge</p>
                             </div>
                         </article>
 
@@ -2139,91 +2315,11 @@
                 </div>
             </section>
 
-            <!-- Grande case 3B : Travail en situation de handicap -->
-            <section class="theme-section" id="theme-3-travail" data-title="Travail en situation de handicap">
-                <div class="theme-box">
-                    <div class="theme-box-header">
-                        <h2 class="theme-title">Travail en situation de handicap</h2>
-                        <div class="theme-header-right">
-                            <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="12" y1="19" x2="12" y2="5"></line>
-                                    <polyline points="5 12 12 5 19 12"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="grid-container">
-                        <article class="article-card" id="article-travail-autistes">
-                            <div class="article-content">
-                                <div class="article-doi">Sociologie du travail</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">Le travail des personnes autistes en épicerie</a></h3>
-                                <a href="https://inclusionsociale.com/epicerie-travail-autistes.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">
-                                    <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Épicerie, panier d'achats et travailleur en milieu commercial">
-                                            <rect x="52" y="28" width="128" height="14" rx="3" fill="#7a2222"/>
-                                            <rect x="58" y="42" width="116" height="82" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <rect class="shelf-item shelf-item-1" x="68" y="54" width="24" height="18" fill="#1a202c"/>
-                                            <rect class="shelf-item shelf-item-2" x="102" y="54" width="24" height="18" fill="#4a5568"/>
-                                            <rect class="shelf-item shelf-item-3" x="136" y="54" width="24" height="18" fill="#7a2222"/>
-                                            <rect x="68" y="84" width="92" height="14" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
-                                            <g class="worker-group">
-                                                <circle cx="228" cy="70" r="8" fill="#1a202c"/>
-                                                <path d="M218 81 h20 v45 h-20 z" fill="#7a2222"/>
-                                                <rect x="216" y="88" width="24" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">EMPLOI ORDINAIRE &amp; MILIEU D'ÉPICERIE</text>
-                                        </svg>
-                                    </div>
-                                </a>
-                                <p class="article-summary">Étude empirique sur l'intégration professionnelle ordinaire, l'organisation des tâches et les aménagements relationnels en milieu commercial.</p>
-                                <p class="article-authors">Auteur.e.s : Frédéric Dumont, Claude Vincent, Alexandra Marchand</p>
-                            </div>
-                        </article>
-
-                        <article class="article-card" id="article-emploi-di">
-                            <div class="article-content">
-                                <div class="article-doi">Inclusion professionnelle</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/emploi-deficience-intellectuelle.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Emploi et déficience intellectuelle')">Emploi et déficience intellectuelle</a></h3>
-                                <a href="https://inclusionsociale.com/emploi-deficience-intellectuelle.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Emploi et déficience intellectuelle')">
-                                    <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Parcours professionnels en milieu ordinaire, accompagnement et reconnaissance des compétences">
-                                            <rect x="44" y="34" width="68" height="88" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <line x1="52" y1="54" x2="104" y2="54" stroke="#7a2222" stroke-width="2"/>
-                                            <line x1="52" y1="72" x2="104" y2="72" stroke="#4a5568" stroke-width="2"/>
-                                            <g class="emp-worker-left">
-                                                <circle cx="78" cy="84" r="7" fill="#7a2222"/>
-                                                <path d="M69 94 h18 v28 h-18 z" fill="#7a2222"/>
-                                            </g>
-                                            <rect x="208" y="34" width="68" height="88" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <circle cx="242" cy="54" r="10" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
-                                            <g class="emp-worker-right">
-                                                <circle cx="242" cy="84" r="7" fill="#1a202c"/>
-                                                <path d="M233 94 h18 v28 h-18 z" fill="#1a202c"/>
-                                            </g>
-                                            <line class="emp-bridge" x1="114" y1="78" x2="206" y2="78" stroke="#7a2222" stroke-width="2.2" stroke-dasharray="6 4"/>
-                                            <g class="emp-badge-center">
-                                                <circle cx="160" cy="78" r="15" fill="#7a2222" stroke="#FAF6EF" stroke-width="2"/>
-                                                <polyline class="emp-check" points="153,78 158,83 168,73" fill="none" stroke="#FAF6EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">PARCOURS EN MILIEU ORDINAIRE &amp; ACCOMPAGNEMENT</text>
-                                        </svg>
-                                    </div>
-                                </a>
-                                <p class="article-summary">Regards croisés sur l'intégration en emploi rémunéré en milieu régulier : accompagnement psychosocial, ajustement des routines, droit à l'essai et reconnaissance des compétences.</p>
-                                <p class="article-authors">Auteur.e.s : Martin Caouette, Sarah Pellerin, Michèle Lafontaine</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
             <!-- Grande case 1 : Espace urbain, transports et architecture -->
             <section class="theme-section" id="theme-1" data-title="Espace urbain, transports et architecture">
                 <div class="theme-box">
                     <div class="theme-box-header">
-                        <h2 class="theme-title">Espace urbain, transports et architecture</h2>
+                        <h2 class="theme-title">Mobilité</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
                             <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
@@ -2383,11 +2479,11 @@
                 </div>
             </section>
 
-            <!-- Grande case 2 : Éducation, langues et institutions scolaires -->
-            <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
+            <!-- Grande case 5 : Parrainage et mentorat -->
+            <section class="theme-section" id="theme-5" data-title="Parrainage et mentorat">
                 <div class="theme-box">
                     <div class="theme-box-header">
-                        <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
+                        <h2 class="theme-title">Parrainage et mentorat</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
                             <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
@@ -2399,127 +2495,75 @@
                         </div>
                     </div>
                     <div class="grid-container">
-                        <article class="article-card" id="article-kelly-anne">
+                        <article class="article-card" id="mentorat">
                             <div class="article-content">
-                                <div class="article-doi">Linguistique et éducation</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/kelly-anne.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">Dans la classe de Kelly-Anne, élève sourde signeure</a></h3>
-                                <a href="https://inclusionsociale.com/kelly-anne.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Dans la classe de Kelly-Anne, élève sourde signeure')">
+                                <div class="article-doi">Mentorat actif</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">Le Mentorat actif, une autre approche de l'accompagnement</a></h3>
+                                <a href="https://inclusionsociale.com/mentorat-actif.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">
                                     <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Élève sourde signeure, langue des signes et salle de classe">
-                                            <rect x="75" y="18" width="170" height="62" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2.5"/>
-                                            <path class="sign-hand-left" d="M122 66 v-22 m5-4 v26 m5-2 v24 m5-4 v20" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
-                                            <path class="sign-hand-right" d="M188 64 l14-16 m4 18 l10-20 m4 22 l6-18" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
-                                            <g class="student-left">
-                                                <circle cx="52" cy="96" r="8" fill="#7a2222"/>
-                                                <path d="M42 107 h20 v26 h-20 z" fill="#7a2222"/>
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Cercle de mentorat actif, groupe d'accompagnement et personne accompagnée">
+                                            <circle class="mentor-ring" cx="160" cy="74" r="42" fill="none" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 4"/>
+                                            <g class="mentee-center">
+                                                <circle cx="160" cy="70" r="9" fill="#1a202c"/>
+                                                <path d="M148 81 h24 v30 h-24 z" fill="#1a202c"/>
                                             </g>
-                                            <g class="student-center">
-                                                <circle cx="160" cy="100" r="7" fill="#4a5568"/>
-                                                <path d="M151 110 h18 v23 h-18 z" fill="#4a5568"/>
-                                            </g>
-                                            <g class="student-right">
-                                                <circle cx="268" cy="96" r="8" fill="#1a202c"/>
-                                                <path d="M258 107 h20 v26 h-20 z" fill="#1a202c"/>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LANGUE DES SIGNES &amp; SALLE DE CLASSE</text>
+                                            <circle class="mentor-node-1" cx="114" cy="54" r="7" fill="#7a2222"/>
+                                            <circle class="mentor-node-2" cx="206" cy="54" r="7" fill="#7a2222"/>
+                                            <circle class="mentor-node-3" cx="114" cy="98" r="7" fill="#4a5568"/>
+                                            <circle class="mentor-node-4" cx="206" cy="98" r="7" fill="#4a5568"/>
+                                            <line class="mentor-link-1" x1="121" y1="57" x2="151" y2="68" stroke="#7a2222" stroke-width="1.8"/>
+                                            <line class="mentor-link-2" x1="199" y1="57" x2="169" y2="68" stroke="#7a2222" stroke-width="1.8"/>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">ACCOMPAGNEMENT PAR UN GROUPE</text>
                                         </svg>
                                     </div>
                                 </a>
-                                <p class="article-summary">Immersion sociolinguistique dans le quotidien d'une élève pratiquant la Langue des Signes Québécoise au sein d'un établissement régulier.</p>
-                                <p class="article-authors">Auteur.e.s : Sylvain Letscher, Audrey Dupont, Rachel Berthiaume et als.</p>
+                                <p class="article-summary">De l'approche « une personne qui accompagne une autre personne » à une approche « un groupe qui accompagne une autre personne ».</p>
+                                <p class="article-authors">Auteures : Monique Maltais, Élise Milot</p>
                             </div>
                         </article>
 
-                        <article class="article-card" id="article-implants-cochleaires">
+                        <article class="article-card" id="mentorat-etudes-de-cas">
                             <div class="article-content">
-                                <div class="article-doi">Technologie et audition</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/implants-cochleaires.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">Implants cochléaires : enjeux et défis en milieu scolaire</a></h3>
-                                <a href="https://inclusionsociale.com/implants-cochleaires.html" class="article-infographic-link" onclick="openModal('bilan', 'Capacitisme', 'https://inclusionsociale.com/implants-cochleaires.html'); return false;">
+                                <div class="article-doi">Études de cas</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Parcours d’inclusion communautaire')">Parcours d’inclusion communautaire</a></h3>
+                                <a href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Parcours d’inclusion communautaire')">
                                     <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Implant cochléaire, ondes acoustiques et environnement scolaire">
-                                            <circle cx="92" cy="76" r="28" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <g class="implant-processor">
-                                                <rect x="111" y="52" width="12" height="22" rx="4" fill="#7a2222"/>
-                                                <circle cx="117" cy="48" r="6" fill="#1a202c"/>
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Quatre récits vécus du Mentorat actif (Dave, Odette, Christine et Denis)">
+                                            <line class="cas-link-1" x1="88" y1="54" x2="144" y2="74" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>
+                                            <line class="cas-link-2" x1="232" y1="54" x2="176" y2="74" stroke="#1a202c" stroke-width="2" stroke-dasharray="4 3"/>
+                                            <line class="cas-link-3" x1="88" y1="108" x2="144" y2="86" stroke="#4a5568" stroke-width="2" stroke-dasharray="4 3"/>
+                                            <line class="cas-link-4" x1="232" y1="108" x2="176" y2="86" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>
+                                            <g class="cas-hub">
+                                                <circle cx="160" cy="80" r="24" fill="#e6decb" stroke="#7a2222" stroke-width="2.5"/>
+                                                <circle cx="160" cy="74" r="6" fill="#7a2222"/>
+                                                <path d="M150 84 h20 v10 h-20 z" rx="2" fill="#7a2222"/>
                                             </g>
-                                            <path class="wave-arc-1" d="M141 54 q12 14 0 28" fill="none" stroke="#7a2222" stroke-width="2.5" stroke-linecap="round"/>
-                                            <path class="wave-arc-2" d="M151 46 q18 22 0 44" fill="none" stroke="#4a5568" stroke-width="2.5" stroke-linecap="round"/>
-                                            <path class="wave-arc-3" d="M161 38 q24 30 0 60" fill="none" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
-                                            <g class="classroom-board">
-                                                <rect x="195" y="84" width="86" height="44" rx="4" fill="#1a202c"/>
-                                                <rect x="205" y="94" width="66" height="24" rx="2" fill="#FAF6EF"/>
-                                                <line x1="238" y1="94" x2="238" y2="118" stroke="#7a2222" stroke-width="2"/>
+                                            <g class="cas-node-1">
+                                                <rect x="40" y="34" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
+                                                <circle cx="54" cy="50" r="5" fill="#7a2222"/>
+                                                <text x="76" y="53" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Dave</text>
                                             </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">IMPLANTS COCHLÉAIRES &amp; ACOUSTIQUE</text>
+                                            <g class="cas-node-2">
+                                                <rect x="226" y="34" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#1a202c" stroke-width="2"/>
+                                                <circle cx="240" cy="50" r="5" fill="#1a202c"/>
+                                                <text x="263" y="53" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Odette</text>
+                                            </g>
+                                            <g class="cas-node-3">
+                                                <rect x="36" y="94" width="60" height="32" rx="6" fill="#FAF6EF" stroke="#4a5568" stroke-width="2"/>
+                                                <circle cx="49" cy="110" r="5" fill="#4a5568"/>
+                                                <text x="74" y="113" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Christine</text>
+                                            </g>
+                                            <g class="cas-node-4">
+                                                <rect x="226" y="94" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
+                                                <circle cx="240" cy="110" r="5" fill="#7a2222"/>
+                                                <text x="262" y="113" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Denis</text>
+                                            </g>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">QUATRE RÉCITS VÉCUS DU MENTORAT ACTIF</text>
                                         </svg>
                                     </div>
                                 </a>
-                                <p class="article-summary">Évaluation des dynamiques d'intégration auditive et des adaptations acoustiques requises pour les enfants appareillés.</p>
-                                <p class="article-authors">Auteur.e.s : Normand Boucher, Marie-Ève Schmouth, Maude Gagnon</p>
-                            </div>
-                        </article>
-
-                        <article class="article-card" id="article-biblio-inclusive">
-                            <div class="article-content">
-                                <div class="article-doi">Étude institutionnelle</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/bibliotheque-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">Co-conception d'une bibliothèque scolaire inclusive</a></h3>
-                                <a href="https://inclusionsociale.com/bibliotheque-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une bibliothèque scolaire inclusive')">
-                                    <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Bibliothèque scolaire inclusive, rayonnages et usagers">
-                                            <rect x="44" y="28" width="122" height="98" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                            <line x1="44" y1="62" x2="166" y2="62" stroke="#1a202c" stroke-width="2"/>
-                                            <line x1="44" y1="94" x2="166" y2="94" stroke="#1a202c" stroke-width="2"/>
-                                            <rect class="book-item book-1" x="54" y="34" width="12" height="26" fill="#7a2222"/>
-                                            <rect class="book-item book-2" x="70" y="38" width="12" height="22" fill="#4a5568"/>
-                                            <rect class="book-item book-3" x="86" y="34" width="14" height="26" fill="#1a202c"/>
-                                            <rect class="book-item book-4" x="56" y="68" width="15" height="24" fill="#4a5568"/>
-                                            <rect class="book-item book-5" x="76" y="66" width="12" height="26" fill="#7a2222"/>
-                                            <g class="reader-left">
-                                                <circle cx="218" cy="74" r="8" fill="#1a202c"/>
-                                                <path d="M208 85 h20 v36 h-20 z" fill="#1a202c"/>
-                                            </g>
-                                            <g class="reader-right">
-                                                <circle cx="256" cy="78" r="8" fill="#7a2222"/>
-                                                <path d="M246 89 h20 v32 h-20 z" fill="#7a2222"/>
-                                            </g>
-                                            <rect class="shared-desk" x="210" y="106" width="54" height="8" rx="2" fill="#d6cbb8" stroke="#7a2222" stroke-width="1.5"/>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">BIBLIOTHÈQUE SCOLAIRE &amp; CO-CONCEPTION</text>
-                                        </svg>
-                                    </div>
-                                </a>
-                                <p class="article-summary">Réflexion méthodologique sur l'aménagement participatif des espaces documentaires scolaires ouverts à la diversité fonctionnelle.</p>
-                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
-                            </div>
-                        </article>
-
-                        <article class="article-card" id="article-classe-inclusive">
-                            <div class="article-content">
-                                <div class="article-doi">Pédagogie et espace</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/classe-inclusive.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">Co-conception d'une salle de classe inclusive</a></h3>
-                                <a href="https://inclusionsociale.com/classe-inclusive.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Co-conception d\'une salle de classe inclusive')">
-                                    <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Salle de classe ergonomique, tables accessibles et élèves">
-                                            <g class="pod-left">
-                                                <rect x="44" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#7a2222" stroke-width="2"/>
-                                                <circle cx="72" cy="50" r="7" fill="#1a202c"/>
-                                                <circle cx="112" cy="50" r="7" fill="#7a2222"/>
-                                            </g>
-                                            <g class="pod-right">
-                                                <rect x="180" y="28" width="96" height="44" rx="6" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
-                                                <circle cx="208" cy="50" r="7" fill="#4a5568"/>
-                                                <circle cx="248" cy="50" r="7" fill="#1a202c"/>
-                                            </g>
-                                            <path class="circulation-axis" d="M160 26 v106" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 4"/>
-                                            <g class="ergo-banner">
-                                                <rect x="86" y="92" width="148" height="28" rx="5" fill="#1a202c"/>
-                                                <text x="160" y="110" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#FAF6EF">ERGONOMIE &amp; CIRCULATION</text>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">AMÉNAGEMENT D'UNE CLASSE INCLUSIVE</text>
-                                        </svg>
-                                    </div>
-                                </a>
-                                <p class="article-summary">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
-                                <p class="article-authors">Auteur.e.s : Ernesto Morales, Julie Ruel</p>
+                                <p class="article-summary">Exploration du passage d’un accompagnement rassurant vers une participation citoyenne autonome au sein des milieux communautaires.</p>
+                                <p class="article-authors">Auteures : Monique Maltais, Élise Milot, Laurence Ouellet</p>
                             </div>
                         </article>
                     </div>
@@ -2634,11 +2678,11 @@
                 </div>
             </section>
 
-            <!-- Grande case 5 : Parrainage et mentorat -->
-            <section class="theme-section" id="theme-5" data-title="Parrainage et mentorat">
+            <!-- Grande case 3B : Travail en situation de handicap -->
+            <section class="theme-section" id="theme-3-travail" data-title="Travail en situation de handicap">
                 <div class="theme-box">
                     <div class="theme-box-header">
-                        <h2 class="theme-title">Parrainage et mentorat</h2>
+                        <h2 class="theme-title">Travail en situation de handicap</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
                             <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
@@ -2650,75 +2694,113 @@
                         </div>
                     </div>
                     <div class="grid-container">
-                        <article class="article-card" id="mentorat">
+                        <article class="article-card" id="article-travail-autistes">
                             <div class="article-content">
-                                <div class="article-doi">Mentorat actif</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-actif-bilan.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">Le Mentorat actif, une autre approche de l'accompagnement</a></h3>
-                                <a href="https://inclusionsociale.com/mentorat-actif.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le Mentorat actif, une autre approche de l\'accompagnement')">
+                                <div class="article-doi">Sociologie du travail</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/epicerie-travail-autistes.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">Le travail des personnes autistes en épicerie</a></h3>
+                                <a href="https://inclusionsociale.com/epicerie-travail-autistes.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Le travail des personnes autistes en épicerie')">
                                     <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Cercle de mentorat actif, groupe d'accompagnement et personne accompagnée">
-                                            <circle class="mentor-ring" cx="160" cy="74" r="42" fill="none" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 4"/>
-                                            <g class="mentee-center">
-                                                <circle cx="160" cy="70" r="9" fill="#1a202c"/>
-                                                <path d="M148 81 h24 v30 h-24 z" fill="#1a202c"/>
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Épicerie, panier d'achats et travailleur en milieu commercial">
+                                            <rect x="52" y="28" width="128" height="14" rx="3" fill="#7a2222"/>
+                                            <rect x="58" y="42" width="116" height="82" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect class="shelf-item shelf-item-1" x="68" y="54" width="24" height="18" fill="#1a202c"/>
+                                            <rect class="shelf-item shelf-item-2" x="102" y="54" width="24" height="18" fill="#4a5568"/>
+                                            <rect class="shelf-item shelf-item-3" x="136" y="54" width="24" height="18" fill="#7a2222"/>
+                                            <rect x="68" y="84" width="92" height="14" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <g class="worker-group">
+                                                <circle cx="228" cy="70" r="8" fill="#1a202c"/>
+                                                <path d="M218 81 h20 v45 h-20 z" fill="#7a2222"/>
+                                                <rect x="216" y="88" width="24" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
                                             </g>
-                                            <circle class="mentor-node-1" cx="114" cy="54" r="7" fill="#7a2222"/>
-                                            <circle class="mentor-node-2" cx="206" cy="54" r="7" fill="#7a2222"/>
-                                            <circle class="mentor-node-3" cx="114" cy="98" r="7" fill="#4a5568"/>
-                                            <circle class="mentor-node-4" cx="206" cy="98" r="7" fill="#4a5568"/>
-                                            <line class="mentor-link-1" x1="121" y1="57" x2="151" y2="68" stroke="#7a2222" stroke-width="1.8"/>
-                                            <line class="mentor-link-2" x1="199" y1="57" x2="169" y2="68" stroke="#7a2222" stroke-width="1.8"/>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">ACCOMPAGNEMENT PAR UN GROUPE</text>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">EMPLOI ORDINAIRE &amp; MILIEU D'ÉPICERIE</text>
                                         </svg>
                                     </div>
                                 </a>
-                                <p class="article-summary">De l'approche « une personne qui accompagne une autre personne » à une approche « un groupe qui accompagne une autre personne ».</p>
-                                <p class="article-authors">Auteures : Monique Maltais, Élise Milot</p>
+                                <p class="article-summary">Étude empirique sur l'intégration professionnelle ordinaire, l'organisation des tâches et les aménagements relationnels en milieu commercial.</p>
+                                <p class="article-authors">Auteur.e.s : Frédéric Dumont, Claude Vincent, Alexandra Marchand</p>
                             </div>
                         </article>
 
-                        <article class="article-card" id="mentorat-etudes-de-cas">
+                        <article class="article-card" id="article-emploi-di">
                             <div class="article-content">
-                                <div class="article-doi">Études de cas</div>
-                                <h3 class="article-title"><a href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Parcours d’inclusion communautaire')">Parcours d’inclusion communautaire</a></h3>
-                                <a href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Parcours d’inclusion communautaire')">
+                                <div class="article-doi">Inclusion professionnelle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/emploi-deficience-intellectuelle.html" style="text-decoration: none; color: inherit;" onclick="sendLog('Clic En ligne', 'Emploi et déficience intellectuelle')">Emploi et déficience intellectuelle</a></h3>
+                                <a href="https://inclusionsociale.com/emploi-deficience-intellectuelle.html" class="article-infographic-link" onclick="sendLog('Clic En ligne', 'Emploi et déficience intellectuelle')">
                                     <div class="article-media">
-                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Quatre récits vécus du Mentorat actif (Dave, Odette, Christine et Denis)">
-                                            <line class="cas-link-1" x1="88" y1="54" x2="144" y2="74" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>
-                                            <line class="cas-link-2" x1="232" y1="54" x2="176" y2="74" stroke="#1a202c" stroke-width="2" stroke-dasharray="4 3"/>
-                                            <line class="cas-link-3" x1="88" y1="108" x2="144" y2="86" stroke="#4a5568" stroke-width="2" stroke-dasharray="4 3"/>
-                                            <line class="cas-link-4" x1="232" y1="108" x2="176" y2="86" stroke="#7a2222" stroke-width="2" stroke-dasharray="4 3"/>
-                                            <g class="cas-hub">
-                                                <circle cx="160" cy="80" r="24" fill="#e6decb" stroke="#7a2222" stroke-width="2.5"/>
-                                                <circle cx="160" cy="74" r="6" fill="#7a2222"/>
-                                                <path d="M150 84 h20 v10 h-20 z" rx="2" fill="#7a2222"/>
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Parcours professionnels en milieu ordinaire, accompagnement et reconnaissance des compétences">
+                                            <rect x="44" y="34" width="68" height="88" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <line x1="52" y1="54" x2="104" y2="54" stroke="#7a2222" stroke-width="2"/>
+                                            <line x1="52" y1="72" x2="104" y2="72" stroke="#4a5568" stroke-width="2"/>
+                                            <g class="emp-worker-left">
+                                                <circle cx="78" cy="84" r="7" fill="#7a2222"/>
+                                                <path d="M69 94 h18 v28 h-18 z" fill="#7a2222"/>
                                             </g>
-                                            <g class="cas-node-1">
-                                                <rect x="40" y="34" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
-                                                <circle cx="54" cy="50" r="5" fill="#7a2222"/>
-                                                <text x="76" y="53" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Dave</text>
+                                            <rect x="208" y="34" width="68" height="88" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <circle cx="242" cy="54" r="10" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
+                                            <g class="emp-worker-right">
+                                                <circle cx="242" cy="84" r="7" fill="#1a202c"/>
+                                                <path d="M233 94 h18 v28 h-18 z" fill="#1a202c"/>
                                             </g>
-                                            <g class="cas-node-2">
-                                                <rect x="226" y="34" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#1a202c" stroke-width="2"/>
-                                                <circle cx="240" cy="50" r="5" fill="#1a202c"/>
-                                                <text x="263" y="53" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Odette</text>
+                                            <line class="emp-bridge" x1="114" y1="78" x2="206" y2="78" stroke="#7a2222" stroke-width="2.2" stroke-dasharray="6 4"/>
+                                            <g class="emp-badge-center">
+                                                <circle cx="160" cy="78" r="15" fill="#7a2222" stroke="#FAF6EF" stroke-width="2"/>
+                                                <polyline class="emp-check" points="153,78 158,83 168,73" fill="none" stroke="#FAF6EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                                             </g>
-                                            <g class="cas-node-3">
-                                                <rect x="36" y="94" width="60" height="32" rx="6" fill="#FAF6EF" stroke="#4a5568" stroke-width="2"/>
-                                                <circle cx="49" cy="110" r="5" fill="#4a5568"/>
-                                                <text x="74" y="113" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Christine</text>
-                                            </g>
-                                            <g class="cas-node-4">
-                                                <rect x="226" y="94" width="54" height="32" rx="6" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"/>
-                                                <circle cx="240" cy="110" r="5" fill="#7a2222"/>
-                                                <text x="262" y="113" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Denis</text>
-                                            </g>
-                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">QUATRE RÉCITS VÉCUS DU MENTORAT ACTIF</text>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">PARCOURS EN MILIEU ORDINAIRE &amp; ACCOMPAGNEMENT</text>
                                         </svg>
                                     </div>
                                 </a>
-                                <p class="article-summary">Exploration du passage d’un accompagnement rassurant vers une participation citoyenne autonome au sein des milieux communautaires.</p>
-                                <p class="article-authors">Auteures : Monique Maltais, Élise Milot, Laurence Ouellet</p>
+                                <p class="article-summary">Regards croisés sur l'intégration en emploi rémunéré en milieu régulier : accompagnement psychosocial, ajustement des routines, droit à l'essai et reconnaissance des compétences.</p>
+                                <p class="article-authors">Auteur.e.s : Martin Caouette, Sarah Pellerin, Michèle Lafontaine</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grande case 3A-1 : Vivre en appartement -->
+            <section class="theme-section" id="theme-3-appartement" data-title="Vivre en appartement">
+                <div class="theme-box">
+                    <div class="theme-box-header">
+                        <h2 class="theme-title">Vivre en appartement</h2>
+                        <div class="theme-header-right">
+                            <span class="theme-count-badge"></span>
+                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid-container">
+                        <article class="article-card" id="article-jai-mon-appart">
+                            <div class="article-content">
+                                <div class="article-doi">Autonomie résidentielle</div>
+                                <h3 class="article-title"><a href="https://inclusionsociale.com/appart.html" style="text-decoration: none; color: inherit;" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">« J'ai mon appart' ! » pour adultes DI et autistes</a></h3>
+                                <a href="https://inclusionsociale.com/appart.html" class="article-infographic-link" onclick="openModal('bilan', 'Appartements', 'https://inclusionsociale.com/appart.html'); return false;">
+                                    <div class="article-media">
+                                        <svg class="infographic-svg" viewBox="0 0 320 165" role="img" aria-label="Infographie : Appartement autonome, clé du logement et résident">
+                                            <polygon class="house-roof" points="105,60 160,22 215,60" fill="#7a2222"/>
+                                            <rect x="116" y="60" width="88" height="66" rx="4" fill="#e6decb" stroke="#1a202c" stroke-width="2"/>
+                                            <rect class="house-door" x="148" y="84" width="24" height="42" fill="#1a202c"/>
+                                            <rect class="house-window" x="124" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <rect class="house-window" x="178" y="70" width="18" height="16" rx="2" fill="#FAF6EF" stroke="#1a202c" stroke-width="1.5"/>
+                                            <g class="resident-fig">
+                                                <circle cx="62" cy="82" r="8" fill="#1a202c"/>
+                                                <path d="M52 93 h20 v33 h-20 z" fill="#1a202c"/>
+                                            </g>
+                                            <g class="house-key">
+                                                <circle cx="256" cy="78" r="10" fill="none" stroke="#7a2222" stroke-width="2.5"/>
+                                                <line x1="266" y1="78" x2="292" y2="78" stroke="#7a2222" stroke-width="2.5"/>
+                                                <line x1="284" y1="78" x2="284" y2="86" stroke="#7a2222" stroke-width="2.5"/>
+                                            </g>
+                                            <text x="160" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#7a2222" letter-spacing="0.04em">LOGEMENT INDÉPENDANT &amp; AUTONOMIE</text>
+                                        </svg>
+                                    </div>
+                                </a>
+                                <p class="article-summary">Présentation du projet concernant l'accès à l'autonomie résidentielle pour les adultes présentant une déficience intellectuelle ou un autisme.</p>
+                                <p class="article-authors">Auteur.e.s : Martin Caouette, Sarah Pellerin, Michèle Lafontaine</p>
                             </div>
                         </article>
                     </div>
@@ -2900,6 +2982,20 @@
                 }
             });
             indicator.textContent = currentPosition;
+
+            const sideLinks = document.querySelectorAll('.page-side-nav-link');
+            if (sideLinks.length) {
+                let activeId = 'presentation';
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 180) {
+                        activeId = section.id;
+                    }
+                });
+                sideLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('data-target') === activeId);
+                });
+            }
         });
 
         function toggleFloatingMenu(event) {
