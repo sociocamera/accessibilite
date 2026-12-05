@@ -626,17 +626,20 @@
             gap: 2.5rem;
         }
 
-        /* Barre de boutons côte-à-côte en haut de "Expériences vécues" */
+        /* Barre de boutons côte-à-côte (uniquement pour tablettes et téléphones <= 1024px) */
         .theme-jump-bar {
-            display: flex;
-            flex-wrap: nowrap;
+            display: none;
+            flex-wrap: wrap;
             align-items: center;
-            justify-content: space-between;
-            gap: 0.45rem;
-            overflow-x: auto;
-            scrollbar-width: none;
+            gap: 0.5rem;
             scroll-margin-top: calc(var(--topbar-height) + 1.25rem);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        @media (max-width: 1024px) {
+            .theme-jump-bar {
+                display: flex;
+            }
         }
 
         .theme-jump-bar::-webkit-scrollbar {
@@ -1738,6 +1741,82 @@
                 display: none !important;
             }
         }
+        .platform-management {
+            margin-top: 1.25rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--border-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .platform-management-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.9rem;
+        }
+
+        .platform-management-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+        }
+
+        .platform-member-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: transform 0.2s ease;
+        }
+
+        .platform-member-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .platform-member-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #7a2222;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+            background-color: #e6decb;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .platform-member-card:hover .platform-member-avatar {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 12px rgba(122, 34, 34, 0.22);
+        }
+
+        .platform-member-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .platform-member-affiliation {
+            display: block;
+            width: 100%;
+            font-size: 0.72rem;
+            line-height: 1.25;
+            color: var(--accent-color);
+            margin-top: 0.1rem;
+        }
+
+        @media (max-width: 640px) {
+            .platform-management-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1906,8 +1985,33 @@
                     <span class="header-badge">Une initiative conjointe du <a href="https://cirris.ulaval.ca/" target="_blank" rel="noopener noreferrer">Cirris<span class="external-icon">↗</span></a>, de <a href="https://villesinclusives.org/" target="_blank" rel="noopener noreferrer">PSVI<span class="external-icon">↗</span></a> et de la Revue Sociologie Visuelle</span>
                     <h1>Inclusion sociale et accessibilité</h1>
                     <p class="header-description">
-                        L'accessibilité ne saurait se réduire à une simple mise aux normes technique ou architecturale ; elle constitue le révélateur profond des structures politiques, symboliques et relationnelles qui régissent l'espace public et l'autonomie des sujets. À travers cette collection de contributions empiriques et théoriques, chaque article consigne une facette de cette mise en tension entre les prescriptions normatives de la cité et la réalité des parcours individuels.
+                        L'inclusion et accessibilité ne sauraient se réduire à une simple mise aux normes. Elles sont le révélateur profond des structures politiques, symboliques et relationnelles qui régissent l'espace public et l'autonomie des sujets. Croisant analyses empiriques, regards sociologiques et récits incarnés, la plateforme examine comment l'espace urbain, les institutions et les normes collectives façonnent ou entravent l'autonomie des personnes, tout en offrant un accès ouvert à ces ressources multimédias.
                     </p>
+                    <div class="platform-management">
+                        <div class="platform-management-title">Direction et gestion de la plateforme</div>
+                        <div class="platform-management-grid">
+                            <a href="https://inclusionsociale.com/editeurs.html" class="platform-member-card" onclick="sendLog('Clic Gestion plateforme', 'François Routhier')">
+                                <img src="https://lh3.googleusercontent.com/d/1wRAPFnC3BDUbbKxkMF5CD8goAQGu5rh1" alt="François Routhier" class="platform-member-avatar">
+                                <span class="platform-member-name">François Routhier</span>
+                                <span class="platform-member-affiliation">Cirris (dir. scientifique)</span>
+                            </a>
+                            <a href="https://inclusionsociale.com/editeurs.html" class="platform-member-card" onclick="sendLog('Clic Gestion plateforme', 'Pierre Fraser')">
+                                <img src="https://lh3.googleusercontent.com/d/1bOs_oPBWkRLWuZExRXS2lgX3Nqm2ZhXM" alt="Pierre Fraser" class="platform-member-avatar">
+                                <span class="platform-member-name">Pierre Fraser</span>
+                                <span class="platform-member-affiliation">Revue Sociologie Visuelle (dir.)</span>
+                            </a>
+                            <a href="https://inclusionsociale.com/editeurs.html" class="platform-member-card" onclick="sendLog('Clic Gestion plateforme', 'Krista Best')">
+                                <img src="https://lh3.googleusercontent.com/d/124irlblASqsQY_Cd1dLYDZdy4rKu3WPv" alt="Krista Best" class="platform-member-avatar">
+                                <span class="platform-member-name">Krista Best</span>
+                                <span class="platform-member-affiliation">Cirris + PSVI</span> 
+                            </a>
+                            <a href="https://inclusionsociale.com/editeurs.html" class="platform-member-card" onclick="sendLog('Clic Gestion plateforme', 'Anne-Julie Asselin')">
+                                <img src="https://lh3.googleusercontent.com/d/1oKD-BNIl-OeIMnXKlUHRdpeGAgmCUXGO" alt="Anne-Julie Asselin" class="platform-member-avatar">
+                                <span class="platform-member-name">Anne-Julie Asselin</span>
+                                <span class="platform-member-affiliation">Cirris (logistique)</span>
+                            </a>
+                        </div>
+                    </div>
                     <div class="header-meta"></div>
                 </div>
 
@@ -1929,6 +2033,16 @@
         </header>
 
         <main>
+            <nav class="theme-jump-bar" id="themes-nav" aria-label="Accès rapide aux thématiques">
+                <a href="#theme-2" class="theme-jump-btn">Éducation, langues et institutions scolaires</a>
+                <a href="#theme-4" class="theme-jump-btn">Expériences vécues</a>
+                <a href="#theme-3-loisirs" class="theme-jump-btn">Loisirs et culture</a>
+                <a href="#theme-1" class="theme-jump-btn">Mobilité</a>
+                <a href="#theme-5" class="theme-jump-btn">Parrainage et mentorat</a>
+                <a href="#theme-4-politiques-publiques" class="theme-jump-btn">Politiques publiques</a>
+                <a href="#theme-3-travail" class="theme-jump-btn">Travail en situation de handicap</a>
+                <a href="#theme-3-appartement" class="theme-jump-btn">Vivre en appartement</a>
+            </nav>
 
                         <!-- Grande case 2 : Éducation, langues et institutions scolaires -->
             <section class="theme-section" id="theme-2" data-title="Éducation, langues et institutions scolaires">
@@ -1937,7 +2051,7 @@
                         <h2 class="theme-title">Éducation, langues et institutions scolaires</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2080,7 +2194,7 @@
                         <h2 class="theme-title">Expériences vécues</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2222,7 +2336,7 @@
                         <h2 class="theme-title">Loisirs et culture</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2322,7 +2436,7 @@
                         <h2 class="theme-title">Mobilité</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2486,7 +2600,7 @@
                         <h2 class="theme-title">Parrainage et mentorat</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2577,7 +2691,7 @@
                         <h2 class="theme-title">Politiques publiques</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2685,7 +2799,7 @@
                         <h2 class="theme-title">Travail en situation de handicap</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
@@ -2765,7 +2879,7 @@
                         <h2 class="theme-title">Vivre en appartement</h2>
                         <div class="theme-header-right">
                             <span class="theme-count-badge"></span>
-                            <a href="#themes-nav" class="theme-back-top-btn" title="Retourner aux boutons des thématiques" aria-label="Retourner aux boutons des thématiques">
+                            <a href="#presentation" class="theme-back-top-btn" title="Retourner en haut de la page" aria-label="Retourner en haut de la page">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="19" x2="12" y2="5"></line>
                                     <polyline points="5 12 12 5 19 12"></polyline>
