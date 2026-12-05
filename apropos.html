@@ -723,6 +723,81 @@
             .pillars-grid { grid-template-columns: 1fr; }
             .about-hero h1 { font-size: 1.65rem; }
         }
+
+        /* Menu flottant latéral de navigation dans la page */
+        .page-toc-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: max(1rem, calc((100vw - 1080px) / 2 - 235px));
+            width: 210px;
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.9rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            z-index: 950;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #dfd6c7;
+        }
+
+        .page-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .page-toc-list a {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .page-toc-list a:hover {
+            background-color: #eae2d3;
+            color: #7a2222;
+        }
+
+        .page-toc-list a.is-active {
+            background-color: #7a2222;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1580px) {
+            .page-toc-nav {
+                left: 14px;
+                width: 205px;
+            }
+            .main-wrapper {
+                padding-left: 245px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .page-toc-nav {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -857,12 +932,24 @@
         </nav>
     </div>
 
+    <!-- Menu flottant de navigation dans la page -->
+    <aside class="page-toc-nav" aria-label="Navigation dans la page">
+        <div class="page-toc-title">Dans cette page</div>
+        <ul class="page-toc-list">
+            <li><a href="#presentation" class="is-active">Présentation</a></li>
+            <li><a href="#section-01">01. Genèse scientifique</a></li>
+            <li><a href="#section-02">02. Architecture et synergie</a></li>
+            <li><a href="#section-03">03. Chantiers thématiques</a></li>
+            <li><a href="#section-04">04. Gouvernance et citation</a></li>
+        </ul>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite : PAGE À PROPOS -->
     <div class="main-wrapper">
         <main class="about-container">
 
             <!-- En-tête éditorial -->
-            <header class="about-hero">
+            <header class="about-hero" id="presentation" style="scroll-margin-top: 85px;">
                 <span class="about-kicker">Revue Sociologie Visuelle • N° 4 et 5</span>
                 <h1>À propos de la plateforme <em>Inclusion sociale et accessibilité</em></h1>
                 <p class="about-lead drop-cap">
@@ -891,7 +978,7 @@
             </section>
 
             <!-- Section 1 : Genèse et architecture -->
-            <section class="about-section">
+            <section class="about-section" id="section-01" style="scroll-margin-top: 85px;">
                 <h2><span class="sec-num">01</span> Genèse scientifique et partenariat institutionnel</h2>
                 <p>
                     La plateforme est née en 2022 d'une collaboration étroite entre le <strong>Centre interdisciplinaire de recherche en réadaptation et intégration sociale (CIRRIS)</strong>, l'équipe de recherche <strong>Participation sociale et villes inclusives (PSVI)</strong>, la <strong>Revue Sociologie Visuelle</strong> et l'éditeur PhotoSociété. Plutôt que de cantonner les résultats de recherche aux seuls cercles universitaires spécialisés, ce dispositif propose une édition numérique interactive où l'analyse sociologique écrite dialogue directement avec l'image documentaire.
@@ -913,7 +1000,7 @@
             </section>
 
             <!-- CARTE INTERACTIVE 1 : Écosystème de la plateforme -->
-            <section class="about-section" aria-labelledby="map1-title">
+            <section class="about-section" id="section-02" style="scroll-margin-top: 85px;" aria-labelledby="map1-title">
                 <h2><span class="sec-num">02</span> Architecture et synergie de la plateforme</h2>
 <p>
   Explorez l'articulation entre les quatre pôles qui structurent le fonctionnement d'<strong>inclusionsociale.com</strong>.<br>
@@ -991,7 +1078,7 @@
             </section>
 
             <!-- CARTE INTERACTIVE 2 : Axes thématiques du numéro -->
-            <section class="about-section" aria-labelledby="map2-title">
+            <section class="about-section" id="section-03" style="scroll-margin-top: 85px;" aria-labelledby="map2-title">
                 <h2><span class="sec-num">03</span> Cartographie des chantiers thématiques</h2>
                 <p>
                     Les travaux rassemblés sur la plateforme abordent l'inclusion sociale sous l'angle des environnements capacitants. Cliquez sur chacun des cinq domaines d'intervention pour examiner les problématiques étudiées par les équipes de recherche.
@@ -1073,7 +1160,7 @@
             </section>
 
             <!-- Section 4 : Gouvernance éditoriale et citation -->
-            <section class="about-section">
+            <section class="about-section" id="section-04" style="scroll-margin-top: 85px;">
                 <h2><span class="sec-num">04</span> Gouvernance éditoriale, transparence et citation</h2>
                 <p>
                     Les textes scientifiques publiés sur <strong>inclusionsociale.com</strong> sont rédigés par les chercheuses, chercheurs et praticiens signataires et citoyens sous la supervision éditoriale de Pierre Fraser et Olivier Bernard, avec la collaboration de l'équipe de coédition. Conformément aux normes d'intégrité scientifique et de transparence numérique, les outils numériques sont mobilisés exclusivement pour la structuration web, l'infographie interactive et la diffusion multilingue, tandis que l'analyse empirique et la validation éditoriale demeurent entièrement sous responsabilité humaine.
@@ -1399,6 +1486,52 @@ action: {
                 closeProposalModal();
             }
         });
+
+        /* Navigation flottante intra-page */
+        (function initPageToc() {
+            const tocLinks = document.querySelectorAll('.page-toc-list a');
+            const sections = [
+                document.getElementById('presentation'),
+                document.getElementById('section-01'),
+                document.getElementById('section-02'),
+                document.getElementById('section-03'),
+                document.getElementById('section-04')
+            ].filter(Boolean);
+
+            tocLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    if (targetId === 'presentation') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetEl = document.getElementById(targetId);
+                        if (targetEl) {
+                            e.preventDefault();
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY < 140) {
+                    tocLinks.forEach(l => l.classList.remove('is-active'));
+                    if (tocLinks[0]) tocLinks[0].classList.add('is-active');
+                    return;
+                }
+                let currentId = 'presentation';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 140) {
+                        currentId = sec.id;
+                    }
+                });
+                tocLinks.forEach(link => {
+                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+                });
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html>
