@@ -321,6 +321,78 @@
             border-left-color: #7a2222;
         }
 
+
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone d'affichage) */
+        .floating-page-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 28px);
+            left: 16px;
+            width: 225px;
+            background-color: #FDFBF7;
+            border: 1px solid #e5dec9;
+            border-radius: 8px;
+            padding: 1rem 0.9rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-page-nav-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ece5d3;
+        }
+
+        .floating-page-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .floating-page-nav-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            border-left: 2px solid #d4c5b9;
+            transition: background-color 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+        }
+
+        .floating-page-nav-link:hover,
+        .floating-page-nav-link.active {
+            background-color: #f2ede4;
+            color: #7a2222;
+            font-weight: 600;
+            border-left-color: #7a2222;
+        }
+
+        @media (max-width: 1760px) {
+            .main-wrapper {
+                padding-left: 260px;
+            }
+        }
+
+        /* Masquer le menu flottant sur les téléphones et les tablettes */
+        @media (max-width: 1024px) {
+            .floating-page-nav {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 1rem;
+            }
+        }
+
         /* Conteneur principal pleine largeur sous la topbar (élargi de 20%) */
         .main-wrapper {
             margin-left: 0;
@@ -1016,6 +1088,21 @@
 
         </div>
     </aside>
+
+    <!-- Menu flottant fixe de navigation dans la page (desktop uniquement) -->
+    <nav class="floating-page-nav" aria-label="Navigation dans la page">
+        <div class="floating-page-nav-title">Dans cet article</div>
+        <ul class="floating-page-nav-list">
+            <li><a href="#top-presentation" class="floating-page-nav-link active">Présentation</a></li>
+            <li><a href="#sec-introduction" class="floating-page-nav-link">Introduction</a></li>
+            <li><a href="#sec-besoins" class="floating-page-nav-link">1. Les besoins de l’école l’Envol</a></li>
+            <li><a href="#sec-methodologie" class="floating-page-nav-link">2. Méthodologie</a></li>
+            <li><a href="#sec-resultats" class="floating-page-nav-link">3. Résultats</a></li>
+            <li><a href="#sec-discussion" class="floating-page-nav-link">4. Discussion</a></li>
+            <li><a href="#sec-conclusion" class="floating-page-nav-link">Conclusion</a></li>
+            <li><a href="#sec-references" class="floating-page-nav-link">Références bibliographiques</a></li>
+        </ul>
+    </nav>
 
     <!-- Zone de contenu dynamique à droite -->
     <div class="main-wrapper" id="top-presentation">
@@ -2040,6 +2127,47 @@
                 sendLog("Résumé", lang.toUpperCase() + " — Lire moins");
             }
         }
+
+
+        // Suivi du défilement pour mettre en évidence la section active dans le menu flottant
+        (function() {
+            const navLinks = document.querySelectorAll('.floating-page-nav-link');
+            const sectionIds = [
+                'top-presentation',
+                'sec-introduction',
+                'sec-besoins',
+                'sec-methodologie',
+                'sec-resultats',
+                'sec-discussion',
+                'sec-conclusion',
+                'sec-references'
+            ];
+
+            function updateActiveNavLink() {
+                if (!navLinks.length) return;
+                const scrollPos = window.scrollY + 130;
+                let currentId = sectionIds[0];
+
+                for (let i = 0; i < sectionIds.length; i++) {
+                    const el = document.getElementById(sectionIds[i]);
+                    if (el && el.offsetTop <= scrollPos) {
+                        currentId = sectionIds[i];
+                    }
+                }
+
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 40) {
+                    currentId = sectionIds[sectionIds.length - 1];
+                }
+
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    link.classList.toggle('active', href === '#' + currentId);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+            window.addEventListener('DOMContentLoaded', updateActiveNavLink);
+        })();
 
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
