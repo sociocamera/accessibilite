@@ -1059,6 +1059,84 @@
             border: none;
         }
 
+
+        /* Menu flottant de navigation dans la page (à gauche de la zone dynamique d'affichage, desktop uniquement) */
+        .page-floating-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: max(14px, calc(50% - 530px - 235px));
+            width: 215px;
+            background-color: #FDFBF7;
+            border: 1px solid #dfd6c7;
+            border-radius: 8px;
+            padding: 0.9rem 0.95rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-floating-nav-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #ece5d8;
+        }
+
+        .page-floating-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-floating-nav-link {
+            display: block;
+            font-size: 0.79rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.32rem 0.55rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            line-height: 1.32;
+            transition: background-color 0.15s, color 0.15s, border-left-color 0.15s;
+        }
+
+        .page-floating-nav-link:hover {
+            background-color: #f2ede4;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        /* Masquer le menu flottant de navigation sur téléphones et tablettes */
+        @media (max-width: 1540px) {
+            .page-floating-nav {
+                display: none !important;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more dans les résumés */
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.25rem;
+            text-decoration: underline;
+            display: inline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
         @media (max-width: 1180px) {
             .top-navbar {
                 padding: 0.45rem 1rem 0.45rem 8.8rem;
@@ -1251,6 +1329,22 @@
         <div class="top-navbar-location" id="locationIndicator">Traumatisme cranio-cérébral et soutien social</div>
     </header>
 
+    <!-- Menu flottant de navigation dans la page (à gauche de la zone dynamique d'affichage) -->
+    <nav class="page-floating-nav" aria-label="Navigation dans la page">
+        <div class="page-floating-nav-title">Dans cet article</div>
+        <ul class="page-floating-nav-list">
+            <li><a href="#presentation-haut" class="page-floating-nav-link" onclick="scrollToTop(event)">Présentation</a></li>
+            <li><a href="#sec-intro" class="page-floating-nav-link">Introduction</a></li>
+            <li><a href="#sec-1" class="page-floating-nav-link">1. Le point de départ : recherche partenariale</a></li>
+            <li><a href="#sec-2" class="page-floating-nav-link">2. Être proche aidant : ruptures et continuités</a></li>
+            <li><a href="#sec-3" class="page-floating-nav-link">3. Les associations TCC : point de connexions</a></li>
+            <li><a href="#sec-4" class="page-floating-nav-link">4. Agir en collaboration pour l’accès</a></li>
+            <li><a href="#sec-5" class="page-floating-nav-link">5. Leçons tirées de la pandémie</a></li>
+            <li><a href="#sec-conclusion" class="page-floating-nav-link">Conclusion</a></li>
+            <li><a href="#sec-references" class="page-floating-nav-link">Références bibliographiques</a></li>
+        </ul>
+    </nav>
+
     <!-- Zone de contenu principale -->
     <div class="main-wrapper" id="presentation-haut">
         <main class="article-container">
@@ -1306,7 +1400,7 @@
                 <div class="whitish-box abstract-box-text">
                     <span class="box-label">Résumé</span>
                     <p>
-                        Plus de 130 000 Canadiens vivent avec les conséquences d’un traumatisme cranio-cérébral (TCC)<a class="fn-link" href="#sdfootnote1"><sup>1</sup></a>, qui est l’une des principales causes de limitations fonctionnelles à long terme<a class="fn-link" href="#sdfootnote2"><sup>2-3</sup></a>. En vue de les aider à reprendre leurs activités et s’engager dans la communauté, d’importantes ressources pour leur réadaptation et le soutien à la participation sociale sont déployées pendant plusieurs mois, voire plusieurs années<a class="fn-link" href="#sdfootnote4"><sup>4</sup></a>. Malgré cela, plus de la moitié des personnes rencontrent des obstacles à long terme à la suite du retour dans la communauté<a class="fn-link" href="#sdfootnote5"><sup>5</sup></a>. Plusieurs vivent des ruptures relationnelles, la perte d’emploi, des pressions financières ou encore des défis à trouver un nouveau milieu de vie approprié. Comment mieux soutenir leur inclusion et leur participation sociale ? <strong>Et si on agissait en amont, sur nos environnements sociaux, afin de créer des communautés plus inclusives où ces personnes se sentent accueillies et soutenues ?</strong>
+                        Plus de 130 000 Canadiens vivent avec les conséquences d’un traumatisme cranio-cérébral (TCC)<a class="fn-link" href="#sdfootnote1"><sup>1</sup></a>, qui est l’une des principales causes de limitations fonctionnelles à long terme<a class="fn-link" href="#sdfootnote2"><sup>2-3</sup></a>. En vue de les aider à reprendre leurs activités et s’engager dans la communauté, d’importantes ressources pour leur réadaptation et le soutien à la participation sociale sont déployées pendant plusieurs mois, voire plusieurs années<a class="fn-link" href="#sdfootnote4"><sup>4</sup></a>.<span id="abstractFrDots"> </span><span id="abstractFrMore" style="display: none;"> Malgré cela, plus de la moitié des personnes rencontrent des obstacles à long terme à la suite du retour dans la communauté<a class="fn-link" href="#sdfootnote5"><sup>5</sup></a>. Plusieurs vivent des ruptures relationnelles, la perte d’emploi, des pressions financières ou encore des défis à trouver un nouveau milieu de vie approprié. Comment mieux soutenir leur inclusion et leur participation sociale ? <strong>Et si on agissait en amont, sur nos environnements sociaux, afin de créer des communautés plus inclusives où ces personnes se sentent accueillies et soutenues ?</strong></span> <button type="button" class="abstract-toggle-btn" id="abstractFrBtn" onclick="toggleAbstractText('abstractFrMore', 'abstractFrBtn', 'Afficher plus…', 'Afficher moins')" aria-expanded="false">Afficher plus…</button>
                     </p>
                     <div class="abstract-keywords">
                         <strong>Mots-clés. —</strong> Inclusion sociale ; participation sociale ; proches aidants ; services communautaires ; soutien social ; traumatisme craniocérébral.
@@ -1316,7 +1410,7 @@
                 <div class="whitish-box abstract-box-text" lang="en">
                     <span class="box-label">Abstract</span>
                     <p>
-                        More than 130,000 Canadians live with the consequences of a traumatic brain injury (TBI), which is one of the leading causes of long-term functional limitations. To help them resume their daily activities and engage in the community, substantial rehabilitation and social participation resources are deployed over several months or even years. Despite these efforts, more than half of affected individuals encounter persistent barriers upon returning to community life, including relationship breakdowns, job loss, financial strain, and difficulties securing suitable housing. How can we better support their social inclusion and participation? <strong>What if we acted upstream on our social environments to foster more inclusive communities where individuals living with TBI and their caregivers feel genuinely welcomed and supported?</strong>
+                        More than 130,000 Canadians live with the consequences of a traumatic brain injury (TBI), which is one of the leading causes of long-term functional limitations. To help them resume their daily activities and engage in the community, substantial rehabilitation and social participation resources are deployed over several months or even years. Despite these efforts, more than half of affected individuals encounter persistent barriers<span id="abstractEnDots">… </span><span id="abstractEnMore" style="display: none;"> upon returning to community life, including relationship breakdowns, job loss, financial strain, and difficulties securing suitable housing. How can we better support their social inclusion and participation? <strong>What if we acted upstream on our social environments to foster more inclusive communities where individuals living with TBI and their caregivers feel genuinely welcomed and supported?</strong></span><button type="button" class="abstract-toggle-btn" id="abstractEnBtn" onclick="toggleAbstractText('abstractEnMore', 'abstractEnBtn', 'Show more…', 'Show less', 'abstractEnDots')" aria-expanded="false">Show more…</button>
                     </p>
                     <div class="abstract-keywords">
                         <strong>Keywords. —</strong> Social inclusion; social participation; family caregivers; community services; social support; traumatic brain injury.
@@ -2057,6 +2151,21 @@
             closeFloatingMenu();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             history.replaceState(null, '', '#presentation-haut');
+        }
+
+
+        function toggleAbstractText(moreId, btnId, showLabel, hideLabel, dotsId) {
+            const moreEl = document.getElementById(moreId);
+            const btnEl = document.getElementById(btnId);
+            const dotsEl = dotsId ? document.getElementById(dotsId) : null;
+            if (!moreEl || !btnEl) return;
+            const isHidden = moreEl.style.display === 'none';
+            moreEl.style.display = isHidden ? 'inline' : 'none';
+            if (dotsEl) {
+                dotsEl.style.display = isHidden ? 'none' : 'inline';
+            }
+            btnEl.textContent = isHidden ? hideLabel : showLabel;
+            btnEl.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
         }
 
         function toggleSubmenu(event, submenuId, arrowId) {
