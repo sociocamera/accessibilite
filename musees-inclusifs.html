@@ -821,6 +821,99 @@
                 font-size: 1.65rem;
             }
         }
+
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique) */
+        .page-toc-sidebar {
+            position: fixed;
+            top: 90px;
+            left: max(14px, calc((100vw - 1060px) / 2 - 235px));
+            width: 215px;
+            background-color: #FCF9F4;
+            border: 1px solid #e3dcd0;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            z-index: 950;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e2d9c8;
+        }
+
+        .page-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-toc-link {
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            line-height: 1.3;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-toc-link:hover,
+        .page-toc-link.active {
+            background-color: #f2ede4;
+            color: var(--bordeaux);
+            border-left-color: var(--bordeaux);
+            font-weight: 600;
+        }
+
+        .page-toc-link.sub-link {
+            padding-left: 1rem;
+            font-size: 0.74rem;
+        }
+
+        @media (max-width: 1540px) {
+            .page-toc-sidebar {
+                left: 14px;
+                width: 195px;
+            }
+            .main-wrapper {
+                padding-left: 225px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .page-toc-sidebar {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 2rem;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more pour Résumé et Abstract */
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--bordeaux);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.3rem;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: var(--bordeaux-dark);
+        }
     </style>
 </head>
 <body>
@@ -966,6 +1059,24 @@
         <div class="top-navbar-location" id="locationIndicator">Les musées inclusifs (MNBAQ)</div>
     </header>
 
+    <!-- Menu flottant fixe à gauche de la zone dynamique (desktop uniquement) -->
+    <aside class="page-toc-sidebar" aria-label="Sommaire de l'article">
+        <div class="page-toc-title">Dans cet article</div>
+        <nav class="page-toc-list">
+            <a href="#top-presentation" class="page-toc-link active" onclick="scrollToSection(event, 'top-presentation')">Présentation</a>
+            <a href="#sec-intro" class="page-toc-link" onclick="scrollToSection(event, 'sec-intro')">Introduction</a>
+            <a href="#sec-1" class="page-toc-link" onclick="scrollToSection(event, 'sec-1')">1. Les musées inclusifs</a>
+            <a href="#sec-2" class="page-toc-link" onclick="scrollToSection(event, 'sec-2')">2. L’accès inclusif au MNBAQ</a>
+            <a href="#sec-3" class="page-toc-link" onclick="scrollToSection(event, 'sec-3')">3. Cadre théorique et méthodologie</a>
+            <a href="#sec-4" class="page-toc-link" onclick="scrollToSection(event, 'sec-4')">4. Résultats et recommandations</a>
+            <a href="#sec-4-avant" class="page-toc-link sub-link" onclick="scrollToSection(event, 'sec-4-avant')">Avant la visite</a>
+            <a href="#sec-4-pendant" class="page-toc-link sub-link" onclick="scrollToSection(event, 'sec-4-pendant')">Pendant la visite</a>
+            <a href="#sec-4-apres" class="page-toc-link sub-link" onclick="scrollToSection(event, 'sec-4-apres')">Après la visite</a>
+            <a href="#sec-conclusion" class="page-toc-link" onclick="scrollToSection(event, 'sec-conclusion')">Conclusion</a>
+            <a href="#sec-references" class="page-toc-link" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a>
+        </nav>
+    </aside>
+
     <!-- Zone de contenu dynamique -->
     <div class="main-wrapper" id="top-presentation">
         <main class="article-container">
@@ -1008,7 +1119,8 @@
                 <div class="abstract-box">
                     <h3>Résumé</h3>
                     <p>
-                        Notre article consistera à rendre compte du partage d’expériences entre l’équipe du MNBAQ, les usagers PAI (personnes ayant des incapacités), les experts et les scientifiques autour de l’accessibilité universelle. Il permettra de dégager des recommandations générales et spécifiques pour améliorer l’expérience de visite inclusive selon les limitations des personnes. Il expliquera les défis que le MNBAQ doit relever et les actions entreprises depuis la fin de la recherche pour initier le changement.
+                        <span id="resume-short">Notre article consistera à rendre compte du partage d’expériences entre l’équipe du MNBAQ, les usagers PAI (personnes ayant des incapacités), les experts et les scientifiques autour de l’accessibilité universelle. Il permettra de dégager des recommandations générales et spécifiques pour améliorer l’expérience de visite inclusive selon les limitations des personnes. Il expliquera les défis que le MNBAQ doit relever…</span><span id="resume-full" style="display: none;">Notre article consistera à rendre compte du partage d’expériences entre l’équipe du MNBAQ, les usagers PAI (personnes ayant des incapacités), les experts et les scientifiques autour de l’accessibilité universelle. Il permettra de dégager des recommandations générales et spécifiques pour améliorer l’expérience de visite inclusive selon les limitations des personnes. Il expliquera les défis que le MNBAQ doit relever et les actions entreprises depuis la fin de la recherche pour initier le changement.</span>
+                        <button type="button" class="abstract-toggle-btn" id="resume-btn" onclick="toggleAbstract('resume', 'Afficher plus…', 'Afficher moins')">Afficher plus…</button>
                     </p>
                     <div class="abstract-keywords">
                         <strong>Mots clés :</strong> Accessibilité ; inclusion ; médiation ; musée ; PAI.
@@ -1018,7 +1130,8 @@
                 <div class="abstract-box" lang="en">
                     <h3>Abstract</h3>
                     <p>
-                        This article reports on the sharing of experiences between the Musée national des beaux-arts du Québec (MNBAQ) team, users with disabilities (PWDs), experts, and researchers around universal accessibility. It identifies general and specific recommendations to enhance an inclusive visitor experience tailored to individuals' diverse limitations. Finally, it outlines the organizational challenges the MNBAQ faces and the concrete actions undertaken since the completion of the study to initiate systemic change.
+                        <span id="abstract-short">This article reports on the sharing of experiences between the Musée national des beaux-arts du Québec (MNBAQ) team, users with disabilities (PWDs), experts, and researchers around universal accessibility. It identifies general and specific recommendations to enhance an inclusive visitor experience tailored to individuals' diverse limitations. Finally, it outlines the organizational challenges the MNBAQ faces and the concrete actions undertaken…</span><span id="abstract-full" style="display: none;">This article reports on the sharing of experiences between the Musée national des beaux-arts du Québec (MNBAQ) team, users with disabilities (PWDs), experts, and researchers around universal accessibility. It identifies general and specific recommendations to enhance an inclusive visitor experience tailored to individuals' diverse limitations. Finally, it outlines the organizational challenges the MNBAQ faces and the concrete actions undertaken since the completion of the study to initiate systemic change.</span>
+                        <button type="button" class="abstract-toggle-btn" id="abstract-btn" onclick="toggleAbstract('abstract', 'Show more…', 'Show less')">Show more…</button>
                     </p>
                     <div class="abstract-keywords">
                         <strong>Keywords:</strong> Accessibility; inclusion; mediation; museum; persons with disabilities.
@@ -1913,6 +2026,38 @@
                 if (panel) panel.classList.remove('open');
                 if (btn) btn.setAttribute('aria-expanded', 'false');
             }
+        });
+
+        function toggleAbstract(prefix, moreLabel, lessLabel) {
+            const shortEl = document.getElementById(prefix + '-short');
+            const fullEl = document.getElementById(prefix + '-full');
+            const btnEl = document.getElementById(prefix + '-btn');
+            if (fullEl.style.display === 'none') {
+                shortEl.style.display = 'none';
+                fullEl.style.display = 'inline';
+                btnEl.textContent = lessLabel;
+            } else {
+                shortEl.style.display = 'inline';
+                fullEl.style.display = 'none';
+                btnEl.textContent = moreLabel;
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const tocLinks = document.querySelectorAll('.page-toc-link');
+            if (!tocLinks.length) return;
+            const sections = ['top-presentation', 'sec-intro', 'sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-4-avant', 'sec-4-pendant', 'sec-4-apres', 'sec-conclusion', 'sec-references'];
+            let currentId = 'top-presentation';
+            const scrollPos = window.scrollY + 130;
+            for (const id of sections) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollPos) {
+                    currentId = id;
+                }
+            }
+            tocLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
         });
     </script>
 </body>
