@@ -990,6 +990,71 @@
                 grid-template-columns: 1fr;
             }
         }
+    
+        /* Menu flottant fixe de navigation dans la page (à gauche, desktop uniquement) */
+        .floating-page-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: 1.25rem;
+            width: 230px;
+            background-color: var(--pale-box-bg);
+            border: 1px solid #e5ddd0;
+            border-radius: 8px;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-page-toc-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ebe4d8;
+        }
+
+        .floating-page-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .floating-page-toc-link {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.55rem;
+            border-radius: 4px;
+            border-left: 2px solid #d4c5b9;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .floating-page-toc-link:hover,
+        .floating-page-toc-link.active {
+            background-color: #f2ede4;
+            color: var(--primary-color);
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        @media (min-width: 1025px) and (max-width: 1780px) {
+            .main-wrapper {
+                padding-left: calc(230px + 2.75rem);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .floating-page-toc {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body id="top-presentation">
@@ -1133,6 +1198,21 @@
         </div>
         </div>
     </div>
+
+    <!-- Menu flottant fixe de navigation dans la page (Desktop uniquement) -->
+    <nav class="floating-page-toc" aria-label="Navigation dans la page">
+        <div class="floating-page-toc-title">Sur cette page</div>
+        <ul class="floating-page-toc-list">
+            <li><a href="#top-presentation" onclick="scrollToTopPresentation(event)" class="floating-page-toc-link active">Présentation</a></li>
+            <li><a href="#sec-introduction" class="floating-page-toc-link">Introduction</a></li>
+            <li><a href="#sec-histoire" class="floating-page-toc-link">1. L’implant cochléaire en bref</a></li>
+            <li><a href="#sec-benefices" class="floating-page-toc-link">2. Les bénéfices perçus par les parents</a></li>
+            <li><a href="#sec-limites" class="floating-page-toc-link">3. Les limites perçues par les parents</a></li>
+            <li><a href="#sec-mesures" class="floating-page-toc-link">4. Mesures, stratégies et outils techniques</a></li>
+            <li><a href="#sec-conclusion" class="floating-page-toc-link">Conclusion</a></li>
+            <li><a href="#sec-references" class="floating-page-toc-link">Références bibliographiques</a></li>
+        </ul>
+    </nav>
 
     <!-- Zone de contenu dynamique à droite -->
     <div class="main-wrapper">
@@ -2322,6 +2402,37 @@
                 closeProposalModal();
             }
         });
+
+        // Suivi actif au défilement pour le menu flottant de navigation dans la page
+        window.addEventListener('scroll', function() {
+            const tocLinks = document.querySelectorAll('.floating-page-toc-link');
+            if (!tocLinks.length) return;
+            const sections = [
+                'sec-introduction',
+                'sec-histoire',
+                'sec-benefices',
+                'sec-limites',
+                'sec-mesures',
+                'sec-conclusion',
+                'sec-references'
+            ];
+            let currentId = 'top-presentation';
+            const offset = 140;
+            for (let i = 0; i < sections.length; i++) {
+                const el = document.getElementById(sections[i]);
+                if (el && el.getBoundingClientRect().top <= offset) {
+                    currentId = sections[i];
+                }
+            }
+            tocLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === '#' + currentId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }, { passive: true });
     </script>
 </body>
 </html>
