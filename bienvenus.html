@@ -1134,6 +1134,115 @@
             line-height: 1.38;
         }
 
+
+        /* =========================================================
+           MENU FLOTTANT DE NAVIGATION DANS LA PAGE (À GAUCHE DE LA ZONE DYNAMIQUE)
+           ========================================================= */
+        .page-toc-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 40px);
+            left: max(14px, calc(50vw - 530px - 225px));
+            width: 205px;
+            background-color: #FDFBF7;
+            border: 1px solid #e4ddd0;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 3px 10px rgba(43, 43, 43, 0.05);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            z-index: 1050;
+            max-height: calc(100vh - var(--topbar-height) - 60px);
+            overflow-y: auto;
+        }
+
+        .page-toc-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #ebe4d7;
+        }
+
+        .page-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-toc-list a {
+            display: block;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            color: #3d4450;
+            text-decoration: none;
+            padding: 0.3rem 0.45rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-toc-list a:hover,
+        .page-toc-list a.active {
+            background-color: #f4ebe8;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        .page-toc-list li.toc-sub a {
+            padding-left: 1rem;
+            font-size: 0.74rem;
+            color: #555e6d;
+        }
+
+        .page-toc-list li.toc-sub a:hover,
+        .page-toc-list li.toc-sub a.active {
+            color: #7a2222;
+        }
+
+        @media (max-width: 1490px) {
+            .page-toc-nav {
+                left: 14px;
+                width: 185px;
+            }
+            .main-wrapper {
+                padding-left: 215px;
+            }
+        }
+
+        /* Masquer le menu flottant de navigation sur tablettes et téléphones */
+        @media (max-width: 1024px) {
+            .page-toc-nav {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 2rem;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more dans les résumés */
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.3rem;
+            text-decoration: underline;
+            display: inline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
         /* =========================================================
            ADAPTATIONS RESPONSIVES (ORDINATEUR, TABLETTE, MOBILE)
            ========================================================= */
@@ -1339,6 +1448,28 @@
         <div class="top-navbar-location" id="locationIndicator">« C’est comme si on n’était pas les bienvenus... »</div>
     </header>
 
+    <!-- Menu flottant de navigation dans la page (ordinateur uniquement) -->
+    <aside class="page-toc-nav" aria-label="Navigation dans l'article">
+        <div class="page-toc-title">Dans cet article</div>
+        <ul class="page-toc-list">
+            <li><a href="#presentation" onclick="scrollToSection(event, 'presentation')">Présentation</a></li>
+            <li><a href="#introduction" onclick="scrollToSection(event, 'introduction')">Introduction</a></li>
+            <li><a href="#sec-1" onclick="scrollToSection(event, 'sec-1')">1. De qui parle-t-on&nbsp;?</a></li>
+            <li class="toc-sub"><a href="#sec-autres-recherches" onclick="scrollToSection(event, 'sec-autres-recherches')">Ce qu’en disent les autres recherches</a></li>
+            <li class="toc-sub"><a href="#sec-methodologie" onclick="scrollToSection(event, 'sec-methodologie')">La méthodologie de la recherche</a></li>
+            <li><a href="#sec-2" onclick="scrollToSection(event, 'sec-2')">2. Résultats</a></li>
+            <li class="toc-sub"><a href="#sec-participants" onclick="scrollToSection(event, 'sec-participants')">Présentation des participants</a></li>
+            <li class="toc-sub"><a href="#sec-2-1" onclick="scrollToSection(event, 'sec-2-1')">1) L’accompagnement</a></li>
+            <li class="toc-sub"><a href="#sec-2-2" onclick="scrollToSection(event, 'sec-2-2')">2) Interactions en lieux publics</a></li>
+            <li class="toc-sub"><a href="#sec-2-3" onclick="scrollToSection(event, 'sec-2-3')">3) Organisation des services</a></li>
+            <li class="toc-sub"><a href="#sec-2-4" onclick="scrollToSection(event, 'sec-2-4')">4) Rapport aux aides techniques</a></li>
+            <li><a href="#sec-3" onclick="scrollToSection(event, 'sec-3')">3. Discussion et recommandations</a></li>
+            <li><a href="#sec-financement" onclick="scrollToSection(event, 'sec-financement')">Sources de financement</a></li>
+            <li><a href="#sec-remerciements" onclick="scrollToSection(event, 'sec-remerciements')">Remerciements</a></li>
+            <li><a href="#sec-references" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a></li>
+        </ul>
+    </aside>
+
     <!-- Zone de contenu principal -->
     <div class="main-wrapper" id="presentation">
         <main class="article-container">
@@ -1394,7 +1525,8 @@
                 <div class="offwhite-box abstract-box">
                     <span class="box-label">Résumé</span>
                     <p>
-                        L’article présente les résultats de la recherche «&nbsp;Accès-communauté&nbsp;: un objectif partagé&nbsp;», une recherche-action participative qui a exploré le thème de l’inclusion sociale des personnes aînées ayant des incapacités. L’objectif de cette recherche était de comprendre ce qui facilite ou freine les déplacements et l’accès aux milieux de participation sociale dans le groupe concerné. Dans cet article, nous nous sommes concentrés sur l’environnement social des personnes participantes. Ce dernier peut être défini comme la manière dont la société est organisée notamment sur le plan du fonctionnement de la gouverne de l’État, des services aux citoyens et aux citoyennes, et des relations entre les individus<span class="footnote-ref"><a id="sdfootnote1anc" href="#sdfootnote1sym">1</a></span>.
+                        L’article présente les résultats de la recherche «&nbsp;Accès-communauté&nbsp;: un objectif partagé&nbsp;», une recherche-action participative qui a exploré le thème de l’inclusion sociale des personnes aînées ayant des incapacités. L’objectif de cette recherche était de comprendre ce qui facilite ou freine les déplacements et l’accès aux milieux de participation sociale dans le groupe concerné.<span id="abstract-fr-dots">..</span><span id="abstract-fr-more" style="display: none;"> Dans cet article, nous nous sommes concentrés sur l’environnement social des personnes participantes. Ce dernier peut être défini comme la manière dont la société est organisée notamment sur le plan du fonctionnement de la gouverne de l’État, des services aux citoyens et aux citoyennes, et des relations entre les individus<span class="footnote-ref"><a id="sdfootnote1anc" href="#sdfootnote1sym">1</a></span>.</span>
+                        <button type="button" class="abstract-toggle-btn" id="btn-abstract-fr" onclick="toggleAbstract('fr')" aria-expanded="false">Afficher plus…</button>
                     </p>
                     <p class="abstract-keywords">
                         <strong>Mots-clés&nbsp;:</strong> Accessibilité&nbsp;; personnes aînées&nbsp;; environnement social&nbsp;; incapacités&nbsp;; inclusion sociale&nbsp;; participation sociale.
@@ -1404,7 +1536,8 @@
                 <div class="offwhite-box abstract-box" lang="en">
                     <span class="box-label">Abstract</span>
                     <p>
-                        This article presents the findings of “Accès-communauté&nbsp;: un objectif partagé,” a participatory action research project exploring the social inclusion of older adults living with disabilities. The objective of this study was to understand what facilitates or hinders mobility and access to environments of social participation for this group. In this paper, we focus specifically on the participants’ social environment, defined as the way society is organized in terms of state governance, public and citizen services, and interpersonal relationships.
+                        This article presents the findings of “Accès-communauté&nbsp;: un objectif partagé,” a participatory action research project exploring the social inclusion of older adults living with disabilities. The objective of this study was to understand what facilitates or hinders mobility and access to environments of social participation for this group.<span id="abstract-en-dots">..</span><span id="abstract-en-more" style="display: none;"> In this paper, we focus specifically on the participants’ social environment, defined as the way society is organized in terms of state governance, public and citizen services, and interpersonal relationships.</span>
+                        <button type="button" class="abstract-toggle-btn" id="btn-abstract-en" onclick="toggleAbstract('en')" aria-expanded="false">Show more…</button>
                     </p>
                     <p class="abstract-keywords">
                         <strong>Keywords:</strong> Accessibility; older adults; social environment; disabilities; social inclusion; social participation.
@@ -1780,7 +1913,7 @@
                 <!-- 2. RÉSULTATS -->
                 <h2 class="section-title" id="sec-2">2. Résultats</h2>
 
-                <h3 class="subsection-title">Présentation des personnes participantes</h3>
+                <h3 class="subsection-title" id="sec-participants">Présentation des personnes participantes</h3>
 
                 <p>
                     L’échantillon de ce projet de recherche est composé de 12 femmes et 11 hommes, pour un total de 23 personnes dont la moyenne d’âge était 67 ans. Pour mieux comprendre les informations données à la figure 2, il est pertinent de rappeler que certaines personnes interrogées vivent avec plus d’un type d’incapacités ou de conditions et que certaines d’entre elles ont recours à plusieurs types d’aides techniques.
@@ -2352,6 +2485,43 @@ window.addEventListener('DOMContentLoaded', function() {
             if (iconHamburger) iconHamburger.style.display = 'block';
             if (iconClose) iconClose.style.display = 'none';
         }
+
+
+        function toggleAbstract(lang) {
+            const dots = document.getElementById('abstract-' + lang + '-dots');
+            const more = document.getElementById('abstract-' + lang + '-more');
+            const btn = document.getElementById('btn-abstract-' + lang);
+            if (!more || !btn) return;
+            const isHidden = more.style.display === 'none';
+            more.style.display = isHidden ? 'inline' : 'none';
+            if (dots) dots.style.display = isHidden ? 'none' : 'inline';
+            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (lang === 'fr') {
+                btn.textContent = isHidden ? 'Afficher moins' : 'Afficher plus…';
+            } else {
+                btn.textContent = isHidden ? 'Show less' : 'Show more…';
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const tocLinks = document.querySelectorAll('.page-toc-list a');
+            if (!tocLinks.length) return;
+            const scrollPos = window.scrollY + 120;
+            let currentId = 'presentation';
+            tocLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const id = href.slice(1);
+                    const section = document.getElementById(id);
+                    if (section && section.offsetTop <= scrollPos) {
+                        currentId = id;
+                    }
+                }
+            });
+            tocLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
+        }, { passive: true });
 
         function scrollVideoSlider(direction) {
             const track = document.getElementById('netflixVideoSlider');
