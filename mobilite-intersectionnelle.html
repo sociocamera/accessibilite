@@ -1449,6 +1449,90 @@
             .concept-topic-card.span-full { max-width: 100%; }
             .authors-row { flex-direction: column; align-items: center; }
         }
+
+        /* =====================================================================
+           MENU FLOTTANT DE NAVIGATION DANS LA PAGE (ORDINATEUR UNIQUEMENT)
+           ===================================================================== */
+        .page-floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 28px);
+            left: max(14px, calc((100vw - 1254px) / 2 - 224px));
+            width: 204px;
+            background-color: #FDFBF7;
+            border: 1px solid #dfd5c5;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            padding: 0.9rem 0.95rem;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.06);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .page-floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            padding-bottom: 0.45rem;
+            margin-bottom: 0.15rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .page-floating-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-floating-toc-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.38rem 0.55rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .page-floating-toc-link:hover,
+        .page-floating-toc-link:focus {
+            background-color: #f5ece9;
+            color: var(--bordeaux);
+            border-left-color: var(--bordeaux);
+            outline: none;
+        }
+
+        .page-floating-toc-link.active {
+            background-color: #f5ece9;
+            color: var(--bordeaux);
+            font-weight: 700;
+            border-left-color: var(--bordeaux);
+        }
+
+        @media (min-width: 1025px) and (max-width: 1690px) {
+            .main-wrapper {
+                padding-left: 232px;
+            }
+            .page-floating-toc {
+                left: 14px;
+            }
+        }
+
+        /* Masqué sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-floating-toc {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1563,6 +1647,17 @@
     <!-- =====================================================================
          3. CONTENU PRINCIPAL
          ===================================================================== -->
+    <!-- Menu flottant de navigation dans la page (à gauche de la zone dynamique) -->
+    <nav class="page-floating-toc" id="pageFloatingToc" aria-label="Navigation dans l'article">
+        <div class="page-floating-toc-title">Dans cette page</div>
+        <ul class="page-floating-toc-list" id="pageFloatingTocList">
+            <li><a href="#zone-dynamique" class="page-floating-toc-link active" data-toc-target="top" onclick="navigateFloatingToc(event, 'top')">Présentation</a></li>
+            <li><a href="#carte-conceptuelle-projet" class="page-floating-toc-link" data-toc-topic="0" onclick="navigateFloatingToc(event, 0)">1. Mobilité intersectionnelle</a></li>
+            <li><a href="#carte-conceptuelle-projet" class="page-floating-toc-link" data-toc-topic="1" onclick="navigateFloatingToc(event, 1)">2. Immobilité genrée</a></li>
+            <li><a href="#carte-conceptuelle-projet" class="page-floating-toc-link" data-toc-topic="2" onclick="navigateFloatingToc(event, 2)">3. Insécurité urbaine</a></li>
+        </ul>
+    </nav>
+
     <div class="main-wrapper">
         <main class="dynamic-zone">
             <section id="zone-dynamique">
@@ -2355,6 +2450,7 @@
 
             renderInfographicConceptMap(topic);
 
+            if (typeof setActiveFloatingToc === 'function' && window.scrollY > 120) { setActiveFloatingToc(index); }
             if (currentConceptIndex !== index || forceReload) {
                 currentConceptIndex = index;
                 const badgeEl = document.getElementById('concept-video-badge');
@@ -2576,6 +2672,52 @@
                 closeIntroModal();
             }
         });
+
+
+        /* =====================================================================
+           NAVIGATION DU MENU FLOTTANT DANS LA PAGE
+           ===================================================================== */
+        function setActiveFloatingToc(target) {
+            const links = document.querySelectorAll('#pageFloatingTocList .page-floating-toc-link');
+            links.forEach(function(link) {
+                if (target === 'top') {
+                    link.classList.toggle('active', link.getAttribute('data-toc-target') === 'top');
+                } else {
+                    link.classList.toggle('active', link.getAttribute('data-toc-topic') === String(target));
+                }
+            });
+        }
+
+        function navigateFloatingToc(event, target) {
+            if (event) event.preventDefault();
+            if (target === 'top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setActiveFloatingToc('top');
+                return;
+            }
+            const idx = parseInt(target, 10);
+            if (!isNaN(idx)) {
+                selectConceptTopic(idx, true, false);
+                setActiveFloatingToc(idx);
+                const cardEl = document.getElementById('carte-conceptuelle-projet');
+                if (cardEl) {
+                    const topbarH = 60;
+                    const y = cardEl.getBoundingClientRect().top + window.pageYOffset - topbarH - 18;
+                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                }
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const cardEl = document.getElementById('carte-conceptuelle-projet');
+            if (!cardEl) return;
+            const rect = cardEl.getBoundingClientRect();
+            if (rect.top > 180) {
+                setActiveFloatingToc('top');
+            } else {
+                setActiveFloatingToc(currentConceptIndex);
+            }
+        }, { passive: true });
 
         window.addEventListener('DOMContentLoaded', function() {
             renderTopicCards();
