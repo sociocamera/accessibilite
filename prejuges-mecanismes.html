@@ -287,6 +287,73 @@
             margin: 0 auto;
         }
 
+        /* Menu flottant fixe de navigation interne à gauche de la zone dynamique */
+        .page-toc-floating {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2rem);
+            left: max(14px, calc((100vw - 1254px) / 2 - 235px));
+            width: 215px;
+            background-color: #FDFBF7;
+            border: 1px solid #dfd5c5;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.06);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            z-index: 950;
+        }
+
+        .page-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e6dccd;
+        }
+
+        .page-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-toc-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 5px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .page-toc-link:hover,
+        .page-toc-link.active {
+            background-color: #f5ece9;
+            color: var(--bordeaux);
+            font-weight: 600;
+        }
+
+        @media (min-width: 1025px) and (max-width: 1740px) {
+            .main-wrapper {
+                padding-left: 255px;
+            }
+            .page-toc-floating {
+                left: 16px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .page-toc-floating {
+                display: none !important;
+            }
+        }
+
         .article-container {
             width: 100%;
             background-color: transparent;
@@ -1290,6 +1357,15 @@
     </header>
 
     <div class="main-wrapper">
+        <!-- Menu flottant fixe de navigation interne à gauche de la zone dynamique -->
+        <nav class="page-toc-floating" aria-label="Navigation dans la page">
+            <div class="page-toc-title">Dans cette page</div>
+            <ul class="page-toc-list">
+                <li><a href="#top" class="page-toc-link active" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Présentation</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link">Carte conceptuelle &amp; entretiens</a></li>
+            </ul>
+        </nav>
+
         <main class="dynamic-zone">
             <section id="zone-dynamique">
                 <article class="article-container">
@@ -1935,9 +2011,33 @@
             }
         });
 
+        /* Mise en surbrillance dynamique du menu flottant interne */
+        function initPageToc() {
+            const tocLinks = document.querySelectorAll('.page-toc-link');
+            if (!tocLinks.length) return;
+
+            function updateActiveToc() {
+                const scrollPos = window.scrollY || document.documentElement.scrollTop;
+                const mapSection = document.getElementById('carte-conceptuelle-prejuges');
+                let activeHref = '#top';
+
+                if (mapSection && scrollPos >= mapSection.offsetTop - 160) {
+                    activeHref = '#carte-conceptuelle-prejuges';
+                }
+
+                tocLinks.forEach(function(link) {
+                    link.classList.toggle('active', link.getAttribute('href') === activeHref);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveToc, { passive: true });
+            updateActiveToc();
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             selectPrejudiceTopic(0, true, false);
             initIntroModal();
+            initPageToc();
         });
     </script>
 </body>
