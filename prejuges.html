@@ -897,6 +897,91 @@
             }
         }
 
+        /* Menu flottant de navigation dans la page à gauche de la zone dynamique */
+        .page-floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2rem);
+            left: max(14px, calc(50vw - 530px - 235px));
+            width: 215px;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.85rem 0.9rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #e3dacb;
+        }
+
+        .page-floating-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-floating-toc-link {
+            font-size: 0.78rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 4px;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            display: block;
+        }
+
+        .page-floating-toc-link:hover {
+            background-color: #eae3d5;
+            color: var(--bordeaux-dark);
+        }
+
+        @media (max-width: 1520px) {
+            .main-wrapper {
+                padding-left: 255px;
+            }
+            .page-floating-toc {
+                left: 16px;
+            }
+        }
+
+        /* Masquer sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-floating-toc {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 1.5rem;
+            }
+        }
+
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--bordeaux);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.25rem;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: var(--bordeaux-dark);
+        }
+
         .article-body p.lettrine::first-letter {
             float: left;
             font-size: 3.6rem;
@@ -1004,20 +1089,6 @@
                 </a>
             </div>
 
-            <!-- Sous-menu déployable NAVIGATION DANS LA PAGE -->
-            <div>
-                <button type="button" class="page-nav-toggle" onclick="toggleSubmenu(event, 'pageNavigationSubmenu', 'pageNavArrow')" aria-expanded="false" aria-controls="pageNavigationSubmenu">
-                    <span>NAVIGATION DANS LA PAGE</span>
-                    <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu" id="pageNavigationSubmenu">
-                    <a href="#top" class="page-nav-item" onclick="scrollToTop(event)">Présentation</a>
-                    <a href="#introduction" class="page-nav-item" onclick="scrollToSubchapter(event, 'introduction')">Introduction</a>
-                    <a href="#sec-resistances-exclusion" class="page-nav-item" onclick="scrollToSubchapter(event, 'sec-resistances-exclusion')">Les résistances à l’accessibilité : les mécanismes d’exclusion sociale</a>
-                    <a href="#sec-representations-prejuges" class="page-nav-item" onclick="scrollToSubchapter(event, 'sec-representations-prejuges')">Les représentations sociales de la différence : les préjugées</a>
-                    <a href="#sec-conclusion-representation" class="page-nav-item" onclick="scrollToSubchapter(event, 'sec-conclusion-representation')">Conclusion : La représentation sociale idéale est un frein à l’inclusion</a>
-                </div>
-            </div>
         </div>
     </nav>
 
@@ -1057,6 +1128,18 @@
         <div class="top-navbar-location" id="locationIndicator">Les préjugés face à la différence</div>
     </header>
 
+    <!-- Menu flottant de navigation dans la page (desktop uniquement) -->
+    <aside class="page-floating-toc" aria-label="Navigation dans la page">
+        <div class="page-floating-toc-title">Dans cet article</div>
+        <nav class="page-floating-toc-list">
+            <a href="#top" class="page-floating-toc-link" onclick="scrollToTop(event)">Présentation</a>
+            <a href="#introduction" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'introduction')">Introduction</a>
+            <a href="#sec-resistances-exclusion" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-resistances-exclusion')">Les résistances à l’accessibilité : les mécanismes d’exclusion sociale</a>
+            <a href="#sec-representations-prejuges" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-representations-prejuges')">Les représentations sociales de la différence : les préjugées</a>
+            <a href="#sec-conclusion-representation" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-conclusion-representation')">Conclusion : La représentation sociale idéale est un frein à l’inclusion</a>
+        </nav>
+    </aside>
+
     <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
         <main class="dynamic-zone">
@@ -1094,10 +1177,10 @@
 
                     <div class="abstract-grid">
                         <div class="abstract-box">
-                            <p><strong>Résumé. —</strong> Lorsque nous pensons à l'inclusion et à l'acceptation sociale, nous avons tendance à penser en premier lieu aux handicaps physiques ou mentaux. Cependant, la réalité est beaucoup plus complexe que cela. D'un point de vue anthropo-sociologique, la différence est comprise à travers le concept de culture, qui englobe tout ce qui est mutuellement appris, produit, créé et partagé par les membres d'une société. La culture guide les comportements individuels et permet aux gens d'interpréter leurs expériences quotidiennes. Pour chaque individu, cela se manifeste par une certaine aisance à partager ses réflexions avec les personnes de son entourage, en anticipant que ces dernières possèdent des expériences de vie et des idées similaires ou communes. Ainsi, l'idée de rencontrer des personnes différentes peut susciter une certaine appréhension quant à la possibilité de ne plus se sentir à l'aise dans cette zone de confort qu'est la culture commune, également appelée « lieu commun » par Fernand Dumont<a class="sdfootnoteanc" name="sdfootnote1anc" href="#sdfootnote1sym"><sup>1</sup></a>.</p>
+                            <p><strong>Résumé. —</strong> Lorsque nous pensons à l'inclusion et à l'acceptation sociale, nous avons tendance à penser en premier lieu aux handicaps physiques ou mentaux. Cependant, la réalité est beaucoup plus complexe que cela. D'un point de vue anthropo-sociologique, la différence est comprise à travers le concept de culture, qui englobe tout ce qui est mutuellement appris, produit, créé et partagé par<span id="fr-abstract-dots">…</span><span id="fr-abstract-more" style="display: none;"> les membres d'une société. La culture guide les comportements individuels et permet aux gens d'interpréter leurs expériences quotidiennes. Pour chaque individu, cela se manifeste par une certaine aisance à partager ses réflexions avec les personnes de son entourage, en anticipant que ces dernières possèdent des expériences de vie et des idées similaires ou communes. Ainsi, l'idée de rencontrer des personnes différentes peut susciter une certaine appréhension quant à la possibilité de ne plus se sentir à l'aise dans cette zone de confort qu'est la culture commune, également appelée « lieu commun » par Fernand Dumont<a class="sdfootnoteanc" name="sdfootnote1anc" href="#sdfootnote1sym"><sup>1</sup></a>.</span> <button type="button" class="abstract-toggle-btn" id="fr-abstract-btn" onclick="toggleAbstract('fr')">Afficher plus…</button></p>
                         </div>
                         <div class="abstract-box" lang="en-CA">
-                            <p><strong>Abstract. —</strong> When we think of inclusion and social acceptance, we tend to think first of physical or mental disabilities. However, the reality is much more complex than that. From an anthropo-sociological perspective, difference is understood through the concept of culture, which encompasses everything that is mutually learned, produced, created and shared by members of a society. Culture guides individual behavior and allows people to interpret their daily experiences. For each individual, this manifests itself in a comfort level in sharing thoughts with those around them, anticipating that they have similar or common life experiences and ideas. Thus, the idea of meeting different people can create a certain apprehension about the possibility of no longer feeling comfortable in this comfort zone of common culture, also called "common place" by Fernand Dumont<sup>1</sup>.</p>
+                            <p><strong>Abstract. —</strong> When we think of inclusion and social acceptance, we tend to think first of physical or mental disabilities. However, the reality is much more complex than that. From an anthropo-sociological perspective, difference is understood through the concept of culture, which encompasses everything that is mutually learned, produced, created and shared by members of a society. Culture guides individual behavior<span id="en-abstract-dots">...</span><span id="en-abstract-more" style="display: none;"> and allows people to interpret their daily experiences. For each individual, this manifests itself in a comfort level in sharing thoughts with those around them, anticipating that they have similar or common life experiences and ideas. Thus, the idea of meeting different people can create a certain apprehension about the possibility of no longer feeling comfortable in this comfort zone of common culture, also called "common place" by Fernand Dumont<sup>1</sup>.</span> <button type="button" class="abstract-toggle-btn" id="en-abstract-btn" onclick="toggleAbstract('en')">Show more…</button></p>
                         </div>
                     </div>
 
@@ -1545,6 +1628,23 @@
                 top: Math.max(0, targetY),
                 behavior: 'smooth'
             });
+        }
+
+        function toggleAbstract(lang) {
+            const moreText = document.getElementById(lang + '-abstract-more');
+            const dots = document.getElementById(lang + '-abstract-dots');
+            const btn = document.getElementById(lang + '-abstract-btn');
+            if (!moreText || !btn) return;
+            const isHidden = moreText.style.display === 'none';
+            moreText.style.display = isHidden ? 'inline' : 'none';
+            if (dots) {
+                dots.style.display = isHidden ? 'none' : 'inline';
+            }
+            if (lang === 'fr') {
+                btn.textContent = isHidden ? 'Afficher moins' : 'Afficher plus…';
+            } else {
+                btn.textContent = isHidden ? 'Show less' : 'Show more…';
+            }
         }
 
         function selectConceptDetail(mapId, message) {
