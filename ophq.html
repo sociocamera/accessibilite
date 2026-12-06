@@ -1031,6 +1031,81 @@
                 display: none;
             }
         }
+
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique) */
+        .page-floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: max(14px, calc((100vw - 1272px) / 2 - 225px));
+            width: 205px;
+            background-color: var(--box-whitish);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.9rem 0.95rem;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-floating-toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-floating-toc-link {
+            display: block;
+            font-size: 0.79rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-floating-toc-link:hover,
+        .page-floating-toc-link.active {
+            background-color: #eae3d5;
+            color: var(--bordeaux);
+            border-left-color: var(--bordeaux);
+            font-weight: 600;
+        }
+
+        @media (min-width: 1025px) {
+            .main-wrapper {
+                padding-left: max(2rem, 235px);
+            }
+            .article-container {
+                margin-left: max(0px, calc((100vw - 235px - 1272px) / 2));
+                margin-right: auto;
+            }
+            .page-floating-toc {
+                left: max(14px, calc(235px + (100vw - 235px - 1272px) / 2 - 220px));
+            }
+        }
+
+        /* Masquer sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-floating-toc {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1175,6 +1250,21 @@
         </div>
         <div class="top-navbar-location" id="locationIndicator">Article — OPHQ</div>
     </header>
+
+    <!-- Menu flottant fixe de navigation dans la page (bureau uniquement) -->
+    <aside class="page-floating-toc" id="pageFloatingToc" aria-label="Navigation dans la page">
+        <div class="page-floating-toc-title">Dans cet article</div>
+        <ul class="page-floating-toc-list">
+            <li><a href="#top-presentation" class="page-floating-toc-link active" onclick="scrollToTopPresentation(event)">Présentation</a></li>
+            <li><a href="#introduction" class="page-floating-toc-link" onclick="scrollToChapter(event, 'introduction')">Introduction</a></li>
+            <li><a href="#chapitre-1" class="page-floating-toc-link" onclick="scrollToChapter(event, 'chapitre-1')">1. Le Québec : État précurseur (1978)</a></li>
+            <li><a href="#chapitre-2" class="page-floating-toc-link" onclick="scrollToChapter(event, 'chapitre-2')">2. Révision de la Loi en 2004</a></li>
+            <li><a href="#chapitre-3" class="page-floating-toc-link" onclick="scrollToChapter(event, 'chapitre-3')">3. Les plans d’action des municipalités</a></li>
+            <li><a href="#chapitre-4" class="page-floating-toc-link" onclick="scrollToChapter(event, 'chapitre-4')">4. Étude de cas : Ville de Beloeil</a></li>
+            <li><a href="#references" class="page-floating-toc-link" onclick="scrollToChapter(event, 'references')">Références bibliographiques</a></li>
+            <li><a href="#notes" class="page-floating-toc-link" onclick="scrollToChapter(event, 'notes')">Notes</a></li>
+        </ul>
+    </aside>
 
     <!-- Zone de contenu dynamique à droite (largeur maximale de 1060px centrée) -->
     <div class="main-wrapper" id="top-presentation">
@@ -2122,6 +2212,37 @@
             dots.style.display = isHidden ? 'none' : 'inline';
             btn.textContent = isHidden ? 'Lire moins' : 'Lire plus';
         }
+
+        // Suivi de la section active dans le menu flottant gauche
+        (function() {
+            const tocLinks = document.querySelectorAll('.page-floating-toc-link');
+            if (!tocLinks.length) return;
+            const sectionIds = ['introduction', 'chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'references', 'notes'];
+
+            function updateActiveTocLink() {
+                const scrollPos = window.scrollY + 140;
+                let currentId = 'top-presentation';
+
+                for (let i = 0; i < sectionIds.length; i++) {
+                    const el = document.getElementById(sectionIds[i]);
+                    if (el && el.offsetTop <= scrollPos) {
+                        currentId = sectionIds[i];
+                    }
+                }
+
+                tocLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === '#' + currentId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+            window.addEventListener('DOMContentLoaded', updateActiveTocLink);
+        })();
     </script>
 </body>
 </html>
