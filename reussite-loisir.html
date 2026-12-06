@@ -318,10 +318,10 @@
             padding: 2.5rem 2rem 4rem 2rem;
         }
 
-        /* Zone dynamique centrée avec une largeur maximale de 1219px */
+        /* Zone dynamique centrée avec une largeur maximale de 1060px */
         .article-container {
             width: 100%;
-            max-width: 1219px;
+            max-width: 1060px;
             margin: 0 auto;
         }
 
@@ -527,26 +527,6 @@
             line-height: 1.62;
             text-align: justify;
             color: #333;
-        }
-
-
-        .abstract-toggle-btn {
-            background: none;
-            border: none;
-            padding: 0;
-            margin-left: 0.25rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--bordeaux);
-            cursor: pointer;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            transition: opacity 0.2s;
-        }
-
-        .abstract-toggle-btn:hover {
-            opacity: 0.75;
         }
 
         .abstract-keywords {
@@ -973,6 +953,94 @@
                 width: 290px;
             }
         }
+
+        /* ===== MENU FLOTTANT DE NAVIGATION DANS LA PAGE (GAUCHE) ===== */
+        .page-floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: max(12px, calc(50% - 750px));
+            width: 205px;
+            background-color: var(--whitish-bg);
+            border: 1px solid #e5dec9;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 2px 8px rgba(43, 43, 43, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #ece5d5;
+        }
+
+        .page-floating-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-floating-toc-item {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            border-left: 2px solid #d4c5b9;
+            line-height: 1.35;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-floating-toc-item:hover,
+        .page-floating-toc-item.active {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1480px) {
+            .page-floating-toc {
+                left: 12px;
+                width: 185px;
+            }
+            .main-wrapper {
+                padding-left: 215px;
+            }
+        }
+
+        /* Masquer le menu flottant sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-floating-toc {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 2rem;
+            }
+        }
+
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--bordeaux);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.3rem;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
     </style>
 </head>
 <body id="top-of-page">
@@ -1088,7 +1156,21 @@
         </div>
     </div>
 
-    <!-- Zone de contenu dynamique (Largeur max 1219px centrée) -->
+    <!-- Menu flottant fixe à gauche de la zone dynamique (desktop uniquement) -->
+    <nav class="page-floating-toc" aria-label="Navigation dans la page">
+        <div class="page-floating-toc-title">Dans cet article</div>
+        <div class="page-floating-toc-list" id="pageNavSubmenu">
+            <a href="#top-of-page" class="page-floating-toc-item active" onclick="scrollToTopPresentation(event)">Présentation</a>
+            <a href="#introduction" class="page-floating-toc-item" onclick="scrollToSection(event, 'introduction')">Introduction</a>
+            <a href="#colloque-plein-air" class="page-floating-toc-item" onclick="scrollToSection(event, 'colloque-plein-air')">Le colloque plein air accessible</a>
+            <a href="#plein-air-pouce" class="page-floating-toc-item" onclick="scrollToSection(event, 'plein-air-pouce')">Plein air sur le pouce</a>
+            <a href="#pentathlon-neiges" class="page-floating-toc-item" onclick="scrollToSection(event, 'pentathlon-neiges')">Pentathlon des neiges Sun Life</a>
+            <a href="#culture" class="page-floating-toc-item" onclick="scrollToSection(event, 'culture')">Culture</a>
+            <a href="#conclusion" class="page-floating-toc-item" onclick="scrollToSection(event, 'conclusion')">Conclusion</a>
+        </div>
+    </nav>
+
+    <!-- Zone de contenu dynamique (Largeur max 1060px centrée) -->
     <div class="main-wrapper" id="presentation">
         <main class="article-container">
             <article>
@@ -1128,8 +1210,9 @@
                 <section class="abstract-grid" aria-label="Résumés français et anglais">
                     <div class="whitish-box">
                         <h2 class="abstract-box-title">Résumé</h2>
-                        <p class="abstract-content">
-                            En général, les gestionnaires travaillant dans le domaine des loisirs savent que l’organisation d’une activité de loisirs est une tâche complexe qui nécessite une analyse minutieuse de plusieurs facteurs. En plus des tendances actuelles, il faut tenir compte de la date, du lieu et des coûts pour les participants. Cependant, la complexité de cette analyse est encore plus grande lorsqu’il s’agit d’activités destinées aux personnes handicapées.<span id="frAbstractMore" style="display: none;"> En effet, ces activités doivent être repensées pour garantir que tous les participants, y compris ceux qui ont besoin d’accompagnateurs, puissent y participer pleinement. Les contraintes horaires et l’accessibilité physique des lieux peuvent également limiter les possibilités d’activités, sans compter les coûts supplémentaires pour l’adaptation des activités ou du matériel, qui peuvent parfois atteindre jusqu’à cinq fois le coût d’une activité de loisirs ordinaire. En conséquence, les personnes handicapées ont souvent moins d’opportunités pour découvrir de nouveaux loisirs et sont souvent limitées aux activités disponibles pour leur condition. C’est pourquoi l’Association régionale de loisirs pour personnes handicapées de la Capitale-Nationale (ARLPH de la Capitale-Nationale) travaille à développer la diversité des opportunités pour les personnes handicapées. Bien que l’organisation d’activités de loisirs adaptées soit complexe et nécessite la prise en compte de nombreux éléments, cela est tout à fait possible. Les événements suivants mettront en lumière les différentes actions qui peuvent être mises en place pour adapter la programmation et la rendre plus inclusive pour les personnes en situation de handicap.</span> <button type="button" class="abstract-toggle-btn" onclick="toggleAbstract('frAbstractMore', this, 'Suite du résumé', 'Réduire le résumé')" aria-expanded="false">Suite du résumé</button>
+                        <p class="abstract-content" id="abstractFr">
+                            <span id="abstractFrShort">En général, les gestionnaires travaillant dans le domaine des loisirs savent que l’organisation d’une activité de loisirs est une tâche complexe qui nécessite une analyse minutieuse de plusieurs facteurs. En plus des tendances actuelles, il faut tenir compte de la date, du lieu et des coûts pour les participants. Cependant, la complexité de cette analyse est encore plus…</span><span id="abstractFrFull" style="display: none;">En général, les gestionnaires travaillant dans le domaine des loisirs savent que l’organisation d’une activité de loisirs est une tâche complexe qui nécessite une analyse minutieuse de plusieurs facteurs. En plus des tendances actuelles, il faut tenir compte de la date, du lieu et des coûts pour les participants. Cependant, la complexité de cette analyse est encore plus grande lorsqu’il s’agit d’activités destinées aux personnes handicapées. En effet, ces activités doivent être repensées pour garantir que tous les participants, y compris ceux qui ont besoin d’accompagnateurs, puissent y participer pleinement. Les contraintes horaires et l’accessibilité physique des lieux peuvent également limiter les possibilités d’activités, sans compter les coûts supplémentaires pour l’adaptation des activités ou du matériel, qui peuvent parfois atteindre jusqu’à cinq fois le coût d’une activité de loisirs ordinaire. En conséquence, les personnes handicapées ont souvent moins d’opportunités pour découvrir de nouveaux loisirs et sont souvent limitées aux activités disponibles pour leur condition. C’est pourquoi l’Association régionale de loisirs pour personnes handicapées de la Capitale-Nationale (ARLPH de la Capitale-Nationale) travaille à développer la diversité des opportunités pour les personnes handicapées. Bien que l’organisation d’activités de loisirs adaptées soit complexe et nécessite la prise en compte de nombreux éléments, cela est tout à fait possible. Les événements suivants mettront en lumière les différentes actions qui peuvent être mises en place pour adapter la programmation et la rendre plus inclusive pour les personnes en situation de handicap.</span>
+                            <button type="button" class="abstract-toggle-btn" onclick="toggleAbstract('Fr')" id="abstractFrBtn">Afficher plus…</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Mots-clés :</strong> Acceptation sociale ; exclusion ; inclusion ; loisirs ; préjugés.
@@ -1138,8 +1221,9 @@
 
                     <div class="whitish-box">
                         <h2 class="abstract-box-title">Abstract</h2>
-                        <p class="abstract-content">
-                            In general, managers working in the recreation sector recognize that organizing a leisure activity is a complex task requiring careful analysis of multiple factors. Beyond current trends, organizers must consider the date, venue, and costs for participants. However, this analytical complexity increases substantially when activities are designed for people with disabilities. Indeed, these programs must be reimagined to ensure that all participants, including those requiring attendants,<span id="enAbstractMore" style="display: none;"> can engage fully. Scheduling constraints and the physical accessibility of venues can further restrict available options, alongside additional expenses for adapting activities or equipment—costs that can sometimes reach up to five times those of standard leisure activities. Consequently, people with disabilities often have fewer opportunities to discover new pastimes and remain confined to activities tailored strictly to their condition. For this reason, the <i>Association régionale de loisirs pour personnes handicapées de la Capitale-Nationale</i> (ARLPH de la Capitale-Nationale) strives to broaden the diversity of leisure opportunities for individuals with disabilities. Although organizing adapted leisure activities is demanding and requires addressing numerous variables, it is entirely achievable. The initiatives presented in this article highlight concrete actions that can be implemented to adapt programming and foster greater inclusion for persons living with disabilities.</span> <button type="button" class="abstract-toggle-btn" onclick="toggleAbstract('enAbstractMore', this, 'Rest of the abstract', 'Show less')" aria-expanded="false">Rest of the abstract</button>
+                        <p class="abstract-content" id="abstractEn">
+                            <span id="abstractEnShort">In general, managers working in the recreation sector recognize that organizing a leisure activity is a complex task requiring careful analysis of multiple factors. Beyond current trends, organizers must consider the date, venue, and costs for participants. However, this analytical complexity increases substantially when activities are designed for people with disabilities. Indeed, these programs must be reimagined to ensure…</span><span id="abstractEnFull" style="display: none;">In general, managers working in the recreation sector recognize that organizing a leisure activity is a complex task requiring careful analysis of multiple factors. Beyond current trends, organizers must consider the date, venue, and costs for participants. However, this analytical complexity increases substantially when activities are designed for people with disabilities. Indeed, these programs must be reimagined to ensure that all participants, including those requiring attendants, can engage fully. Scheduling constraints and the physical accessibility of venues can further restrict available options, alongside additional expenses for adapting activities or equipment—costs that can sometimes reach up to five times those of standard leisure activities. Consequently, people with disabilities often have fewer opportunities to discover new pastimes and remain confined to activities tailored strictly to their condition. For this reason, the <i>Association régionale de loisirs pour personnes handicapées de la Capitale-Nationale</i> (ARLPH de la Capitale-Nationale) strives to broaden the diversity of leisure opportunities for individuals with disabilities. Although organizing adapted leisure activities is demanding and requires addressing numerous variables, it is entirely achievable. The initiatives presented in this article highlight concrete actions that can be implemented to adapt programming and foster greater inclusion for persons living with disabilities.</span>
+                            <button type="button" class="abstract-toggle-btn" onclick="toggleAbstract('En')" id="abstractEnBtn">Show more…</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Keywords:</strong> Social acceptance; exclusion; inclusion; leisure; prejudice.
@@ -1528,17 +1612,6 @@
             }
         }
 
-
-        /* Basculer l'affichage complet des résumés */
-        function toggleAbstract(spanId, btn, moreLabel, lessLabel) {
-            const moreSpan = document.getElementById(spanId);
-            if (!moreSpan) return;
-            const isHidden = moreSpan.style.display === 'none';
-            moreSpan.style.display = isHidden ? 'inline' : 'none';
-            btn.textContent = isHidden ? lessLabel : moreLabel;
-            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        }
-
         /* Copie rapide de la citation */
         function copyCitation() {
             const text = document.getElementById('citationText').innerText.trim();
@@ -1703,6 +1776,54 @@ ${desc}`);
                     panel.classList.remove('open');
                     document.getElementById('floatingMenuBtn').setAttribute('aria-expanded', 'false');
                 }
+            }
+        });
+
+        /* Bascule Afficher plus… / Show more… pour les résumés */
+        function toggleAbstract(lang) {
+            const shortEl = document.getElementById('abstract' + lang + 'Short');
+            const fullEl = document.getElementById('abstract' + lang + 'Full');
+            const btnEl = document.getElementById('abstract' + lang + 'Btn');
+            const isExpanded = fullEl.style.display !== 'none';
+            if (isExpanded) {
+                fullEl.style.display = 'none';
+                shortEl.style.display = 'inline';
+                btnEl.textContent = lang === 'Fr' ? 'Afficher plus…' : 'Show more…';
+            } else {
+                shortEl.style.display = 'none';
+                fullEl.style.display = 'inline';
+                btnEl.textContent = lang === 'Fr' ? 'Afficher moins' : 'Show less';
+            }
+        }
+
+        /* Mise à jour automatique de l'élément actif du menu flottant au défilement */
+        window.addEventListener('scroll', function() {
+            const sections = ['introduction', 'colloque-plein-air', 'plein-air-pouce', 'pentathlon-neiges', 'culture', 'conclusion'];
+            const navItems = document.querySelectorAll('#pageNavSubmenu .page-floating-toc-item');
+            if (!navItems.length) return;
+
+            if (window.scrollY < 260) {
+                navItems.forEach(item => item.classList.remove('active'));
+                navItems[0].classList.add('active');
+                return;
+            }
+
+            let currentId = '';
+            sections.forEach(id => {
+                const anchor = document.getElementById(id);
+                if (anchor) {
+                    const heading = anchor.nextElementSibling || anchor;
+                    const rect = heading.getBoundingClientRect();
+                    if (rect.top <= 140) {
+                        currentId = id;
+                    }
+                }
+            });
+
+            if (currentId) {
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.getAttribute('href') === '#' + currentId);
+                });
             }
         });
     </script>
