@@ -1163,6 +1163,68 @@
                 font-size: 1.65rem;
             }
         }
+            /* ===== MENU FLOTTANT DE NAVIGATION DANS LA PAGE (ORDINATEURS UNIQUEMENT) ===== */
+        .page-toc-floating {
+            position: fixed;
+            top: 95px;
+            left: 16px;
+            width: 225px;
+            background-color: #f5f0e6;
+            border: 1px solid #dcd3c4;
+            border-radius: 8px;
+            padding: 0.85rem 0.75rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e2d9ca;
+        }
+
+        .page-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-toc-link {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.6rem;
+            border-radius: 5px;
+            border-left: 2.5px solid transparent;
+            line-height: 1.35;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-toc-link:hover,
+        .page-toc-link.active {
+            background-color: #eae3d5;
+            color: var(--bordeaux);
+            border-left-color: var(--bordeaux);
+            font-weight: 600;
+        }
+
+        @media (min-width: 1025px) {
+            .main-wrapper {
+                padding-left: 260px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .page-toc-floating {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body id="top-page">
@@ -1296,6 +1358,19 @@
             </div>
         </div>
     </div>
+
+    <!-- Menu flottant fixe de navigation dans la page (affiché uniquement sur ordinateur) -->
+    <nav class="page-toc-floating" aria-label="Navigation dans la page">
+        <div class="page-toc-title">Navigation dans la page</div>
+        <div class="page-toc-list" id="pageTocList">
+            <a href="#top-page" class="page-toc-link active" onclick="scrollToTopPage(event)">Présentation</a>
+            <a href="#sec-introduction" class="page-toc-link" onclick="scrollToSection(event, 'sec-introduction')">Introduction</a>
+            <a href="#sec-projet" class="page-toc-link" onclick="scrollToSection(event, 'sec-projet')">1. Présentation du projet</a>
+            <a href="#sec-visite" class="page-toc-link" onclick="scrollToSection(event, 'sec-visite')">2. Visite à l’épicerie à travers le regard d’une personne autiste</a>
+            <a href="#sec-references" class="page-toc-link" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a>
+            <a href="#sec-notes" class="page-toc-link" onclick="scrollToSection(event, 'sec-notes')">Notes de bas de page</a>
+        </div>
+    </nav>
 
     <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
@@ -2192,7 +2267,7 @@
         }
 
         function updateActiveNavLink(activeId) {
-            const items = document.querySelectorAll('#pageNavSubmenu .submenu-item');
+            const items = document.querySelectorAll('#pageNavSubmenu .submenu-item, #pageTocList .page-toc-link');
             items.forEach(item => {
                 const href = item.getAttribute('href').replace('#', '');
                 if (href === activeId) {
@@ -2202,6 +2277,19 @@
                 }
             });
         }
+
+        window.addEventListener('scroll', function() {
+            const sectionIds = ['sec-introduction', 'sec-projet', 'sec-visite', 'sec-references', 'sec-notes'];
+            let currentId = 'top-page';
+            const scrollThreshold = window.scrollY + 140;
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollThreshold) {
+                    currentId = id;
+                }
+            }
+            updateActiveNavLink(currentId);
+        }, { passive: true });
 
         function selectConcept1(element, title, description) {
             const container = element.closest('svg');
