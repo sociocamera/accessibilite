@@ -912,6 +912,95 @@
             display: flex;
             justify-content: flex-end;
         }
+
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique, desktop uniquement) */
+        .inpage-floating-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 28px);
+            left: max(16px, calc((100vw - 1120px) / 2 - 225px));
+            width: 205px;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem 0.9rem;
+            box-shadow: 0 6px 18px rgba(43, 43, 43, 0.08);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-height: calc(100vh - var(--topbar-height) - 48px);
+            overflow-y: auto;
+        }
+
+        .inpage-floating-nav-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #dfd3c3;
+        }
+
+        .inpage-floating-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .inpage-floating-nav a {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .inpage-floating-nav a:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: #7a2222;
+        }
+
+        @media (min-width: 1025px) and (max-width: 1580px) {
+            .inpage-floating-nav {
+                left: 16px;
+                width: 195px;
+            }
+            .main-wrapper {
+                padding-left: 225px;
+            }
+        }
+
+        /* Masquer le menu flottant sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .inpage-floating-nav {
+                display: none !important;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more dans les résumés */
+        .abstract-more-btn {
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 0.25rem;
+            text-decoration: underline;
+        }
+
+        .abstract-more-btn:hover {
+            color: #5e1a1a;
+        }
     </style>
 </head>
 <body>
@@ -1061,6 +1150,21 @@
             </nav>
     </div>
 
+    <!-- Menu flottant de navigation dans la page (à gauche de la zone dynamique, masqué sur téléphones et tablettes) -->
+    <aside class="inpage-floating-nav" aria-label="Navigation dans la page">
+        <div class="inpage-floating-nav-title">Dans cet article</div>
+        <ul>
+            <li><a href="#top" onclick="scrollToPageTop(event)">Présentation</a></li>
+            <li><a href="#sous-chapitre-0" onclick="scrollToSubchapter(event, 'sous-chapitre-0')">Introduction</a></li>
+            <li><a href="#sous-chapitre-1" onclick="scrollToSubchapter(event, 'sous-chapitre-1')">Une loi discriminatoire</a></li>
+            <li><a href="#sous-chapitre-2" onclick="scrollToSubchapter(event, 'sous-chapitre-2')">Encore des escaliers</a></li>
+            <li><a href="#sous-chapitre-3" onclick="scrollToSubchapter(event, 'sous-chapitre-3')">Ségrégation institutionnalisée</a></li>
+            <li><a href="#sous-chapitre-4" onclick="scrollToSubchapter(event, 'sous-chapitre-4')">Et maintenant&nbsp;?</a></li>
+            <li><a href="#sous-chapitre-5" onclick="scrollToSubchapter(event, 'sous-chapitre-5')">Conclusion</a></li>
+            <li><a href="#references-bibliographiques" onclick="scrollToSubchapter(event, 'references-bibliographiques')">Références bibliographiques</a></li>
+        </ul>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper">
         <main>
@@ -1089,11 +1193,11 @@
 
                 <section class="abstract-block" aria-label="Résumés en français et en anglais">
                     <div class="abstract-box" lang="fr" aria-label="Résumé en français">
-                        <p><strong>Résumé. —</strong> Qu’est-ce que le capacitisme&nbsp;? Selon le collectif handi-féministe <em>Les Dévalideuses</em>, «&nbsp;c’est l’ensemble des préjugés et comportements discriminatoires à l’encontre des personnes porteuses d’un handicap, visible ou invisible. Le [capacitisme], à l’échelle de la société, repose sur l’idée qu’une personne handicapée est moins capable qu’une personne valide, que sa vie même a moins de valeur<a class="sdfootnoteanc" id="sdfootnote1anc" href="#sdfootnote1sym"><sup>1</sup></a>&nbsp;». Il établit une hiérarchie entre les corps et les esprits selon leurs capacités supposées. La norme corporelle et mentale qu’il instaure dévalorise les personnes qui ont des incapacités. À l’instar du racisme ou du sexisme, auxquels il est lié, c’est une forme d’oppression systémique séculaire dont la portée reste considérable dans la société québécoise. Dans ce texte, nous verrons concrètement comment les préjugés et le maintien ou la création d’obstacles contribuent à la discrimination, la stigmatisation et l’exclusion sociale des personnes handicapées.</p>
+                        <p><strong>Résumé. —</strong> Qu’est-ce que le capacitisme&nbsp;? Selon le collectif handi-féministe <em>Les Dévalideuses</em>, «&nbsp;c’est l’ensemble des préjugés et comportements discriminatoires à l’encontre des personnes porteuses d’un handicap, visible ou invisible. Le [capacitisme], à l’échelle de la société, repose sur l’idée qu’une personne handicapée est moins capable qu’une personne valide, que sa vie même a moins de valeur<a class="sdfootnoteanc" id="sdfootnote1anc" href="#sdfootnote1sym"><sup>1</sup></a>&nbsp;».<span id="abstract-fr-dots"> </span><span id="abstract-fr-more" style="display: none;"> Il établit une hiérarchie entre les corps et les esprits selon leurs capacités supposées. La norme corporelle et mentale qu’il instaure dévalorise les personnes qui ont des incapacités. À l’instar du racisme ou du sexisme, auxquels il est lié, c’est une forme d’oppression systémique séculaire dont la portée reste considérable dans la société québécoise. Dans ce texte, nous verrons concrètement comment les préjugés et le maintien ou la création d’obstacles contribuent à la discrimination, la stigmatisation et l’exclusion sociale des personnes handicapées.</span><button type="button" id="abstract-fr-btn" class="abstract-more-btn" aria-expanded="false" onclick="toggleAbstract('fr')">Afficher plus…</button></p>
                         <p><strong>Mots-clés. —</strong> Capacitisme&nbsp;; discrimination&nbsp;; exclusion&nbsp;; handicap&nbsp;; norme corporelle&nbsp;; préjugés&nbsp;; stigmatisation.</p>
                     </div>
                     <div class="abstract-box" lang="en" aria-label="Abstract in English">
-                        <p><strong>Abstract. —</strong> What is ableism? According to the disabled feminist collective <em>Les Dévalideuses</em>, “it is the set of prejudices and discriminatory behaviours against people with a visible or invisible disability. [Ableism], on a societal scale, is based on the idea that a disabled person is less capable than an able-bodied person, that their very life has less value.” It establishes a hierarchy between bodies and minds according to their supposed abilities. The bodily and mental norm it sets up devalues people with disabilities. Like racism or sexism, to which it is linked, it is a centuries-old form of systemic oppression whose impact remains considerable in Quebec society. In this text, we will see concretely how prejudices and the maintenance or creation of barriers contribute to the discrimination, stigmatization, and social exclusion of disabled people.</p>
+                        <p><strong>Abstract. —</strong> What is ableism? According to the disabled feminist collective <em>Les Dévalideuses</em>, “it is the set of prejudices and discriminatory behaviours against people with a visible or invisible disability. [Ableism], on a societal scale, is based on the idea that a disabled person is less capable than an able-bodied person, that their very life has less value.”<span id="abstract-en-dots"> </span><span id="abstract-en-more" style="display: none;"> It establishes a hierarchy between bodies and minds according to their supposed abilities. The bodily and mental norm it sets up devalues people with disabilities. Like racism or sexism, to which it is linked, it is a centuries-old form of systemic oppression whose impact remains considerable in Quebec society. In this text, we will see concretely how prejudices and the maintenance or creation of barriers contribute to the discrimination, stigmatization, and social exclusion of disabled people.</span><button type="button" id="abstract-en-btn" class="abstract-more-btn" aria-expanded="false" onclick="toggleAbstract('en')">Show more…</button></p>
                         <p><strong>Keywords. —</strong> Ableism; bodily norm; discrimination; exclusion; disability; prejudices; stigmatization.</p>
                     </div>
                 </section>
@@ -2177,6 +2281,23 @@
     </div>
 
     <script>
+
+        function toggleAbstract(lang) {
+            const moreEl = document.getElementById('abstract-' + lang + '-more');
+            const btnEl = document.getElementById('abstract-' + lang + '-btn');
+            if (!moreEl || !btnEl) return;
+            const isHidden = moreEl.style.display === 'none';
+            if (isHidden) {
+                moreEl.style.display = 'inline';
+                btnEl.setAttribute('aria-expanded', 'true');
+                btnEl.textContent = lang === 'fr' ? 'Afficher moins' : 'Show less';
+            } else {
+                moreEl.style.display = 'none';
+                btnEl.setAttribute('aria-expanded', 'false');
+                btnEl.textContent = lang === 'fr' ? 'Afficher plus…' : 'Show more…';
+            }
+        }
+
         function toggleLanguagePanel(lang) {
             const panelId = lang === 'en' ? 'english-version-panel' : 'spanish-version-panel';
             const btnId = lang === 'en' ? 'btn-english-version' : 'btn-spanish-version';
