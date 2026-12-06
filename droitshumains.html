@@ -40,6 +40,70 @@
             min-height: 100vh;
         }
 
+
+        /* Menu flottant latéral gauche de navigation dans la page (masqué sur mobile et tablette) */
+        .floating-page-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 28px);
+            left: 16px;
+            width: 215px;
+            background-color: #fdfbf7;
+            border: 1px solid #dfd5c5;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            z-index: 950;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-page-nav-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid #e5ddd0;
+        }
+
+        .floating-page-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .floating-page-nav-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.55rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .floating-page-nav-link:hover {
+            background-color: #f2ede4;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        @media (min-width: 1121px) {
+            .main-wrapper {
+                padding-left: 250px;
+            }
+        }
+
+        @media (max-width: 1120px) {
+            .floating-page-nav {
+                display: none;
+            }
+        }
+
         /* Barre horizontale permanente supérieure : toute la largeur de la page */
         .top-navbar {
             position: fixed;
@@ -924,6 +988,20 @@
         </div>
     </nav>
 
+    <!-- Menu flottant latéral gauche de navigation dans la page -->
+    <aside class="floating-page-nav" aria-label="Navigation dans la page">
+        <div class="floating-page-nav-title">Navigation dans la page</div>
+        <ul class="floating-page-nav-list">
+            <li><a href="#top" class="floating-page-nav-link" onclick="scrollToPageSection(event, null)">Présentation</a></li>
+            <li><a href="#sec-resume" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-resume')">Résumé et mots-clés</a></li>
+            <li><a href="#sec-introduction" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-introduction')">Introduction</a></li>
+            <li><a href="#sec-droit" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-droit')">1. Droit international et droit interne</a></li>
+            <li><a href="#sec-interdependance" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-interdependance')">2. Interdépendance des droits humains</a></li>
+            <li><a href="#sec-conclusion" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-conclusion')">Conclusion</a></li>
+            <li><a href="#sec-bibliographie" class="floating-page-nav-link" onclick="scrollToPageSection(event, 'sec-bibliographie')">Références bibliographiques</a></li>
+        </ul>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="top">
         <main>
@@ -949,14 +1027,14 @@
                 <div id="sec-resume" class="resume-grid" style="scroll-margin-top: 88px;">
                     <div class="whitish-box">
                         <div class="resume-box-title">Résumé (Français)</div>
-                        <p>La <i>Ligue des droits et libertés</i> (LDL) propose ici d’observer les enjeux affectant les personnes en situations de handicap depuis la perspective des droits humains. Ce regard invite d’une part à s’intéresser aux instruments juridiques de protection des droits des personnes en situation de handicap, lesquels peuvent servir de leviers judiciaires et de base argumentaire. D’autre part, la perspective proposée par la LDL<span id="dotsResumeFr">...</span><span id="moreResumeFr" style="display: none;"> implique de tenir compte de l’interdépendance des droits humains, et de visibiliser les impacts qu’ont les violations d’un droit sur de multiples autres droits, une perspective très pertinente pour comprendre et agir sur les réalités des personnes en situation de handicap.</span></p>
-                        <button type="button" class="btn-read-more" id="btnResumeFr" onclick="toggleResumeText('Fr', 'Lire plus', 'Lire moins')">Lire plus</button>
+                        <p>La <i>Ligue des droits et libertés</i> (LDL) propose ici d’observer les enjeux affectant les personnes en situations de handicap depuis la perspective des droits humains. Ce regard invite d’une part à s’intéresser aux instruments juridiques de protection des droits des personnes en situation de handicap, lesquels peuvent servir de leviers judiciaires et de base argumentaire. D’autre part, la perspective proposée<span id="dotsResumeFr">...</span><span id="moreResumeFr" style="display: none;"> par la LDL implique de tenir compte de l’interdépendance des droits humains, et de visibiliser les impacts qu’ont les violations d’un droit sur de multiples autres droits, une perspective très pertinente pour comprendre et agir sur les réalités des personnes en situation de handicap.</span></p>
+                        <button type="button" class="btn-read-more" id="btnResumeFr" onclick="toggleResumeText('Fr', 'Afficher plus…', 'Afficher moins')">Afficher plus…</button>
                     </div>
 
                     <div class="whitish-box">
                         <div class="resume-box-title">Abstract (English)</div>
-                        <p>The <i>Ligue des droits et libertés</i> (LDL) proposes examining issues affecting persons with disabilities from a human rights perspective. On one hand, this lens invites attention to legal instruments protecting the rights of persons with disabilities, which can serve as judicial levers and argumentative foundations. On the other hand, the LDL’s approach entails accounting for the interdependence of human rights and making visible how violations of one right<span id="dotsResumeEn">...</span><span id="moreResumeEn" style="display: none;"> affect multiple other rights, offering a vital framework to understand and act upon the lived realities of persons with disabilities.</span></p>
-                        <button type="button" class="btn-read-more" id="btnResumeEn" onclick="toggleResumeText('En', 'Read more', 'Read less')">Read more</button>
+                        <p>The <i>Ligue des droits et libertés</i> (LDL) proposes examining issues affecting persons with disabilities from a human rights perspective. On one hand, this lens invites attention to legal instruments protecting the rights of persons with disabilities, which can serve as judicial levers and argumentative foundations. On the other hand, the LDL’s approach entails accounting for the interdependence of human rights<span id="dotsResumeEn">...</span><span id="moreResumeEn" style="display: none;"> and making visible how violations of one right affect multiple other rights, offering a vital framework to understand and act upon the lived realities of persons with disabilities.</span></p>
+                        <button type="button" class="btn-read-more" id="btnResumeEn" onclick="toggleResumeText('En', 'Show more…', 'Show less')">Show more…</button>
                     </div>
                 </div>
 
