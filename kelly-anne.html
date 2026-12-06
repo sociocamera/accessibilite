@@ -929,6 +929,96 @@
             .top-navbar-location { display: none; }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.25rem; }
         }
+
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique, masqué sur téléphones et tablettes) */
+        .page-toc-floating {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2rem);
+            left: 14px;
+            width: 235px;
+            max-height: calc(100vh - var(--topbar-height) - 3rem);
+            overflow-y: auto;
+            background-color: #FDFBF7;
+            border: 1px solid #e2d8c8;
+            border-radius: 8px;
+            padding: 1rem 1rem 1.1rem 1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-toc-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            padding-bottom: 0.55rem;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid #ece5d8;
+        }
+
+        .page-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-toc-link {
+            font-size: 0.81rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .page-toc-link:hover,
+        .page-toc-link.active {
+            background-color: #f2ede4;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        .page-toc-link.sub-item {
+            padding-left: 1.25rem;
+            font-size: 0.78rem;
+        }
+
+        @media (min-width: 1025px) and (max-width: 1580px) {
+            .main-wrapper {
+                padding-left: 268px;
+            }
+        }
+
+        /* Masqué sur les téléphones et les tablettes */
+        @media (max-width: 1024px) {
+            .page-toc-floating {
+                display: none !important;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more dans Résumé et Abstract */
+        .abstract-toggle-btn {
+            display: inline-block;
+            margin-top: 0.35rem;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #7a2222;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
     </style>
 </head>
 <body>
@@ -1080,6 +1170,25 @@
         <div class="top-navbar-location" id="locationIndicator">Dans la classe de Kelly-Anne</div>
     </header>
 
+    <!-- Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique) -->
+    <aside class="page-toc-floating" aria-label="Navigation dans la page">
+        <div class="page-toc-title">Dans cette page</div>
+        <nav class="page-toc-list">
+            <a href="#top-presentation" class="page-toc-link active" onclick="scrollToSection(event, 'top-presentation')">Présentation</a>
+            <a href="#sec-introduction" class="page-toc-link" onclick="scrollToSection(event, 'sec-introduction')">Introduction</a>
+            <a href="#sec-ecole" class="page-toc-link" onclick="scrollToSection(event, 'sec-ecole')">1. L’école de Kelly-Anne</a>
+            <a href="#sec-famille" class="page-toc-link" onclick="scrollToSection(event, 'sec-famille')">2. La famille de Kelly-Anne</a>
+            <a href="#sec-amis" class="page-toc-link" onclick="scrollToSection(event, 'sec-amis')">3. Les amis</a>
+            <a href="#sec-journee" class="page-toc-link" onclick="scrollToSection(event, 'sec-journee')">4. Une journée type à l’école</a>
+            <a href="#sec-francais" class="page-toc-link sub-item" onclick="scrollToSection(event, 'sec-francais')">Français</a>
+            <a href="#sec-anglais" class="page-toc-link sub-item" onclick="scrollToSection(event, 'sec-anglais')">Anglais</a>
+            <a href="#sec-danse" class="page-toc-link" onclick="scrollToSection(event, 'sec-danse')">5. Danse-études</a>
+            <a href="#sec-conclusion" class="page-toc-link" onclick="scrollToSection(event, 'sec-conclusion')">Conclusion</a>
+            <a href="#sec-references" class="page-toc-link" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a>
+            <a href="#sec-notes" class="page-toc-link" onclick="scrollToSection(event, 'sec-notes')">Notes</a>
+        </nav>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="top-presentation">
         <main class="article-container">
@@ -1124,8 +1233,9 @@
                     <div class="whitish-box abstract-box">
                         <h4>Résumé</h4>
                         <p>
-                            Sur le plan international, dans le contexte d’éducation des élèves sourds ou ayant une surdité et de revendications, il existe peu de recherches sur la participation et l’inclusion des élèves sourds signeurs en langue des signes québécoise. En ce sens, cet article propose d’illustrer le contexte d’enseignement-apprentissage d’une élève sourde signeure en langue des signes québécoise (LSQ), au secondaire. Cette réflexion s’inscrit dans une démarche d’analyse vidéo participative « dans la classe de Kelly-Anne », en contexte ordinaire, dans un programme en danse-études. Des entrevues semi-dirigées ont été réalisées auprès de Kelly-Anne, sa direction d’école, son enseignante de français, son enseignant d’anglais, son enseignante en danse Hip Hop, sa mère Sourde, son interprète coda et deux de ses amies. Cette initiative s’inscrit dans le contexte d’élaboration de contenus ou de ressources pédagogiques du projet RÉSEAU éducation, soutenu par le ministère de l’Enseignement supérieur, pour les enseignantes et enseignants en formation initiale et continue. Les résultats permettent d’identifier des ressources pour favoriser la participation de Kelly-Anne dans ses études (en français, anglais et danse-études), en contexte bilingue et inclusif, dans la classe ordinaire de son école de quartier.
+                            Sur le plan international, dans le contexte d’éducation des élèves sourds ou ayant une surdité et de revendications, il existe peu de recherches sur la participation et l’inclusion des élèves sourds signeurs en langue des signes québécoise. En ce sens, cet article propose d’illustrer le contexte d’enseignement-apprentissage d’une élève sourde signeure en langue des signes québécoise (LSQ), au secondaire. Cette<span id="abstract-fr-dots">...</span><span id="abstract-fr-more" style="display: none;"> réflexion s’inscrit dans une démarche d’analyse vidéo participative « dans la classe de Kelly-Anne », en contexte ordinaire, dans un programme en danse-études. Des entrevues semi-dirigées ont été réalisées auprès de Kelly-Anne, sa direction d’école, son enseignante de français, son enseignant d’anglais, son enseignante en danse Hip Hop, sa mère Sourde, son interprète coda et deux de ses amies. Cette initiative s’inscrit dans le contexte d’élaboration de contenus ou de ressources pédagogiques du projet RÉSEAU éducation, soutenu par le ministère de l’Enseignement supérieur, pour les enseignantes et enseignants en formation initiale et continue. Les résultats permettent d’identifier des ressources pour favoriser la participation de Kelly-Anne dans ses études (en français, anglais et danse-études), en contexte bilingue et inclusif, dans la classe ordinaire de son école de quartier.</span>
                         </p>
+                        <button type="button" class="abstract-toggle-btn" id="btn-abstract-fr" onclick="toggleAbstract('fr')" aria-expanded="false">Afficher plus…</button>
                         <div class="abstract-keywords">
                             <strong>Mots-clés :</strong> Bilinguisme ; danse-études ; éducation inclusive ; élève sourd ; langue des signes québécoise ; surdité.
                         </div>
@@ -1134,8 +1244,9 @@
                     <div class="whitish-box abstract-box">
                         <h4>Abstract</h4>
                         <p>
-                            Internationally, within the context of the education of deaf or hard-of-hearing students and advocacy efforts, little research exists on the participation and inclusion of deaf students who sign in Quebec Sign Language (LSQ). Accordingly, this article illustrates the teaching and learning context of a deaf secondary school student who uses Quebec Sign Language. This inquiry is part of a participatory video analysis approach entitled “In Kelly-Anne’s Classroom,” set in a regular classroom within a dance-studies program. Semi-structured interviews were conducted with Kelly-Anne, her school administration, her French teacher, her English teacher, her Hip Hop dance teacher, her Deaf mother, her CODA interpreter, and two of her friends. This initiative is part of the development of educational content and pedagogical resources for the RÉSEAU éducation project, supported by the Ministry of Higher Education, for pre-service and in-service teachers. The findings identify key resources that foster Kelly-Anne’s participation in her studies (French, English, and dance-studies) within a bilingual and inclusive context in her neighborhood school’s regular classroom.
+                            Internationally, within the context of the education of deaf or hard-of-hearing students and advocacy efforts, little research exists on the participation and inclusion of deaf students who sign in Quebec Sign Language (LSQ). Accordingly, this article illustrates the teaching and learning context of a deaf secondary school student who uses Quebec Sign Language. This inquiry is part of a participatory<span id="abstract-en-dots">...</span><span id="abstract-en-more" style="display: none;"> video analysis approach entitled “In Kelly-Anne’s Classroom,” set in a regular classroom within a dance-studies program. Semi-structured interviews were conducted with Kelly-Anne, her school administration, her French teacher, her English teacher, her Hip Hop dance teacher, her Deaf mother, her CODA interpreter, and two of her friends. This initiative is part of the development of educational content and pedagogical resources for the RÉSEAU éducation project, supported by the Ministry of Higher Education, for pre-service and in-service teachers. The findings identify key resources that foster Kelly-Anne’s participation in her studies (French, English, and dance-studies) within a bilingual and inclusive context in her neighborhood school’s regular classroom.</span>
                         </p>
+                        <button type="button" class="abstract-toggle-btn" id="btn-abstract-en" onclick="toggleAbstract('en')" aria-expanded="false">Show more…</button>
                         <div class="abstract-keywords">
                             <strong>Keywords:</strong> Bilingualism; dance-studies; inclusive education; deaf student; Quebec Sign Language (LSQ); deafness.
                         </div>
@@ -1942,6 +2053,53 @@
                 closeFloatingMenu();
             }
         });
+
+        function toggleAbstract(lang) {
+            const dots = document.getElementById('abstract-' + lang + '-dots');
+            const more = document.getElementById('abstract-' + lang + '-more');
+            const btn = document.getElementById('btn-abstract-' + lang);
+            if (!dots || !more || !btn) return;
+            const isHidden = more.style.display === 'none';
+            if (isHidden) {
+                dots.style.display = 'none';
+                more.style.display = 'inline';
+                btn.textContent = lang === 'fr' ? 'Afficher moins' : 'Show less';
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                dots.style.display = 'inline';
+                more.style.display = 'none';
+                btn.textContent = lang === 'fr' ? 'Afficher plus…' : 'Show more…';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function updateActiveTocLink() {
+            const tocLinks = document.querySelectorAll('.page-toc-floating .page-toc-link');
+            if (!tocLinks.length) return;
+            const sectionIds = [
+                'top-presentation', 'sec-introduction', 'sec-ecole', 'sec-famille',
+                'sec-amis', 'sec-journee', 'sec-francais', 'sec-anglais',
+                'sec-danse', 'sec-conclusion', 'sec-references', 'sec-notes'
+            ];
+            const scrollPos = window.scrollY + 120;
+            let currentId = 'top-presentation';
+            for (let i = 0; i < sectionIds.length; i++) {
+                const el = document.getElementById(sectionIds[i]);
+                if (el && el.offsetTop <= scrollPos) {
+                    currentId = sectionIds[i];
+                }
+            }
+            tocLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === '#' + currentId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveTocLink, { passive: true });
     </script>
 </body>
 </html>
