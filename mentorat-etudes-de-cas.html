@@ -310,6 +310,83 @@
         }
 
         /* =====================================================================
+           MENU FLOTTANT DE NAVIGATION DANS LA PAGE (À GAUCHE DE LA ZONE DYNAMIQUE)
+           ===================================================================== */
+        .page-toc-floating {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2rem);
+            left: max(14px, calc((100vw - 1254px) / 2 - 228px));
+            width: 210px;
+            background-color: #FDFBF7;
+            border: 1px solid #dfd5c5;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 10px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.06);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .page-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-toc-link {
+            display: block;
+            padding: 0.42rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: background-color 0.18s ease, color 0.18s ease, font-weight 0.18s ease;
+        }
+
+        .page-toc-link:hover {
+            background-color: #f5ece9;
+            color: var(--bordeaux);
+        }
+
+        .page-toc-link.active {
+            background-color: #f5ece9;
+            color: var(--bordeaux);
+            font-weight: 700;
+        }
+
+        @media (max-width: 1740px) {
+            .page-toc-floating {
+                left: 14px;
+            }
+            .main-wrapper {
+                padding-left: 244px;
+            }
+        }
+
+        /* Masqué sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-toc-floating {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 1.25rem;
+            }
+        }
+
+        /* =====================================================================
            ZONE PRINCIPALE DE CONTENU (GÉNÉRIQUE / MODULAIRE)
            ===================================================================== */
         .main-wrapper {
@@ -539,6 +616,7 @@
             padding: 1.5rem 1.75rem;
             margin: 2.25rem 0;
             box-shadow: 0 4px 16px rgba(26, 32, 44, 0.05);
+            scroll-margin-top: calc(var(--topbar-height) + 24px);
         }
 
         .concept-map-header {
@@ -736,6 +814,7 @@
             border-radius: 8px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: var(--primary-color);
+            scroll-margin-top: calc(var(--topbar-height) + 24px);
         }
 
         .detail-topic-header {
@@ -786,6 +865,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.85rem;
+            scroll-margin-top: calc(var(--topbar-height) + 24px);
         }
 
         .infographic-concept-header {
@@ -1009,6 +1089,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.65rem;
+            scroll-margin-top: calc(var(--topbar-height) + 24px);
         }
 
         .concept-themes-header {
@@ -1319,7 +1400,7 @@
            ===================================================================== */
         @media (max-width: 1200px) {
             .top-navbar-location { display: none; }
-            .main-wrapper { padding: 1.5rem 1.25rem; }
+            .main-wrapper { padding: 1.5rem 1.25rem 1.5rem 244px; }
             .title-info-grid { grid-template-columns: 1fr; }
             .abstract-grid { grid-template-columns: 1fr; }
         }
@@ -1329,6 +1410,9 @@
             .top-navbar {
                 padding-left: 138px;
                 padding-right: 1rem;
+            }
+            .main-wrapper {
+                padding: 1.5rem 1.25rem;
             }
         }
 
@@ -1367,7 +1451,7 @@
         }
     </style>
 </head>
-<body>
+<body id="haut-de-page">
     <!-- =====================================================================
          1. BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
          ===================================================================== -->
@@ -1475,6 +1559,20 @@
         </div>
         <div class="top-navbar-location" id="locationIndicator">Mentorat Actif · Études de cas</div>
     </header>
+
+    <!-- =====================================================================
+         MENU FLOTTANT DE NAVIGATION DANS LA PAGE
+         ===================================================================== -->
+    <nav class="page-toc-floating" id="pageTocFloating" aria-label="Navigation dans la page">
+        <div class="page-toc-title">Dans cette page</div>
+        <ul class="page-toc-list">
+            <li><a href="#haut-de-page" class="page-toc-link active" data-toc-target="haut-de-page">Présentation</a></li>
+            <li><a href="#carte-conceptuelle-projet" class="page-toc-link" data-toc-target="carte-conceptuelle-projet">Études de cas</a></li>
+            <li><a href="#concept-detail-bar" class="page-toc-link" data-toc-target="concept-detail-bar">Synthèse analytique</a></li>
+            <li><a href="#infographic-concept-box" class="page-toc-link" data-toc-target="infographic-concept-box">Carte infographique</a></li>
+            <li><a href="#concept-video-themes" class="page-toc-link" data-toc-target="concept-video-themes">Principaux thèmes</a></li>
+        </ul>
+    </nav>
 
     <!-- =====================================================================
          3. CONTENU PRINCIPAL
@@ -2432,6 +2530,50 @@
             });
         }
 
+        /* =====================================================================
+           SUIVI DE DÉFILEMENT DU MENU FLOTTANT DE NAVIGATION DANS LA PAGE
+           ===================================================================== */
+        function initPageTocScrollSpy() {
+            const links = document.querySelectorAll('.page-toc-link');
+            if (!links.length) return;
+
+            const sectionIds = Array.from(links).map(function(link) {
+                return link.getAttribute('data-toc-target');
+            }).filter(Boolean);
+
+            function updateActiveTocLink() {
+                const scrollPos = window.scrollY + 140;
+                let currentId = sectionIds[0];
+
+                sectionIds.forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el && el.offsetTop <= scrollPos) {
+                        currentId = id;
+                    }
+                });
+
+                links.forEach(function(link) {
+                    link.classList.toggle('active', link.getAttribute('data-toc-target') === currentId);
+                });
+            }
+
+            links.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const targetId = link.getAttribute('data-toc-target');
+                    if (targetId === 'haut-de-page') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        links.forEach(function(l) {
+                            l.classList.toggle('active', l === link);
+                        });
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+            updateActiveTocLink();
+        }
+
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeCinemaModal();
@@ -2444,6 +2586,7 @@
             renderTopicCards();
             selectConceptTopic(0, true, false);
             initIntroModal();
+            initPageTocScrollSpy();
             sendLog("Ouverture", document.title || "Carte conceptuelle — Mentorat Actif");
         });
     </script>
