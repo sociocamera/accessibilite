@@ -49,7 +49,7 @@
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
-            padding: 0 0 0 7.5rem;
+            padding: 0 0 0 4.5rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -671,7 +671,7 @@
 
         @media (max-width: 1200px) {
             :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 0 0 7.5rem; grid-template-columns: auto 1fr auto; }
+            .top-navbar { left: 0; padding: 0 0 0 4.5rem; grid-template-columns: auto 1fr auto; }
             .top-navbar-title { display: none; }
             aside.sidebar { display: none; }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
@@ -868,8 +868,8 @@
             <section class="charts-grid" aria-label="Représentations graphiques de l'audience">
                 <div class="chart-panel">
                     <div class="chart-panel-header">
-                        <h2>Comparaison des volumes de consultations</h2>
-                        <p id="monthlyTotalSubtitle">Évolution mensuelle des consultations (total : 9 729 consultations)</p>
+                        <h2>Comparaison des volumes de consultations </h2>
+                        <p>Distribution comparative entre aujourd'hui, le mois en cours et le mois précédent</p>
                     </div>
                     <div class="chart-canvas-wrapper" id="barChartContainer">
                         <!-- Graphique à barres généré dynamiquement en SVG -->
@@ -878,11 +878,11 @@
 
                 <div class="chart-panel">
                     <div class="chart-panel-header">
-                        <h2>Medium utilisé</h2>
-                        <p>Répartition des consultations par appareil</p>
+                        <h2>Taux d'atteinte mensuel</h2>
+                        <p>Progression du mois en cours par rapport au volume du mois dernier</p>
                     </div>
                     <div class="chart-canvas-wrapper" id="gaugeChartContainer">
-                        <!-- Tarte statistique générée dynamiquement en SVG -->
+                        <!-- Jauge circulaire générée dynamiquement en SVG -->
                     </div>
                 </div>
             </section>
@@ -969,117 +969,6 @@
             return new Intl.NumberFormat('fr-CA').format(n);
         }
 
-        const SPREADSHEET_ID = "1NfE64rkU8xLpKguNMM5rm7wgXHNWNxm2PXkOY4yXVwk";
-
-        const FALLBACK_MONTHLY_SERIES = [
-            { month: "2026-01", count: 891 },
-            { month: "2026-02", count: 984 },
-            { month: "2026-03", count: 872 },
-            { month: "2026-04", count: 963 },
-            { month: "2026-05", count: 1012 },
-            { month: "2026-06", count: 876 },
-            { month: "2026-07", count: 525 },
-            { month: "2026-08", count: 704 },
-            { month: "2026-09", count: 887 },
-            { month: "2026-10", count: 925 },
-            { month: "2026-11", count: 962 },
-            { month: "2026-12", count: 228 }
-        ];
-
-        const FALLBACK_MEDIUM_SERIES = [
-            { medium: "Ordinateur", pct: 86 },
-            { medium: "Tablette", pct: 11 },
-            { medium: "Téléphone", pct: 3 }
-        ];
-
-        function extractMediumSeries(data) {
-            const candidateArray = data.mediums || data.media || data.medium || data.devices || data.H3_I5 || data.h3_i5;
-            if (Array.isArray(candidateArray) && candidateArray.length > 0) {
-                return candidateArray.map(item => ({
-                    medium: String(item.medium ?? item.label ?? item.name ?? item.H ?? item[0] ?? ''),
-                    pct: Number(String(item.pct ?? item.percentage ?? item.value ?? item.I ?? item[1] ?? 0).replace('%', '').replace(',', '.'))
-                })).filter(d => d.medium);
-            }
-
-            const extracted = [];
-            for (let row = 3; row <= 5; row++) {
-                const m = data[`H${row}`] ?? data[`h${row}`];
-                const v = data[`I${row}`] ?? data[`i${row}`];
-                if (m !== undefined && m !== null && String(m).trim() !== '') {
-                    extracted.push({
-                        medium: String(m).trim(),
-                        pct: Number(String(v ?? 0).replace('%', '').replace(',', '.'))
-                    });
-                }
-            }
-            if (extracted.length > 0) return extracted;
-
-            return null;
-        }
-
-        async function fetchSheetRangeH3I5() {
-            const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&range=H3:I5&t=${Date.now()}`;
-            const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const text = await res.text();
-            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
-            if (!jsonMatch) throw new Error('Réponse gviz invalide');
-            const parsed = JSON.parse(jsonMatch[1]);
-            const rows = parsed?.table?.rows || [];
-            const series = rows.map(r => {
-                const cellH = r.c?.[0];
-                const cellI = r.c?.[1];
-                const mediumVal = cellH ? (cellH.f ?? cellH.v ?? '') : '';
-                const rawPct = cellI ? (cellI.v ?? cellI.f ?? 0) : 0;
-                const pctVal = Number(String(rawPct).replace('%', '').replace(',', '.'));
-                return { medium: String(mediumVal).trim(), pct: isNaN(pctVal) ? 0 : pctVal };
-            }).filter(item => item.medium !== '');
-            return series.length > 0 ? series : null;
-        }
-
-        function extractMonthlySeries(data) {
-            // 1. Si le script renvoie déjà un tableau (ex. monthly, months, series, history, E6_F17)
-            const candidateArray = data.monthly || data.months || data.series || data.history || data.E6_F17 || data.e6_f17;
-            if (Array.isArray(candidateArray) && candidateArray.length > 0) {
-                return candidateArray.map(item => ({
-                    month: String(item.month ?? item.label ?? item.mois ?? item.E ?? item[0] ?? ''),
-                    count: Number(item.count ?? item.value ?? item.consultations ?? item.F ?? item[1] ?? 0)
-                })).filter(d => d.month);
-            }
-
-            // 2. Si le script renvoie des clés individuelles E6..E17 et F6..F17
-            const extracted = [];
-            for (let row = 6; row <= 17; row++) {
-                const m = data[`E${row}`] ?? data[`e${row}`];
-                const v = data[`F${row}`] ?? data[`f${row}`];
-                if (m !== undefined && m !== null && String(m).trim() !== '') {
-                    extracted.push({ month: String(m).trim(), count: Number(v ?? 0) });
-                }
-            }
-            if (extracted.length > 0) return extracted;
-
-            return null;
-        }
-
-        async function fetchSheetRangeE6F17() {
-            const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&range=E6:F17&t=${Date.now()}`;
-            const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const text = await res.text();
-            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
-            if (!jsonMatch) throw new Error('Réponse gviz invalide');
-            const parsed = JSON.parse(jsonMatch[1]);
-            const rows = parsed?.table?.rows || [];
-            const series = rows.map(r => {
-                const cellE = r.c?.[0];
-                const cellF = r.c?.[1];
-                const monthVal = cellE ? (cellE.f ?? cellE.v ?? '') : '';
-                const countVal = cellF ? Number(cellF.v ?? 0) : 0;
-                return { month: String(monthVal).trim(), count: countVal };
-            }).filter(item => item.month !== '');
-            return series.length > 0 ? series : null;
-        }
-
         async function loadStats() {
             updateDateTags();
             const btnRefresh = document.getElementById('btnRefresh');
@@ -1089,7 +978,7 @@
 
             btnRefresh.disabled = true;
             statusDot.className = 'status-dot';
-            statusText.textContent = 'Lecture des données en cours...';
+            statusText.textContent = 'Lecture des cellules F2, F3, F4...';
             errorBox.style.display = 'none';
 
             try {
@@ -1109,33 +998,7 @@
                 const f3 = Number(data.currentMonth ?? data.F3 ?? data.f3 ?? 0);
                 const f4 = Number(data.lastMonth ?? data.F4 ?? data.f4 ?? 0);
 
-                // Lecture de E6:F17 (depuis le script, sinon directement depuis la feuille Google Sheets, sinon valeurs connues)
-                let monthlySeries = extractMonthlySeries(data);
-                if (!monthlySeries) {
-                    try {
-                        monthlySeries = await fetchSheetRangeE6F17();
-                    } catch (sheetErr) {
-                        console.warn('Lecture directe E6:F17 indisponible, utilisation des données de secours :', sheetErr);
-                    }
-                }
-                if (!monthlySeries) {
-                    monthlySeries = FALLBACK_MONTHLY_SERIES;
-                }
-
-                // Lecture de H3:I5 (depuis le script, sinon directement depuis la feuille Google Sheets, sinon valeurs connues)
-                let mediumSeries = extractMediumSeries(data);
-                if (!mediumSeries) {
-                    try {
-                        mediumSeries = await fetchSheetRangeH3I5();
-                    } catch (sheetErr) {
-                        console.warn('Lecture directe H3:I5 indisponible, utilisation des données de secours :', sheetErr);
-                    }
-                }
-                if (!mediumSeries) {
-                    mediumSeries = FALLBACK_MEDIUM_SERIES;
-                }
-
-                renderDashboard(f2, f3, f4, monthlySeries, mediumSeries);
+                renderDashboard(f2, f3, f4);
 
                 const now = new Date();
                 const timeStr = now.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1145,14 +1008,14 @@
                 console.error('Erreur lors de la récupération des statistiques :', err);
                 statusDot.className = 'status-dot error';
                 statusText.textContent = 'Erreur de lecture';
-                errorBox.innerHTML = `<strong>Impossible de lire les données.</strong> Vérifiez que la lecture des statistiques est bien déployée.<br><small>Détail technique : ${err.message}</small>`;
+                errorBox.innerHTML = `<strong>Impossible de lire les cellules F2, F3 et F4.</strong> Vérifiez que le script des statistiques est bien déployé avec l'accès « Tout le monde » et renvoie les valeurs de <code>F2</code>, <code>F3</code> et <code>F4</code>.<br><small>Détail technique : ${err.message}</small>`;
                 errorBox.style.display = 'block';
             } finally {
                 btnRefresh.disabled = false;
             }
         }
 
-        function renderDashboard(f2, f3, f4, monthlySeries, mediumSeries) {
+        function renderDashboard(f2, f3, f4) {
             // 1. Mise à jour des cartes KPI
             document.getElementById('valF2').textContent = formatNumber(f2);
             document.getElementById('valF3').textContent = formatNumber(f3);
@@ -1178,8 +1041,8 @@
             document.getElementById('footerF4').innerHTML = `Moyenne actuelle : <strong>${dailyAvgCurrent}</strong> visiteurs / jour`;
 
             // 2. Rendu des graphiques SVG
-            renderBarChart(monthlySeries);
-            renderGaugeChart(mediumSeries);
+            renderBarChart(f2, f3, f4);
+            renderGaugeChart(f3, f4);
 
             // 3. Rendu du tableau récapitulatif
             const ratioAchieved = f4 > 0 ? ((f3 / f4) * 100).toFixed(1) + ' % du mois dernier' : '—';
@@ -1213,46 +1076,21 @@
             `;
         }
 
-        function formatMonthLabel(rawMonth) {
-            const monthsShort = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
-            const match = String(rawMonth).match(/^(\d{4})-(\d{2})$/);
-            if (match) {
-                const idx = parseInt(match[2], 10) - 1;
-                if (idx >= 0 && idx < 12) return monthsShort[idx];
-            }
-            return String(rawMonth);
-        }
-
-        function renderBarChart(monthlySeries) {
+        function renderBarChart(f2, f3, f4) {
             const container = document.getElementById('barChartContainer');
-            const sourceSeries = (monthlySeries && monthlySeries.length > 0 ? monthlySeries : FALLBACK_MONTHLY_SERIES);
-            const totalMonthly = sourceSeries.reduce((sum, entry) => sum + (Number(entry.count) || 0), 0);
-            const subtitleEl = document.getElementById('monthlyTotalSubtitle');
-            if (subtitleEl) {
-                subtitleEl.textContent = `Évolution mensuelle des consultations (total : ${formatNumber(totalMonthly)} consultations)`;
-            }
-            const items = sourceSeries.map((entry, idx, arr) => {
-                const isLast = idx === arr.length - 1;
-                const isPrev = idx === arr.length - 2;
-                let color = "#8c6d46";
-                if (isLast) color = "#7a2222";
-                else if (isPrev) color = "#1a202c";
+            const items = [
+                { label: "Aujourd'hui", value: f2, color: "#7a2222" },
+                { label: "Ce mois-ci", value: f3, color: "#1a202c" },
+                { label: "Mois dernier", value: f4, color: "#8c6d46" }
+            ];
 
-                return {
-                    rawMonth: entry.month,
-                    label: formatMonthLabel(entry.month),
-                    value: Number(entry.count) || 0,
-                    color
-                };
-            });
-
-            const maxVal = Math.max(...items.map(i => i.value), 1);
-            const width = 640;
-            const height = 275;
+            const maxVal = Math.max(f2, f3, f4, 1);
+            const width = 520;
+            const height = 260;
             const padTop = 32;
-            const padBottom = 46;
+            const padBottom = 42;
             const padLeft = 48;
-            const padRight = 18;
+            const padRight = 24;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
 
@@ -1268,7 +1106,7 @@
             }
 
             const slotW = chartW / items.length;
-            const barW = Math.min(34, slotW * 0.64);
+            const barW = Math.min(72, slotW * 0.52);
 
             let bars = '';
             items.forEach((item, idx) => {
@@ -1278,16 +1116,16 @@
                 const centerX = x + barW / 2;
 
                 bars += `
-                    <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="3" fill="${item.color}">
-                        <title>${item.rawMonth} : ${formatNumber(item.value)} consultations</title>
+                    <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${item.color}">
+                        <title>${item.label} : ${formatNumber(item.value)} visiteurs</title>
                     </rect>
-                    <text x="${centerX}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a202c">${formatNumber(item.value)}</text>
-                    <text x="${centerX}" y="${height - 16}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4a5568">${item.label}</text>
+                    <text x="${centerX}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">${formatNumber(item.value)}</text>
+                    <text x="${centerX}" y="${height - 14}" text-anchor="middle" font-size="12" font-weight="600" fill="#4a5568">${item.label}</text>
                 `;
             });
 
             container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" role="img" aria-label="Histogramme à barres verticales des consultations mensuelles (E6 à F17)">
+                <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" role="img" aria-label="Histogramme comparatif des visiteurs">
                     ${gridLines}
                     <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e0" stroke-width="1.5" />
                     ${bars}
@@ -1295,88 +1133,41 @@
             `;
         }
 
-        function renderGaugeChart(mediumSeries) {
+        function renderGaugeChart(f3, f4) {
             const container = document.getElementById('gaugeChartContainer');
-            const palette = ['#7a2222', '#1a202c', '#8c6d46', '#2f855a', '#4a5568'];
-            const items = (mediumSeries && mediumSeries.length > 0 ? mediumSeries : FALLBACK_MEDIUM_SERIES).map((entry, idx) => ({
-                label: entry.medium,
-                pct: Number(entry.pct) || 0,
-                color: palette[idx % palette.length]
-            }));
+            const rawPct = f4 > 0 ? (f3 / f4) * 100 : (f3 > 0 ? 100 : 0);
+            const clampedPct = Math.min(rawPct, 100);
+            const displayPct = rawPct.toFixed(1);
 
-            const total = items.reduce((sum, item) => sum + item.pct, 0) || 100;
-            const size = 210;
+            const size = 240;
             const cx = size / 2;
             const cy = size / 2;
-            const radius = 86;
+            const radius = 84;
+            const strokeWidth = 18;
+            const circumference = 2 * Math.PI * radius;
+            const dashOffset = circumference - (clampedPct / 100) * circumference;
 
-            let startAngle = -Math.PI / 2;
-            let slicesSvg = '';
-
-            items.forEach(item => {
-                const fraction = item.pct / total;
-                const sliceAngle = fraction * 2 * Math.PI;
-                const endAngle = startAngle + sliceAngle;
-
-                if (fraction >= 0.9999) {
-                    slicesSvg += `
-                        <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${item.color}">
-                            <title>${item.label} : ${item.pct} %</title>
-                        </circle>
-                    `;
-                } else if (fraction > 0) {
-                    const x1 = cx + radius * Math.cos(startAngle);
-                    const y1 = cy + radius * Math.sin(startAngle);
-                    const x2 = cx + radius * Math.cos(endAngle);
-                    const y2 = cy + radius * Math.sin(endAngle);
-                    const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
-
-                    const pathData = [
-                        `M ${cx} ${cy}`,
-                        `L ${x1.toFixed(2)} ${y1.toFixed(2)}`,
-                        `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
-                        'Z'
-                    ].join(' ');
-
-                    slicesSvg += `
-                        <path d="${pathData}" fill="${item.color}" stroke="#fffdf9" stroke-width="2">
-                            <title>${item.label} : ${item.pct} %</title>
-                        </path>
-                    `;
-
-                    if (fraction >= 0.08) {
-                        const midAngle = startAngle + sliceAngle / 2;
-                        const labelR = radius * 0.62;
-                        const lx = cx + labelR * Math.cos(midAngle);
-                        const ly = cy + labelR * Math.sin(midAngle);
-                        slicesSvg += `
-                            <text x="${lx.toFixed(2)}" y="${(ly + 4).toFixed(2)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${item.pct} %</text>
-                        `;
-                    }
-                }
-
-                startAngle = endAngle;
-            });
-
-            const legendHtml = items.map(item => `
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; padding: 0.35rem 0.55rem; border-radius: 5px; background-color: #f7f3eb; border: 1px solid #ede7dc;">
-                    <span style="display: inline-flex; align-items: center; gap: 0.45rem; color: #2b2b2b; font-weight: 500;">
-                        <span style="width: 11px; height: 11px; border-radius: 3px; background-color: ${item.color}; flex-shrink: 0;"></span>
-                        ${item.label}
-                    </span>
-                    <strong style="color: #1a202c; font-variant-numeric: tabular-nums;">${item.pct} %</strong>
-                </div>
-            `).join('');
+            const ringColor = rawPct >= 100 ? '#2f855a' : '#7a2222';
 
             container.innerHTML = `
-                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.35rem; width: 100%;">
-                    <svg viewBox="0 0 ${size} ${size}" width="205" height="205" role="img" aria-label="Tarte statistique des mediums utilisés">
-                        ${slicesSvg}
-                    </svg>
-                    <div style="display: flex; flex-direction: column; gap: 0.45rem; min-width: 165px; flex: 1; max-width: 220px;">
-                        ${legendHtml}
-                    </div>
-                </div>
+                <svg viewBox="0 0 ${size} ${size}" width="230" height="230" role="img" aria-label="Jauge de progression mensuelle">
+                    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ede7dc" stroke-width="${strokeWidth}" />
+                    <circle
+                        cx="${cx}"
+                        cy="${cy}"
+                        r="${radius}"
+                        fill="none"
+                        stroke="${ringColor}"
+                        stroke-width="${strokeWidth}"
+                        stroke-linecap="round"
+                        stroke-dasharray="${circumference}"
+                        stroke-dashoffset="${dashOffset}"
+                        transform="rotate(-90 ${cx} ${cy})"
+                    />
+                    <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1a202c">${displayPct} %</text>
+                    <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="11" font-weight="600" fill="#718096">de ${prevMonthLabel || 'mois précédent'} atteint</text>
+                    <text x="${cx}" y="${cy + 36}" text-anchor="middle" font-size="10.5" fill="#718096">(${formatNumber(f3)} / ${formatNumber(f4)})</text>
+                </svg>
             `;
         }
 
