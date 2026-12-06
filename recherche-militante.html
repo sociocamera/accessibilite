@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
-    <title>Plaidoyer pour une recherche militante</title>
+    <title>Plaidoyer pour une recherche militante | Revue de Sociologie Visuelle</title>
     <meta name="description" content="Plaidoyer pour une recherche militante par Marie-Eve Veilleux. Numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, handicap, recherche militante, Marie-Eve Veilleux, CIRRIS, PSVI">
     <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
@@ -895,6 +895,78 @@
             margin-right: 0.35rem;
         }
 
+        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique) */
+        .floating-toc-nav {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2rem);
+            left: max(14px, calc((100vw - 1272px) / 2 - 235px));
+            width: 215px;
+            background-color: #FDFBF7;
+            border: 1px solid #e2d8c5;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #ede6d6;
+        }
+
+        .floating-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .floating-toc-link {
+            display: block;
+            font-size: 0.81rem;
+            line-height: 1.35;
+            color: #4a5568;
+            text-decoration: none;
+            padding: 0.35rem 0.55rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .floating-toc-link:hover,
+        .floating-toc-link.active {
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1740px) {
+            .floating-toc-nav {
+                left: 14px;
+            }
+            .main-wrapper {
+                padding-left: 245px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .floating-toc-nav {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding-left: 1.25rem;
+            }
+        }
+
         @media (max-width: 960px) {
             .meta-boxes-grid,
             .abstract-grid {
@@ -1050,6 +1122,20 @@
             </div>
         </nav>
     </div>
+
+    <!-- Menu flottant fixe de navigation dans la page (masqué sur téléphones et tablettes) -->
+    <aside class="floating-toc-nav" aria-label="Navigation dans la page">
+        <div class="floating-toc-title">Dans cet article</div>
+        <ul class="floating-toc-list">
+            <li><a href="#presentation" class="floating-toc-link active">Présentation</a></li>
+            <li><a href="#sec-introduction" class="floating-toc-link">Introduction</a></li>
+            <li><a href="#sec-jonathan-marchand" class="floating-toc-link">1. Le cas Jonathan Marchand</a></li>
+            <li><a href="#sec-recherche-militante" class="floating-toc-link">2. La recherche militante</a></li>
+            <li><a href="#sec-conclusion" class="floating-toc-link">Conclusion</a></li>
+            <li><a href="#sec-references" class="floating-toc-link">Références bibliographiques</a></li>
+            <li><a href="#sec-notes" class="floating-toc-link">Notes de bas de page</a></li>
+        </ul>
+    </aside>
 
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="presentation" style="scroll-margin-top: 60px;">
@@ -2130,6 +2216,29 @@
             el.classList.add('active');
             document.getElementById('concept2DetailEs').innerHTML = concept2NotesEs[idx];
         }
+
+        /* Suivi de la section active dans le menu flottant de navigation */
+        (function() {
+            const tocLinks = document.querySelectorAll('.floating-toc-link');
+            const sectionIds = ['presentation', 'sec-introduction', 'sec-jonathan-marchand', 'sec-recherche-militante', 'sec-conclusion', 'sec-references', 'sec-notes'];
+            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+            function updateActiveTocLink() {
+                const scrollPos = window.scrollY + 130;
+                let currentId = 'presentation';
+                for (const section of sections) {
+                    if (section.offsetTop <= scrollPos) {
+                        currentId = section.id;
+                    }
+                }
+                tocLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+            window.addEventListener('DOMContentLoaded', updateActiveTocLink);
+        })();
     </script>
 </body>
 </html>
