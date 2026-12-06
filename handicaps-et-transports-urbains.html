@@ -1084,6 +1084,97 @@
             }
         }
 
+        /* Menu flottant de navigation dans la page (sous-titres) */
+        .floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: 16px;
+            width: 215px;
+            max-height: calc(100vh - var(--topbar-height) - 4rem);
+            overflow-y: auto;
+            background-color: #FCF9F4;
+            border: 1px solid #e2d9c8;
+            border-radius: 8px;
+            padding: 1rem 0.9rem;
+            box-shadow: 0 4px 12px rgba(122, 34, 34, 0.05);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .floating-toc-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
+            border-bottom: 1px solid #e6dec8;
+        }
+
+        .floating-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .floating-toc-link {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: #4a5568;
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .floating-toc-link:hover,
+        .floating-toc-link.active {
+            background-color: #f2ede4;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        .floating-toc-link.sub-item {
+            padding-left: 1.05rem;
+            font-size: 0.76rem;
+            font-style: italic;
+        }
+
+        @media (min-width: 1025px) and (max-width: 1520px) {
+            .main-wrapper {
+                padding-left: 250px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .floating-toc {
+                display: none !important;
+            }
+        }
+
+        /* Bouton Afficher plus / Show more dans Résumé et Abstract */
+        .abstract-toggle-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            margin-bottom: 0.75rem;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .abstract-toggle-btn:hover {
+            text-decoration: underline;
+        }
+
     </style>
 </head>
 <body>
@@ -1215,6 +1306,28 @@
         <div class="top-navbar-location" id="locationIndicator">Handicap et transports urbains</div>
     </header>
 
+    <!-- Menu flottant de navigation dans la page (masqué sur téléphones et tablettes) -->
+    <aside class="floating-toc" aria-label="Navigation dans la page">
+        <div class="floating-toc-title">Dans cet article</div>
+        <ul class="floating-toc-list">
+            <li><a href="#top-presentation" class="floating-toc-link active" onclick="scrollToSection(event, 'top-presentation')">Présentation</a></li>
+            <li><a href="#sec-introduction" class="floating-toc-link" onclick="scrollToSection(event, 'sec-introduction')">Introduction</a></li>
+            <li><a href="#sec-1" class="floating-toc-link" onclick="scrollToSection(event, 'sec-1')">1. La mobilité, un droit pourtant fondamental</a></li>
+            <li><a href="#sec-2" class="floating-toc-link" onclick="scrollToSection(event, 'sec-2')">2. L’aménagement du territoire</a></li>
+            <li><a href="#sec-3" class="floating-toc-link" onclick="scrollToSection(event, 'sec-3')">3. Un transport collectif peu accessible</a></li>
+            <li><a href="#sec-4" class="floating-toc-link" onclick="scrollToSection(event, 'sec-4')">4. Les obstacles aux transports actifs</a></li>
+            <li><a href="#sec-4-1" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-4-1')">L’enjeu de l’hiver</a></li>
+            <li><a href="#sec-4-2" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-4-2')">Un transport adapté inadapté</a></li>
+            <li><a href="#sec-4-3" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-4-3')">La dépendance à l’automobile</a></li>
+            <li><a href="#sec-5" class="floating-toc-link" onclick="scrollToSection(event, 'sec-5')">5. Les inégalités de genre</a></li>
+            <li><a href="#sec-5-1" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-5-1')">La mobilité au féminin</a></li>
+            <li><a href="#sec-5-2" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-5-2')">Mobilité au féminin et handicap</a></li>
+            <li><a href="#sec-5-3" class="floating-toc-link sub-item" onclick="scrollToSection(event, 'sec-5-3')">Expériences de Maxime et Arielle</a></li>
+            <li><a href="#sec-conclusion" class="floating-toc-link" onclick="scrollToSection(event, 'sec-conclusion')">Conclusion</a></li>
+            <li><a href="#sec-references" class="floating-toc-link" onclick="scrollToSection(event, 'sec-references')">Références bibliographiques</a></li>
+        </ul>
+    </aside>
+
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper" id="top-presentation">
         <main class="article-container">
@@ -1250,13 +1363,17 @@
                 <div class="abstract-grid">
                     <div class="whitish-box">
                         <div class="abstract-title">Résumé</div>
-                        <p class="abstract-text">La mobilité est un droit fondamental dont dépend l’exercice d’autres droits fondamentaux. Pourtant, l’accessibilité aux transports urbains est marquée par de profondes inégalités, situées au croisement de facteurs environnementaux et de facteurs identitaires. Empruntant une perspective intersectionnelle, cet article s’attache à décortiquer les différentes oppressions pouvant être simultanément vécues et leurs impacts sur l’exercice du droit à la mobilité. Ainsi, l’article propose une plongée dans le quotidien de personnes en situation de handicap résidant dans la région de Québec, en témoignant de la complexité que peuvent revêtir leurs déplacements. Difficultés d’accès aux autobus du transport adapté, déplacements complexes sur des trottoirs en travaux, enjeux de déneigement en hiver, à travers les réalités d’Arielle, Maxime, Richard et Élise, quatre personnes en situation de handicap, cet article conjugue le savoir théorique au savoir expérientiel. À travers leurs regards, se pose une question inévitable&nbsp;: n’est-il pas nécessaire de renverser le paradigme actuel de la mobilité qui fait entièrement peser la charge de l’accessibilité sur les personnes en situation de handicap&nbsp;?</p>
+                        <p class="abstract-text" id="resume-fr-short">La mobilité est un droit fondamental dont dépend l’exercice d’autres droits fondamentaux. Pourtant, l’accessibilité aux transports urbains est marquée par de profondes inégalités, situées au croisement de facteurs environnementaux et de facteurs identitaires. Empruntant une perspective intersectionnelle, cet article s’attache à décortiquer les différentes oppressions pouvant être simultanément vécues et leurs impacts sur l’exercice du droit à la mobilité. Ainsi,…</p>
+                        <p class="abstract-text" id="resume-fr-full" style="display: none;">La mobilité est un droit fondamental dont dépend l’exercice d’autres droits fondamentaux. Pourtant, l’accessibilité aux transports urbains est marquée par de profondes inégalités, situées au croisement de facteurs environnementaux et de facteurs identitaires. Empruntant une perspective intersectionnelle, cet article s’attache à décortiquer les différentes oppressions pouvant être simultanément vécues et leurs impacts sur l’exercice du droit à la mobilité. Ainsi, l’article propose une plongée dans le quotidien de personnes en situation de handicap résidant dans la région de Québec, en témoignant de la complexité que peuvent revêtir leurs déplacements. Difficultés d’accès aux autobus du transport adapté, déplacements complexes sur des trottoirs en travaux, enjeux de déneigement en hiver, à travers les réalités d’Arielle, Maxime, Richard et Élise, quatre personnes en situation de handicap, cet article conjugue le savoir théorique au savoir expérientiel. À travers leurs regards, se pose une question inévitable&nbsp;: n’est-il pas nécessaire de renverser le paradigme actuel de la mobilité qui fait entièrement peser la charge de l’accessibilité sur les personnes en situation de handicap&nbsp;?</p>
+                        <button type="button" class="abstract-toggle-btn" id="btn-resume-fr" aria-expanded="false" onclick="toggleAbstract('fr')">Afficher plus…</button>
                         <div class="abstract-keywords"><strong>Mots-clés :</strong> Accessibilité ; handicap ; mobilité ; transport adapté ; transport collectif.</div>
                     </div>
 
                     <div class="whitish-box">
                         <div class="abstract-title">Abstract</div>
-                        <p class="abstract-text">Mobility is a fundamental right upon which the exercise of other fundamental rights depends. Yet accessibility to urban transportation is marked by deep inequalities situated at the intersection of environmental and identity-based factors. Adopting an intersectional perspective, this article examines the multiple oppressions that can be experienced simultaneously and their impacts on the right to mobility. Through an immersion into the daily lives of people with disabilities living in the Québec City region, it bears witness to the complexity of their journeys. From difficulties boarding paratransit buses to navigating construction-obstructed sidewalks and winter snow removal challenges, the lived realities of Arielle, Maxime, Richard, and Élise bridge theoretical knowledge and experiential insight. Through their perspectives emerges an unavoidable question: is it not time to overturn the current mobility paradigm that places the entire burden of accessibility on people with disabilities?</p>
+                        <p class="abstract-text" id="resume-en-short">Mobility is a fundamental right upon which the exercise of other fundamental rights depends. Yet accessibility to urban transportation is marked by deep inequalities situated at the intersection of environmental and identity-based factors. Adopting an intersectional perspective, this article examines the multiple oppressions that can be experienced simultaneously and their impacts on the right to mobility. Through an immersion into…</p>
+                        <p class="abstract-text" id="resume-en-full" style="display: none;">Mobility is a fundamental right upon which the exercise of other fundamental rights depends. Yet accessibility to urban transportation is marked by deep inequalities situated at the intersection of environmental and identity-based factors. Adopting an intersectional perspective, this article examines the multiple oppressions that can be experienced simultaneously and their impacts on the right to mobility. Through an immersion into the daily lives of people with disabilities living in the Québec City region, it bears witness to the complexity of their journeys. From difficulties boarding paratransit buses to navigating construction-obstructed sidewalks and winter snow removal challenges, the lived realities of Arielle, Maxime, Richard, and Élise bridge theoretical knowledge and experiential insight. Through their perspectives emerges an unavoidable question: is it not time to overturn the current mobility paradigm that places the entire burden of accessibility on people with disabilities?</p>
+                        <button type="button" class="abstract-toggle-btn" id="btn-resume-en" aria-expanded="false" onclick="toggleAbstract('en')">Show more…</button>
                         <div class="abstract-keywords"><strong>Keywords:</strong> Accessibility; disability; mobility; paratransit; public transit.</div>
                     </div>
                 </div>
@@ -1480,11 +1597,11 @@
 
                     <p>Arielle nous confie que, parfois, la fatigue se fait sentir. Il faut dire que la topographie de la ville de Québec constitue un véritable défi physique pour une personne se déplaçant en fauteuil roulant. «&nbsp;Des fois, je demanderais tellement à quelqu’un de me pousser&nbsp;», nous confie Arielle. Elle avoue toutefois qu’«&nbsp;il y a une gêne qui embarque&nbsp;». Cette gêne, elle réside principalement dans l’atteinte à sa «&nbsp;fierté d’être handicapée&nbsp;»&nbsp;: «&nbsp;Mon fauteuil, c’est mon autonomie. C’est la partie où je suis capable de faire les choses. Et c’est comme si d’avouer que là même cette autonomie-là, je suis plus capable. Ça vient jouer, moi, dans ma fierté d’être handicapée. Pis dans le préjugé de l’autre de dire&nbsp;: elle est vraiment limitée là, si elle me demande de la pousser. Ça me gêne beaucoup cette partie-là, moi.&nbsp;»</p>
 
-                    <h3 class="subchapter-title">L’enjeu de l’hiver</h3>
+                    <h3 id="sec-4-1" class="subchapter-title">L’enjeu de l’hiver</h3>
 
                     <p>Quand l’hiver arrive, c’est un tout autre niveau de complexité qui entre en jeu&nbsp;: «&nbsp;Je multiplie par 50 mon handicap en hiver&nbsp;», affirme Arielle. L’absence de déneigement des trottoirs est l’obstacle le plus cité par Arielle et Maxime. Cela constitue une véritable entrave à leur liberté de déplacement et vient diminuer fortement leur autonomie&nbsp;: «&nbsp;La grosse barrière, c’est les trottoirs. Par exemple dans Charlesbourg, ils sont pas déneigés beaucoup&nbsp;» constate Maxime&nbsp;: «&nbsp;Si je sors en hiver, je m’assure d’avoir un accompagnateur. Donc, c’est sûr mon autonomie est coupée là énormément. Faque, l’hiver, je suis beaucoup moins sorteuse. Par contre, ça ne me fait pas détester l’hiver pour autant, ça me fait l’aimer quand même parce que j’aime l’hiver, j’aime la neige, j’aime jouer dehors. Mais ça va faire en sorte que je m’enferme plus en hiver, parce qu’il y a tellement de frustrations, tellement de handicaps&nbsp;» (Arielle).</p>
 
-                    <h3 class="subchapter-title">Un transport adapté inadapté</h3>
+                    <h3 id="sec-4-2" class="subchapter-title">Un transport adapté inadapté</h3>
 
                     <p>Quand les infrastructures du transport collectif régulier n’offrent pas une accessibilité suffisante, le transport adapté devient rapidement la seule option de déplacement pour de nombreuses personnes en situation de handicap.</p>
 
@@ -1547,7 +1664,7 @@
                         </div>
                     </div>
 
-                    <h3 class="subchapter-title">La dépendance à l’automobile</h3>
+                    <h3 id="sec-4-3" class="subchapter-title">La dépendance à l’automobile</h3>
 
                     <p>Les défaillances du transport collectif régulier et adapté, ainsi que les manquements en termes d’infrastructures de mobilité active alimentent une dépendance à l’automobile chez les personnes en situation de handicap. Faute d’alternatives, elles deviennent captives de ce moyen de transport.</p>
 
@@ -1561,17 +1678,17 @@
 
                     <h2 id="sec-5" class="chapter-title">5. Les inégalités de genre en matière de mobilité, un phénomène qui n’épargne pas les personnes en situation de handicap</h2>
 
-                    <h3 class="subchapter-title">La mobilité au féminin</h3>
+                    <h3 id="sec-5-1" class="subchapter-title">La mobilité au féminin</h3>
 
                     <p>Les recherches en urbanisme montrent qu’il existe, en ville, des différences entre les femmes et les hommes dans leur vie quotidienne. Toutefois, le domaine des transports et de l’aménagement est traditionnellement et encore aujourd’hui majoritairement masculin, ce qui a pour conséquence que les projets dans ce domaine sont souvent pensés et réalisés par des hommes. Ces derniers ont tendance à oublier certaines réalités spécifiques vécues par les femmes, que ce soit involontairement ou inconsciemment, lorsqu’ils conçoivent les projets et les priorités d’action en transport et en aménagement urbain. Par conséquent, les lieux publics et les systèmes de transports se retrouvent à l’image des réalités de ces hommes, alors que les besoins spécifiques des femmes en matière de mobilité sont peu ou mal pris en compte.</p>
 
                     <p>Les hommes et les femmes ont généralement des schémas de mobilité distincts. Les types de déplacements effectués et la complexité de ceux-ci sont aussi différents. La mobilité des femmes est intrinsèquement liée à «&nbsp;la conciliation famille-travail-études&nbsp;», car elles subissent généralement une plus grande part du poids de la logistique du quotidien. Ainsi, elles se déplacent davantage en dehors des heures de pointe et effectuent des déplacements plus courts, mais plus fréquents. Les femmes sont aussi plus nombreuses que les hommes dans le transport en commun et y passent généralement plus de temps. Enfin, le sentiment d’insécurité est plus présent chez les femmes qui se déplacent<a class="footnote-ref" id="fnref16" href="#fn16">16</a>.</p>
 
-                    <h3 class="subchapter-title">La mobilité au féminin chez les personnes en situation de handicap</h3>
+                    <h3 id="sec-5-2" class="subchapter-title">La mobilité au féminin chez les personnes en situation de handicap</h3>
 
                     <p>Si la ville est construite par et pour des hommes, elle est aussi avant tout conçue pour des hommes vivant sans incapacités. Le fait d’être une femme vivant avec une incapacité constitue une double oppression qui entraîne des répercussions concrètes sur les perspectives de mobilité. La mobilité des femmes en situation de handicap diffère de celle des hommes en situation de handicap. Elles sont plus nombreuses à utiliser le transport collectif régulier et adapté, et à déclarer éprouver des difficultés pour se déplacer, quel que soit le mode de transport utilisé. Parallèlement, elles sont généralement plus nombreuses à déclarer avoir besoin d’accompagnement lorsqu’elles se déplacent<a class="footnote-ref" id="fnref17" href="#fn17">17</a>. Leur autonomie de déplacement est entravée par les déficiences de l’offre de transport collectif régulier et adapté. Ainsi, les femmes vivant avec des incapacités subissent davantage d’exclusion sociale à cause du déficit de mobilité qu’elles connaissent. Ce phénomène se reflète, par exemple, dans le taux de participation au marché du travail des femmes handicapées, qui est plus faible que pour les hommes handicapés<a class="footnote-ref" id="fnref18" href="#fn18">18</a>. Elles sont donc plus susceptibles de vivre dans la pauvreté.</p>
 
-                    <h3 class="subchapter-title">Une réalité qui se traduit dans les expériences de mobilité de Maxime et Arielle</h3>
+                    <h3 id="sec-5-3" class="subchapter-title">Une réalité qui se traduit dans les expériences de mobilité de Maxime et Arielle</h3>
 
                     <p>Interrogée sur son rapport aux transports actifs, Arielle mentionne spontanément la vulnérabilité et la fragilité qu’elle ressent lorsqu’elle réalise ces types de déplacement. Cette vulnérabilité s’exprime notamment par le fait d’être poussée lorsqu’elle se déplace en fauteuil roulant dans le centre-ville de Québec. Quand la fatigue se fait ressentir, elle cherche parmi la foule quelqu’un de confiance pour l’aider&nbsp;:</p>
 
@@ -2173,6 +2290,57 @@
         window.addEventListener('DOMContentLoaded', function() {
             sendLog("Ouverture", "Handicaps et transports urbains");
         });
+
+        function toggleAbstract(lang) {
+            const shortEl = document.getElementById('resume-' + lang + '-short');
+            const fullEl = document.getElementById('resume-' + lang + '-full');
+            const btnEl = document.getElementById('btn-resume-' + lang);
+            if (!shortEl || !fullEl || !btnEl) return;
+
+            const isExpanded = fullEl.style.display !== 'none';
+            if (isExpanded) {
+                fullEl.style.display = 'none';
+                shortEl.style.display = 'block';
+                btnEl.setAttribute('aria-expanded', 'false');
+                btnEl.textContent = lang === 'fr' ? 'Afficher plus…' : 'Show more…';
+            } else {
+                shortEl.style.display = 'none';
+                fullEl.style.display = 'block';
+                btnEl.setAttribute('aria-expanded', 'true');
+                btnEl.textContent = lang === 'fr' ? 'Afficher moins' : 'Show less';
+            }
+        }
+
+        function initFloatingTocSpy() {
+            const tocLinks = document.querySelectorAll('.floating-toc-link');
+            if (!tocLinks.length) return;
+
+            const sections = Array.from(tocLinks).map(link => {
+                const href = link.getAttribute('href');
+                const id = href ? href.replace('#', '') : '';
+                return { link, target: document.getElementById(id), id };
+            }).filter(item => item.target);
+
+            function updateActiveToc() {
+                const scrollPos = window.scrollY + 120;
+                let current = sections[0];
+                for (const item of sections) {
+                    if (item.id === 'top-presentation') continue;
+                    if (item.target.offsetTop <= scrollPos) {
+                        current = item;
+                    }
+                }
+                tocLinks.forEach(l => l.classList.remove('active'));
+                if (current && current.link) {
+                    current.link.classList.add('active');
+                }
+            }
+
+            window.addEventListener('scroll', updateActiveToc, { passive: true });
+            updateActiveToc();
+        }
+
+        document.addEventListener('DOMContentLoaded', initFloatingTocSpy);
 
     </script>
 </body>
