@@ -28,8 +28,6 @@
             --card-bg: #FAF6EF;
             --hover-border: #cbd5e0;
             --max-width: 1400px;
-            --sidebar-width: 0px;
-            --floating-menu-btn-width: 110px;
             --topbar-height: 60px;
             --modal-header-bg: #7a2222; /* Bordeaux de référence */
             --bordeaux: #7a2222;
@@ -63,9 +61,9 @@
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            padding: 0 1rem 0 calc(var(--floating-menu-btn-width) + 1.25rem);
+            padding: 0;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -75,7 +73,8 @@
             font-weight: 600;
             color: var(--primary-color);
             letter-spacing: 0.02em;
-            padding-left: 0.5rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
             border-right: 1px solid var(--border-color);
             height: 100%;
             display: flex;
@@ -91,68 +90,60 @@
             margin-right: 2.5rem;
         }
 
-
-        /* ========== MENU FLOTTANT (remplace la sidebar) ========== */
-        .floating-menu {
+        /* Menu flottant permanent déployable dans le coin supérieur gauche sous la top-bar (sans chevaucher le logo) */
+        .floating-menu-container {
             position: fixed;
-            top: 10px;
-            left: 12px;
-            z-index: 1200;
+            top: calc(var(--topbar-height) + 14px);
+            left: 16px;
+            z-index: 1150;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .floating-menu-btn {
+        .floating-menu-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.55rem;
             background-color: var(--bordeaux);
             color: #fff;
-            border: none;
-            padding: 0.55rem 0.9rem 0.55rem 0.75rem;
+            border: 1px solid var(--bordeaux-dark);
+            padding: 0.55rem 0.95rem;
             border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
             cursor: pointer;
-            box-shadow: 0 2px 10px rgba(122, 34, 34, 0.25);
-            transition: background-color 0.2s, box-shadow 0.2s;
-            letter-spacing: 0.03em;
+            box-shadow: 0 4px 12px rgba(26, 32, 44, 0.16);
+            transition: background-color 0.2s, transform 0.15s;
         }
 
-        .floating-menu-btn:hover {
+        .floating-menu-toggle:hover {
             background-color: var(--bordeaux-dark);
-            box-shadow: 0 3px 14px rgba(122, 34, 34, 0.35);
         }
 
-        .floating-menu-btn svg {
-            flex-shrink: 0;
-        }
-
-        .floating-menu-panel {
+        .floating-menu-drawer {
             display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            width: 300px;
-            max-height: calc(100vh - 80px);
-            overflow-y: auto;
+            margin-top: 0.55rem;
+            width: 320px;
+            max-width: calc(100vw - 32px);
+            max-height: calc(100vh - var(--topbar-height) - 76px);
             background-color: #f5f0e6;
-            border: 1px solid var(--border-color);
+            border: 1px solid #d4c5b9;
             border-radius: 8px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
-            padding: 0;
-        }
-
-        .floating-menu-panel.open {
-            display: flex;
+            box-shadow: 0 12px 28px rgba(26, 32, 44, 0.18);
             flex-direction: column;
+            overflow-y: auto;
         }
 
-        .floating-menu-panel .sidebar-header {
-            padding: 1rem 1.1rem;
+        .floating-menu-drawer.open {
+            display: flex;
+        }
+
+        .sidebar-header {
+            padding: 1.15rem 1.25rem;
             border-bottom: 1px solid var(--border-color);
         }
 
-        .floating-menu-panel .btn-home {
+        .btn-home {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -161,7 +152,7 @@
             background-color: var(--bordeaux);
             color: #fff;
             border: none;
-            padding: 0.75rem 1rem;
+            padding: 0.78rem 1rem;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.88rem;
@@ -170,63 +161,64 @@
             transition: background-color 0.2s;
         }
 
-        .floating-menu-panel .btn-home svg {
+        .btn-home svg {
             position: absolute;
-            left: 0.9rem;
+            left: 1rem;
         }
 
-        .floating-menu-panel .btn-home:hover {
+        .btn-home:hover {
             background-color: var(--bordeaux-dark);
         }
 
-        .floating-menu-panel .sidebar-info-section {
-            padding: 0.85rem 1rem;
+        .sidebar-info-section {
+            padding: 0.9rem 1.25rem;
             display: flex;
             flex-direction: column;
             gap: 0.85rem;
             border-bottom: 1px solid var(--border-color);
         }
 
-        .floating-menu-panel .sidebar-card {
+        .sidebar-card {
             background-color: #FAF6EF;
             border: 1px solid var(--border-color);
             border-radius: 6px;
-            padding: 0.75rem;
+            padding: 0.8rem;
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
-            font-size: 0.82rem;
+            gap: 0.45rem;
+            font-size: 0.83rem;
             color: var(--accent-color);
             text-align: justify;
         }
 
-        .floating-menu-panel .sidebar-card.editor-card {
+        .sidebar-card.editor-card {
             flex-direction: row;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.75rem;
             text-align: left;
         }
 
-        .floating-menu-panel .editor-info h4 {
+        .editor-info h4 {
             font-size: 0.88rem;
             color: var(--primary-color);
-            margin-bottom: 0.12rem;
+            margin-bottom: 0.15rem;
         }
 
-        .floating-menu-panel .editor-info p {
+        .editor-info p {
             font-size: 0.76rem;
             color: var(--accent-color);
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
-        .floating-menu-panel .sidebar-nav {
-            padding: 1rem 0.85rem;
+        .sidebar-nav {
+            padding: 1.1rem 1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
+            gap: 0.65rem;
+            flex: 1;
         }
 
-        .floating-menu-panel .nav-btn {
+        .nav-btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -234,9 +226,9 @@
             background: transparent;
             border: 1px solid var(--border-color);
             color: var(--primary-color);
-            padding: 0.65rem 0.85rem;
+            padding: 0.7rem 0.95rem;
             border-radius: 6px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 500;
             cursor: pointer;
             text-align: left;
@@ -244,12 +236,70 @@
             transition: all 0.2s ease;
         }
 
-        .floating-menu-panel .nav-btn:hover {
+        .nav-btn:hover {
             background-color: #eae3d5;
             border-color: var(--hover-border);
         }
 
-        .floating-menu-panel .page-nav-trigger {
+        /* Menu flottant fixe de navigation dans la page à gauche de la zone dynamique */
+        .page-subheadings-float {
+            position: fixed;
+            top: calc(var(--topbar-height) + 68px);
+            left: max(16px, calc(50% - 530px - 236px));
+            width: 216px;
+            background-color: var(--box-whitish);
+            border: 1px solid #e2d9cb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            padding: 0.85rem 0.8rem;
+            box-shadow: 0 4px 14px rgba(26, 32, 44, 0.06);
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-subheadings-float-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--bordeaux);
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #ebe4d8;
+        }
+
+        .page-subheadings-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .page-subheadings-link {
+            display: block;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.32rem 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .page-subheadings-link:hover {
+            background-color: #f2ede4;
+            color: var(--bordeaux);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .page-subheadings-float {
+                display: none !important;
+            }
+        }
+
+        /* Bouton cliquable NAVIGATION DANS LA PAGE */
+        .page-nav-trigger {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -261,60 +311,59 @@
             text-transform: uppercase;
             color: var(--bordeaux);
             letter-spacing: 0.05em;
-            margin-top: 0.4rem;
+            margin-top: 0.45rem;
             margin-bottom: 0.2rem;
-            padding: 0.4rem 0.2rem;
+            padding: 0.4rem 0.25rem;
             cursor: pointer;
             text-align: left;
             transition: opacity 0.2s;
         }
 
-        .floating-menu-panel .page-nav-trigger:hover {
+        .page-nav-trigger:hover {
             opacity: 0.8;
         }
 
-        .floating-menu-panel .submenu {
+        .submenu {
             display: none;
             flex-direction: column;
             gap: 0.3rem;
-            padding-left: 0.65rem;
+            padding-left: 0.75rem;
             margin-top: -0.1rem;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
         }
 
-        .floating-menu-panel .submenu.open {
+        .submenu.open {
             display: flex;
         }
 
-        .floating-menu-panel .submenu-item {
-            font-size: 0.8rem;
+        .submenu-item {
+            font-size: 0.81rem;
             color: var(--accent-color);
             text-decoration: none;
-            padding: 0.35rem 0.65rem;
+            padding: 0.35rem 0.68rem;
             border-radius: 4px;
             transition: background-color 0.15s, color 0.15s;
             border-left: 2px solid #d4c5b9;
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
-        .floating-menu-panel .submenu-item:hover,
-        .floating-menu-panel .submenu-item.active {
+        .submenu-item:hover,
+        .submenu-item.active {
             background-color: #eae3d5;
             color: var(--bordeaux);
             border-left-color: var(--bordeaux);
             font-weight: 600;
         }
 
-        /* Conteneur principal (plus de sidebar fixe) */
+        /* Conteneur principal centré sans sidebar */
         .main-wrapper {
-            margin-left: 0;
             margin-top: var(--topbar-height);
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             width: 100%;
-            padding: 2.5rem 2.5rem 4rem 2.5rem;
+            padding: 3.5rem 2.5rem 4rem 2.5rem;
         }
 
         /* Zone dynamique centrée avec largeur maximale de 1060px */
@@ -536,6 +585,24 @@
         .abstract-two-boxes p {
             text-align: justify;
             margin-bottom: 0.65rem;
+        }
+
+        .read-more-toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            margin-left: 0.35rem;
+            color: var(--bordeaux);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            display: inline;
+        }
+
+        .read-more-toggle:hover {
+            color: var(--bordeaux-dark);
         }
 
         .abstract-keywords {
@@ -1016,14 +1083,10 @@
         }
 
         @media (max-width: 1200px) {
-            .top-navbar { padding-left: calc(var(--floating-menu-btn-width) + 0.75rem); }
-            .top-navbar-title { display: none; }
-            .main-wrapper { padding: 1.5rem; }
-            .floating-menu-panel { width: 280px; }
-        }
-
-        @media (max-width: 640px) {
-            .floating-menu-panel { width: min(300px, calc(100vw - 24px)); }
+            .top-navbar { left: 0; padding: 0 1rem; grid-template-columns: auto 1fr; }
+            .header-actions { display: none; }
+            .top-navbar-location { margin-right: 0; justify-self: end; }
+            .main-wrapper { width: 100%; padding: 3.5rem 1.5rem 3rem 1.5rem; }
         }
 
         @media (max-width: 820px) {
@@ -1307,18 +1370,18 @@
         <div class="top-navbar-location" id="locationIndicator">L'expérience inclusive de loisirs</div>
     </header>
 
-
-    <!-- MENU FLOTTANT (remplace la sidebar) -->
-    <div class="floating-menu" id="floatingMenu">
-        <button type="button" class="floating-menu-btn" id="floatingMenuBtn" onclick="toggleFloatingMenu(event)" aria-expanded="false" aria-controls="floatingMenuPanel" title="Ouvrir le menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Menu flottant permanent déployable dans le coin supérieur gauche sous la top-bar -->
+    <nav class="floating-menu-container" id="floatingMenuContainer" aria-label="Menu principal">
+        <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" onclick="toggleFloatingMenu(event)" aria-expanded="false" aria-controls="floatingMenuDrawer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
             <span>MENU</span>
         </button>
-        <div class="floating-menu-panel" id="floatingMenuPanel" role="navigation" aria-label="Menu de navigation">
+
+        <div class="floating-menu-drawer" id="floatingMenuDrawer">
             <div class="sidebar-header">
                 <a href="https://inclusionsociale.com/#article-loisir-inclusif" class="btn-home">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -1341,7 +1404,7 @@
             </div>
 
             <div class="sidebar-nav">
-                <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.4rem; padding-left: 0.2rem;">NAVIGATION SUR LE SITE</div>
+                <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.5rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
 
                 <div>
                     <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
@@ -1395,26 +1458,25 @@
                     </a>
                 </div>
 
-                <div>
-                    <button class="page-nav-trigger" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')" aria-expanded="true">
-                        <span>NAVIGATION DANS LA PAGE</span>
-                        <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transform: rotate(180deg); transition: transform 0.2s;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div class="submenu open" id="pageNavSubmenu">
-                        <a href="#top-presentation" class="submenu-item" onclick="scrollToTopPresentation(event); closeFloatingMenu();">Présentation</a>
-                        <a href="#sec-introduction" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-introduction\'); closeFloatingMenu();">Introduction</a>
-                        <a href="#sec-cadre-conceptuel" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-cadre-conceptuel\'); closeFloatingMenu();">1. Cadre conceptuel</a>
-                        <a href="#sec-cinq-etudes" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-cinq-etudes\'); closeFloatingMenu();">2. Cinq études au Québec</a>
-                        <a href="#sec-pertinence" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-pertinence\'); closeFloatingMenu();">3. Pertinence du cadre conceptuel</a>
-                        <a href="#sec-pistes-reflexion" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-pistes-reflexion\'); closeFloatingMenu();">4. Pistes de réflexion</a>
-                        <a href="#sec-conclusion" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-conclusion\'); closeFloatingMenu();">Conclusion &amp; Slam</a>
-                        <a href="#sec-references" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-references\'); closeFloatingMenu();">Références bibliographiques</a>
-                        <a href="#sec-notes" class="submenu-item" onclick="scrollToSubchapter(event, \'sec-notes\'); closeFloatingMenu();">Notes de fin</a>
-                    </div>
-                </div>
             </div>
         </div>
-    </div>
+    </nav>
+
+    <!-- Menu flottant de navigation dans la page à gauche de la zone dynamique -->
+    <nav class="page-subheadings-float" aria-label="Navigation dans la page">
+        <div class="page-subheadings-float-title">Navigation dans la page</div>
+        <ul class="page-subheadings-list">
+            <li><a href="#top-presentation" class="page-subheadings-link" onclick="scrollToTopPresentation(event)">Présentation</a></li>
+            <li><a href="#sec-introduction" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-introduction')">Introduction</a></li>
+            <li><a href="#sec-cadre-conceptuel" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-cadre-conceptuel')">1. Cadre conceptuel de l’expérience inclusive de loisir</a></li>
+            <li><a href="#sec-cinq-etudes" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-cinq-etudes')">2. Documentation du cadre conceptuel à partir de cinq études au Québec</a></li>
+            <li><a href="#sec-pertinence" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-pertinence')">3. Éléments appuyant la pertinence du cadre conceptuel de l’expérience inclusive</a></li>
+            <li><a href="#sec-pistes-reflexion" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-pistes-reflexion')">4. Pistes de réflexion pour soutenir l’expérience inclusive</a></li>
+            <li><a href="#sec-conclusion" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-conclusion')">Conclusion</a></li>
+            <li><a href="#sec-references" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-references')">Références bibliographiques</a></li>
+            <li><a href="#sec-notes" class="page-subheadings-link" onclick="scrollToSubchapter(event, 'sec-notes')">Notes</a></li>
+        </ul>
+    </nav>
 
     <!-- Zone de contenu dynamique à droite -->
     <div class="main-wrapper">
@@ -1476,8 +1538,9 @@
                 <section class="abstract-two-boxes" aria-label="Résumés en français et en anglais">
                     <div class="whitish-box">
                         <span class="box-label">Résumé</span>
-                        <p>
-                            La participation à des loisirs est cruciale non seulement pour le bien-être mais aussi pour la santé physique et mentale des personnes en situation de handicap. Pourtant, plusieurs de ces personnes ont peu accès à une telle pratique et encore moins à des pratiques significatives. Un cadre conceptuel de l’expérience inclusive de loisir a été développé afin de décrire les conditions d’une telle expérience. Il stipule qu’une expérience inclusive de loisir requiert l’accès à des espaces et équipements en lien avec les intérêts et aspirations des personnes, une pratique qui leur permette de mobiliser leur potentiel dans des activités signifiantes et de développer des relations significatives et réciproques avec les autres participants. Cet article vise à documenter la pertinence de ce cadre à partir des résultats de cinq études réalisées sur le sujet au Québec.
+                        <p id="resumeFrText">
+                            <span id="resumeFrShort">La participation à des loisirs est cruciale pour le bien-être et la santé des personnes en situation de handicap, qui y ont pourtant peu accès. Un cadre conceptuel décrit les conditions d’une expérience inclusive&nbsp;: l’accès aux espaces et équipements liés aux aspirations, une pratique mobilisant son potentiel et des relations réciproques.</span><span id="resumeFrMore" style="display: none;"> Cet article vise à documenter la pertinence de ce cadre à partir des résultats de cinq études réalisées sur le sujet au Québec.</span>
+                            <button type="button" class="read-more-toggle" id="resumeFrBtn" onclick="toggleAbstract('fr', this)" aria-expanded="false">Afficher plus…</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Mots-clés :</strong> Accessibilité ; expérience inclusive ; inclusion ; loisir.
@@ -1486,8 +1549,9 @@
 
                     <div class="whitish-box" lang="en">
                         <span class="box-label">Abstract</span>
-                        <p>
-                            Participation in leisure activities is crucial not only for the well-being but also for the physical and mental health of people with disabilities. Yet many of these individuals have limited access to such practices, and even less access to meaningful leisure experiences. A conceptual framework of the inclusive leisure experience was developed to outline the conditions required for such an experience. It posits that an inclusive leisure experience requires access to spaces and equipment aligned with individuals’ interests and aspirations, engagement in meaningful activities that enable them to mobilize their potential, and the development of meaningful and reciprocal relationships with other participants. This article documents the relevance of this framework based on the findings of five studies conducted in Quebec.
+                        <p id="resumeEnText">
+                            <span id="resumeEnShort">Participation in leisure activities is crucial for the well-being and health of people with disabilities, yet access remains limited. A conceptual framework outlines conditions for an inclusive experience: access to spaces and equipment aligned with aspirations, engagement mobilizing one’s potential, and reciprocal relationships.</span><span id="resumeEnMore" style="display: none;"> This article documents the relevance of this framework based on the findings of five studies conducted in Quebec.</span>
+                            <button type="button" class="read-more-toggle" id="resumeEnBtn" onclick="toggleAbstract('en', this)" aria-expanded="false">Show more…</button>
                         </p>
                         <p class="abstract-keywords">
                             <strong>Keywords:</strong> Accessibility; inclusive experience; inclusion; leisure.
@@ -2420,6 +2484,28 @@
             sendLog("Ouverture", "Loisirs inclusifs");
         });
 
+        function toggleFloatingMenu(event) {
+            event.stopPropagation();
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            const isOpen = drawer.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeFloatingMenu() {
+            const drawer = document.getElementById('floatingMenuDrawer');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            if (drawer) drawer.classList.remove('open');
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function(event) {
+            const container = document.getElementById('floatingMenuContainer');
+            if (container && !container.contains(event.target)) {
+                closeFloatingMenu();
+            }
+        });
+
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
             const submenu = document.getElementById(submenuId);
@@ -2427,30 +2513,6 @@
             submenu.classList.toggle('open');
             arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
-
-        /* Menu flottant */
-        function toggleFloatingMenu(event) {
-            if (event) event.stopPropagation();
-            const panel = document.getElementById('floatingMenuPanel');
-            const btn = document.getElementById('floatingMenuBtn');
-            const isOpen = panel.classList.toggle('open');
-            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-
-        function closeFloatingMenu() {
-            const panel = document.getElementById('floatingMenuPanel');
-            const btn = document.getElementById('floatingMenuBtn');
-            if (panel) panel.classList.remove('open');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-        }
-
-        document.addEventListener('click', function(e) {
-            const menu = document.getElementById('floatingMenu');
-            if (menu && !menu.contains(e.target)) {
-                closeFloatingMenu();
-            }
-        });
-
 
         /* Défilement précis : Présentation vers le haut de la page */
         function scrollToTopPresentation(event) {
@@ -2466,6 +2528,21 @@
             const offset = 86;
             const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
             window.scrollTo({ top: Math.max(0, targetPosition), behavior: 'smooth' });
+        }
+
+        /* Bascule Afficher plus… / Show more… pour Résumé et Abstract */
+        function toggleAbstract(lang, btn) {
+            const isFr = lang === 'fr';
+            const moreEl = document.getElementById(isFr ? 'resumeFrMore' : 'resumeEnMore');
+            if (!moreEl) return;
+            const isExpanded = moreEl.style.display !== 'none';
+            moreEl.style.display = isExpanded ? 'none' : 'inline';
+            btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+            if (isFr) {
+                btn.textContent = isExpanded ? 'Afficher plus…' : 'Afficher moins…';
+            } else {
+                btn.textContent = isExpanded ? 'Show more…' : 'Show less…';
+            }
         }
 
         /* Copier la citation */
