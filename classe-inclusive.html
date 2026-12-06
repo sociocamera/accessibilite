@@ -951,6 +951,88 @@
                 grid-template-columns: 1fr;
             }
         }
+    
+        /* Menu flottant de navigation dans la page (à gauche de la zone dynamique) */
+        .page-floating-toc {
+            position: fixed;
+            top: calc(var(--topbar-height) + 2.5rem);
+            left: max(14px, calc((100vw - 1272px) / 2 - 235px));
+            width: 215px;
+            max-height: calc(100vh - var(--topbar-height) - 4rem);
+            overflow-y: auto;
+            background-color: #FFFDFA;
+            border: 1px solid #e2d9ca;
+            border-left: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.9rem 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            z-index: 1050;
+        }
+
+        .page-floating-toc-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.55rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #ebe3d5;
+        }
+
+        .page-floating-toc ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .page-floating-toc a {
+            display: block;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            color: #4a5568;
+            text-decoration: none;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-floating-toc a.toc-sub {
+            padding-left: 1rem;
+            font-size: 0.74rem;
+            color: #5a6577;
+        }
+
+        .page-floating-toc a:hover,
+        .page-floating-toc a.active {
+            background-color: #f5efe6;
+            color: #7a2222;
+            border-left-color: #7a2222;
+            font-weight: 600;
+        }
+
+        /* Ajustement de la marge gauche de la zone dynamique sur grands écrans pour dégager le menu flottant */
+        @media (min-width: 1025px) and (max-width: 1740px) {
+            .page-floating-toc {
+                left: 14px;
+            }
+            .main-wrapper {
+                padding-left: 248px;
+            }
+        }
+
+        /* Masquer le menu flottant sur téléphones et tablettes */
+        @media (max-width: 1024px) {
+            .page-floating-toc {
+                display: none !important;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -1091,6 +1173,24 @@
     </nav>
 
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
+    <!-- Menu flottant de navigation dans la page (à gauche de la zone dynamique) -->
+    <aside class="page-floating-toc" id="pageFloatingToc" aria-label="Sommaire de l'article">
+        <div class="page-floating-toc-title">Dans cet article</div>
+        <ul>
+            <li><a href="#top-page" class="active" onclick="scrollToTopPage(event)">Présentation</a></li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#besoins-milieu">1. Besoins du milieu scolaire</a></li>
+            <li><a href="#perspective-conceptuelle" class="toc-sub">Perspective conceptuelle</a></li>
+            <li><a href="#objectifs-recherche" class="toc-sub">Objectifs de recherche</a></li>
+            <li><a href="#methodologie">2. Méthodologie</a></li>
+            <li><a href="#resultats">3. Résultats</a></li>
+            <li><a href="#classe-inclusive-synthese" class="toc-sub">De quoi avons-nous besoin ?</a></li>
+            <li><a href="#discussion">4. Discussion</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+            <li><a href="#references">Références bibliographiques</a></li>
+        </ul>
+    </aside>
+
     <div class="main-wrapper" id="top-page">
         <main class="article-container">
             <article>
@@ -1152,7 +1252,7 @@
                         <p class="abstract-body">
                             In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments<span id="abstract-en-dots">…</span><span id="abstract-en-more" style="display: none;"> Inclusive classrooms address the needs of all students while specifically supporting students with disabilities or adjustment and learning difficulties (EHDAA). However, best practices in inclusive classroom design remain largely unfamiliar to school administrators and architects. This article presents the findings of a participatory co-design study conducted in partnership with two specialized schools—l’Envol and Joseph-Paquin—within the CSS des Premières-Seigneuries in Quebec City (Charlesbourg), building upon an earlier study on inclusive school libraries<sup><a href="#fn1" class="fn-ref">1</a></sup>. Funded by the <em>Société inclusive</em> consortium, the study identifies enabling spatial configurations, sensory-adaptable lighting, and modular furniture prototypes co-created with students and school staff.</span>
                         </p>
-                        <button type="button" class="read-more-btn" id="abstract-en-btn" onclick="toggleAbstract('en')">Lire plus</button>
+                        <button type="button" class="read-more-btn" id="abstract-en-btn" onclick="toggleAbstract('en')">Show more</button>
                         <div class="abstract-keywords">
                             <strong>Keywords:</strong> Universal accessibility; physical layout; students with disabilities; inclusive classroom; enabling environment; environmental barriers.
                         </div>
@@ -2247,6 +2347,40 @@ ${desc}`);
                 closeFloatingMenu();
             }
         });
+
+        // Suivi de la section active dans le menu flottant de navigation
+        (function() {
+            const tocLinks = document.querySelectorAll('#pageFloatingToc a');
+            if (!tocLinks.length) return;
+            const sections = Array.from(tocLinks)
+                .map(link => {
+                    const id = link.getAttribute('href').replace('#', '');
+                    return { id, link, el: document.getElementById(id) };
+                })
+                .filter(item => item.el);
+
+            function updateActiveToc() {
+                const scrollPos = window.scrollY + 130;
+                let current = sections[0];
+                for (let i = 0; i < sections.length; i++) {
+                    if (sections[i].id === 'top-page') continue;
+                    if (sections[i].el.offsetTop <= scrollPos) {
+                        current = sections[i];
+                    }
+                }
+                if (window.scrollY < 180) {
+                    current = sections[0];
+                }
+                tocLinks.forEach(l => l.classList.remove('active'));
+                if (current && current.link) {
+                    current.link.classList.add('active');
+                }
+            }
+
+            window.addEventListener('scroll', updateActiveToc, { passive: true });
+            updateActiveToc();
+        })();
+
     </script>
 </body>
 </html>
