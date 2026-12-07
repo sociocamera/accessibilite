@@ -1663,15 +1663,15 @@
         /* Menu flottant de navigation interne à gauche de la zone dynamique */
         .page-side-nav {
             position: fixed;
-            left: 14px;
-            top: calc(var(--topbar-height) + 4.35rem);
+            left: max(12px, calc((100vw - var(--max-width)) / 2 - 224px));
+            top: calc(var(--topbar-height) + 4.5rem);
             width: 215px;
             background-color: #f5f0e6;
             border: 1px solid #d4c5b9;
             border-radius: 8px;
             padding: 0.9rem 0.75rem;
             box-shadow: 0 6px 18px rgba(26, 32, 44, 0.08);
-            z-index: 1050;
+            z-index: 1040;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
             flex-direction: column;
@@ -1709,9 +1709,12 @@
             font-weight: 600;
         }
 
-        @media (min-width: 1025px) {
+        @media (min-width: 1025px) and (max-width: 1860px) {
             .main-wrapper {
                 padding-left: 235px;
+            }
+            .page-side-nav {
+                left: 12px;
             }
         }
 
@@ -1948,18 +1951,18 @@
 
 
     <!-- Menu flottant de navigation interne à gauche -->
-    <nav class="page-side-nav" id="pageSideNav" aria-label="Navigation dans la page">
+    <aside class="page-side-nav" aria-label="Navigation dans la page">
         <div class="page-side-nav-title">Dans cette page</div>
-        <a href="#presentation" class="page-side-nav-link active" data-target="presentation" onclick="sendLog('Clic navigation interne', 'Présentation')">Présentation</a>
-        <a href="#theme-2" class="page-side-nav-link" data-target="theme-2" onclick="sendLog('Clic navigation interne', 'Éducation, langues et institutions scolaires')">Éducation, langues et institutions scolaires</a>
-        <a href="#theme-4" class="page-side-nav-link" data-target="theme-4" onclick="sendLog('Clic navigation interne', 'Expériences vécues')">Expériences vécues</a>
-        <a href="#theme-3-loisirs" class="page-side-nav-link" data-target="theme-3-loisirs" onclick="sendLog('Clic navigation interne', 'Loisirs et culture')">Loisirs et culture</a>
-        <a href="#theme-1" class="page-side-nav-link" data-target="theme-1" onclick="sendLog('Clic navigation interne', 'Mobilité')">Mobilité</a>
-        <a href="#theme-5" class="page-side-nav-link" data-target="theme-5" onclick="sendLog('Clic navigation interne', 'Parrainage et mentorat')">Parrainage et mentorat</a>
-        <a href="#theme-4-politiques-publiques" class="page-side-nav-link" data-target="theme-4-politiques-publiques" onclick="sendLog('Clic navigation interne', 'Politiques publiques')">Politiques publiques</a>
-        <a href="#theme-3-travail" class="page-side-nav-link" data-target="theme-3-travail" onclick="sendLog('Clic navigation interne', 'Travail en situation de handicap')">Travail en situation de handicap</a>
-        <a href="#theme-3-appartement" class="page-side-nav-link" data-target="theme-3-appartement" onclick="sendLog('Clic navigation interne', 'Vivre en appartement')">Vivre en appartement</a>
-    </nav>
+        <a href="#presentation" class="page-side-nav-link active" data-target="presentation">Présentation</a>
+        <a href="#theme-2" class="page-side-nav-link" data-target="theme-2">Éducation, langues et institutions scolaires</a>
+        <a href="#theme-4" class="page-side-nav-link" data-target="theme-4">Expériences vécues</a>
+        <a href="#theme-3-loisirs" class="page-side-nav-link" data-target="theme-3-loisirs">Loisirs et culture</a>
+        <a href="#theme-1" class="page-side-nav-link" data-target="theme-1">Mobilité</a>
+        <a href="#theme-5" class="page-side-nav-link" data-target="theme-5">Parrainage et mentorat</a>
+        <a href="#theme-4-politiques-publiques" class="page-side-nav-link" data-target="theme-4-politiques-publiques">Politiques publiques</a>
+        <a href="#theme-3-travail" class="page-side-nav-link" data-target="theme-3-travail">Travail en situation de handicap</a>
+        <a href="#theme-3-appartement" class="page-side-nav-link" data-target="theme-3-appartement">Vivre en appartement</a>
+    </aside>
 
     <!-- Zone de contenu dynamique à droite (Frame de base) -->
     <div class="main-wrapper">
