@@ -2322,7 +2322,7 @@
             grid.innerHTML = topics.map(function(topic, idx) {
                 const isLastOdd = isOddTotal && (idx === topics.length - 1);
                 const classes = 'concept-topic-card' + (idx === 0 ? ' active' : '') + (isLastOdd ? ' span-full' : '');
-                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectConceptTopic(' + idx + ', true, false)">' +
+                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onmouseenter="if(currentConceptIndex !== ' + idx + ') selectConceptTopic(' + idx + ', true, false)" onclick="selectConceptTopic(' + idx + ', true, false)">' +
                     '<div class="topic-infographic-thumb" aria-hidden="true">' + (topic.iconSvg || '') + '</div>' +
                     '<div class="topic-card-content">' +
                         '<span class="topic-card-relation">' + topic.relation + '</span>' +
