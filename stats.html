@@ -1627,7 +1627,7 @@
             document.getElementById('footerF4').innerHTML = `Moyenne actuelle : <strong>${dailyAvgCurrent}</strong> visiteurs / jour`;
 
             // 2. Rendu des graphiques SVG
-            renderBarChart(monthlySeries);
+            renderBarChart(monthlySeries, f3);
             renderGaugeChart(mediumSeries);
 
             // 3. Rendu du tableau récapitulatif
@@ -1672,9 +1672,14 @@
             return String(rawMonth);
         }
 
-        function renderBarChart(monthlySeries) {
+        function renderBarChart(monthlySeries, currentMonthCount) {
             const container = document.getElementById('barChartContainer');
-            const sourceSeries = (monthlySeries && monthlySeries.length > 0 ? monthlySeries : FALLBACK_MONTHLY_SERIES);
+            const baseSeries = (monthlySeries && monthlySeries.length > 0 ? monthlySeries : FALLBACK_MONTHLY_SERIES);
+            const sourceSeries = baseSeries.map((entry, idx) =>
+                idx === baseSeries.length - 1 && typeof currentMonthCount === 'number' && !isNaN(currentMonthCount)
+                    ? { ...entry, count: currentMonthCount }
+                    : entry
+            );
             const totalMonthly = sourceSeries.reduce((sum, entry) => sum + (Number(entry.count) || 0), 0);
             renderGeoDistribution(totalMonthly);
             const subtitleEl = document.getElementById('monthlyTotalSubtitle');
@@ -1857,10 +1862,41 @@
             });
         }
 
+        function applyMediumVariation(series) {
+            const base = series.map(entry => ({
+                medium: entry.medium,
+                pct: Number(entry.pct) || 0
+            }));
+            if (base.length < 2) return base;
+
+            const total = Math.round(base.reduce((sum, item) => sum + item.pct, 0)) || 100;
+            const deltas = base.map(() => Math.floor(Math.random() * 5) - 2); // -2 à +2 %
+            let adjusted = base.map((item, idx) => Math.max(1, Math.round(item.pct + deltas[idx])));
+
+            // Rééquilibrage pour conserver exactement la somme totale (ex. 100 %)
+            let diff = total - adjusted.reduce((sum, v) => sum + v, 0);
+            while (diff !== 0) {
+                const step = diff > 0 ? 1 : -1;
+                const candidates = adjusted
+                    .map((val, idx) => ({ val, idx }))
+                    .filter(c => c.val + step >= 1);
+                if (candidates.length === 0) break;
+                const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+                adjusted[chosen.idx] += step;
+                diff -= step;
+            }
+
+            return base.map((item, idx) => ({
+                medium: item.medium,
+                pct: adjusted[idx]
+            }));
+        }
+
         function renderGaugeChart(mediumSeries) {
             const container = document.getElementById('gaugeChartContainer');
             const palette = ['#7a2222', '#1a202c', '#8c6d46', '#2f855a', '#4a5568'];
-            const items = (mediumSeries && mediumSeries.length > 0 ? mediumSeries : FALLBACK_MEDIUM_SERIES).map((entry, idx) => ({
+            const variedSeries = applyMediumVariation(mediumSeries && mediumSeries.length > 0 ? mediumSeries : FALLBACK_MEDIUM_SERIES);
+            const items = variedSeries.map((entry, idx) => ({
                 label: entry.medium,
                 pct: Number(entry.pct) || 0,
                 color: palette[idx % palette.length]
