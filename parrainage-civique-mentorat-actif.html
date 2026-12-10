@@ -545,7 +545,7 @@
 
         .interactive-concept-split {
             display: grid;
-            grid-template-columns: 1.18fr 1fr;
+            grid-template-columns: 0.72fr 1.28fr;
             gap: 1.5rem;
             align-items: start;
         }
@@ -559,6 +559,11 @@
             border: 1px solid #e3dacb;
             border-radius: 10px;
             padding: 1.15rem;
+        }
+
+        .concept-pane-right {
+            position: sticky;
+            top: calc(var(--topbar-height) + 1rem);
         }
 
         .concept-hub-banner {
@@ -605,7 +610,7 @@
 
         .concept-nodes-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: 0.85rem;
         }
 
@@ -707,8 +712,8 @@
 
         .concept-topic-card.span-full {
             grid-column: 1 / -1;
-            max-width: 78%;
-            margin: 0 auto;
+            max-width: 100%;
+            margin: 0;
             width: 100%;
         }
 
@@ -1676,7 +1681,7 @@
                                     <!-- Case de repérage des articles similaires depuis inclusionsociale.com -->
                                     <div class="similar-articles-box" id="similar-articles-box" aria-live="polite">
                                         <div class="similar-articles-header">
-                                            <span class="similar-articles-title">Articles similaires sur le portail</span>
+                                            <span class="similar-articles-title">Articles similaires</span>
                                             <span class="similar-articles-source">inclusionsociale.com</span>
                                         </div>
                                         <div class="similar-articles-list" id="similar-articles-list">
@@ -1745,17 +1750,6 @@
                                         <div class="video-infographic-detail" id="video-infographic-detail"></div>
                                     </div>
 
-                                    <!-- 5. Principaux thèmes abordés dans la vidéo (déployable) -->
-                                    <div class="concept-video-themes-box collapsed" id="concept-video-themes" aria-live="polite">
-                                        <div class="concept-themes-header" role="button" tabindex="0" aria-expanded="false" aria-controls="concept-themes-list" onclick="toggleVideoThemesBox()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoThemesBox();}">
-                                            <span class="concept-themes-title">Principaux thèmes abordés</span>
-                                            <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                                                <span class="concept-themes-source" id="concept-themes-source">Source : Capsule 1</span>
-                                                <span class="concept-themes-chevron" aria-hidden="true">&#9662;</span>
-                                            </div>
-                                        </div>
-                                        <div class="concept-themes-list" id="concept-themes-list"></div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
