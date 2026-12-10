@@ -662,7 +662,7 @@
 
         .interactive-concept-split {
             display: grid;
-            grid-template-columns: 1.18fr 1fr;
+            grid-template-columns: 0.68fr 1.32fr;
             gap: 1.5rem;
             align-items: start;
         }
@@ -732,8 +732,8 @@
 
         .concept-nodes-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.85rem;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
         }
 
         .concept-topic-card {
@@ -743,16 +743,17 @@
             background-color: #FDFBF7;
             border: 1.5px solid #dfd5c5;
             border-radius: 8px;
-            padding: 0.8rem 0.95rem;
+            padding: 0.75rem 0.9rem;
             cursor: pointer;
             transition: all 0.2s ease;
             text-align: left;
+            width: 100%;
         }
 
         .concept-topic-card.span-full {
-            grid-column: 1 / -1;
-            max-width: 78%;
-            margin: 0 auto;
+            grid-column: auto;
+            max-width: 100%;
+            margin: 0;
             width: 100%;
         }
 
@@ -952,6 +953,124 @@
             font-size: 0.88rem;
             color: var(--primary-color);
             line-height: 1.55;
+        }
+
+        .concept-infographic-map-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 10px;
+            padding: 1.05rem 1.15rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .infographic-map-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid #ece3d5;
+        }
+
+        .infographic-map-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .infographic-map-subtitle {
+            font-size: 0.74rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .infographic-svg-stage {
+            width: 100%;
+            background: radial-gradient(circle at 50% 48%, #ffffff 0%, #FAF6EF 100%);
+            border: 1px solid #e6dccd;
+            border-radius: 8px;
+            padding: 0.5rem;
+            overflow: hidden;
+        }
+
+        .infographic-svg-stage svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            user-select: none;
+        }
+
+        .infographic-node-group {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .infographic-node-group .node-ring {
+            transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+        }
+
+        .infographic-node-group:hover .node-ring,
+        .infographic-node-group.active .node-ring {
+            fill: #f9efed;
+            stroke: #7a2222;
+            stroke-width: 2.8;
+        }
+
+        .infographic-node-group.active .node-badge-bg {
+            fill: #7a2222;
+        }
+
+        .infographic-node-group.active .node-badge-num {
+            fill: #ffffff;
+        }
+
+        .infographic-inspector-panel {
+            background-color: #FAF6EF;
+            border: 1px solid #dfd5c5;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .infographic-inspector-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .infographic-inspector-label {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--bordeaux);
+        }
+
+        .infographic-inspector-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-color);
+            background-color: #efe8dc;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .infographic-inspector-desc {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            color: #2b2b2b;
+            text-align: left;
         }
 
         .concept-video-themes-box {
@@ -1342,10 +1461,10 @@
     <!-- Top-bar avec espace réservé à gauche (142px) pour ne pas superposer le bouton MENU -->
     <header class="top-navbar">
         <div class="top-navbar-left">
-            <div class="top-navbar-title">
+            <a href="https://inclusionsociale.com/" class="top-navbar-title" style="text-decoration: none; color: inherit;">
                 <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
                 <span>INCLUSION SOCIALE</span>
-            </div>
+            </a>
             <div class="header-actions">
                 <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">Proposer un projet ou un article</button>
                 <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">Éditeurs et coéditeurs</button>
@@ -1361,8 +1480,13 @@
         <nav class="page-toc-floating" aria-label="Navigation dans la page">
             <div class="page-toc-title">Dans cette page</div>
             <ul class="page-toc-list">
-                <li><a href="#top" class="page-toc-link active" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Présentation</a></li>
-                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link">Carte conceptuelle &amp; entretiens</a></li>
+                <li><a href="#top" class="page-toc-link active" data-toc-type="top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Présentation</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-type="map">Carte conceptuelle &amp; entretiens</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-topic="0" onclick="selectPrejudiceTopic(0, true, false);">1. Physiologie sociale</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-topic="1" onclick="selectPrejudiceTopic(1, true, false);">2. Pression structurelle</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-topic="2" onclick="selectPrejudiceTopic(2, true, false);">3. Cinq figures typiques</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-topic="3" onclick="selectPrejudiceTopic(3, true, false);">4. Dictature de la vitesse</a></li>
+                <li><a href="#carte-conceptuelle-prejuges" class="page-toc-link" data-toc-topic="4" onclick="selectPrejudiceTopic(4, true, false);">5. Temporalité et rencontre d’autrui</a></li>
             </ul>
         </nav>
 
@@ -1524,15 +1648,6 @@
                                         </button>
                                     </div>
 
-                                    <div class="concept-detail-bar" id="prejudice-srt-detail" aria-live="polite">
-                                        <div class="detail-topic-header">
-                                            <span class="detail-topic-heading">1. Physiologie sociale et bagages de vie</span>
-                                            <span class="detail-srt-pill">Synthèse · Vidéo 01</span>
-                                        </div>
-                                        <p class="srt-text-body">
-                                            La crainte de la différence relève moins d’une faille morale individuelle que d’une <strong>physiologie sociale</strong> agissant comme un rempart immunitaire collectif. Puisque nous pensons spontanément en termes d’individus imputables de leurs actes, nous recourons à des raccourcis cognitifs face à l’inconnu. Or, ce sont les <strong>contextes et les bagages de vie</strong> — que nul ne choisit à la naissance — qu’il faut comparer, plutôt que de juger les personnes lorsque l’environnement ne favorise pas la reconnaissance mutuelle.
-                                        </p>
-                                    </div>
                                 </div>
 
                                 <!-- CASE 2 (DROITE) -->
@@ -1584,25 +1699,30 @@
                                         <strong>Question 1 :</strong> Pourquoi le réflexe de protection identitaire face au handicap ou à la différence corporelle s’explique-t-il par nos parcours de socialisation plutôt que par la psychologie individuelle ?
                                     </div>
 
-                                    <!-- 3. Sous la sous-case de la question : principaux thèmes abordés dans la vidéo -->
-                                    <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
-                                        <div class="concept-themes-header">
-                                            <span class="concept-themes-title">Principaux thèmes abordés dans la vidéo</span>
-                                            <span class="concept-themes-source" id="concept-themes-source">Source : Entrevue 1</span>
+                                    <!-- 3. Synthèse de la vidéo sous la case de la question -->
+                                    <div class="concept-detail-bar" id="prejudice-srt-detail" aria-live="polite">
+                                        <div class="detail-topic-header">
+                                            <span class="detail-topic-heading">1. Physiologie sociale et bagages de vie</span>
+                                            <span class="detail-srt-pill">Synthèse · Vidéo 01</span>
                                         </div>
-                                        <div class="concept-themes-list" id="concept-themes-list">
-                                            <div class="concept-theme-row">
-                                                <span class="concept-theme-label">La « physiologie sociale » comme réflexe collectif</span>
-                                                <span class="concept-theme-desc">Un mécanisme de régulation et de protection qui agit comme un rempart face à l’inconnu plutôt qu’une simple faute morale individuelle.</span>
+                                        <p class="srt-text-body">
+                                            La crainte de la différence relève moins d’une faille morale individuelle que d’une <strong>physiologie sociale</strong> agissant comme un rempart immunitaire collectif. Puisque nous pensons spontanément en termes d’individus imputables de leurs actes, nous recourons à des raccourcis cognitifs face à l’inconnu. Or, ce sont les <strong>contextes et les bagages de vie</strong> — que nul ne choisit à la naissance — qu’il faut comparer, plutôt que de juger les personnes lorsque l’environnement ne favorise pas la reconnaissance mutuelle.
+                                        </p>
+                                    </div>
+
+                                    <!-- 4. Carte conceptuelle infographique interactive de la vidéo sous la synthèse -->
+                                    <div class="concept-infographic-map-box" id="concept-video-infographic-map" aria-live="polite">
+                                        <div class="infographic-map-header">
+                                            <span class="infographic-map-title" id="infographic-map-title">Carte conceptuelle infographique · Vidéo 01</span>
+                                            <span class="infographic-map-subtitle">Survolez ou cliquez sur un élément infographique pour explorer ses détails</span>
+                                        </div>
+                                        <div class="infographic-svg-stage" id="infographic-svg-stage"></div>
+                                        <div class="infographic-inspector-panel" id="infographic-inspector-panel">
+                                            <div class="infographic-inspector-top">
+                                                <span class="infographic-inspector-label" id="infographic-inspector-label">La « physiologie sociale » comme réflexe collectif</span>
+                                                <span class="infographic-inspector-tag" id="infographic-inspector-tag">Élément 1 / 3</span>
                                             </div>
-                                            <div class="concept-theme-row">
-                                                <span class="concept-theme-label">L’illusion de l’individu isolé et imputable</span>
-                                                <span class="concept-theme-desc">La tendance à ramener les réactions à la seule responsabilité personnelle au lieu d’observer le fonctionnement global des groupes et des milieux.</span>
-                                            </div>
-                                            <div class="concept-theme-row">
-                                                <span class="concept-theme-label">La comparaison des contextes et des bagages de vie</span>
-                                                <span class="concept-theme-desc">L’importance de mettre en regard les conditions d’existence et les trajectoires non choisies pour comprendre les écarts d’adaptation et de reconnaissance.</span>
-                                            </div>
+                                            <p class="infographic-inspector-desc" id="infographic-inspector-desc">Un mécanisme de régulation et de protection qui agit comme un rempart face à l’inconnu plutôt qu’une simple faute morale individuelle.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1878,16 +1998,324 @@
                     }
                 }
                 if (captionEl) captionEl.innerHTML = topic.caption;
-                if (sourceEl) sourceEl.textContent = topic.srtFile;
-                if (listEl && Array.isArray(topic.srtThemes)) {
-                    listEl.innerHTML = topic.srtThemes.map(function(item) {
-                        return '<div class="concept-theme-row">' +
-                            '<span class="concept-theme-label">' + item.label + '</span>' +
-                            '<span class="concept-theme-desc">' + item.desc + '</span>' +
-                        '</div>';
-                    }).join('');
-                }
+                renderVideoInfographicMap(index);
             }
+            if (typeof updateActiveToc === 'function') {
+                updateActiveToc();
+            }
+        }
+
+        const VIDEO_INFOGRAPHIC_SCHEMAS = [
+            {
+                centerTitle: "Physiologie",
+                centerSub: "sociale",
+                centerInfo: {
+                    label: "Nœud central : La physiologie sociale",
+                    tag: "Concept pivot · Vidéo 01",
+                    desc: "Système immunitaire symbolique par lequel un groupe préserve ses repères collectifs devant l’inconnu ou la différence corporelle."
+                },
+                nodes: [
+                    {
+                        shortTitle: "Rempart collectif",
+                        relation: "Protège le groupe",
+                        iconType: "shield",
+                        label: "La « physiologie sociale » comme réflexe collectif",
+                        tag: "Élément 1 / 3 · Mécanisme",
+                        desc: "Un mécanisme de régulation et de protection qui agit comme un rempart face à l’inconnu plutôt qu’une simple faute morale individuelle."
+                    },
+                    {
+                        shortTitle: "Individu imputable",
+                        relation: "Biais cognitif",
+                        iconType: "person",
+                        label: "L’illusion de l’individu isolé et imputable",
+                        tag: "Élément 2 / 3 · Perception",
+                        desc: "La tendance à ramener les réactions à la seule responsabilité personnelle au lieu d’observer le fonctionnement global des groupes et des milieux."
+                    },
+                    {
+                        shortTitle: "Bagages de vie",
+                        relation: "Comparaison juste",
+                        iconType: "scales",
+                        label: "La comparaison des contextes et des bagages de vie",
+                        tag: "Élément 3 / 3 · Analyse",
+                        desc: "L’importance de mettre en regard les conditions d’existence et les trajectoires non choisies pour comprendre les écarts d’adaptation et de reconnaissance."
+                    }
+                ]
+            },
+            {
+                centerTitle: "Pression",
+                centerSub: "structurelle",
+                centerInfo: {
+                    label: "Nœud central : La pression structurelle",
+                    tag: "Concept pivot · Vidéo 02",
+                    desc: "Tension exercée par les exigences de rendement et l’instabilité socio-économique sur les milieux de travail et d’intervention."
+                },
+                nodes: [
+                    {
+                        shortTitle: "Double contrainte",
+                        relation: "Milieux professionnels",
+                        iconType: "tension",
+                        label: "La double contrainte des milieux d’intervention et de travail",
+                        tag: "Élément 1 / 3 · Organisation",
+                        desc: "La tension vécue par les intervenants, professionnels de la santé, éducateurs ou collègues entre l’idéal d’accueil et les impératifs opérationnels."
+                    },
+                    {
+                        shortTitle: "Crises & mutations",
+                        relation: "Contexte macro",
+                        iconType: "wave",
+                        label: "L’impact des crises économiques et mutations rapides",
+                        tag: "Élément 2 / 3 · Conjoncture",
+                        desc: "Comment l’insécurité économique, le chômage ou les changements rapides de rythme réduisent la disponibilité mentale et l’ouverture à l’autre."
+                    },
+                    {
+                        shortTitle: "Fatigue & clichés",
+                        relation: "Réaction défensive",
+                        iconType: "battery",
+                        label: "L’épuisement de l’énergie et le retour des clichés",
+                        tag: "Élément 3 / 3 · Effet",
+                        desc: "Lorsque l’énergie s’amenuise, le recours aux raccourcis et aux blâmes — envers autrui ou envers soi — devient plus fréquent."
+                    }
+                ]
+            },
+            {
+                centerTitle: "Vieille",
+                centerSub: "institution",
+                centerInfo: {
+                    label: "Nœud central : Une vieille institution",
+                    tag: "Concept pivot · Vidéo 03",
+                    desc: "Répertoire historique de catégories morales partagées mobilisé pour rassurer le groupe en période d’incertitude."
+                },
+                nodes: [
+                    {
+                        shortTitle: "5 figures typiques",
+                        relation: "Grille de jugement",
+                        iconType: "pentagon",
+                        label: "Les cinq figures typiques du préjugé",
+                        tag: "Élément 1 / 3 · Typologie",
+                        desc: "L’irresponsabilité, l’incompétence, l’oisiveté, l’immoralité et l’ego comme grilles récurrentes servant à disqualifier ou réduire la légitimité d’autrui."
+                    },
+                    {
+                        shortTitle: "Catégories partagées",
+                        relation: "Construction sociale",
+                        iconType: "network",
+                        label: "Des catégories cognitives partagées plutôt que des opinions flottantes",
+                        tag: "Élément 2 / 3 · Structure",
+                        desc: "Des représentations collectives et partagées qui dépassent l’individu isolé et peuvent alimenter des formes d’exclusion ou de violence."
+                    },
+                    {
+                        shortTitle: "Hors zone de confort",
+                        relation: "Activation",
+                        iconType: "compass",
+                        label: "Une « vieille institution » activée hors de sa zone de confort",
+                        tag: "Élément 3 / 3 · Déclencheur",
+                        desc: "Un répertoire ancien de clichés et d’idées toutes faites qui s’éprouve lorsqu’on quitte ses cercles habituels ou qu’on change de milieu."
+                    }
+                ]
+            },
+            {
+                centerTitle: "Dictature",
+                centerSub: "de la vitesse",
+                centerInfo: {
+                    label: "Nœud central : La dictature de la vitesse",
+                    tag: "Concept pivot · Vidéo 04",
+                    desc: "Accélération numérique qui privilégie le réflexe immédiat et la surface visuelle au détriment de l’élaboration symbolique."
+                },
+                nodes: [
+                    {
+                        shortTitle: "Image & urgence",
+                        relation: "Réseaux sociaux",
+                        iconType: "bolt",
+                        label: "L’accélération sociale et l’omniprésence de l’image",
+                        tag: "Élément 1 / 3 · Médiation",
+                        desc: "La place centrale prise par l’image du corps et la rapidité d’exécution sur les réseaux sociaux, qui favorisent les jugements expéditifs."
+                    },
+                    {
+                        shortTitle: "Capacité symbolique",
+                        relation: "Appauvrissement",
+                        iconType: "layers",
+                        label: "La perte de capacité symbolique et de réflexion",
+                        tag: "Élément 2 / 3 · Cognition",
+                        desc: "Le manque de temps pour le recul, l’imaginaire et l’analyse nuancée lorsque l’urgence et l’immédiateté dictent les réactions."
+                    },
+                    {
+                        shortTitle: "Temps lent & recul",
+                        relation: "Contre-mesure",
+                        iconType: "hourglass",
+                        label: "Le besoin de temps lent et de retour sur soi",
+                        tag: "Élément 3 / 3 · Issue",
+                        desc: "L’importance de ménager des espaces de respiration et de réflexivité pour dépasser la réaction instinctive et reconnaître l’autre."
+                    }
+                ]
+            },
+            {
+                centerTitle: "Temporalité",
+                centerSub: "& rencontre",
+                centerInfo: {
+                    label: "Nœud central : Temporalité et rencontre",
+                    tag: "Concept pivot · Vidéo 05",
+                    desc: "Inscription longue des raccourcis mentaux et dépassement concret par l’expérience partagée du dialogue."
+                },
+                nodes: [
+                    {
+                        shortTitle: "Économie d’énergie",
+                        relation: "Temps long",
+                        iconType: "clock",
+                        label: "La temporalité longue des préjugés et l’économie d’énergie",
+                        tag: "Élément 1 / 3 · Persistance",
+                        desc: "Simplifier l’autre pour réduire la complexité perçue et économiser de l’énergie mentale demeure un mécanisme durable dans les sociétés humaines."
+                    },
+                    {
+                        shortTitle: "Passé fantasmé",
+                        relation: "Illusion rétrospective",
+                        iconType: "cloud",
+                        label: "Le fantasme d’un passé plus simple",
+                        tag: "Élément 2 / 3 · Mythe",
+                        desc: "L’idée qu’« avant c’était plus simple » agit comme un refuge rassurant, alors que la réalité humaine a toujours comporté sa part de complexité."
+                    },
+                    {
+                        shortTitle: "Dialogue réel",
+                        relation: "Dénouement",
+                        iconType: "dialogue",
+                        label: "La rencontre d’autrui et le temps de se parler",
+                        tag: "Élément 3 / 3 · Résolution",
+                        desc: "Le dénouement passe par l’ouverture à la rencontre concrète et le temps accordé au dialogue véritable avec l’autre."
+                    }
+                ]
+            }
+        ];
+
+        function getInfographicNodeIconSvg(type, cx, cy) {
+            switch (type) {
+                case 'shield':
+                    return '<path d="M' + cx + ' ' + (cy - 13) + ' L' + (cx + 11) + ' ' + (cy - 8) + ' V' + (cy + 1) + ' C' + (cx + 11) + ' ' + (cy + 8) + ' ' + cx + ' ' + (cy + 14) + ' ' + cx + ' ' + (cy + 14) + ' C' + cx + ' ' + (cy + 14) + ' ' + (cx - 11) + ' ' + (cy + 8) + ' ' + (cx - 11) + ' ' + (cy + 1) + ' V' + (cy - 8) + ' Z" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>';
+                case 'person':
+                    return '<circle cx="' + cx + '" cy="' + (cy - 5) + '" r="4.5" fill="#7a2222"/><path d="M' + (cx - 9) + ' ' + (cy + 10) + ' C' + (cx - 9) + ' ' + (cy + 3) + ' ' + (cx + 9) + ' ' + (cy + 3) + ' ' + (cx + 9) + ' ' + (cy + 10) + '" stroke="#192930" stroke-width="2" fill="none" stroke-linecap="round"/>';
+                case 'scales':
+                    return '<line x1="' + cx + '" y1="' + (cy - 11) + '" x2="' + cx + '" y2="' + (cy + 11) + '" stroke="#192930" stroke-width="1.8"/><line x1="' + (cx - 11) + '" y1="' + (cy - 5) + '" x2="' + (cx + 11) + '" y2="' + (cy - 5) + '" stroke="#7a2222" stroke-width="2"/><path d="M' + (cx - 14) + ' ' + (cy + 3) + ' L' + (cx - 8) + ' ' + (cy + 3) + ' L' + (cx - 11) + ' ' + (cy - 5) + ' Z" fill="#7a2222"/><path d="M' + (cx + 8) + ' ' + (cy + 3) + ' L' + (cx + 14) + ' ' + (cy + 3) + ' L' + (cx + 11) + ' ' + (cy - 5) + ' Z" fill="#7a2222"/>';
+                case 'tension':
+                    return '<path d="M' + (cx - 13) + ' ' + cy + ' H' + (cx - 3) + ' M' + (cx + 3) + ' ' + cy + ' H' + (cx + 13) + '" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round"/><polyline points="' + (cx - 6) + ',' + (cy - 4) + ' ' + (cx - 2) + ',' + cy + ' ' + (cx - 6) + ',' + (cy + 4) + '" fill="none" stroke="#7a2222" stroke-width="2"/><polyline points="' + (cx + 6) + ',' + (cy - 4) + ' ' + (cx + 2) + ',' + cy + ' ' + (cx + 6) + ',' + (cy + 4) + '" fill="none" stroke="#7a2222" stroke-width="2"/>';
+                case 'wave':
+                    return '<polyline points="' + (cx - 13) + ',' + (cy + 6) + ' ' + (cx - 4) + ',' + (cy - 3) + ' ' + (cx + 2) + ',' + (cy + 3) + ' ' + (cx + 12) + ',' + (cy - 8) + '" fill="none" stroke="#7a2222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+                case 'battery':
+                    return '<rect x="' + (cx - 12) + '" y="' + (cy - 7) + '" width="21" height="14" rx="2.5" fill="#f5ece9" stroke="#192930" stroke-width="1.8"/><rect x="' + (cx + 9) + '" y="' + (cy - 3) + '" width="3" height="6" rx="1" fill="#192930"/><rect x="' + (cx - 9) + '" y="' + (cy - 4) + '" width="5" height="8" fill="#7a2222"/>';
+                case 'pentagon':
+                    return '<polygon points="' + cx + ',' + (cy - 12) + ' ' + (cx + 12) + ',' + (cy - 3) + ' ' + (cx + 7) + ',' + (cy + 11) + ' ' + (cx - 7) + ',' + (cy + 11) + ' ' + (cx - 12) + ',' + (cy - 3) + '" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>';
+                case 'network':
+                    return '<circle cx="' + cx + '" cy="' + (cy - 8) + '" r="3.5" fill="#7a2222"/><circle cx="' + (cx - 9) + '" cy="' + (cy + 7) + '" r="3.5" fill="#192930"/><circle cx="' + (cx + 9) + '" cy="' + (cy + 7) + '" r="3.5" fill="#192930"/><line x1="' + cx + '" y1="' + (cy - 5) + '" x2="' + (cx - 8) + '" y2="' + (cy + 5) + '" stroke="#7a2222" stroke-width="1.6"/><line x1="' + cx + '" y1="' + (cy - 5) + '" x2="' + (cx + 8) + '" y2="' + (cy + 5) + '" stroke="#7a2222" stroke-width="1.6"/><line x1="' + (cx - 6) + '" y1="' + (cy + 7) + '" x2="' + (cx + 6) + '" y2="' + (cy + 7) + '" stroke="#7a2222" stroke-width="1.6"/>';
+                case 'compass':
+                    return '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="#f5ece9" stroke="#192930" stroke-width="1.8"/><polygon points="' + (cx + 5) + ',' + (cy - 5) + ' ' + (cx + 2) + ',' + (cy + 2) + ' ' + (cx - 5) + ',' + (cy + 5) + ' ' + (cx - 2) + ',' + (cy - 2) + '" fill="#7a2222"/>';
+                case 'bolt':
+                    return '<polygon points="' + (cx + 2) + ',' + (cy - 13) + ' ' + (cx - 8) + ',' + (cy + 1) + ' ' + (cx - 1) + ',' + (cy + 1) + ' ' + (cx - 3) + ',' + (cy + 13) + ' ' + (cx + 8) + ',' + (cy - 1) + ' ' + (cx + 1) + ',' + (cy - 1) + '" fill="#7a2222"/>';
+                case 'layers':
+                    return '<polygon points="' + cx + ',' + (cy - 11) + ' ' + (cx + 12) + ',' + (cy - 4) + ' ' + cx + ',' + (cy + 2) + ' ' + (cx - 12) + ',' + (cy - 4) + '" fill="#f5ece9" stroke="#7a2222" stroke-width="1.7"/><polyline points="' + (cx - 12) + ',' + (cy + 3) + ' ' + cx + ',' + (cy + 9) + ' ' + (cx + 12) + ',' + (cy + 3) + '" fill="none" stroke="#192930" stroke-width="1.8"/>';
+                case 'hourglass':
+                    return '<path d="M' + (cx - 8) + ' ' + (cy - 11) + ' H' + (cx + 8) + ' L' + cx + ' ' + cy + ' L' + (cx + 8) + ' ' + (cy + 11) + ' H' + (cx - 8) + ' L' + cx + ' ' + cy + ' Z" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/>';
+                case 'clock':
+                    return '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="#f5ece9" stroke="#7a2222" stroke-width="1.8"/><polyline points="' + cx + ',' + (cy - 6) + ' ' + cx + ',' + cy + ' ' + (cx + 5) + ',' + (cy + 3) + '" fill="none" stroke="#192930" stroke-width="2" stroke-linecap="round"/>';
+                case 'cloud':
+                    return '<path d="M' + (cx - 8) + ' ' + (cy + 6) + ' H' + (cx + 8) + ' A5 5 0 0 0 ' + (cx + 8) + ' ' + (cy - 4) + ' A7 7 0 0 0 ' + (cx - 5) + ' ' + (cy - 5) + ' A5 5 0 0 0 ' + (cx - 8) + ' ' + (cy + 6) + ' Z" fill="#f5ece9" stroke="#192930" stroke-width="1.8"/>';
+                default:
+                    return '<rect x="' + (cx - 12) + '" y="' + (cy - 9) + '" width="15" height="11" rx="2.5" fill="#7a2222"/><rect x="' + (cx - 3) + '" y="' + (cy - 2) + '" width="15" height="11" rx="2.5" fill="#f5ece9" stroke="#192930" stroke-width="1.6"/>';
+            }
+        }
+
+        function updateInfographicInspector(videoIndex, nodeIndex) {
+            const schema = VIDEO_INFOGRAPHIC_SCHEMAS[videoIndex];
+            if (!schema) return;
+
+            const info = (nodeIndex === 'center') ? schema.centerInfo : schema.nodes[nodeIndex];
+            if (!info) return;
+
+            const labelEl = document.getElementById('infographic-inspector-label');
+            const tagEl = document.getElementById('infographic-inspector-tag');
+            const descEl = document.getElementById('infographic-inspector-desc');
+
+            if (labelEl) labelEl.textContent = info.label;
+            if (tagEl) tagEl.textContent = info.tag;
+            if (descEl) descEl.textContent = info.desc;
+
+            const stage = document.getElementById('infographic-svg-stage');
+            if (stage) {
+                const groups = stage.querySelectorAll('.infographic-node-group');
+                groups.forEach(function(g) {
+                    g.classList.toggle('active', g.getAttribute('data-node-idx') === String(nodeIndex));
+                });
+            }
+        }
+
+        function renderVideoInfographicMap(index) {
+            const schema = VIDEO_INFOGRAPHIC_SCHEMAS[index];
+            const titleEl = document.getElementById('infographic-map-title');
+            const stageEl = document.getElementById('infographic-svg-stage');
+            if (!schema || !stageEl) return;
+
+            const numStr = String(index + 1).padStart(2, '0');
+            if (titleEl) {
+                titleEl.textContent = 'Carte conceptuelle infographique · Vidéo ' + numStr;
+            }
+
+            // Positions for 3 satellite nodes around a central hub in a 680x275 viewBox
+            const cx = 340, cy = 78;
+            const nodeCoords = [
+                { x: 120, y: 205, lx: 205, ly: 128 },
+                { x: 340, y: 215, lx: 340, ly: 145 },
+                { x: 560, y: 205, lx: 475, ly: 128 }
+            ];
+
+            let connectorsSvg = '';
+            let nodesSvg = '';
+
+            schema.nodes.forEach(function(node, idx) {
+                const pos = nodeCoords[idx];
+                connectorsSvg +=
+                    '<line x1="' + cx + '" y1="' + cy + '" x2="' + pos.x + '" y2="' + (pos.y - 44) + '" stroke="#c7b2a6" stroke-width="2" stroke-dasharray="5 4"/>' +
+                    '<rect x="' + (pos.lx - 58) + '" y="' + (pos.ly - 11) + '" width="116" height="20" rx="10" fill="#f5ece9" stroke="#e2c6c2" stroke-width="1"/>' +
+                    '<text x="' + pos.lx + '" y="' + (pos.ly + 3) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7a2222">' + node.relation + '</text>';
+
+                const isFirst = idx === 0;
+                nodesSvg +=
+                    '<g class="infographic-node-group' + (isFirst ? ' active' : '') + '" data-node-idx="' + idx + '" tabindex="0" role="button" aria-label="' + node.label.replace(/"/g, '&quot;') + '">' +
+                        '<rect class="node-ring" x="' + (pos.x - 96) + '" y="' + (pos.y - 44) + '" width="192" height="88" rx="12" fill="#ffffff" stroke="#d8cbb8" stroke-width="1.8"/>' +
+                        '<circle class="node-badge-bg" cx="' + (pos.x - 74) + '" cy="' + (pos.y - 24) + '" r="11" fill="#f5ece9" stroke="#7a2222" stroke-width="1.4"/>' +
+                        '<text class="node-badge-num" x="' + (pos.x - 74) + '" y="' + (pos.y - 20) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2222">' + (idx + 1) + '</text>' +
+                        getInfographicNodeIconSvg(node.iconType, pos.x, pos.y - 12) +
+                        '<text x="' + pos.x + '" y="' + (pos.y + 24) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a202c">' + node.shortTitle + '</text>' +
+                    '</g>';
+            });
+
+            const centerHubSvg =
+                '<g class="infographic-node-group" data-node-idx="center" tabindex="0" role="button" aria-label="' + schema.centerInfo.label.replace(/"/g, '&quot;') + '">' +
+                    '<rect class="node-ring" x="' + (cx - 105) + '" y="' + (cy - 38) + '" width="210" height="76" rx="38" fill="#7a2222" stroke="#5e1a1a" stroke-width="2"/>' +
+                    '<text x="' + cx + '" y="' + (cy - 5) + '" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#ffffff">' + schema.centerTitle + '</text>' +
+                    '<text x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#f5ece9">' + schema.centerSub + '</text>' +
+                '</g>';
+
+            stageEl.innerHTML =
+                '<svg viewBox="0 0 680 272" role="img" aria-label="Carte conceptuelle infographique interactive de la vidéo ' + numStr + '">' +
+                    connectorsSvg +
+                    centerHubSvg +
+                    nodesSvg +
+                '</svg>';
+
+            const groups = stageEl.querySelectorAll('.infographic-node-group');
+            groups.forEach(function(group) {
+                const nodeIdxAttr = group.getAttribute('data-node-idx');
+                const parsedIdx = nodeIdxAttr === 'center' ? 'center' : parseInt(nodeIdxAttr, 10);
+
+                group.addEventListener('mouseenter', function() {
+                    updateInfographicInspector(index, parsedIdx);
+                });
+                group.addEventListener('click', function() {
+                    updateInfographicInspector(index, parsedIdx);
+                });
+                group.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        updateInfographicInspector(index, parsedIdx);
+                    }
+                });
+            });
+
+            updateInfographicInspector(index, 0);
         }
 
         function stopInlineConceptVideo() {
@@ -2012,23 +2440,32 @@
         });
 
         /* Mise en surbrillance dynamique du menu flottant interne */
-        function initPageToc() {
+        function updateActiveToc() {
             const tocLinks = document.querySelectorAll('.page-toc-link');
             if (!tocLinks.length) return;
 
-            function updateActiveToc() {
-                const scrollPos = window.scrollY || document.documentElement.scrollTop;
-                const mapSection = document.getElementById('carte-conceptuelle-prejuges');
-                let activeHref = '#top';
+            const scrollPos = window.scrollY || document.documentElement.scrollTop;
+            const mapSection = document.getElementById('carte-conceptuelle-prejuges');
+            const inMap = Boolean(mapSection && scrollPos >= mapSection.offsetTop - 160);
 
-                if (mapSection && scrollPos >= mapSection.offsetTop - 160) {
-                    activeHref = '#carte-conceptuelle-prejuges';
+            tocLinks.forEach(function(link) {
+                const tocType = link.getAttribute('data-toc-type');
+                const tocTopic = link.getAttribute('data-toc-topic');
+                let isActive = false;
+
+                if (!inMap) {
+                    isActive = (tocType === 'top');
+                } else {
+                    isActive = (tocTopic !== null && parseInt(tocTopic, 10) === currentPrejudiceIndex);
                 }
 
-                tocLinks.forEach(function(link) {
-                    link.classList.toggle('active', link.getAttribute('href') === activeHref);
-                });
-            }
+                link.classList.toggle('active', isActive);
+            });
+        }
+
+        function initPageToc() {
+            const tocLinks = document.querySelectorAll('.page-toc-link');
+            if (!tocLinks.length) return;
 
             window.addEventListener('scroll', updateActiveToc, { passive: true });
             updateActiveToc();
