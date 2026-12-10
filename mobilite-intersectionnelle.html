@@ -1252,162 +1252,6 @@
         }
 
 
-        /* =====================================================================
-           IMAGE INTÉGRÉE AVANT « PRINCIPAUX THÈMES ABORDÉS » & MODALE IMAGE
-           ===================================================================== */
-        .concept-inline-image-card {
-            background-color: #FDFBF7;
-            border: 1px solid #e3dacb;
-            border-radius: 8px;
-            padding: 0.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .concept-inline-image-trigger {
-            position: relative;
-            display: block;
-            width: 100%;
-            padding: 0;
-            border: 1px solid #dfd5c5;
-            border-radius: 6px;
-            overflow: hidden;
-            background-color: #FAF6EF;
-            cursor: zoom-in;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
-        }
-
-        .concept-inline-image-trigger:hover,
-        .concept-inline-image-trigger:focus {
-            border-color: var(--bordeaux);
-            box-shadow: 0 6px 18px rgba(122, 34, 34, 0.14);
-            outline: none;
-        }
-
-        .concept-inline-image-trigger img {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 260px;
-            object-fit: contain;
-            background-color: #FAF6EF;
-        }
-
-        .concept-inline-image-zoom-hint {
-            position: absolute;
-            right: 0.6rem;
-            bottom: 0.6rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background-color: rgba(26, 32, 44, 0.84);
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.3rem 0.65rem;
-            border-radius: 999px;
-            pointer-events: none;
-            transition: background-color 0.2s ease;
-        }
-
-        .concept-inline-image-trigger:hover .concept-inline-image-zoom-hint {
-            background-color: var(--bordeaux);
-        }
-
-        .image-lightbox-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 20, 26, 0.88);
-            z-index: 3300;
-            justify-content: center;
-            align-items: center;
-            padding: 1.25rem;
-            backdrop-filter: blur(2px);
-        }
-
-        .image-lightbox-overlay.open {
-            display: flex;
-        }
-
-        .image-lightbox-container {
-            width: 96vw;
-            max-width: 1520px;
-            height: 92vh;
-            background-color: #15191e;
-            border: 1px solid #38414d;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .image-lightbox-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.85rem 1.35rem;
-            background-color: var(--bordeaux);
-            color: #ffffff;
-        }
-
-        .image-lightbox-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .image-lightbox-close {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            width: 36px;
-            height: 36px;
-            border-radius: 6px;
-            font-size: 1.35rem;
-            line-height: 1;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: background-color 0.2s ease;
-        }
-
-        .image-lightbox-close:hover {
-            background: rgba(255, 255, 255, 0.26);
-        }
-
-        .image-lightbox-stage {
-            flex: 1;
-            width: 100%;
-            height: 100%;
-            background-color: #0b0e12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            overflow: auto;
-        }
-
-        .image-lightbox-stage img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 4px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
-
         .pdf-doc-trigger {
             color: var(--bordeaux);
             text-decoration: underline;
@@ -1965,28 +1809,6 @@
                                     <!-- 2. Question / légende sous la vidéo -->
                                     <div class="concept-video-caption" id="concept-video-caption"></div>
 
-                                    <!-- Image intégrée juste avant « Principaux thèmes abordés » -->
-                                    <div class="concept-inline-image-card">
-                                        <button type="button"
-                                                class="concept-inline-image-trigger"
-                                                onclick="openImageLightboxModal()"
-                                                aria-label="Agrandir l'image dans une grande fenêtre modale"
-                                                title="Cliquer pour agrandir l'image">
-                                            <img src="https://lh3.googleusercontent.com/d/1rDXV9mmc3H6vF0VLtHaI8eBx35LbKErp"
-                                                 alt="Illustration — Mobilité intersectionnelle et inégalités urbaines"
-                                                 loading="lazy">
-                                            <span class="concept-inline-image-zoom-hint" aria-hidden="true">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                                    <polyline points="9 21 3 21 3 15"></polyline>
-                                                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                                                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                                                </svg>
-                                                <span>Agrandir l'image</span>
-                                            </span>
-                                        </button>
-                                    </div>
-
                                     <!-- 3. Principaux thèmes abordés dans la vidéo (5 sous-thèmes) -->
                                     <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
                                         <div class="concept-themes-header">
@@ -2065,20 +1887,6 @@
         </div>
     </div>
 
-
-    <!-- Grande fenêtre modale : Image agrandie -->
-    <div class="image-lightbox-overlay" id="imageLightboxModal" role="dialog" aria-modal="true" aria-labelledby="imageLightboxTitle" onclick="closeImageLightboxOnOutside(event)">
-        <div class="image-lightbox-container">
-            <div class="image-lightbox-header">
-                <h3 class="image-lightbox-title" id="imageLightboxTitle">Aperçu de l’illustration</h3>
-                <button type="button" class="image-lightbox-close" onclick="closeImageLightboxModal()" aria-label="Fermer l’aperçu de l’image">&times;</button>
-            </div>
-            <div class="image-lightbox-stage">
-                <img src="https://lh3.googleusercontent.com/d/1rDXV9mmc3H6vF0VLtHaI8eBx35LbKErp"
-                     alt="Illustration — Mobilité intersectionnelle et inégalités urbaines">
-            </div>
-        </div>
-    </div>
 
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
@@ -2856,34 +2664,10 @@
             if (event.target === modal) closePdfModal();
         }
 
-        /* =====================================================================
-           GRANDE FENÊTRE MODALE POUR L'IMAGE
-           ===================================================================== */
-        function openImageLightboxModal() {
-            const modal = document.getElementById('imageLightboxModal');
-            if (!modal) return;
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            sendLog('Ouverture Image (Modale)', 'Image avant Principaux thèmes abordés');
-        }
-
-        function closeImageLightboxModal() {
-            const modal = document.getElementById('imageLightboxModal');
-            if (!modal) return;
-            modal.classList.remove('open');
-            document.body.style.overflow = 'auto';
-        }
-
-        function closeImageLightboxOnOutside(event) {
-            const modal = document.getElementById('imageLightboxModal');
-            if (event.target === modal) closeImageLightboxModal();
-        }
-
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeCinemaModal();
                 closePdfModal();
-                closeImageLightboxModal();
                 closeFloatingMenu();
                 closeIntroModal();
             }
