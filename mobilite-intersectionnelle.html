@@ -441,7 +441,7 @@
 
         .abstract-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 1.75rem;
             margin-bottom: 2rem;
         }
@@ -545,7 +545,7 @@
 
         .interactive-concept-split {
             display: grid;
-            grid-template-columns: 1.18fr 1fr;
+            grid-template-columns: 0.72fr 1.28fr;
             gap: 1.5rem;
             align-items: start;
         }
@@ -605,7 +605,7 @@
 
         .concept-nodes-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: 0.85rem;
         }
 
@@ -624,8 +624,6 @@
 
         .concept-topic-card.span-full {
             grid-column: 1 / -1;
-            max-width: 78%;
-            margin: 0 auto;
             width: 100%;
         }
 
@@ -1747,22 +1745,9 @@
 
                                     <!-- Les 3 boutons d'axes injectés automatiquement par renderTopicCards() -->
                                     <div class="concept-nodes-grid" id="concept-nodes-grid" role="tablist" aria-label="Axes du dossier"></div>
-
-                                    <!-- Sous-case de synthèse de l'axe sélectionné -->
-                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
-
-                                    <!-- CARTE CONCEPTUELLE INTERACTIVE LIÉE À LA VIDÉO AFFICHÉE (APRÈS LA SYNTHÈSE) -->
-                                    <div class="infographic-concept-box" id="dynamic-topic-infographic-map" aria-live="polite">
-                                        <div class="infographic-concept-header">
-                                            <span class="infographic-concept-title" id="infographic-map-title">Carte conceptuelle interactive</span>
-                                            <span class="infographic-concept-subtitle">Passez la souris sur un élément infographique pour afficher son analyse</span>
-                                        </div>
-                                        <div class="infographic-scene-wrap" id="infographic-scene-wrap"></div>
-                                        <div class="infographic-readout" id="infographic-readout"></div>
-                                    </div>
                                 </div>
 
-                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + 5 PRINCIPAUX THÈMES -->
+                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + SYNTHÈSE + CARTE CONCEPTUELLE -->
                                 <div class="concept-pane-right">
                                     <div class="concept-video-top-strip">
                                         <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
@@ -1809,13 +1794,17 @@
                                     <!-- 2. Question / légende sous la vidéo -->
                                     <div class="concept-video-caption" id="concept-video-caption"></div>
 
-                                    <!-- 3. Principaux thèmes abordés dans la vidéo (5 sous-thèmes) -->
-                                    <div class="concept-video-themes-box" id="concept-video-themes" aria-live="polite">
-                                        <div class="concept-themes-header">
-                                            <span class="concept-themes-title">Principaux thèmes abordés</span>
-                                            <span class="concept-themes-source" id="concept-themes-source">Source : Entrevue 1</span>
+                                    <!-- 3. Sous-case de synthèse de l'axe sélectionné -->
+                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
+
+                                    <!-- 4. Carte conceptuelle interactive liée à la vidéo affichée -->
+                                    <div class="infographic-concept-box" id="dynamic-topic-infographic-map" aria-live="polite">
+                                        <div class="infographic-concept-header">
+                                            <span class="infographic-concept-title" id="infographic-map-title">Carte conceptuelle interactive</span>
+                                            <span class="infographic-concept-subtitle">Passez la souris sur un élément infographique pour afficher son analyse</span>
                                         </div>
-                                        <div class="concept-themes-list" id="concept-themes-list"></div>
+                                        <div class="infographic-scene-wrap" id="infographic-scene-wrap"></div>
+                                        <div class="infographic-readout" id="infographic-readout"></div>
                                     </div>
                                 </div>
                             </div>
