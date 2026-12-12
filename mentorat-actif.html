@@ -329,39 +329,65 @@
             border-left-style: dashed;
         }
 
-        /* Menu flottant fixe de navigation dans la page (à gauche de la zone dynamique, bureau uniquement) */
+        /* Menu flottant déployable de navigation dans la page (sous le bouton MENU) */
         .page-floating-toc {
             position: fixed;
-            top: calc(var(--topbar-height) + 28px);
-            left: 16px;
+            top: 58px;
+            left: 14px;
             width: 225px;
-            max-height: calc(100vh - var(--topbar-height) - 48px);
+            max-height: calc(100vh - 72px);
             overflow-y: auto;
             background-color: #f5f2e9;
             border: 1px solid #e4decb;
             border-radius: 10px;
-            padding: 1rem 0.9rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-            z-index: 1050;
+            padding: 0.75rem 0.9rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            z-index: 1200;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        .page-floating-toc-title {
+        .page-floating-toc-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
             font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: #7A2222;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .page-floating-toc.is-open .page-floating-toc-toggle {
             padding-bottom: 0.55rem;
             margin-bottom: 0.55rem;
             border-bottom: 1px solid #e4decb;
         }
 
+        .page-floating-toc-arrow {
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .page-floating-toc.is-open .page-floating-toc-arrow {
+            transform: rotate(180deg);
+        }
+
         .page-floating-toc-list {
             list-style: none;
-            display: flex;
+            display: none;
             flex-direction: column;
             gap: 0.25rem;
+        }
+
+        .page-floating-toc.is-open .page-floating-toc-list {
+            display: flex;
         }
 
         .page-floating-toc-link {
@@ -755,10 +781,13 @@
         </div>
     </div>
 
-    <!-- Menu flottant fixe à gauche de la zone dynamique (desktop uniquement) -->
-    <aside class="page-floating-toc" aria-label="Sommaire de la page">
-        <div class="page-floating-toc-title">Dans cette page</div>
-        <ul class="page-floating-toc-list">
+    <!-- Menu flottant déployable sous le bouton MENU -->
+    <aside class="page-floating-toc" id="pageFloatingToc" aria-label="Navigation dans cette page">
+        <button type="button" class="page-floating-toc-toggle" id="pageFloatingTocBtn" aria-expanded="false" aria-controls="pageFloatingTocList" onclick="togglePageFloatingToc(event)">
+            <span>Navigation dans cette page</span>
+            <svg class="page-floating-toc-arrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <ul class="page-floating-toc-list" id="pageFloatingTocList">
             <li><a href="#top" onclick="scrollToTop(event)" class="page-floating-toc-link font-semibold">Présentation</a></li>
             <li><a href="#introduction" class="page-floating-toc-link">Introduction</a></li>
             <li><a href="#section-1" class="page-floating-toc-link">1. L’appropriation de cette nouvelle forme de jumelage</a></li>
@@ -1802,6 +1831,15 @@
             if (panel) panel.classList.remove('open');
             if (backdrop) backdrop.classList.remove('open');
             if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function togglePageFloatingToc(event) {
+            if (event) event.stopPropagation();
+            const toc = document.getElementById('pageFloatingToc');
+            const btn = document.getElementById('pageFloatingTocBtn');
+            if (!toc || !btn) return;
+            const isOpen = toc.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
         function toggleAbstract(prefix, moreLabel, lessLabel) {
