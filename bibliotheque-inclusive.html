@@ -69,23 +69,39 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 1.5rem 0 145px;
+            padding: 0 1.25rem 0 14px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             gap: 1rem;
         }
 
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding-right: 1.25rem;
-            border-right: 1px solid var(--border-color);
-            height: 100%;
+        .top-navbar-left {
             display: flex;
             align-items: center;
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .top-navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: #7a2222;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            transition: opacity 0.2s ease, transform 0.15s ease;
             white-space: nowrap;
+        }
+
+        .top-navbar-brand:hover {
+            opacity: 0.82;
+        }
+
+        .top-navbar-brand svg {
+            flex-shrink: 0;
         }
 
         .top-navbar-location {
@@ -100,11 +116,9 @@
             text-overflow: ellipsis;
         }
 
-        /* Bouton menu flottant coin supérieur gauche */
+        /* Bouton menu intégré dans le coin gauche de la barre fixe */
         .floating-menu-btn {
-            position: fixed;
-            top: 10px;
-            left: 14px;
+            position: relative;
             height: 40px;
             padding: 0 14px;
             background-color: #7a2222;
@@ -122,6 +136,7 @@
             z-index: 1300;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
             transition: background-color 0.2s ease, transform 0.15s ease;
+            flex-shrink: 0;
         }
 
         .floating-menu-btn:hover {
@@ -140,28 +155,37 @@
             display: block;
         }
 
-        /* Panneau du menu flottant déployable */
+        /* Panneau du menu flottant déployable de haut en bas sous MENU */
         aside.floating-drawer {
             position: fixed;
-            top: var(--topbar-height);
-            left: 0;
+            top: calc(var(--topbar-height) - 6px);
+            left: 14px;
             width: var(--sidebar-width);
-            max-width: 90vw;
-            height: calc(100vh - var(--topbar-height));
+            max-width: calc(100vw - 28px);
+            height: auto;
+            max-height: calc(100vh - var(--topbar-height) - 16px);
             background-color: #f5f0e6;
-            border-right: 1px solid var(--border-color);
-            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.14);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
             display: flex;
             flex-direction: column;
             z-index: 1250;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-y: auto;
-            transform: translateX(-105%);
-            transition: transform 0.28s ease;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-10px) scaleY(0.95);
+            transform-origin: top left;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
         }
 
         aside.floating-drawer.open {
-            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scaleY(1);
         }
 
         .sidebar-header {
@@ -241,7 +265,6 @@
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
-            flex: 1;
         }
 
         .nav-btn {
@@ -322,75 +345,82 @@
         }
 
 
-        /* Menu flottant fixe de navigation dans la page (à gauche de la zone d'affichage) */
-        .floating-page-nav {
+        /* Bouton déployable DANS CETTE PAGE sous le bouton MENU */
+        .page-dropdown-wrapper {
             position: fixed;
-            top: calc(var(--topbar-height) + 28px);
-            left: 16px;
-            width: 225px;
-            background-color: #FDFBF7;
-            border: 1px solid #e5dec9;
-            border-radius: 8px;
-            padding: 1rem 0.9rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-            z-index: 1050;
+            top: calc(var(--topbar-height) + 8px);
+            left: 14px;
+            z-index: 1080;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .floating-page-nav-title {
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .page-dropdown-btn {
+            height: 36px;
+            padding: 0 12px;
+            background-color: #FDFBF7;
             color: #7a2222;
-            margin-bottom: 0.65rem;
-            padding-bottom: 0.45rem;
-            border-bottom: 1px solid #ece5d3;
+            border: 1px solid #d4c5b9;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
-        .floating-page-nav-list {
+        .page-dropdown-btn:hover {
+            background-color: #f2ede4;
+            border-color: #7a2222;
+        }
+
+        .page-dropdown-menu {
+            display: none;
+            margin-top: 6px;
+            width: 245px;
+            max-width: calc(100vw - 28px);
+            background-color: #FDFBF7;
+            border: 1px solid #e5dec9;
+            border-radius: 8px;
+            padding: 0.65rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .page-dropdown-menu.open {
+            display: block;
+        }
+
+        .page-dropdown-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
+            gap: 0.2rem;
             margin: 0;
             padding: 0;
         }
 
-        .floating-page-nav-link {
+        .page-dropdown-link {
             display: block;
             font-size: 0.8rem;
             line-height: 1.35;
             color: var(--accent-color);
             text-decoration: none;
-            padding: 0.35rem 0.6rem;
+            padding: 0.4rem 0.6rem;
             border-radius: 4px;
             border-left: 2px solid #d4c5b9;
             transition: background-color 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
         }
 
-        .floating-page-nav-link:hover,
-        .floating-page-nav-link.active {
+        .page-dropdown-link:hover,
+        .page-dropdown-link.active {
             background-color: #f2ede4;
             color: #7a2222;
             font-weight: 600;
             border-left-color: #7a2222;
-        }
-
-        @media (max-width: 1760px) {
-            .main-wrapper {
-                padding-left: 260px;
-            }
-        }
-
-        /* Masquer le menu flottant sur les téléphones et les tablettes */
-        @media (max-width: 1024px) {
-            .floating-page-nav {
-                display: none !important;
-            }
-            .main-wrapper {
-                padding-left: 1rem;
-            }
         }
 
         /* Conteneur principal pleine largeur sous la topbar (élargi de 20%) */
@@ -930,16 +960,28 @@
         }
 
         @media (max-width: 1280px) {
-            .top-navbar { padding: 0 1rem 0 135px; }
-            .top-navbar-title { display: none; }
+            .top-navbar { padding: 0 0.75rem 0 10px; }
             .top-navbar-location { display: none; }
         }
 
         @media (max-width: 900px) {
-            .header-actions { gap: 0.4rem; }
-            .btn-header { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
+            .header-actions { gap: 0.35rem; padding-left: 0; }
+            .btn-header { padding: 0.38rem 0.6rem; font-size: 0.76rem; }
             .meta-grid, .abstract-grid { grid-template-columns: 1fr; }
-            .main-wrapper { padding: 2rem 1rem 3rem 1rem; }
+            .main-wrapper { padding: 2.75rem 1rem 3rem 1rem; }
+        }
+
+        @media (max-width: 600px) {
+            .top-navbar { padding: 0 0.5rem 0 8px; gap: 0.4rem; }
+            .top-navbar-left { gap: 0.45rem; }
+            .floating-menu-btn { padding: 0 9px; font-size: 0.75rem; height: 34px; gap: 0.3rem; }
+            .top-navbar-brand { font-size: 0.78rem; letter-spacing: 0.03em; gap: 0.3rem; }
+            .top-navbar-brand svg { width: 15px; height: 15px; }
+            .header-actions { gap: 0.25rem; flex-wrap: nowrap; }
+            .btn-header { padding: 0.32rem 0.45rem; font-size: 0.7rem; gap: 0.25rem; }
+            .btn-header svg { width: 13px; height: 13px; }
+            .page-dropdown-wrapper { left: 8px; }
+            aside.floating-drawer { left: 8px; max-width: calc(100vw - 16px); }
         }
     </style>
 </head>
@@ -947,55 +989,64 @@
 
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
-        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div> 
+        <div class="top-navbar-left">
+            <button class="floating-menu-btn" id="floatingMenuBtn" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floatingDrawer" aria-label="Ouvrir le menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>MENU</span>
+            </button>
+            <a href="https://inclusionsociale.com/" class="top-navbar-brand" aria-label="Accueil Inclusion Sociale">
+                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>INCLUSION SOCIALE</span>
+            </a>
+        </div>
+
         <div class="header-actions">
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-    Proposer un projet ou un article
-</button>
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
-
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="12" y1="16" x2="12" y2="12"></line>
-    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-  </svg>
-  À propos
-</button>
-</div>
-
-        <div class="top-navbar-location" id="locationIndicator">Co-conception d’une bibliothèque scolaire inclusive</div>
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
     </header>
 
-    <!-- Bouton Menu Flottant dans le coin supérieur gauche -->
-    <button class="floating-menu-btn" id="floatingMenuBtn" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floatingDrawer" aria-label="Ouvrir le menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <span>MENU</span>
-    </button>
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-dropdown-wrapper" id="pageDropdownWrapper">
+        <button type="button" class="page-dropdown-btn" id="pageDropdownBtn" onclick="togglePageDropdown(event)" aria-expanded="false" aria-controls="pageDropdownMenu">
+            <span>DANS CETTE PAGE</span>
+            <svg id="pageDropdownArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <nav class="page-dropdown-menu" id="pageDropdownMenu" aria-label="Dans cette page">
+            <ul class="page-dropdown-list">
+                <li><a href="#top-presentation" class="page-dropdown-link active" onclick="closePageDropdown()">Présentation</a></li>
+                <li><a href="#sec-introduction" class="page-dropdown-link" onclick="closePageDropdown()">Introduction</a></li>
+                <li><a href="#sec-besoins" class="page-dropdown-link" onclick="closePageDropdown()">1. Les besoins de l’école l’Envol</a></li>
+                <li><a href="#sec-methodologie" class="page-dropdown-link" onclick="closePageDropdown()">2. Méthodologie</a></li>
+                <li><a href="#sec-resultats" class="page-dropdown-link" onclick="closePageDropdown()">3. Résultats</a></li>
+                <li><a href="#sec-discussion" class="page-dropdown-link" onclick="closePageDropdown()">4. Discussion</a></li>
+                <li><a href="#sec-conclusion" class="page-dropdown-link" onclick="closePageDropdown()">Conclusion</a></li>
+                <li><a href="#sec-references" class="page-dropdown-link" onclick="closePageDropdown()">Références bibliographiques</a></li>
+            </ul>
+        </nav>
+    </div>
 
     <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
 
     <!-- Menu flottant déployable (remplace la sidebar) -->
     <aside class="floating-drawer" id="floatingDrawer" aria-label="Menu principal">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com/#article-biblio-inclusive" class="btn-home">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
-            </a>
-        </div>
 
         <div class="sidebar-info-section">
             <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -1070,39 +1121,12 @@
 
             <!-- Mention cliquable NAVIGATION DANS LA PAGE sous Tournages en cours -->
             <div>
-                <button class="page-nav-toggle" onclick="toggleSubmenu(event, 'pageNavSubmenu', 'pageNavArrow')">
-                    <span>NAVIGATION DANS LA PAGE</span>
-                    <svg id="pageNavArrow" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="transform: rotate(180deg);"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div class="submenu open" id="pageNavSubmenu">
-                    <a href="#top-presentation" class="submenu-item" onclick="closeFloatingMenu()">Présentation</a>
-                    <a href="#sec-introduction" class="submenu-item" onclick="closeFloatingMenu()">Introduction</a>
-                    <a href="#sec-besoins" class="submenu-item" onclick="closeFloatingMenu()">1. Les besoins de l’école l’Envol</a>
-                    <a href="#sec-methodologie" class="submenu-item" onclick="closeFloatingMenu()">2. Méthodologie</a>
-                    <a href="#sec-resultats" class="submenu-item" onclick="closeFloatingMenu()">3. Résultats</a>
-                    <a href="#sec-discussion" class="submenu-item" onclick="closeFloatingMenu()">4. Discussion</a>
-                    <a href="#sec-conclusion" class="submenu-item" onclick="closeFloatingMenu()">Conclusion</a>
-                    <a href="#sec-references" class="submenu-item" onclick="closeFloatingMenu()">Références bibliographiques</a>
-                </div>
             </div>
 
         </div>
     </aside>
 
-    <!-- Menu flottant fixe de navigation dans la page (desktop uniquement) -->
-    <nav class="floating-page-nav" aria-label="Navigation dans la page">
-        <div class="floating-page-nav-title">Dans cet article</div>
-        <ul class="floating-page-nav-list">
-            <li><a href="#top-presentation" class="floating-page-nav-link active">Présentation</a></li>
-            <li><a href="#sec-introduction" class="floating-page-nav-link">Introduction</a></li>
-            <li><a href="#sec-besoins" class="floating-page-nav-link">1. Les besoins de l’école l’Envol</a></li>
-            <li><a href="#sec-methodologie" class="floating-page-nav-link">2. Méthodologie</a></li>
-            <li><a href="#sec-resultats" class="floating-page-nav-link">3. Résultats</a></li>
-            <li><a href="#sec-discussion" class="floating-page-nav-link">4. Discussion</a></li>
-            <li><a href="#sec-conclusion" class="floating-page-nav-link">Conclusion</a></li>
-            <li><a href="#sec-references" class="floating-page-nav-link">Références bibliographiques</a></li>
-        </ul>
-    </nav>
+
 
     <!-- Zone de contenu dynamique à droite -->
     <div class="main-wrapper" id="top-presentation">
@@ -2129,9 +2153,38 @@
         }
 
 
-        // Suivi du défilement pour mettre en évidence la section active dans le menu flottant
+        function togglePageDropdown(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('pageDropdownMenu');
+            const btn = document.getElementById('pageDropdownBtn');
+            const arrow = document.getElementById('pageDropdownArrow');
+            if (!menu || !btn) return;
+            const isOpen = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (arrow) arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            sendLog("Menu dans cette page", isOpen ? "Ouvert" : "Fermé");
+        }
+
+        function closePageDropdown() {
+            const menu = document.getElementById('pageDropdownMenu');
+            const btn = document.getElementById('pageDropdownBtn');
+            const arrow = document.getElementById('pageDropdownArrow');
+            if (!menu || !btn) return;
+            menu.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (arrow) arrow.style.transform = 'rotate(0deg)';
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('pageDropdownWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closePageDropdown();
+            }
+        });
+
+        // Suivi du défilement pour mettre en évidence la section active dans le menu DANS CETTE PAGE
         (function() {
-            const navLinks = document.querySelectorAll('.floating-page-nav-link');
+            const navLinks = document.querySelectorAll('.page-dropdown-link');
             const sectionIds = [
                 'top-presentation',
                 'sec-introduction',
@@ -2174,6 +2227,7 @@
                 closeModal();
                 closeProposalModal();
                 closeFloatingMenu();
+                closePageDropdown();
             }
         });
     </script>
