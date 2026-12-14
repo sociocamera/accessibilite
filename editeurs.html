@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
     <title>Éditeurs et coéditeurs</title>
     <meta name="description" content="Présentation des éditeurs et coéditeurs du numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité : François Routhier, Pierre Fraser, Olivier Bernard et Véronique Leclerc.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, François Routhier, Pierre Fraser, Olivier Bernard, Véronique Leclerc, CIRRIS, PSVI">
@@ -42,6 +41,10 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: "Georgia", "Cambria", "Times New Roman", serif;
             background-color: var(--bg-color);
@@ -51,63 +54,176 @@
             min-height: 100vh;
         }
 
-        /* Barre horizontale permanente supérieure */
+        /* Barre horizontale permanente supérieure (adaptée mobile, tablette et ordinateur) */
         .top-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            min-height: var(--topbar-height);
+            height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            padding: 0.5rem 1.5rem 0.5rem 140px;
-            z-index: 1100;
+            gap: 0.75rem;
+            padding: 0 1.25rem;
+            z-index: 1200;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            flex-wrap: wrap;
         }
 
-        .top-navbar-location {
-            font-size: 0.85rem;
-            color: var(--accent-color);
-            background-color: #f2ede4;
-            padding: 0.3rem 0.75rem;
-            border-radius: 4px;
-            margin-right: 1rem;
-            white-space: nowrap;
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
         }
 
-        /* Menu flottant supérieur gauche */
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Bouton et panneau MENU intégrés dans le coin gauche de la barre fixe */
         .floating-menu-container {
-            position: fixed;
-            top: 10px;
-            left: 14px;
+            position: relative;
             z-index: 1300;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            flex-shrink: 0;
         }
 
         .floating-menu-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
             background-color: #7a2222;
             color: #fff;
             border: 1px solid #5e1a1a;
             border-radius: 6px;
-            padding: 0.52rem 0.85rem;
-            font-size: 0.85rem;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.84rem;
             font-weight: 700;
             letter-spacing: 0.06em;
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
             transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
         .floating-menu-toggle:hover {
             background-color: #5e1a1a;
+        }
+
+        /* Lien Accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .top-navbar-home-brand:hover {
+            color: #7a2222;
+            background-color: #f2ede4;
+        }
+
+        .top-navbar-home-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-title {
+            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE placé juste sous le bouton MENU */
+        .page-nav-container {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 1.25rem;
+            z-index: 1150;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .page-nav-toggle[aria-expanded="true"] .page-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 265px;
+            max-width: calc(100vw - 2.5rem);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-link {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-nav-link:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
         }
 
         .floating-menu-panel {
@@ -116,7 +232,7 @@
             top: calc(100% + 8px);
             left: 0;
             width: 310px;
-            max-width: calc(100vw - 28px);
+            max-width: calc(100vw - 2.5rem);
             max-height: calc(100vh - 80px);
             overflow-y: auto;
             background-color: #f5f0e6;
@@ -160,33 +276,6 @@
             color: var(--primary-color);
             text-transform: uppercase;
             white-space: nowrap;
-        }
-
-        .btn-home {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-            background-color: #7a2222;
-            color: #fff;
-            border: none;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.2s;
-        }
-
-        .btn-home svg {
-            position: absolute;
-            left: 1rem;
-        }
-
-        .btn-home:hover {
-            background-color: #5e1a1a;
         }
 
         .floating-menu-info-section {
@@ -295,42 +384,35 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            padding: 2.5rem 3rem;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            flex-wrap: wrap;
+            padding: 3.4rem 3rem 2.5rem 3rem;
         }
 
         .btn-header {
             background-color: var(--primary-color);
             color: #fff;
             border: 1px solid var(--primary-color);
-            padding: 0.5rem 1rem;
+            padding: 0.45rem 0.85rem;
             cursor: pointer;
             text-decoration: none;
             text-align: center;
             font-weight: 500;
-            font-size: 0.85rem;
-            transition: background-color 0.2s;
+            font-size: 0.84rem;
+            transition: background-color 0.2s, border-color 0.2s;
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
+            white-space: nowrap;
         }
 
         .btn-header.secondary {
-            background: transparent;
+            background: #FAF6EF;
             color: var(--primary-color);
             border-color: var(--border-color);
         }
 
         .btn-header.secondary:hover {
-            background-color: #f2ede4;
+            background-color: #eae3d5;
             border-color: var(--hover-border);
         }
 
@@ -339,6 +421,7 @@
             max-width: 1150px;
             width: 100%;
             margin: 0 auto;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
         }
 
         .section-header {
@@ -371,7 +454,7 @@
             max-width: 820px;
         }
 
-        /* Grille des 4 cases */
+        /* Grille des cases */
         .editors-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -389,6 +472,7 @@
             gap: 1rem;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
         }
 
         .editor-box:hover {
@@ -557,27 +641,25 @@
         }
 
         @media (max-width: 1200px) {
-            .top-navbar { padding: 0.5rem 1rem 0.5rem 135px; }
-            .main-wrapper { padding: 2rem 1.75rem; }
+            .main-wrapper { padding: 3.2rem 1.75rem 2rem 1.75rem; }
         }
 
         @media (max-width: 900px) {
             .top-navbar {
-                position: static;
-                padding: 3.6rem 1rem 0.75rem 1rem;
-                flex-direction: column;
-                align-items: stretch;
+                padding: 0 0.85rem;
             }
-            .header-actions {
-                justify-content: flex-start;
+            .top-navbar-left {
+                gap: 0.55rem;
             }
-            .top-navbar-location {
-                align-self: flex-start;
-                margin-right: 0;
+            .top-navbar-brand-title {
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .page-nav-container {
+                left: 0.85rem;
             }
             .main-wrapper {
-                margin-top: 0;
-                padding: 1.5rem 1.1rem;
+                padding: 3.1rem 1.1rem 1.75rem 1.1rem;
             }
         }
 
@@ -586,141 +668,202 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 600px) {
+            .top-navbar {
+                padding: 0 0.6rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.4rem;
+            }
+            .floating-menu-toggle {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.76rem;
+                gap: 0.35rem;
+            }
+            .top-navbar-home-brand {
+                gap: 0.35rem;
+                padding: 0.25rem 0.3rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.76rem;
+                letter-spacing: 0.04em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-right .btn-header {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.74rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-right .btn-header svg {
+                width: 14px;
+                height: 14px;
+            }
+            .page-nav-container {
+                left: 0.6rem;
+            }
+            .page-nav-toggle {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Menu flottant dans le coin supérieur gauche -->
-    <div class="floating-menu-container" id="floatingMenuContainer">
-        <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <span>MENU</span>
-        </button>
-
-        <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
-            <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu flottant)')">
-                <img
-                    src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
-                    alt="Logo Inclusion sociale"
-                    class="top-navbar-logo"
-                >
-                <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
-            </a>
-
-            <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL')">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
-            </a>
-
-            <div class="floating-menu-info-section">
-                <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
-                </div>
-
-                <div class="floating-menu-card editor-card">
-                    <div class="editor-info">
-                        <h4>Éditeurs</h4>
-                        <p><b>François Routhier & Pierre Fraser</b></p>
-                        <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="floating-menu-nav">
-                <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
-
-                <div>
-                    <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                        <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                                <line x1="7" y1="2" x2="7" y2="22"></line>
-                                <line x1="17" y1="2" x2="17" y2="22"></line>
-                                <line x1="2" y1="12" x2="22" y2="12"></line>
-                                <line x1="2" y1="7" x2="7" y2="7"></line>
-                                <line x1="2" y1="17" x2="7" y2="17"></line>
-                                <line x1="17" y1="17" x2="22" y2="17"></line>
-                                <line x1="17" y1="7" x2="22" y2="7"></line>
-                            </svg>
-                        </span>
-                        <span>Articles et vidéos</span>
-                    </a>
-                </div>
-
-                <div>
-                    <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-                        <span>Tournages en cours</span>
-                    </a>
-                </div>
-
-                <div>
-                    <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                        <span>Sociofinancement</span>
-                    </a>
-                </div>
-
-                <div>
-                    <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                        <span>À propos</span>
-                    </a>
-                </div>
-
-                <div>
-                    <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span>Contact</span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </div>
-
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
-        <div class="header-actions">
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-    Proposer un projet ou un article
-</button>
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
+        <div class="top-navbar-left">
+            <!-- Menu déployable intégré dans le coin gauche de la barre fixe -->
+            <div class="floating-menu-container" id="floatingMenuContainer">
+                <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>MENU</span>
+                </button>
 
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
+                <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+                    <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu)')">
+                        <img
+                            src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
+                            alt="Logo Inclusion sociale"
+                            class="top-navbar-logo"
+                        >
+                        <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+                    </a>
 
-<button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="12" y1="16" x2="12" y2="12"></line>
-    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-  </svg>
-  À propos
-</button>
+                    <div class="floating-menu-info-section">
+                        <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+                        </div>
+
+                        <div class="floating-menu-card editor-card">
+                            <div class="editor-info">
+                                <h4>Éditeurs</h4>
+                                <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                                <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-menu-nav">
+                        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                                    </svg>
+                                </span>
+                                <span>Articles et vidéos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                <span>Tournages en cours</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span>Sociofinancement</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                <span>À propos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Contact</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Icône d'accueil + INCLUSION SOCIALE à droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-home-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil - INCLUSION SOCIALE')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span class="top-navbar-brand-title">INCLUSION SOCIALE</span>
+            </a>
         </div>
-        <div class="top-navbar-location" id="locationIndicator">Éditeurs et coéditeurs</div>
+
+        <!-- Boutons À propos et Contact dupliqués dans la portion droite de la barre fixe du haut -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
     </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-nav-container" id="pageNavContainer">
+        <button type="button" class="page-nav-toggle" id="pageNavToggle" aria-expanded="false" aria-controls="pageNavPanel" onclick="togglePageNav(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <nav class="page-nav-panel" id="pageNavPanel" aria-label="Dans cette page">
+            <a href="#section-editeurs" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Éditeurs et coéditeurs')">Éditeurs et coéditeurs</a>
+            <a href="#editeur-routhier" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'François Routhier')">François Routhier</a>
+            <a href="#editeur-fraser" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Pierre Fraser')">Pierre Fraser</a>
+            <a href="#editeur-best" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Krysta Lynn Best')">Krysta Lynn Best</a>
+            <a href="#editeur-asselin" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Anne-Julie Asselin')">Anne-Julie Asselin</a>
+            <a href="#editeur-bernard" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Olivier Bernard')">Olivier Bernard</a>
+            <a href="#editeur-leclerc" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Véronique Leclerc')">Véronique Leclerc</a>
+        </nav>
+    </div>
 
     <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
         <main>
-            <section class="editors-section" aria-labelledby="editors-heading">
+            <section class="editors-section" id="section-editeurs" aria-labelledby="editors-heading">
                 <header class="section-header">
                     <div class="section-kicker">Comité éditorial • Développement et logistique</div>
                     <h1 id="editors-heading">Éditeurs et coéditeurs</h1>
@@ -729,7 +872,7 @@
 
                 <div class="editors-grid">
                     <!-- Case 1 : François Routhier -->
-<article class="editor-box">
+                    <article class="editor-box" id="editeur-routhier">
                         <div class="editor-box-header">
                             <div class="editor-avatar">
                                 <img src="https://lh3.googleusercontent.com/d/1WxQBPkziImF28dtDUrABE3LwS3J_gygR" alt="Portrait de François Routhier" onerror="this.style.display='none'; this.parentElement.textContent='FR';">
@@ -750,10 +893,10 @@
                     </article>
 
                     <!-- Case 2 : Pierre Fraser -->
-                    <article class="editor-box">
+                    <article class="editor-box" id="editeur-fraser">
                         <div class="editor-box-header">
                             <div class="editor-avatar">
-                                <img src="https://lh3.googleusercontent.com/d/1bOs_oPBWkRLWuZExRXS2lgX3Nqm2ZhXM" alt="Portrait de Pierre Fraser" onerror="this.style.display='none'; this.parentElement.textContent='FR';">
+                                <img src="https://lh3.googleusercontent.com/d/1bOs_oPBWkRLWuZExRXS2lgX3Nqm2ZhXM" alt="Portrait de Pierre Fraser" onerror="this.style.display='none'; this.parentElement.textContent='PF';">
                             </div>
 
                             <div class="editor-meta">
@@ -771,14 +914,12 @@
                         </div>
                     </article>
 
-                    <!-- Case 3 : Krista Best (le sociologue) -->
-                    <article class="editor-box">
+                    <!-- Case 3 : Krysta Lynn Best -->
+                    <article class="editor-box" id="editeur-best">
                         <div class="editor-box-header">
-
                             <div class="editor-avatar">
-                                <img src="https://lh3.googleusercontent.com/d/124irlblASqsQY_Cd1dLYDZdy4rKu3WPv" alt="Portrait de Krista Best" onerror="this.style.display='none'; this.parentElement.textContent='OB';">
+                                <img src="https://lh3.googleusercontent.com/d/124irlblASqsQY_Cd1dLYDZdy4rKu3WPv" alt="Portrait de Krysta Lynn Best" onerror="this.style.display='none'; this.parentElement.textContent='KB';">
                             </div>
- 
 
                             <div class="editor-meta">
                                 <span class="editor-role-badge">Chercheuse régulière</span>
@@ -787,7 +928,7 @@
                             </div>
                         </div>
                         <p class="editor-bio">
-                            Professeure agrégée de la Faculté de médecine (Université Laval).  Kinésiologue de formation, ses intérêts de recherche portent sur la mobilité et l'activité physique adaptée afin d'améliorer la participation sociale et le santé en général. Elle utilise diverses méthodes et outils de mesure pour évaluer différentes technologies pour des interventions cliniques et communautaires. Son programme de recherche est interdisplinaire et intègre les intervenants cliniques et communautaires.
+                            Professeure agrégée de la Faculté de médecine (Université Laval). Kinésiologue de formation, ses intérêts de recherche portent sur la mobilité et l'activité physique adaptée afin d'améliorer la participation sociale et le santé en général. Elle utilise diverses méthodes et outils de mesure pour évaluer différentes technologies pour des interventions cliniques et communautaires. Son programme de recherche est interdisplinaire et intègre les intervenants cliniques et communautaires.
                         </p>
                         <div class="editor-affiliation">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -795,14 +936,12 @@
                         </div>
                     </article>
 
-                    <!-- Case 3 : Anne-Julie Asselin -->
-                    <article class="editor-box">
+                    <!-- Case 4 : Anne-Julie Asselin -->
+                    <article class="editor-box" id="editeur-asselin">
                         <div class="editor-box-header">
-
                             <div class="editor-avatar">
-                                <img src="https://lh3.googleusercontent.com/d/1oKD-BNIl-OeIMnXKlUHRdpeGAgmCUXGO" alt="Portrait de Anne-Julie Asselin" onerror="this.style.display='none'; this.parentElement.textContent='OB';">
+                                <img src="https://lh3.googleusercontent.com/d/1oKD-BNIl-OeIMnXKlUHRdpeGAgmCUXGO" alt="Portrait de Anne-Julie Asselin" onerror="this.style.display='none'; this.parentElement.textContent='AA';">
                             </div>
-
 
                             <div class="editor-meta">
                                 <span class="editor-role-badge">Professionnelle de recherche</span>
@@ -811,7 +950,7 @@
                             </div>
                         </div>
                         <p class="editor-bio">
-Spécialisée en recherche participative et en coordination de projets inclusifs, elle s'intéresse à développer une expertise en mobilisation des savoirs, en accompagnement au changement, en animation intersectorielle et en concertation. Baccalauréat en anthropologie, Université Laval Maîtrise de recherche avec mémoire en anthropologie, Université Laval
+                            Spécialisée en recherche participative et en coordination de projets inclusifs, elle s'intéresse à développer une expertise en mobilisation des savoirs, en accompagnement au changement, en animation intersectorielle et en concertation. Baccalauréat en anthropologie, Université Laval Maîtrise de recherche avec mémoire en anthropologie, Université Laval
                         </p>
                         <div class="editor-affiliation">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -819,19 +958,12 @@ Spécialisée en recherche participative et en coordination de projets inclusifs
                         </div>
                     </article>
 
-
-
-
-
-
-                    <!-- Case 3 : Olivier Bernard (le sociologue) -->
-                    <article class="editor-box">
+                    <!-- Case 5 : Olivier Bernard -->
+                    <article class="editor-box" id="editeur-bernard">
                         <div class="editor-box-header">
-
                             <div class="editor-avatar">
-                                <img src="https://lh3.googleusercontent.com/d/1EHAAdcvdKRCqWJ1GPjHeRRYDvb9SMyRK" alt="Portrait de Pierre Fraser" onerror="this.style.display='none'; this.parentElement.textContent='OB';">
+                                <img src="https://lh3.googleusercontent.com/d/1EHAAdcvdKRCqWJ1GPjHeRRYDvb9SMyRK" alt="Portrait de Olivier Bernard" onerror="this.style.display='none'; this.parentElement.textContent='OB';">
                             </div>
-
 
                             <div class="editor-meta">
                                 <span class="editor-role-badge">Coéditeur</span>
@@ -848,10 +980,9 @@ Spécialisée en recherche participative et en coordination de projets inclusifs
                         </div>
                     </article>
 
-                    <!-- Case 4 : Véronique Leclerc (anthropologue) -->
-                    <article class="editor-box">
+                    <!-- Case 6 : Véronique Leclerc -->
+                    <article class="editor-box" id="editeur-leclerc">
                         <div class="editor-box-header">
-
                             <div class="editor-avatar">
                                 <img src="https://lh3.googleusercontent.com/d/1YgJXfQVi_q2aQwajiAHZsMHJokqXp8F2" alt="Portrait de Véronique Leclerc" onerror="this.style.display='none'; this.parentElement.textContent='VL';">
                             </div>
@@ -1035,6 +1166,7 @@ Spécialisée en recherche participative et en coordination de projets inclusifs
 
         function toggleFloatingMenu(event) {
             if (event) event.stopPropagation();
+            closePageNav();
             const panel = document.getElementById('floatingMenuPanel');
             const toggleBtn = document.getElementById('floatingMenuToggle');
             const isOpening = !panel.classList.contains('open');
@@ -1054,16 +1186,43 @@ Spécialisée en recherche participative et en coordination de projets inclusifs
             }
         }
 
+        function togglePageNav(event) {
+            if (event) event.stopPropagation();
+            closeFloatingMenu();
+            const panel = document.getElementById('pageNavPanel');
+            const toggleBtn = document.getElementById('pageNavToggle');
+            const isOpening = !panel.classList.contains('open');
+            panel.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            if (isOpening) {
+                sendLog('Ouverture menu page', 'DANS CETTE PAGE');
+            }
+        }
+
+        function closePageNav() {
+            const panel = document.getElementById('pageNavPanel');
+            const toggleBtn = document.getElementById('pageNavToggle');
+            if (panel && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
         document.addEventListener('click', function(event) {
-            const container = document.getElementById('floatingMenuContainer');
-            if (container && !container.contains(event.target)) {
+            const menuContainer = document.getElementById('floatingMenuContainer');
+            if (menuContainer && !menuContainer.contains(event.target)) {
                 closeFloatingMenu();
+            }
+            const pageNavContainer = document.getElementById('pageNavContainer');
+            if (pageNavContainer && !pageNavContainer.contains(event.target)) {
+                closePageNav();
             }
         });
 
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeFloatingMenu();
+                closePageNav();
                 closeModal();
                 closeProposalModal();
             }
