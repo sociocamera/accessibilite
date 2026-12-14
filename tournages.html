@@ -53,25 +53,50 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding-right: 1rem;
-            border-right: 1px solid var(--border-color);
-            display: flex;
+        .top-navbar-brand {
+            display: inline-flex;
             align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             white-space: nowrap;
+            transition: color 0.2s ease, opacity 0.2s ease;
         }
 
-        .top-navbar-location {
-            font-size: 0.85rem;
-            color: var(--accent-color);
+        .top-navbar-brand:hover {
+            color: #7a2222;
+        }
+
+        .top-navbar-brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
             background-color: #f2ede4;
-            padding: 0.3rem 0.75rem;
-            border-radius: 4px;
-            white-space: nowrap;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .top-navbar-brand:hover .top-navbar-brand-icon {
+            background-color: #7a2222;
+            color: #fff;
+            border-color: #7a2222;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-left: auto;
         }
 
         /* Menu flottant dans le coin supérieur gauche */
@@ -81,6 +106,10 @@
             left: 1rem;
             z-index: 1200;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.45rem;
         }
 
         .floating-menu-trigger {
@@ -121,10 +150,80 @@
             user-select: none;
         }
 
+        /* Bouton déployable DANS CETTE PAGE sous le bouton MENU */
+        .page-nav-wrapper {
+            position: relative;
+        }
+
+        .page-nav-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-radius: 6px;
+            padding: 0.42rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #7a2222;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .page-nav-trigger:hover {
+            background-color: #f2ede4;
+            border-color: #7a2222;
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.4rem);
+            left: 0;
+            width: 300px;
+            max-width: calc(100vw - 2rem);
+            max-height: calc(100vh - 8rem);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            padding: 0.85rem;
+            flex-direction: column;
+            gap: 0.4rem;
+            z-index: 1210;
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-item {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 4px;
+            border-left: 2px solid #d4c5b9;
+            line-height: 1.35;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .page-nav-item:hover {
+            background-color: #eae3d5;
+            border-left-color: #7a2222;
+            color: #7a2222;
+        }
+
         .floating-menu-panel {
             display: none;
             position: absolute;
-            top: calc(100% + 0.5rem);
+            top: 2.9rem;
             left: 0;
             width: 320px;
             max-width: calc(100vw - 2rem);
@@ -135,42 +234,11 @@
             border-radius: 8px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
             flex-direction: column;
+            z-index: 1220;
         }
 
         .floating-menu-panel.open {
             display: flex;
-        }
-
-        .sidebar-header {
-            padding: 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .btn-home {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-            background-color: #7a2222;
-            color: #fff;
-            border: none;
-            padding: 0.85rem 1rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.2s;
-        }
-
-        .btn-home svg {
-            position: absolute;
-            left: 1rem;
-        }
-
-        .btn-home:hover {
-            background-color: #5e1a1a;
         }
 
         .sidebar-info-section {
@@ -275,20 +343,11 @@
 
         /* Conteneur principal réduit de 20% (80% de largeur, centré) */
         .main-wrapper {
-            margin: var(--topbar-height) auto 0 auto;
+            margin: calc(var(--topbar-height) + 1.5rem) auto 0 auto;
             display: flex;
             flex-direction: column;
             width: 80%;
             padding: 2rem;
-        }
-
-        .header-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding-left: 0.5rem;
-            flex: 1;
         }
 
         .btn-header {
@@ -306,6 +365,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
+            white-space: nowrap;
         }
 
         .btn-header.secondary {
@@ -317,6 +377,121 @@
         .btn-header.secondary:hover {
             background-color: #f2ede4;
             border-color: var(--hover-border);
+        }
+
+        /* Barre de navigation rapide par statut */
+        .status-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .status-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #fff;
+            border: 1px solid #d4c5b9;
+            color: var(--primary-color);
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .status-filter-btn:hover {
+            background-color: #f2ede4;
+            border-color: #7a2222;
+            color: #7a2222;
+        }
+
+        .status-filter-btn.active {
+            background-color: #7a2222;
+            border-color: #7a2222;
+            color: #fff;
+        }
+
+        .status-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 1.25rem;
+            height: 1.25rem;
+            padding: 0 0.35rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: #f2ede4;
+            color: #7a2222;
+        }
+
+        .status-filter-btn.active .status-count {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        .tournage-card.hidden-by-filter {
+            display: none;
+        }
+
+        .empty-filter-msg {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            background: #fff;
+            border: 1px dashed #d4c5b9;
+            border-radius: 8px;
+            color: var(--accent-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .page-nav-section-title {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            padding: 0.35rem 0.4rem 0.15rem;
+            margin-top: 0.25rem;
+            border-top: 1px solid #e2d9c8;
+        }
+
+        .page-nav-section-title:first-child {
+            border-top: none;
+            margin-top: 0;
+        }
+
+        .page-nav-status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-left: 2px solid #d4c5b9;
+            border-radius: 4px;
+            padding: 0.4rem 0.65rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .page-nav-status-item:hover {
+            background-color: #eae3d5;
+            border-left-color: #7a2222;
+            color: #7a2222;
         }
 
         /* Styles spécifiques pour la zone d'affichage dynamique (Grille à 2 cases par ligne) */
@@ -336,6 +511,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
+            scroll-margin-top: 6.5rem;
         }
 
         .tournage-title {
@@ -486,16 +662,16 @@
         @media (max-width: 1200px) {
             :root { --sidebar-width: 0px; }
             .top-navbar { left: 0; padding: 0.4rem 1rem 0.4rem 7.25rem; }
-            .top-navbar-title { display: none; }
-            .top-navbar-location { display: none; }
             .main-wrapper { margin-left: 0; width: 100%; padding: 1.25rem; }
             .dynamic-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 640px) {
-            .top-navbar { padding: 0.4rem 0.75rem 0.4rem 7rem; }
-            .header-actions { gap: 0.4rem; padding-left: 0; }
-            .btn-header { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+            .top-navbar { padding: 0.4rem 0.75rem 0.4rem 6.75rem; gap: 0.5rem; }
+            .top-navbar-brand { font-size: 0.82rem; letter-spacing: 0.04em; gap: 0.4rem; }
+            .top-navbar-brand-icon { width: 28px; height: 28px; }
+            .top-navbar-right { gap: 0.35rem; }
+            .btn-header { padding: 0.35rem 0.55rem; font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -512,14 +688,37 @@
             <span class="floating-menu-label">MENU</span>
         </button>
 
-        <div class="floating-menu-panel" id="floatingMenuPanel" onclick="event.stopPropagation()">
-            <div class="sidebar-header">
-                <a href="https://inclusionsociale.com/" class="btn-home">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    INCLUSION SOCIALE
-                </a>
+        <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+        <div class="page-nav-wrapper">
+            <button type="button" class="page-nav-trigger" onclick="togglePageNav(event)" aria-expanded="false" aria-controls="pageNavPanel">
+                <span>DANS CETTE PAGE</span>
+                <svg id="pageNavArrow" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="page-nav-panel" id="pageNavPanel" onclick="event.stopPropagation()">
+                <div class="page-nav-section-title">Filtrer par statut</div>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('all'); closePageNav();"><span>Tous les tournages</span><span class="status-count" data-nav-count="all">10</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('À faire'); closePageNav();"><span>À faire</span><span class="status-count" data-nav-count="À faire">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('En cours'); closePageNav();"><span>En cours</span><span class="status-count" data-nav-count="En cours">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('Effectué'); closePageNav();"><span>Effectués</span><span class="status-count" data-nav-count="Effectué">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('En montage'); closePageNav();"><span>En montage</span><span class="status-count" data-nav-count="En montage">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('En post-production'); closePageNav();"><span>En post-production</span><span class="status-count" data-nav-count="En post-production">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('Actif'); closePageNav();"><span>Actifs</span><span class="status-count" data-nav-count="Actif">0</span></button>
+                <button type="button" class="page-nav-status-item" onclick="filterTournages('Disponible'); closePageNav();"><span>Disponibles</span><span class="status-count" data-nav-count="Disponible">0</span></button>
+                <div class="page-nav-section-title">Accès direct par tournage</div>
+                <a href="#tournage-1" class="page-nav-item" onclick="filterTournages('all'); closePageNav();">1. Les préjugés face à la différence</a>
+                <a href="#tournage-2" class="page-nav-item" onclick="closePageNav()">2. Transport adapté à Québec</a>
+                <a href="#tournage-3" class="page-nav-item" onclick="closePageNav()">3. Parcours d'inclusion communautaire</a>
+                <a href="#tournage-4" class="page-nav-item" onclick="closePageNav()">4. Parrainage civique & inclusion sociale</a>
+                <a href="#tournage-5" class="page-nav-item" onclick="closePageNav()">5. Réussir les loisirs inclusifs</a>
+                <a href="#tournage-6" class="page-nav-item" onclick="closePageNav()">6. Bilan du mentorat actif</a>
+                <a href="#tournage-7" class="page-nav-item" onclick="closePageNav()">7. L'expérience inclusive de loisir</a>
+                <a href="#tournage-8" class="page-nav-item" onclick="closePageNav()">8. Devenir entrepreneur.e</a>
+                <a href="#tournage-9" class="page-nav-item" onclick="closePageNav()">9. Implants cochléaires en milieu scolaire</a>
+                <a href="#tournage-10" class="page-nav-item" onclick="closePageNav()">10. Appartements supervisés</a>
             </div>
+        </div>
 
+        <div class="floating-menu-panel" id="floatingMenuPanel" onclick="event.stopPropagation()">
             <div class="sidebar-info-section">
                 <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                     DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
@@ -567,29 +766,35 @@
                         <span>Tournages en cours</span>
                     </a>
                 </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/#a-propos" class="nav-btn">
+                        <span>À propos</span>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="https://inclusionsociale.com/#contact" class="nav-btn">
+                        <span>Contact</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
-        <div class="top-navbar-title"><img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="36" height="36">&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION SOCIALE</div>
+        <a href="https://inclusionsociale.com/" class="top-navbar-brand">
+            <span class="top-navbar-brand-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </span>
+            <span>INCLUSION SOCIALE</span>
+        </a>
 
-        <div class="header-actions">
-            <button class="btn-header secondary" onclick="openModal('video', 'Présentation introductive — Vidéo', 'https://drive.google.com/file/d/10Va3etjn9wZIqrVnByyNXDVM-XPKOHkK/preview?autoplay=1')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                Visionner la vidéo de présentation
-            </button>
-            <button class="btn-header secondary" onclick="openProposalModal('article')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet ou un article
-            </button>
-            <button class="btn-header secondary" onclick="openModal('pdf', 'Télécharger le numéro complet', 'https://drive.google.com/file/d/1d3ZUnnEwYomQ1VRQ1lF8XNei88HelQvy/preview')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Télécharger le numéro
-            </button>
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/#a-propos" class="btn-header secondary">À propos</a>
+            <a href="https://inclusionsociale.com/#contact" class="btn-header secondary">Contact</a>
         </div>
-        <div class="top-navbar-location" id="locationIndicator">Tournages, montage, post-production</div>
     </header>
 
     <!-- Zone de contenu dynamique à droite -->
@@ -597,9 +802,20 @@
         <main>
             <section>
                 <h2>Suivi et programmation des tournages documentaires</h2>
+                <nav class="status-nav-bar" aria-label="Filtrer les tournages par statut">
+                    <button type="button" class="status-filter-btn active" data-filter="all" onclick="filterTournages('all')">Tous <span class="status-count" data-count="all">10</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="À faire" onclick="filterTournages('À faire')">À faire <span class="status-count" data-count="À faire">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="En cours" onclick="filterTournages('En cours')">En cours <span class="status-count" data-count="En cours">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="Effectué" onclick="filterTournages('Effectué')">Effectués <span class="status-count" data-count="Effectué">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="En montage" onclick="filterTournages('En montage')">En montage <span class="status-count" data-count="En montage">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="En post-production" onclick="filterTournages('En post-production')">En post-production <span class="status-count" data-count="En post-production">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="Actif" onclick="filterTournages('Actif')">Actifs <span class="status-count" data-count="Actif">0</span></button>
+                    <button type="button" class="status-filter-btn" data-filter="Disponible" onclick="filterTournages('Disponible')">Disponibles <span class="status-count" data-count="Disponible">0</span></button>
+                </nav>
                 <div class="dynamic-grid">
+                    <div class="empty-filter-msg" id="emptyFilterMsg">Aucun tournage ne correspond actuellement à ce statut.</div>
                     <!-- Tournage 1 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-1">
                         <div class="tournage-title">Les préjugés face à la différence</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 20 novembre 2026</span>
@@ -625,7 +841,7 @@
                     </div>
 
                     <!-- Tournage 2 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-2">
                         <div class="tournage-title">Qu'en est-il de la situation du transport adapté à Québec ?</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 1<sup>er</sup> décembre 2026, 15:00h</span>
@@ -652,7 +868,7 @@
                     </div>
 
                     <!-- Tournage 4 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-3">
                         <div class="tournage-title">Parcours d'inclusion communautaire</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 2 décembre 2026, 09:00h</span>
@@ -680,7 +896,7 @@
 
 
                     <!-- Tournage 3 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-4">
                         <div class="tournage-title">Parrainage civique & inclusion sociale</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 4 décembre 2026, 09:00h</span>
@@ -707,7 +923,7 @@
 
 
                     <!-- Tournage 3 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-5">
                         <div class="tournage-title">Réussir les loisirs inclusifs</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 7 décembre 2026, 10:30h</span>
@@ -729,7 +945,7 @@ Ce bilan des trois dernières années du projet de loisir adapté interroge ses 
 
 
                     <!-- Tournage 4 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-6">
                         <div class="tournage-title">Bilan de la mise en place de solutions de mentorat actif</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 14 décembre 2026, 09:00h</span>
@@ -740,17 +956,17 @@ Ce bilan des trois dernières années du projet de loisir adapté interroge ses 
                            Un an plus tard, dans quelle mesure le Mentorat Actif a-t-il permis de poser des bases solides pour faire évoluer les pratiques des organismes de parrainage civique du Québec. Les constats actuels montrent qu’il ne s’agit pas simplement d’une nouvelle formule de jumelage, mais bien d’une approche qui amène les organismes à réfléchir autrement aux conditions qui favorisent la participation et l’inclusion sociales.
                         </div>
                         <div class="tournage-checkboxes">
-                            <label><input type="checkbox" checked> À faire</label>
+                            <label><input type="checkbox"> À faire</label>
                             <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
+                            <label><input type="checkbox" checked> Effectué</label>
+                            <label><input type="checkbox"> En montage</label> 
                             <label><input type="checkbox"> En post-production</label>
                             <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
                         </div>
                     </div>
 
                     <!-- Tournage 5 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-7">
                         <div class="tournage-title">L'expérience inclusive de loisir : au-delà de l'accessibilité</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 15 janvier 2027, 10h30</span>
@@ -771,7 +987,7 @@ Les travaux de Hélène Carbonenau et Valérie Poulin ont montré qu'une expéri
                     </div>
 
                     <!-- Tournage 6 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-8">
                         <div class="tournage-title">Devenir entrepreneur.e pour une personne en situation de handicap</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 15 janvier 2027, 13h00</span>
@@ -792,7 +1008,7 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
                     </div>
 
                     <!-- Tournage 7 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-9">
                         <div class="tournage-title">Implants cochléaires : enjeux et défis en milieu scolaire</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 20 janvier 2027</span>
@@ -813,7 +1029,7 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
                     </div>
 
                     <!-- Tournage 8 -->
-                    <div class="tournage-card">
+                    <div class="tournage-card" id="tournage-10">
                         <div class="tournage-title">Appartements supervisés pour personnes ayant une déficience intellectuelle ou autistes</div>
                         <div class="tournage-meta">
                             <span><b>Date :</b> 25 janvier 2027</span>
@@ -901,12 +1117,158 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
             sendLog("Ouverture", "Tournages");
         });
 
+        let currentStatusFilter = 'all';
+
+        function getCardStatuses(card) {
+            const statuses = [];
+            card.querySelectorAll('.tournage-checkboxes label').forEach(label => {
+                const input = label.querySelector('input[type="checkbox"]');
+                if (input && input.checked) {
+                    statuses.push(label.textContent.trim());
+                }
+            });
+            if (card.querySelector('.btn-disponible')) {
+                statuses.push('Disponible');
+            }
+            return statuses;
+        }
+
+        function updateStatusCounts() {
+            const cards = document.querySelectorAll('.tournage-card');
+            const counts = {
+                'all': cards.length,
+                'À faire': 0,
+                'En cours': 0,
+                'Effectué': 0,
+                'En montage': 0,
+                'En post-production': 0,
+                'Actif': 0,
+                'Disponible': 0
+            };
+
+            cards.forEach(card => {
+                const statuses = getCardStatuses(card);
+                statuses.forEach(st => {
+                    if (Object.prototype.hasOwnProperty.call(counts, st)) {
+                        counts[st]++;
+                    }
+                });
+            });
+
+            Object.keys(counts).forEach(key => {
+                document.querySelectorAll(`[data-count="${key}"], [data-nav-count="${key}"]`).forEach(el => {
+                    el.textContent = counts[key];
+                });
+            });
+        }
+
+        const STATUS_PRIORITY = [
+            'À faire',
+            'En cours',
+            'Effectué',
+            'En montage',
+            'En post-production',
+            'Disponible',
+            'Actif'
+        ];
+
+        function getCardPriority(card) {
+            const statuses = getCardStatuses(card);
+            for (let i = 0; i < STATUS_PRIORITY.length; i++) {
+                if (statuses.includes(STATUS_PRIORITY[i])) {
+                    return i;
+                }
+            }
+            return STATUS_PRIORITY.length;
+        }
+
+        function sortTournagesByStatus() {
+            const grid = document.querySelector('.dynamic-grid');
+            if (!grid) return;
+            const cards = Array.from(grid.querySelectorAll('.tournage-card'));
+            cards.sort((a, b) => getCardPriority(a) - getCardPriority(b));
+            cards.forEach(card => grid.appendChild(card));
+        }
+
+        function filterTournages(status) {
+            currentStatusFilter = status;
+            const cards = document.querySelectorAll('.tournage-card');
+            let visibleCount = 0;
+
+            document.querySelectorAll('.status-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === status);
+            });
+
+            cards.forEach(card => {
+                const statuses = getCardStatuses(card);
+                const match = (status === 'all') || statuses.includes(status);
+                card.classList.toggle('hidden-by-filter', !match);
+                if (match) visibleCount++;
+            });
+
+            const emptyMsg = document.getElementById('emptyFilterMsg');
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        function initTournagesCounts() {
+            sortTournagesByStatus();
+            updateStatusCounts();
+            document.querySelectorAll('.tournage-checkboxes input[type="checkbox"]').forEach(cb => {
+                if (!cb.dataset.listenerAttached) {
+                    cb.dataset.listenerAttached = 'true';
+                    cb.addEventListener('change', function() {
+                        sortTournagesByStatus();
+                        updateStatusCounts();
+                        filterTournages(currentStatusFilter);
+                    });
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initTournagesCounts);
+        } else {
+            initTournagesCounts();
+        }
+        window.addEventListener('load', initTournagesCounts);
+
+
         function toggleFloatingMenu(event) {
             event.stopPropagation();
+            closePageNav();
             const panel = document.getElementById('floatingMenuPanel');
             const trigger = event.currentTarget;
             const isOpen = panel.classList.toggle('open');
             trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function togglePageNav(event) {
+            event.stopPropagation();
+            const menuPanel = document.getElementById('floatingMenuPanel');
+            const menuTrigger = document.querySelector('.floating-menu-trigger');
+            if (menuPanel && menuPanel.classList.contains('open')) {
+                menuPanel.classList.remove('open');
+                if (menuTrigger) menuTrigger.setAttribute('aria-expanded', 'false');
+            }
+            const panel = document.getElementById('pageNavPanel');
+            const arrow = document.getElementById('pageNavArrow');
+            const trigger = event.currentTarget;
+            const isOpen = panel.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (arrow) arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function closePageNav() {
+            const panel = document.getElementById('pageNavPanel');
+            const arrow = document.getElementById('pageNavArrow');
+            const trigger = document.querySelector('.page-nav-trigger');
+            if (panel && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
         }
 
         window.addEventListener('click', function() {
@@ -916,6 +1278,7 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
                 panel.classList.remove('open');
                 if (trigger) trigger.setAttribute('aria-expanded', 'false');
             }
+            closePageNav();
         });
 
         function toggleSubmenu(event, submenuId, arrowId) {
@@ -1019,6 +1382,7 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
                 if (panel && panel.classList.contains('open')) {
                     panel.classList.remove('open');
                 }
+                closePageNav();
                 closeModal();
                 closeProposalModal();
             }
