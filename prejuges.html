@@ -49,6 +49,10 @@
             left: 14px;
             z-index: 1300;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
         }
 
         .floating-menu-btn {
@@ -75,6 +79,74 @@
 
         .floating-menu-btn:active {
             transform: scale(0.98);
+        }
+
+        /* Bouton déployable DANS CETTE PAGE sous MENU */
+        .floating-page-nav-wrapper {
+            position: relative;
+        }
+
+        .floating-page-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            height: 36px;
+            padding: 0 0.85rem;
+            background-color: #FDFBF7;
+            color: var(--bordeaux);
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .floating-page-nav-btn:hover {
+            background-color: #f3ece1;
+            border-color: var(--bordeaux);
+        }
+
+        .floating-page-nav-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 270px;
+            max-width: calc(100vw - 28px);
+            background-color: #FDFBF7;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.6rem;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            flex-direction: column;
+            gap: 0.3rem;
+            z-index: 1350;
+        }
+
+        .floating-page-nav-dropdown.open {
+            display: flex;
+        }
+
+        .floating-page-nav-link {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.6rem;
+            border-radius: 4px;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            display: block;
+        }
+
+        .floating-page-nav-link:hover {
+            background-color: #eae3d5;
+            color: var(--bordeaux-dark);
         }
 
         /* Panneau du menu flottant déployable */
@@ -128,6 +200,30 @@
             padding: 0 1.25rem 0 132px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        .top-navbar-brand-link:hover {
+            color: var(--bordeaux);
+        }
+
+        .top-navbar-brand-link svg {
+            color: var(--bordeaux);
+            flex-shrink: 0;
         }
 
         .top-navbar-title {
@@ -870,6 +966,11 @@
             .top-navbar {
                 padding: 0 0.75rem 0 116px;
             }
+            .top-navbar-brand-link {
+                font-size: 0.85rem;
+                letter-spacing: 0.04em;
+                gap: 0.35rem;
+            }
             .btn-header {
                 padding: 0.4rem 0.65rem;
                 font-size: 0.76rem;
@@ -894,74 +995,6 @@
             }
             .article-list {
                 margin-left: 1.25rem;
-            }
-        }
-
-        /* Menu flottant de navigation dans la page à gauche de la zone dynamique */
-        .page-floating-toc {
-            position: fixed;
-            top: calc(var(--topbar-height) + 2rem);
-            left: max(14px, calc(50vw - 530px - 235px));
-            width: 215px;
-            background-color: #FDFBF7;
-            border: 1px solid #e3dacb;
-            border-left: 3px solid var(--bordeaux);
-            border-radius: 6px;
-            padding: 0.85rem 0.9rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            z-index: 1050;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .page-floating-toc-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--bordeaux);
-            margin-bottom: 0.55rem;
-            padding-bottom: 0.35rem;
-            border-bottom: 1px solid #e3dacb;
-        }
-
-        .page-floating-toc-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-
-        .page-floating-toc-link {
-            font-size: 0.78rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            padding: 0.35rem 0.5rem;
-            border-radius: 4px;
-            line-height: 1.35;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            display: block;
-        }
-
-        .page-floating-toc-link:hover {
-            background-color: #eae3d5;
-            color: var(--bordeaux-dark);
-        }
-
-        @media (max-width: 1520px) {
-            .main-wrapper {
-                padding-left: 255px;
-            }
-            .page-floating-toc {
-                left: 16px;
-            }
-        }
-
-        /* Masquer sur téléphones et tablettes */
-        @media (max-width: 1024px) {
-            .page-floating-toc {
-                display: none !important;
-            }
-            .main-wrapper {
-                padding-left: 1.5rem;
             }
         }
 
@@ -996,7 +1029,7 @@
 </head>
 <body id="top">
 
-    <!-- Bouton flottant MENU en haut à gauche -->
+    <!-- Bouton flottant MENU en haut à gauche + bouton déployable DANS CETTE PAGE -->
     <div class="floating-menu-wrapper">
         <button type="button" class="floating-menu-btn" id="floatingMenuToggle" onclick="toggleFloatingMenu(event)" aria-expanded="false" aria-controls="floatingMenuDrawer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1006,6 +1039,22 @@
             </svg>
             <span>MENU</span>
         </button>
+
+        <div class="floating-page-nav-wrapper">
+            <button type="button" class="floating-page-nav-btn" id="floatingPageNavToggle" onclick="toggleFloatingPageNav(event)" aria-expanded="false" aria-controls="floatingPageNavDropdown">
+                <span>DANS CETTE PAGE</span>
+                <svg id="floatingPageNavArrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease;" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+            <nav class="floating-page-nav-dropdown" id="floatingPageNavDropdown" aria-label="Navigation dans cette page">
+                <a href="#top" class="floating-page-nav-link" onclick="scrollToTop(event)">Présentation</a>
+                <a href="#introduction" class="floating-page-nav-link" onclick="scrollToSubchapter(event, 'introduction')">Introduction</a>
+                <a href="#sec-resistances-exclusion" class="floating-page-nav-link" onclick="scrollToSubchapter(event, 'sec-resistances-exclusion')">Les résistances à l’accessibilité : les mécanismes d’exclusion sociale</a>
+                <a href="#sec-representations-prejuges" class="floating-page-nav-link" onclick="scrollToSubchapter(event, 'sec-representations-prejuges')">Les représentations sociales de la différence : les préjugées</a>
+                <a href="#sec-conclusion-representation" class="floating-page-nav-link" onclick="scrollToSubchapter(event, 'sec-conclusion-representation')">Conclusion : La représentation sociale idéale est un frein à l’inclusion</a>
+            </nav>
+        </div>
     </div>
 
     <!-- Arrière-plan semi-transparent lorsque le menu flottant est ouvert -->
@@ -1013,13 +1062,6 @@
 
     <!-- Menu flottant déployable -->
     <nav class="floating-menu-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com/#article-prejuges-difference" class="btn-home">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
-            </a>
-        </div>
-
         <div class="sidebar-info-section">
             <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                 DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;">10.13140/RG.2.2.35504.53768</a>
@@ -1094,51 +1136,23 @@
 
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
-        <div class="top-navbar-title">
-            <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="32" height="32">
+        <a href="https://inclusionsociale.com/" class="top-navbar-brand-link" aria-label="Accueil Inclusion Sociale">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>INCLUSION SOCIALE</span>
-        </div>
+        </a>
 
         <div class="header-actions">
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">
-                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet ou un article
-            </button>
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>À propos</span>
+            </a>
 
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                Éditeurs et coéditeurs
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                Sociofinancement
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                À propos
-            </button>
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Contact</span>
+            </a>
         </div>
-
-        <div class="top-navbar-location" id="locationIndicator">Les préjugés face à la différence</div>
     </header>
-
-    <!-- Menu flottant de navigation dans la page (desktop uniquement) -->
-    <aside class="page-floating-toc" aria-label="Navigation dans la page">
-        <div class="page-floating-toc-title">Dans cet article</div>
-        <nav class="page-floating-toc-list">
-            <a href="#top" class="page-floating-toc-link" onclick="scrollToTop(event)">Présentation</a>
-            <a href="#introduction" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'introduction')">Introduction</a>
-            <a href="#sec-resistances-exclusion" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-resistances-exclusion')">Les résistances à l’accessibilité : les mécanismes d’exclusion sociale</a>
-            <a href="#sec-representations-prejuges" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-representations-prejuges')">Les représentations sociales de la différence : les préjugées</a>
-            <a href="#sec-conclusion-representation" class="page-floating-toc-link" onclick="scrollToSubchapter(event, 'sec-conclusion-representation')">Conclusion : La représentation sociale idéale est un frein à l’inclusion</a>
-        </nav>
-    </aside>
 
     <!-- Zone de contenu dynamique -->
     <div class="main-wrapper">
@@ -1191,7 +1205,7 @@
 
                         <!-- Case vidéo avec lecteur intégré et texte d'accompagnement à droite -->
                         <div class="video-feature-card">
-                            <div class="video-embed-box" style="position: relative; cursor: pointer;" onclick="this.innerHTML='<iframe src=\'https://drive.google.com/file/d/1inINRs-6BNiVLe2HwkH3Pp8kIRPEzYkL/preview?autoplay=1\' title=\'Captation vidéo sur l\'architecture sociale et l\'inclusion\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>';">
+                            <div class="video-embed-box" style="position: relative; cursor: pointer;" onclick="this.innerHTML='<iframe src='https://drive.google.com/file/d/1inINRs-6BNiVLe2HwkH3Pp8kIRPEzYkL/preview?autoplay=1' title='Captation vidéo sur l'architecture sociale et l'inclusion' allow='autoplay; fullscreen' allowfullscreen></iframe>';">
                                 <img src="https://drive.google.com/thumbnail?id=11_QgsVfKeYez7LiPb-CSgk_yC6_fiIUz&sz=w1200" alt="Captation vidéo sur l'architecture sociale et l'inclusion" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                                 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25);">
                                     <span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(122, 34, 34, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,0.35);">&#9654;</span>
@@ -1574,6 +1588,7 @@
 
         function toggleFloatingMenu(event) {
             event.stopPropagation();
+            closeFloatingPageNav();
             const drawer = document.getElementById('floatingMenuDrawer');
             const backdrop = document.getElementById('floatingMenuBackdrop');
             const toggleBtn = document.getElementById('floatingMenuToggle');
@@ -1595,6 +1610,37 @@
             }
         }
 
+        function toggleFloatingPageNav(event) {
+            event.stopPropagation();
+            closeFloatingMenu();
+            const dropdown = document.getElementById('floatingPageNavDropdown');
+            const arrow = document.getElementById('floatingPageNavArrow');
+            const toggleBtn = document.getElementById('floatingPageNavToggle');
+            const isOpen = dropdown.classList.toggle('open');
+            if (arrow) {
+                arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        }
+
+        function closeFloatingPageNav() {
+            const dropdown = document.getElementById('floatingPageNavDropdown');
+            const arrow = document.getElementById('floatingPageNavArrow');
+            const toggleBtn = document.getElementById('floatingPageNavToggle');
+            if (dropdown) dropdown.classList.remove('open');
+            if (arrow) arrow.style.transform = 'rotate(0deg)';
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function(event) {
+            const pageNavWrapper = document.querySelector('.floating-page-nav-wrapper');
+            if (pageNavWrapper && !pageNavWrapper.contains(event.target)) {
+                closeFloatingPageNav();
+            }
+        });
+
         function toggleSubmenu(event, submenuId, arrowId) {
             event.stopPropagation();
             const submenu = document.getElementById(submenuId);
@@ -1610,6 +1656,7 @@
         function scrollToTop(event) {
             event.preventDefault();
             closeFloatingMenu();
+            closeFloatingPageNav();
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'
@@ -1619,6 +1666,7 @@
         function scrollToSubchapter(event, targetId) {
             event.preventDefault();
             closeFloatingMenu();
+            closeFloatingPageNav();
             const target = document.getElementById(targetId);
             if (!target) return;
             const topbarHeight = 60;
@@ -1735,7 +1783,13 @@
 
             const typeLabel = category === 'captation' ? 'Proposition de captation' : "Proposition d'article";
             const subject = encodeURIComponent(`${typeLabel} : ${title}`);
-            const body = encodeURIComponent(`Nom : ${name}\nCourriel : ${email}\nType : ${typeLabel}\nTitre : ${title}\n\nDescription :\n${desc}`);
+            const body = encodeURIComponent(`Nom : ${name}
+Courriel : ${email}
+Type : ${typeLabel}
+Titre : ${title}
+
+Description :
+${desc}`);
 
             window.location.href = `mailto:sociocamera@gmail.com?subject=${subject}&body=${body}`;
             closeProposalModal();
@@ -1744,6 +1798,7 @@
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeFloatingMenu();
+                closeFloatingPageNav();
                 closeModal();
                 closeProposalModal();
             }
