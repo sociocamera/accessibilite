@@ -41,7 +41,7 @@
         }
 
         /* =====================================================================
-           BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+           BOUTON FLOTTANT & TIROIR DE NAVIGATION
            ===================================================================== */
         .floating-menu-toggle {
             position: fixed;
@@ -122,13 +122,14 @@
         }
 
         /* =====================================================================
-           BARRE SUPÉRIEURE FIXE (INTACTE)
+           BARRE SUPÉRIEURE FIXE
            ===================================================================== */
         .top-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
+            height: var(--topbar-height);
             min-height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
@@ -136,7 +137,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 0.45rem 1.5rem 0.45rem 142px;
+            padding: 0 1.25rem 0 132px;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
@@ -144,61 +145,68 @@
         .top-navbar-left {
             display: flex;
             align-items: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
             min-width: 0;
         }
 
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 700;
+        .top-navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
             color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding-right: 1.25rem;
-            border-right: 1px solid var(--border-color);
+            padding: 0.3rem 0.65rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .top-navbar-brand:hover {
+            background-color: #f2ede4;
+            color: var(--bordeaux);
+        }
+
+        .top-navbar-brand svg {
+            color: var(--bordeaux);
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-text {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: inherit;
+            line-height: 1;
+        }
+
+        .top-navbar-right {
             display: flex;
             align-items: center;
             gap: 0.65rem;
-            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        .top-navbar-location {
-            font-size: 0.82rem;
-            color: var(--accent-color);
-            background-color: #f2ede4;
-            padding: 0.3rem 0.75rem;
-            border-radius: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 340px;
-        }
-
-        .sidebar-header {
-            padding: 1.15rem 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .btn-home {
-            display: flex;
+        .top-navbar-link {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-            background-color: #7a2222;
-            color: #fff;
-            border: none;
-            padding: 0.8rem 1rem;
+            gap: 0.45rem;
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.44rem 0.85rem;
             border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
             text-decoration: none;
-            transition: background-color 0.2s;
+            white-space: nowrap;
+            transition: all 0.2s ease;
         }
 
-        .btn-home svg { position: absolute; left: 1rem; }
-        .btn-home:hover { background-color: #5e1a1a; }
+        .top-navbar-link:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+            color: var(--bordeaux);
+        }
 
         .sidebar-info-section {
             padding: 1rem 1.25rem;
@@ -272,70 +280,67 @@
             border-color: var(--hover-border);
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
+        /* =====================================================================
+           BOUTON DÉPLOYABLE FLOTTANT "DANS CETTE PAGE" (SOUS LE BOUTON MENU)
+           ===================================================================== */
+        .page-toc-dropdown {
+            position: fixed;
+            top: calc(var(--topbar-height) + 10px);
+            left: 14px;
+            z-index: 1150;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .btn-header {
-            background-color: var(--primary-color);
-            color: #fff;
-            border: 1px solid var(--primary-color);
-            padding: 0.45rem 0.85rem;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-            font-weight: 500;
-            font-size: 0.82rem;
-            transition: background-color 0.2s;
-            border-radius: 6px;
+        .page-toc-toggle-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            white-space: nowrap;
+            gap: 0.5rem;
+            height: 36px;
+            padding: 0 0.85rem;
+            background-color: #FDFBF7;
+            color: var(--bordeaux);
+            border: 1px solid #d5cab8;
+            border-left: 3px solid var(--bordeaux);
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 32, 44, 0.12);
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-header.secondary {
-            background: transparent;
-            color: var(--primary-color);
-            border-color: var(--border-color);
+        .page-toc-toggle-btn:hover {
+            background-color: #f5ece9;
+            border-color: var(--bordeaux);
+            box-shadow: 0 6px 16px rgba(26, 32, 44, 0.16);
         }
 
-        .btn-header.secondary:hover {
-            background-color: #f2ede4;
-            border-color: var(--hover-border);
+        .page-toc-chevron {
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
         }
 
-        /* =====================================================================
-           MENU FLOTTANT DE NAVIGATION DANS LA PAGE (À GAUCHE DE LA ZONE DYNAMIQUE)
-           ===================================================================== */
-        .page-toc-floating {
-            position: fixed;
-            top: calc(var(--topbar-height) + 2rem);
-            left: max(14px, calc((100vw - 1254px) / 2 - 228px));
-            width: 210px;
+        .page-toc-dropdown.open .page-toc-chevron {
+            transform: rotate(180deg);
+        }
+
+        .page-toc-panel {
+            margin-top: 6px;
+            width: 230px;
+            max-width: calc(100vw - 28px);
             background-color: #FDFBF7;
             border: 1px solid #dfd5c5;
             border-left: 3px solid var(--bordeaux);
             border-radius: 10px;
-            padding: 0.9rem 0.85rem;
-            box-shadow: 0 4px 16px rgba(26, 32, 44, 0.06);
-            z-index: 1050;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 0.55rem;
+            box-shadow: 0 10px 26px rgba(26, 32, 44, 0.16);
+            display: none;
         }
 
-        .page-toc-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--bordeaux);
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.5rem;
-            border-bottom: 1px solid #ece3d5;
+        .page-toc-dropdown.open .page-toc-panel {
+            display: block;
         }
 
         .page-toc-list {
@@ -347,9 +352,9 @@
 
         .page-toc-link {
             display: block;
-            padding: 0.42rem 0.6rem;
+            padding: 0.45rem 0.65rem;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             line-height: 1.35;
             color: var(--primary-color);
             text-decoration: none;
@@ -367,25 +372,6 @@
             font-weight: 700;
         }
 
-        @media (max-width: 1740px) {
-            .page-toc-floating {
-                left: 14px;
-            }
-            .main-wrapper {
-                padding-left: 244px;
-            }
-        }
-
-        /* Masqué sur téléphones et tablettes */
-        @media (max-width: 1024px) {
-            .page-toc-floating {
-                display: none !important;
-            }
-            .main-wrapper {
-                padding-left: 1.25rem;
-            }
-        }
-
         /* =====================================================================
            ZONE PRINCIPALE DE CONTENU (GÉNÉRIQUE / MODULAIRE)
            ===================================================================== */
@@ -396,7 +382,7 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            padding: 2rem 2.5rem;
+            padding: 3.35rem 2.5rem 2rem 2.5rem;
         }
 
         .dynamic-zone {
@@ -1394,11 +1380,10 @@
         }
 
         /* =====================================================================
-           RESPONSIVE
+           RESPONSIVE (ORDINATEURS, TABLETTES & PORTABLES)
            ===================================================================== */
         @media (max-width: 1200px) {
-            .top-navbar-location { display: none; }
-            .main-wrapper { padding: 1.5rem 1.25rem 1.5rem 244px; }
+            .main-wrapper { padding: 3.35rem 1.25rem 1.5rem 1.25rem; }
             .title-info-grid { grid-template-columns: 1fr; }
             .abstract-grid { grid-template-columns: 1fr; }
         }
@@ -1406,40 +1391,63 @@
         @media (max-width: 1024px) {
             .interactive-concept-split { grid-template-columns: 1fr; }
             .top-navbar {
-                padding-left: 138px;
-                padding-right: 1rem;
+                padding: 0 1rem 0 128px;
             }
             .main-wrapper {
-                padding: 1.5rem 1.25rem;
+                padding: 3.35rem 1.25rem 1.5rem 1.25rem;
             }
         }
 
         @media (max-width: 768px) {
             .top-navbar {
-                padding: 0.5rem 0.85rem 0.5rem 136px;
-                flex-wrap: wrap;
+                padding: 0 0.75rem 0 122px;
+                gap: 0.45rem;
             }
-            .top-navbar-title {
-                border-right: none;
-                padding-right: 0;
-                font-size: 0.88rem;
+            .top-navbar-brand {
+                padding: 0.25rem 0.35rem;
+                gap: 0.4rem;
             }
-            .header-actions {
-                width: 100%;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding-bottom: 0.25rem;
-                -webkit-overflow-scrolling: touch;
+            .top-navbar-brand-text {
+                font-size: 0.8rem;
+                letter-spacing: 0.08em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-link {
+                padding: 0.35rem 0.55rem;
+                font-size: 0.76rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-link svg {
+                width: 13px;
+                height: 13px;
             }
             .main-wrapper {
-                margin-top: 94px;
-                padding: 1.25rem 0.95rem;
+                padding: 3.25rem 0.95rem 1.25rem 0.95rem;
             }
             .article-title-block h1 {
                 font-size: 1.65rem;
             }
             .concept-map-card {
                 padding: 1.1rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-navbar {
+                padding: 0 0.5rem 0 116px;
+            }
+            .top-navbar-brand-text {
+                font-size: 0.72rem;
+                letter-spacing: 0.05em;
+            }
+            .top-navbar-link {
+                padding: 0.32rem 0.45rem;
+                font-size: 0.72rem;
+            }
+            .top-navbar-link svg {
+                display: none;
             }
         }
 
@@ -1451,7 +1459,7 @@
 </head>
 <body id="haut-de-page">
     <!-- =====================================================================
-         1. BOUTON FLOTTANT & TIROIR DE NAVIGATION (INTACTS)
+         1. BOUTON FLOTTANT & TIROIR DE NAVIGATION
          ===================================================================== -->
     <button type="button"
             class="floating-menu-toggle"
@@ -1470,9 +1478,6 @@
     <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="closeFloatingMenu()"></div>
 
     <aside class="floating-drawer" id="floatingMenuDrawer" aria-label="Menu principal">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com/#mentorat" class="btn-home" onclick="closeFloatingMenu()">ACCUEIL</a>
-        </div>
         <div class="sidebar-info-section">
             <div class="sidebar-card editor-card">
                 <div class="editor-info">
@@ -1500,7 +1505,7 @@
                             <line x1="17" y1="2" x2="17" y2="22"></line>
                             <line x1="2" y1="12" x2="22" y2="12"></line>
                             <line x1="2" y1="7" x2="7" y2="7"></line>
-                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="2" y1="17" x2="7" y2="7"></line>
                             <line x1="17" y1="17" x2="22" y2="17"></line>
                             <line x1="17" y1="7" x2="22" y2="7"></line>
                         </svg>
@@ -1540,37 +1545,54 @@
     </aside>
 
     <!-- =====================================================================
-         2. BARRE FIXE DU HAUT (INTACTE)
+         2. BARRE FIXE DU HAUT
          ===================================================================== -->
     <header class="top-navbar">
         <div class="top-navbar-left">
-            <a href="https://inclusionsociale.com" class="top-navbar-title" style="text-decoration: none;" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
-                <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion Sociale" width="34" height="34">
-                <span>INCLUSION SOCIALE</span>
+            <a href="https://inclusionsociale.com/" class="top-navbar-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil / INCLUSION SOCIALE (Topbar)')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
+                </svg>
+                <span class="top-navbar-brand-text">INCLUSION SOCIALE</span>
             </a>
-            <div class="header-actions">
-                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/contacter.html'">Proposer un projet ou un article</button>
-                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/editeurs.html'">Éditeurs et coéditeurs</button>
-                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">Sociofinancement</button>
-                <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">À propos</button>
-            </div>
         </div>
-        <div class="top-navbar-location" id="locationIndicator">Mentorat Actif · Études de cas</div>
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="top-navbar-link" onclick="sendLog('Clic navigation', 'À propos (Topbar)')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>À propos</span>
+            </a>
+            <a href="https://inclusionsociale.com/contacter.html" class="top-navbar-link" onclick="sendLog('Clic navigation', 'Contact (Topbar)')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Contact</span>
+            </a>
+        </div>
     </header>
 
     <!-- =====================================================================
-         MENU FLOTTANT DE NAVIGATION DANS LA PAGE
+         BOUTON DÉPLOYABLE FLOTTANT "DANS CETTE PAGE" (SOUS LE BOUTON MENU)
          ===================================================================== -->
-    <nav class="page-toc-floating" id="pageTocFloating" aria-label="Navigation dans la page">
-        <div class="page-toc-title">Dans cette page</div>
-        <ul class="page-toc-list">
-            <li><a href="#haut-de-page" class="page-toc-link active" data-toc-target="haut-de-page">Présentation</a></li>
-            <li><a href="#carte-conceptuelle-projet" class="page-toc-link" data-toc-target="carte-conceptuelle-projet">Études de cas</a></li>
-            <li><a href="#concept-detail-bar" class="page-toc-link" data-toc-target="concept-detail-bar">Synthèse analytique</a></li>
-            <li><a href="#infographic-concept-box" class="page-toc-link" data-toc-target="infographic-concept-box">Carte infographique</a></li>
-            <li><a href="#concept-video-themes" class="page-toc-link" data-toc-target="concept-video-themes">Principaux thèmes</a></li>
-        </ul>
-    </nav>
+    <div class="page-toc-dropdown" id="pageTocDropdown">
+        <button type="button"
+                class="page-toc-toggle-btn"
+                id="pageTocToggleBtn"
+                aria-expanded="false"
+                aria-controls="pageTocPanel"
+                onclick="togglePageToc()">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+        <nav class="page-toc-panel" id="pageTocPanel" aria-label="Navigation dans la page">
+            <ul class="page-toc-list">
+                <li><a href="#haut-de-page" class="page-toc-link active" data-toc-target="haut-de-page" onclick="closePageToc()">Présentation</a></li>
+                <li><a href="#carte-conceptuelle-projet" class="page-toc-link" data-toc-target="carte-conceptuelle-projet" onclick="closePageToc()">Études de cas</a></li>
+                <li><a href="#concept-detail-bar" class="page-toc-link" data-toc-target="concept-detail-bar" onclick="closePageToc()">Synthèse analytique</a></li>
+                <li><a href="#infographic-concept-box" class="page-toc-link" data-toc-target="infographic-concept-box" onclick="closePageToc()">Carte infographique</a></li>
+                <li><a href="#concept-video-themes" class="page-toc-link" data-toc-target="concept-video-themes" onclick="closePageToc()">Principaux thèmes</a></li>
+            </ul>
+        </nav>
+    </div>
 
     <!-- =====================================================================
          3. CONTENU PRINCIPAL
@@ -1881,7 +1903,7 @@
                         },
                         {
                             label: "2. Présence discrète et graduée de la complice",
-                            desc: "Jeanne accompagne Odette pas à pas lors des premières séances, restant à proximité par de simples regards rassurants pour apprivoiser l’anxiété."
+                            desc: "Jeanne accompagne Odette pas à pas lors de ses premières séances, restant à proximité par de simples regards rassurants pour apprivoiser l’anxiété."
                         },
                         {
                             label: "3. Pédagogie accueillante et soutien logistique",
@@ -2136,7 +2158,7 @@
         }
 
         /* =====================================================================
-           GESTION DU MENU FLOTTANT DÉPLOYABLE (INTACTE)
+           GESTION DU MENU FLOTTANT DÉPLOYABLE
            ===================================================================== */
         function toggleFloatingMenu() {
             const drawer = document.getElementById('floatingMenuDrawer');
@@ -2168,6 +2190,24 @@
             if (icon) {
                 icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
             }
+        }
+
+        /* =====================================================================
+           GESTION DU BOUTON DÉPLOYABLE "DANS CETTE PAGE"
+           ===================================================================== */
+        function togglePageToc() {
+            const dropdown = document.getElementById('pageTocDropdown');
+            const btn = document.getElementById('pageTocToggleBtn');
+            if (!dropdown || !btn) return;
+            const isOpen = dropdown.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closePageToc() {
+            const dropdown = document.getElementById('pageTocDropdown');
+            const btn = document.getElementById('pageTocToggleBtn');
+            if (dropdown) dropdown.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
         }
 
         /* =====================================================================
@@ -2520,7 +2560,7 @@
         }
 
         /* =====================================================================
-           SUIVI DE DÉFILEMENT DU MENU FLOTTANT DE NAVIGATION DANS LA PAGE
+           SUIVI DE DÉFILEMENT DU MENU "DANS CETTE PAGE"
            ===================================================================== */
         function initPageTocScrollSpy() {
             const links = document.querySelectorAll('.page-toc-link');
@@ -2563,11 +2603,19 @@
             updateActiveTocLink();
         }
 
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('pageTocDropdown');
+            if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(event.target)) {
+                closePageToc();
+            }
+        });
+
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeCinemaModal();
                 closeFloatingMenu();
                 closeIntroModal();
+                closePageToc();
             }
         });
 
