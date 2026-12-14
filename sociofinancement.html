@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
     <title>Sociofinancement</title>
     <meta name="description" content="Soutenez le transfert des connaissances et la production documentaire du numéro spécial sur l'inclusion sociale et l'accessibilité.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, sociofinancement, transfert de connaissances, CIRRIS, PSVI">
     <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
+
+    <!-- Police professionnelle et esthétique pour le titre -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website">
@@ -42,6 +47,10 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: "Georgia", "Cambria", "Times New Roman", serif;
             background-color: var(--bg-color);
@@ -49,34 +58,6 @@
             line-height: 1.7;
             display: flex;
             min-height: 100vh;
-        }
-
-        /* Bouton menu flottant dans le coin supérieur gauche */
-        .floating-menu-trigger {
-            position: fixed;
-            top: 10px;
-            left: 14px;
-            height: 40px;
-            padding: 0 0.85rem;
-            background-color: #7a2222;
-            color: #ffffff;
-            border: 1px solid #5e1a1a;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            cursor: pointer;
-            z-index: 1300;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-            transition: background-color 0.2s, transform 0.15s;
-        }
-
-        .floating-menu-trigger:hover {
-            background-color: #5e1a1a;
         }
 
         /* Barre horizontale permanente supérieure : toute la largeur de la page */
@@ -88,56 +69,108 @@
             height: var(--topbar-height);
             background-color: var(--bg-color);
             border-bottom: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: auto 1fr auto;
+            display: flex;
             align-items: center;
-            padding-left: 130px; /* Décalage pour éviter tout chevauchement avec le bouton MENU flottant */
+            justify-content: space-between;
+            padding: 0 1.25rem;
+            gap: 0.75rem;
             z-index: 1100;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .top-navbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            letter-spacing: 0.02em;
-            padding: 0.2rem 1rem;
-            border-right: 1px solid var(--border-color);
-            height: 100%;
+        .top-navbar-left {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 0.1rem;
-            text-decoration: none;
-            overflow: hidden;
+            gap: 0.85rem;
+            min-width: 0;
         }
 
-        .top-navbar-logo {
-            max-height: 30px;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            display: block;
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
         }
 
-        .top-navbar-sublabel {
-            font-size: 0.62rem;
+        /* Bouton MENU intégré dans le coin gauche de la barre fixe du haut */
+        .floating-menu-trigger {
+            height: 40px;
+            padding: 0 0.85rem;
+            background-color: #7a2222;
+            color: #ffffff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            line-height: 1.1;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .floating-menu-trigger:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Lien accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
             color: var(--primary-color);
-            text-transform: uppercase;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+            min-width: 0;
+        }
+
+        .top-navbar-brand:hover {
+            background-color: #f2ede4;
+            color: #7a2222;
+        }
+
+        .top-navbar-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-text {
+            font-family: "Cinzel", "Georgia", "Times New Roman", serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: inherit;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Boutons dupliqués dans la portion droite de la barre fixe du haut */
+        .topbar-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
-        .top-navbar-location {
-            font-size: 0.85rem;
-            color: var(--accent-color);
-            background-color: #f2ede4;
-            padding: 0.3rem 0.75rem;
-            border-radius: 4px;
-            margin-right: 2.5rem;
+        .topbar-nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
         }
 
         /* Panneau du menu flottant déployable */
@@ -163,36 +196,71 @@
             display: flex;
         }
 
-        .sidebar-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
+        /* Bouton déployable DANS CETTE PAGE sous le bouton MENU */
+        .page-toc-wrapper {
+            position: fixed;
+            top: calc(var(--topbar-height) + 10px);
+            left: 1.25rem;
+            z-index: 1050;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .btn-home {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-            background-color: #7a2222;
-            color: #fff;
-            border: none;
-            padding: 0.85rem 1rem;
+        .page-toc-trigger {
+            height: 36px;
+            padding: 0 0.8rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
             border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
             cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .page-toc-trigger:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-toc-panel {
+            margin-top: 0.4rem;
+            width: 290px;
+            max-width: calc(100vw - 2.5rem);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+            padding: 0.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-toc-panel.open {
+            display: flex;
+        }
+
+        .page-toc-item {
+            display: block;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.84rem;
+            color: var(--primary-color);
             text-decoration: none;
-            transition: background-color 0.2s;
+            border-radius: 5px;
+            border-left: 3px solid transparent;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
         }
 
-        .btn-home svg {
-            position: absolute;
-            left: 1rem;
-        }
-
-        .btn-home:hover {
-            background-color: #5e1a1a;
+        .page-toc-item:hover {
+            background-color: #eae3d5;
+            border-left-color: #7a2222;
+            color: #7a2222;
         }
 
         .sidebar-info-section {
@@ -310,7 +378,7 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            padding: 2.5rem 3rem;
+            padding: 3.75rem 3rem 2.5rem 3rem;
         }
 
         .header-actions {
@@ -387,6 +455,7 @@
         .cf-header {
             border-bottom: 1px solid #dcd4c6;
             padding-bottom: 1.5rem;
+            scroll-margin-top: calc(var(--topbar-height) + 3.5rem);
         }
 
         .cf-kicker {
@@ -440,6 +509,7 @@
             border-radius: 8px;
             padding: 2rem 2.25rem;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            scroll-margin-top: calc(var(--topbar-height) + 3.5rem);
         }
 
         .cf-narrative h2 {
@@ -502,6 +572,7 @@
             padding: 2rem;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-margin-top: calc(var(--topbar-height) + 3.5rem);
         }
 
         .cf-amounts {
@@ -602,6 +673,7 @@
             border-radius: 8px;
             padding: 2rem 2.25rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-margin-top: calc(var(--topbar-height) + 3.5rem);
         }
 
         .cf-contributors-header {
@@ -762,17 +834,30 @@
         }
 
         @media (max-width: 1200px) {
-            .top-navbar { left: 0; padding: 0 1rem 0 125px; grid-template-columns: 1fr auto; }
-            .top-navbar-title { display: none; }
-            .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
+            .top-navbar { padding: 0 1rem; }
+            .main-wrapper { margin-left: 0; width: 100%; padding: 3.5rem 1.5rem 1.5rem 1.5rem; }
             .cf-grid { grid-template-columns: 1fr; }
             .cf-right-column { position: static; }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar { padding: 0 0.75rem; gap: 0.45rem; }
+            .top-navbar-left { gap: 0.45rem; }
+            .floating-menu-trigger { padding: 0 0.65rem; font-size: 0.78rem; height: 36px; }
+            .top-navbar-brand { padding: 0.25rem 0.4rem; gap: 0.4rem; }
+            .top-navbar-brand-text { font-size: 0.88rem; letter-spacing: 0.06em; }
+            .top-navbar-right { gap: 0.4rem; }
+            .topbar-nav-btn { padding: 0.38rem 0.6rem; font-size: 0.78rem; gap: 0.3rem; }
+            .page-toc-wrapper { left: 0.75rem; }
         }
 
         @media (max-width: 640px) {
             .cf-pillars { grid-template-columns: 1fr; }
             .cf-narrative, .cf-goal-card, .cf-contributors-section { padding: 1.35rem; }
             .cf-header h1 { font-size: 1.55rem; }
+            .top-navbar-brand-text { font-size: 0.75rem; letter-spacing: 0.03em; }
+            .topbar-nav-btn span { display: none; }
+            .topbar-nav-btn { padding: 0.42rem 0.5rem; }
         }
     </style>
 </head>
@@ -780,63 +865,65 @@
 
     <!-- Barre horizontale permanente supérieure -->
     <header class="top-navbar">
-        <a href="https://inclusionsociale.com" class="top-navbar-title" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
-            <img
-                src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
-                alt="Logo Inclusion sociale"
-                class="top-navbar-logo"
-            >
-            <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
-        </a> 
-        <div class="header-actions">
-
-            <button class="btn-header secondary" onclick="openProposalModal('article')">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Proposer un projet de captation ou un article
+        <div class="top-navbar-left">
+            <!-- Bouton MENU intégré dans le coin gauche de la barre fixe du haut -->
+            <button type="button" class="floating-menu-trigger" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>MENU</span>
             </button>
 
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Éditeurs et coéditeurs'); window.location.href='https://inclusionsociale.com/editeurs.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Éditeurs et coéditeurs
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/sociofinancement.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              Sociofinancement
-            </button>
-
-            <button class="btn-header secondary" onclick="window.location.href='https://inclusionsociale.com/apropos.html'">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              À propos
-            </button>
-
-        </div>
-        <div class="top-navbar-location" id="locationIndicator">Sociofinancement</div>
-    </header>
-
-    <!-- Bouton menu flottant dans le coin supérieur gauche -->
-    <button type="button" class="floating-menu-trigger" id="floatingMenuBtn" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <span>MENU</span>
-    </button>
-
-    <!-- Menu flottant déployable -->
-    <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
-        <div class="sidebar-header">
-            <a href="https://inclusionsociale.com" class="btn-home" onclick="sendLog('Clic navigation', 'Bouton ACCUEIL')">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                ACCUEIL
+            <!-- Icône de l'accueil et INCLUSION SOCIALE à la droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Inclusion sociale (Topbar)')">
+                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span class="top-navbar-brand-text">INCLUSION SOCIALE</span>
             </a>
         </div>
 
+        <!-- Boutons "À propos" et "Contact" dupliqués à partir du MENU dans la portion droite -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="topbar-nav-btn" aria-label="À propos" onclick="sendLog('Clic navigation', 'À propos (Topbar)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="topbar-nav-btn" aria-label="Contact" onclick="sendLog('Clic navigation', 'Contact (Topbar)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-toc-wrapper" id="pageTocWrapper">
+        <button type="button" class="page-toc-trigger" id="pageTocBtn" aria-expanded="false" aria-controls="pageTocPanel" onclick="togglePageToc(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg id="pageTocArrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform 0.2s;">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+        <div class="page-toc-panel" id="pageTocPanel" role="navigation" aria-label="Dans cette page">
+            <a href="#section-campagne" class="page-toc-item" onclick="closePageToc()">Présentation de la campagne</a>
+            <a href="#section-pourquoi" class="page-toc-item" onclick="closePageToc()">Pourquoi votre contribution est essentielle</a>
+            <a href="#section-objectif" class="page-toc-item" onclick="closePageToc()">Objectif et contribution</a>
+            <a href="#contributorsHeading" class="page-toc-item" onclick="closePageToc()">Liste des contributions et contributeurs</a>
+        </div>
+    </div>
+
+    <!-- Menu flottant déployable -->
+    <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
         <div class="sidebar-info-section">
             <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                 DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
@@ -913,7 +1000,7 @@
         <main class="crowdfunding-container">
             
             <!-- En-tête de la campagne -->
-            <header class="cf-header">
+            <header class="cf-header" id="section-campagne">
                 <span class="cf-kicker">Campagne de soutien éditorial et audiovisuel</span>
                 <h1>Soutenir le transfert des connaissances sur l'inclusion sociale</h1>
                 <p class="cf-subtitle">Contribuez directement à la production documentaire, à la diffusion libre des travaux ainsi qu'au transfert des connaissances afin d'implanter des solutions pratiques, utiles et innovantes.</p>
@@ -923,7 +1010,7 @@
             <div class="cf-grid">
                 
                 <!-- Colonne gauche : Pourquoi contribuer -->
-                <article class="cf-narrative">
+                <article class="cf-narrative" id="section-pourquoi">
                     <h2>Pourquoi votre contribution est essentielle</h2>
                     <div class="cf-summary-container" data-word-limit="65">
                         <p>
@@ -940,7 +1027,7 @@
 
                 <!-- Colonne droite : Jauge de progression, bouton PayPal et piliers du projet -->
                 <div class="cf-right-column">
-                    <aside class="cf-goal-card" aria-label="Objectif de sociofinancement">
+                    <aside class="cf-goal-card" id="section-objectif" aria-label="Objectif de sociofinancement">
                         <div class="cf-amounts">
                             <span class="cf-raised" id="cfRaisedAmount">0 $</span>
                             <span class="cf-target">sur un objectif de <strong id="cfTargetAmount">8 000 $</strong></span> 
@@ -1103,7 +1190,7 @@
 
         function parseAmountCAD(text) {
             if (!text) return 0;
-            const cleaned = text.replace(/[\s\u00A0\u202F$]/g, '').replace(',', '.');
+            const cleaned = text.replace(/[\s  $]/g, '').replace(',', '.');
             const parsed = parseFloat(cleaned);
             return isNaN(parsed) ? 0 : parsed;
         }
@@ -1196,10 +1283,42 @@
             const panel = document.getElementById('floatingMenuPanel');
             const btn = document.getElementById('floatingMenuBtn');
             if (!panel || !btn) return;
+            closePageToc();
             const isOpen = panel.classList.toggle('open');
             btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             if (isOpen) {
                 sendLog("Ouverture menu flottant", "MENU");
+            }
+        }
+
+        function togglePageToc(event) {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById('pageTocPanel');
+            const btn = document.getElementById('pageTocBtn');
+            const arrow = document.getElementById('pageTocArrow');
+            if (!panel || !btn) return;
+            const menuPanel = document.getElementById('floatingMenuPanel');
+            const menuBtn = document.getElementById('floatingMenuBtn');
+            if (menuPanel && menuPanel.classList.contains('open')) {
+                menuPanel.classList.remove('open');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+            }
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (arrow) arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (isOpen) {
+                sendLog("Ouverture menu", "DANS CETTE PAGE");
+            }
+        }
+
+        function closePageToc() {
+            const panel = document.getElementById('pageTocPanel');
+            const btn = document.getElementById('pageTocBtn');
+            const arrow = document.getElementById('pageTocArrow');
+            if (panel && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
             }
         }
 
@@ -1210,6 +1329,14 @@
                 if (!panel.contains(event.target) && (!btn || !btn.contains(event.target))) {
                     panel.classList.remove('open');
                     if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            const tocPanel = document.getElementById('pageTocPanel');
+            const tocBtn = document.getElementById('pageTocBtn');
+            if (tocPanel && tocPanel.classList.contains('open')) {
+                if (!tocPanel.contains(event.target) && (!tocBtn || !tocBtn.contains(event.target))) {
+                    closePageToc();
                 }
             }
         });
@@ -1407,6 +1534,7 @@
             if (event.key === 'Escape') {
                 closeModal();
                 closeProposalModal();
+                closePageToc();
                 const panel = document.getElementById('floatingMenuPanel');
                 const btn = document.getElementById('floatingMenuBtn');
                 if (panel && panel.classList.contains('open')) {
