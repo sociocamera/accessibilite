@@ -58,57 +58,73 @@
         .top-navbar-left {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.85rem;
             min-width: 0;
-            height: 100%;
         }
 
-        .top-brand {
+        .top-navbar-brand {
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
             text-decoration: none;
-            color: var(--primary-color);
-            padding: 0.25rem 0.35rem;
+            color: var(--burgundy);
+            padding: 0.35rem 0.65rem;
             border-radius: 6px;
             transition: background-color 0.2s ease, color 0.2s ease;
-            min-width: 0;
+            white-space: nowrap;
         }
 
-        .top-brand:hover {
+        .top-navbar-brand:hover {
             background-color: #f2ede4;
+            color: var(--burgundy-dark);
+        }
+
+        .top-navbar-brand svg {
+            flex-shrink: 0;
             color: var(--burgundy);
         }
 
-        .top-brand-icon {
+        .top-navbar-brand-text {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            line-height: 1.1;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
             flex-shrink: 0;
+        }
+
+        .topbar-nav-link {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #7a2222 0%, #5e1a1a 100%);
-            color: #fff;
-            box-shadow: 0 1px 3px rgba(122, 34, 34, 0.25);
-        }
-
-        .top-brand-text {
-            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            gap: 0.45rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
             white-space: nowrap;
-            line-height: 1.2;
-            color: inherit;
         }
 
-        /* Menu flottant intégré dans la barre */
+        .topbar-nav-link:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        /* Menu flottant intégré dans le coin gauche de la barre supérieure */
         .floating-menu-toggle {
-            position: relative;
-            top: auto;
-            left: auto;
+            position: static;
             z-index: 1200;
             display: inline-flex;
             align-items: center;
@@ -122,7 +138,7 @@
             font-size: 0.82rem;
             cursor: pointer;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
             transition: background-color 0.2s;
             flex-shrink: 0;
         }
@@ -131,69 +147,6 @@
         }
         .floating-menu-toggle svg {
             flex-shrink: 0;
-        }
-
-        /* Bouton déployable DANS CETTE PAGE (sous MENU) */
-        .page-nav-toggle {
-            position: fixed;
-            top: calc(var(--topbar-height) + 10px);
-            left: 12px;
-            z-index: 1200;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background-color: #2d3748;
-            color: #fff;
-            border: none;
-            padding: 0.42rem 0.8rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.78rem;
-            cursor: pointer;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-            transition: background-color 0.2s;
-        }
-        .page-nav-toggle:hover {
-            background-color: #1a202c;
-        }
-        .page-nav-toggle svg {
-            flex-shrink: 0;
-        }
-
-        .page-nav-panel {
-            display: none;
-            position: fixed;
-            top: calc(var(--topbar-height) + 52px);
-            left: 12px;
-            width: 280px;
-            max-height: calc(100vh - var(--topbar-height) - 70px);
-            overflow-y: auto;
-            background-color: #f5f0e6;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-            z-index: 1200;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            flex-direction: column;
-        }
-        .page-nav-panel.open {
-            display: flex;
-        }
-        .page-nav-panel .page-nav-header {
-            padding: 0.85rem 1rem;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #7a2222;
-        }
-        .page-nav-panel .page-nav-list {
-            padding: 0.75rem 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
         }
 
         .floating-menu-panel {
@@ -214,6 +167,89 @@
         .floating-menu-panel.open {
             display: flex;
             flex-direction: column;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE sous le bouton MENU */
+        .inpage-nav-wrapper {
+            position: fixed;
+            top: calc(var(--topbar-height) + 10px);
+            left: 12px;
+            z-index: 1090;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .inpage-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: var(--burgundy);
+            border: 1px solid #d8cfc0;
+            padding: 0.42rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .inpage-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: var(--burgundy);
+        }
+
+        .inpage-nav-toggle .chevron-icon {
+            transition: transform 0.2s ease;
+        }
+
+        .inpage-nav-toggle[aria-expanded="true"] .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .inpage-nav-panel {
+            display: none;
+            margin-top: 0.4rem;
+            width: 280px;
+            background-color: #f5f0e6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            padding: 0.6rem;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .inpage-nav-panel.open {
+            display: flex;
+        }
+
+        .inpage-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .inpage-nav-link:hover {
+            background-color: #eae3d5;
+            color: var(--burgundy);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id], div[id] {
+            scroll-margin-top: calc(var(--topbar-height) + 48px);
         }
 
         .floating-menu-panel .sidebar-header {
@@ -355,11 +391,9 @@
 
         .header-actions {
             display: flex;
-            gap: 0.65rem;
+            gap: 1rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            align-items: center;
-            flex-shrink: 0;
-            margin-left: auto;
+            padding-left: 1rem;
         }
 
         .btn-header {
@@ -377,7 +411,6 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            white-space: nowrap;
         }
 
         .btn-header.secondary {
@@ -391,15 +424,6 @@
             border-color: var(--hover-border);
         }
 
-        /* Ancres de page (sous barre fixe) */
-        #section-kpi,
-        #section-charts,
-        #section-geo,
-        #section-ref,
-        #section-analysis {
-            scroll-margin-top: calc(var(--topbar-height) + 56px);
-        }
-
         /* Conteneur principal */
         .main-wrapper {
             margin-left: 0;
@@ -408,7 +432,7 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            padding: 2.25rem 2.5rem;
+            padding: 3.1rem 2.5rem 2.25rem;
         }
 
         /* Styles spécifiques au tableau de bord statistique */
@@ -1137,22 +1161,31 @@
 
         @media (max-width: 1200px) {
             :root { --sidebar-width: 0px; }
-            .top-navbar { left: 0; padding: 0 1rem 0 0.65rem; }
             aside.sidebar { display: none; }
-            .main-wrapper { margin-left: 0; width: 100%; padding: 1.5rem; }
+            .main-wrapper { margin-left: 0; width: 100%; padding: 2.85rem 1.5rem 1.5rem; }
+        }
+
+        @media (max-width: 640px) {
+            .top-navbar {
+                padding: 0 0.6rem 0 0.5rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.45rem;
+            }
+            .top-navbar-brand-text {
+                font-size: 0.82rem;
+                letter-spacing: 0.08em;
+            }
+            .topbar-nav-link {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.78rem;
+            }
         }
 
         @media (max-width: 900px) {
             .kpi-grid { grid-template-columns: 1fr; }
             .charts-grid { grid-template-columns: 1fr; }
-            .top-brand-text { font-size: 0.78rem; letter-spacing: 0.08em; }
-            .btn-header { padding: 0.42rem 0.7rem; font-size: 0.78rem; }
-        }
-
-        @media (max-width: 560px) {
-            .top-brand-text { display: none; }
-            .header-actions { gap: 0.4rem; }
-            .btn-header span.btn-label { display: none; }
         }
     </style>
 </head>
@@ -1170,38 +1203,44 @@
                 MENU
             </button>
 
-            <a href="https://inclusionsociale.com/" class="top-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Topbar)')">
-                <span class="top-brand-icon" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                    </svg>
-                </span>
-                <span class="top-brand-text">INCLUSION SOCIALE</span>
+            <a href="https://inclusionsociale.com/" class="top-navbar-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil INCLUSION SOCIALE (Topbar)')">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="top-navbar-brand-text">INCLUSION SOCIALE</span>
             </a>
         </div>
 
-        <div class="header-actions">
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Topbar)'); window.location.href='https://inclusionsociale.com/apropos.html'">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                <span class="btn-label">À propos</span>
-            </button>
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="topbar-nav-link" onclick="sendLog('Clic navigation', 'À propos (Topbar)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>À propos</span>
+            </a>
 
-            <button class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Topbar)'); window.location.href='https://inclusionsociale.com/contacter.html'">
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span class="btn-label">Contact</span>
-            </button>
+            <a href="https://inclusionsociale.com/contacter.html" class="topbar-nav-link" onclick="sendLog('Clic navigation', 'Contact (Topbar)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Contact</span>
+            </a>
         </div>
     </header>
 
-    <!-- Menu flottant (navigation du site) — sans bouton Accueil -->
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="inpage-nav-wrapper" id="inpageNavWrapper">
+        <button class="inpage-nav-toggle" id="inpageNavToggle" aria-label="Afficher la navigation dans cette page" aria-expanded="false" onclick="toggleInpageNav()">
+            <span>DANS CETTE PAGE</span>
+            <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+        <nav class="inpage-nav-panel" id="inpageNavPanel" aria-label="Navigation dans cette page">
+            <a href="#sec-kpi" class="inpage-nav-link" onclick="closeInpageNav();">Indicateurs clés de fréquentation</a>
+            <a href="#sec-graphiques" class="inpage-nav-link" onclick="closeInpageNav();">Comparaison des volumes et médiums</a>
+            <a href="#sec-geo" class="inpage-nav-link" onclick="closeInpageNav();">Répartition géographique</a>
+            <a href="#sec-referencement" class="inpage-nav-link" onclick="closeInpageNav();">Sources de référencement</a>
+            <a href="#sec-synthese" class="inpage-nav-link" onclick="closeInpageNav();">Synthèse des indicateurs et ratios</a>
+        </nav>
+    </div>
+
     <div class="floating-menu-panel" id="floatingMenuPanel" role="navigation" aria-label="Menu de navigation">
+
         <div class="sidebar-info-section">
             <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                 DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
@@ -1273,40 +1312,6 @@
         </div>
     </div>
 
-    <!-- Bouton déployable DANS CETTE PAGE (sous MENU) -->
-    <button class="page-nav-toggle" id="pageNavToggle" aria-label="Ouvrir la navigation dans cette page" aria-expanded="false" onclick="togglePageNav()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 6h16M4 12h10M4 18h14"></path>
-        </svg>
-        DANS CETTE PAGE
-    </button>
-
-    <div class="page-nav-panel" id="pageNavPanel" role="navigation" aria-label="Navigation dans cette page">
-        <div class="page-nav-header">Navigation dans cette page</div>
-        <div class="page-nav-list">
-            <a href="#section-kpi" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closePageNav();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span>Indicateurs clés</span>
-            </a>
-            <a href="#section-charts" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closePageNav();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                <span>Graphiques</span>
-            </a>
-            <a href="#section-geo" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closePageNav();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                <span>Répartition géographique</span>
-            </a>
-            <a href="#section-ref" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closePageNav();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-                <span>Sources de référencement</span>
-            </a>
-            <a href="#section-analysis" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;" onclick="closePageNav();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                <span>Synthèse analytique</span>
-            </a>
-        </div>
-    </div>
-
     <!-- Zone principale de statistiques -->
     <div class="main-wrapper">
         <main class="stats-container">
@@ -1330,7 +1335,7 @@
             <div class="alert-box" id="errorBox"></div>
 
             <!-- Cartes KPI (F2, F3, F4) -->
-            <section id="section-kpi" class="kpi-grid" aria-label="Indicateurs clés de fréquentation">
+            <section id="sec-kpi" class="kpi-grid" aria-label="Indicateurs clés de fréquentation">
                 <article class="kpi-card">
                     <div class="kpi-top">
                         <span class="kpi-label">Consultations aujourd'hui</span>
@@ -1360,7 +1365,7 @@
             </section>
 
             <!-- Section Graphiques SVG -->
-            <section id="section-charts" class="charts-grid" aria-label="Représentations graphiques de l'audience">
+            <section id="sec-graphiques" class="charts-grid" aria-label="Représentations graphiques de l'audience">
                 <div class="chart-panel">
                     <div class="chart-panel-header">
                         <h2>Comparaison des volumes de consultations</h2>
@@ -1383,7 +1388,7 @@
             </section>
 
             <!-- Section Répartition géographique -->
-            <section id="section-geo" class="geo-panel" aria-label="Répartition géographique des consultations">
+            <section id="sec-geo" class="geo-panel" aria-label="Répartition géographique des consultations">
                 <div class="geo-header">
                     <div class="geo-title-group">
                         <span class="geo-globe-icon" aria-hidden="true">
@@ -1425,7 +1430,7 @@
             </section>
 
             <!-- Section Sources de référencement -->
-            <section id="section-ref" class="ref-panel" aria-label="Sources de référencement">
+            <section id="sec-referencement" class="ref-panel" aria-label="Sources de référencement">
                 <div class="ref-header">
                     <div class="ref-title-group">
                         <span class="ref-icon" aria-hidden="true">
@@ -1448,7 +1453,7 @@
             </section>
 
             <!-- Tableau de synthèse analytique -->
-            <section id="section-analysis" class="analysis-panel" aria-label="Synthèse analytique">
+            <section id="sec-synthese" class="analysis-panel" aria-label="Synthèse analytique">
                 <h2>Synthèse des indicateurs et ratios</h2>
                 <table class="stats-table">
                     <thead>
@@ -2174,17 +2179,10 @@
             const panel = document.getElementById('floatingMenuPanel');
             const btn = document.getElementById('floatingMenuToggle');
             if (!panel || !btn) return;
-            const willOpen = !panel.classList.contains('open');
-            closePageNav();
-            if (willOpen) {
-                panel.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
-                btn.setAttribute('aria-label', 'Fermer le menu');
-            } else {
-                panel.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Ouvrir le menu');
-            }
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            btn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+            if (isOpen) closeInpageNav();
         }
 
         function closeFloatingMenu() {
@@ -2196,30 +2194,21 @@
             btn.setAttribute('aria-label', 'Ouvrir le menu');
         }
 
-        function togglePageNav() {
-            const panel = document.getElementById('pageNavPanel');
-            const btn = document.getElementById('pageNavToggle');
+        function toggleInpageNav() {
+            const panel = document.getElementById('inpageNavPanel');
+            const btn = document.getElementById('inpageNavToggle');
             if (!panel || !btn) return;
-            const willOpen = !panel.classList.contains('open');
-            closeFloatingMenu();
-            if (willOpen) {
-                panel.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
-                btn.setAttribute('aria-label', 'Fermer la navigation dans cette page');
-            } else {
-                panel.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Ouvrir la navigation dans cette page');
-            }
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen) closeFloatingMenu();
         }
 
-        function closePageNav() {
-            const panel = document.getElementById('pageNavPanel');
-            const btn = document.getElementById('pageNavToggle');
+        function closeInpageNav() {
+            const panel = document.getElementById('inpageNavPanel');
+            const btn = document.getElementById('inpageNavToggle');
             if (!panel || !btn) return;
             panel.classList.remove('open');
             btn.setAttribute('aria-expanded', 'false');
-            btn.setAttribute('aria-label', 'Ouvrir la navigation dans cette page');
         }
 
         document.addEventListener('click', function(e) {
@@ -2228,17 +2217,17 @@
             if (panel && btn && panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) {
                 closeFloatingMenu();
             }
-            const pagePanel = document.getElementById('pageNavPanel');
-            const pageBtn = document.getElementById('pageNavToggle');
-            if (pagePanel && pageBtn && pagePanel.classList.contains('open') && !pagePanel.contains(e.target) && !pageBtn.contains(e.target)) {
-                closePageNav();
+            const inpagePanel = document.getElementById('inpageNavPanel');
+            const inpageBtn = document.getElementById('inpageNavToggle');
+            if (inpagePanel && inpageBtn && inpagePanel.classList.contains('open') && !inpagePanel.contains(e.target) && !inpageBtn.contains(e.target)) {
+                closeInpageNav();
             }
         });
 
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeFloatingMenu();
-                closePageNav();
+                closeInpageNav();
             }
         });
 
