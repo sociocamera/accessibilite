@@ -548,10 +548,10 @@
         }
 
         /* =====================================================================
-           CARTE CONCEPTUELLE INTERACTIVE & LECTEUR VIDÉO (MODULAIRE)
+           SLIDER VIDÉOS & LECTEUR INTERACTIF À DEUX CASES
            ===================================================================== */
-        .concept-map-card {
-            background-color: var(--concept-bg);
+        .video-showcase-section {
+            background-color: #FDFBF7;
             border: 1px solid #dfd5c5;
             border-radius: 12px;
             padding: 1.5rem 1.75rem;
@@ -560,7 +560,7 @@
             scroll-margin-top: calc(var(--topbar-height) + 56px);
         }
 
-        .concept-map-header {
+        .video-showcase-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -572,7 +572,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .concept-map-badge {
+        .video-showcase-badge {
             font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -586,83 +586,411 @@
             transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .concept-map-badge:hover,
-        .concept-map-badge:focus {
+        .video-showcase-badge:hover,
+        .video-showcase-badge:focus {
             background-color: #f0e0dc;
             border-color: var(--bordeaux);
             box-shadow: 0 2px 8px rgba(122, 34, 34, 0.12);
         }
 
-        .concept-map-hint {
+        .video-showcase-hint {
             font-size: 0.84rem;
             color: var(--accent-color);
             font-style: italic;
         }
 
-        .interactive-concept-split {
+        /* Slider horizontal avec boutons aux extrémités gauche et droite */
+        .video-slider-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: #FAF6EF;
+            border: 1px solid #e3dacb;
+            border-radius: 10px;
+            padding: 1rem 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-edge-btn {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--bordeaux);
+            color: #ffffff;
+            border: 1px solid var(--bordeaux-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(122, 34, 34, 0.22);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+            z-index: 2;
+        }
+
+        .slider-edge-btn:hover {
+            background-color: var(--bordeaux-dark);
+            transform: scale(1.06);
+            box-shadow: 0 6px 14px rgba(122, 34, 34, 0.3);
+        }
+
+        .slider-edge-btn:active {
+            transform: scale(0.96);
+        }
+
+        .video-slider-track {
+            flex: 1;
+            display: flex;
+            gap: 1.15rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #cbbba8 transparent;
+            padding: 0.2rem 0.1rem;
+        }
+
+        .video-slider-track::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .video-slider-track::-webkit-scrollbar-thumb {
+            background-color: #cbbba8;
+            border-radius: 999px;
+        }
+
+        .video-slide-card {
+            flex: 0 0 calc((100% - 2.3rem) / 3);
+            min-width: 260px;
+            background-color: #FDFBF7;
+            border: 2px solid #dfd5c5;
+            border-radius: 9px;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-slide-card:hover {
+            border-color: var(--bordeaux);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(122, 34, 34, 0.12);
+        }
+
+        .video-slide-card.active {
+            border-color: var(--bordeaux);
+            background-color: #f9efed;
+            box-shadow: 0 6px 18px rgba(122, 34, 34, 0.16);
+        }
+
+        .video-slide-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #192930;
+            overflow: hidden;
+        }
+
+        .video-slide-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-slide-card:hover .video-slide-thumb img {
+            transform: scale(1.04);
+        }
+
+        .video-slide-thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 22, 28, 0.52) 0%, rgba(15, 22, 28, 0.12) 60%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .video-slide-play-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.9);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-slide-card:hover .video-slide-play-badge,
+        .video-slide-card.active .video-slide-play-badge {
+            transform: scale(1.08);
+            background-color: var(--bordeaux-dark);
+        }
+
+        .video-slide-play-badge svg {
+            margin-left: 2px;
+        }
+
+        .video-slide-number {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: rgba(25, 41, 48, 0.86);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.18rem 0.52rem;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+        }
+
+        .video-slide-card.active .video-slide-number {
+            background-color: var(--bordeaux);
+        }
+
+        .video-slide-info {
+            padding: 0.75rem 0.9rem 0.85rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .video-slide-axe {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bordeaux);
+        }
+
+        .video-slide-title {
+            font-family: "Georgia", serif;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        /* Section inférieure à deux cases : Gauche = Player vidéo, Droite = Question + Résumé */
+        .video-stage-grid {
             display: grid;
-            grid-template-columns: 1.18fr 1fr;
+            grid-template-columns: 1.15fr 1fr;
             gap: 1.5rem;
             align-items: start;
         }
 
-        .concept-pane-left,
-        .concept-pane-right {
+        .video-stage-left,
+        .video-stage-right {
             display: flex;
             flex-direction: column;
-            gap: 1.05rem;
+            gap: 1rem;
             background-color: #FAF6EF;
             border: 1px solid #e3dacb;
             border-radius: 10px;
             padding: 1.15rem;
         }
 
-        .concept-hub-banner {
+        .stage-top-strip {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.85rem;
-            background: linear-gradient(135deg, #7a2222 0%, #5e1a1a 100%);
-            color: #ffffff;
-            padding: 0.85rem 1.2rem;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(122, 34, 34, 0.16);
-            text-align: left;
-        }
-
-        .concept-hub-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .concept-hub-text h3 {
-            font-family: "Georgia", serif;
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin: 0 0 0.15rem 0;
-            line-height: 1.25;
-        }
-
-        .concept-hub-text p {
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.8rem;
-            color: #f5ece9;
-            margin: 0;
-            text-align: left;
+        }
+
+        .stage-video-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background-color: var(--bordeaux);
+            padding: 0.22rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .stage-series-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #2f6f4e;
+            background-color: #e6f3ec;
+            border: 1px solid #bfe0ce;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .stage-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #192930;
+            border: 1px solid #d4c5b9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .stage-video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .stage-question-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 6px;
+            padding: 0.95rem 1.1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.92rem;
+            color: var(--primary-color);
+            line-height: 1.58;
+        }
+
+        .stage-summary-box {
+            padding: 1.05rem 1.2rem;
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-left: 4px solid var(--bordeaux);
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--primary-color);
+        }
+
+        .stage-summary-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .stage-summary-heading {
+            font-weight: 700;
+            color: var(--bordeaux);
+            font-size: 1.02rem;
             line-height: 1.35;
         }
 
-        .concept-nodes-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.85rem;
+        .stage-summary-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .stage-summary-box p.stage-summary-text {
+            margin: 0;
+            text-align: justify;
+            font-size: 0.94rem;
+            line-height: 1.68;
+            color: #2b2b2b;
+        }
+
+        .stage-themes-box {
+            background-color: #FDFBF7;
+            border: 1px solid #e3dacb;
+            border-radius: 8px;
+            padding: 0.95rem 1.05rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .stage-themes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #ece3d5;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .stage-themes-box.collapsed .stage-themes-header {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .stage-themes-box.collapsed .stage-themes-list {
+            display: none;
+        }
+
+        .stage-themes-chevron {
+            font-size: 0.85rem;
+            color: var(--bordeaux);
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .stage-themes-box.collapsed .stage-themes-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .stage-themes-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bordeaux);
+        }
+
+        .stage-themes-source {
+            font-size: 0.73rem;
+            color: var(--accent-color);
+            background-color: #f2ede4;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .stage-themes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .stage-theme-row {
+            background-color: #FAF6EF;
+            border: 1px solid #e8dfd1;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            line-height: 1.48;
+            font-size: 0.85rem;
+            color: #2b2b2b;
+        }
+
+        .stage-theme-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .stage-theme-desc {
+            color: var(--accent-color);
+            font-size: 0.82rem;
+            display: block;
         }
 
         .similar-articles-box {
@@ -746,311 +1074,6 @@
             font-size: 0.82rem;
             color: var(--accent-color);
             font-style: italic;
-        }
-
-        .concept-topic-card {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            background-color: #FDFBF7;
-            border: 1.5px solid #dfd5c5;
-            border-radius: 8px;
-            padding: 0.8rem 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: left;
-        }
-
-        .concept-topic-card.span-full {
-            grid-column: 1 / -1;
-            max-width: 100%;
-            width: 100%;
-        }
-
-        .concept-topic-card:hover {
-            border-color: #7a2222;
-            background-color: #ffffff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(122, 34, 34, 0.08);
-        }
-
-        .concept-topic-card.active {
-            border-color: #7a2222;
-            border-width: 2px;
-            background-color: #f9efed;
-            box-shadow: 0 4px 14px rgba(122, 34, 34, 0.12);
-        }
-
-        .topic-infographic-thumb {
-            width: 56px;
-            height: 56px;
-            border-radius: 8px;
-            background-color: #f4ede3;
-            border: 1px solid #e2d5c8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .concept-topic-card.active .topic-infographic-thumb {
-            background-color: #ffffff;
-            border-color: #d8b4b0;
-        }
-
-        .topic-card-content {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            min-width: 0;
-        }
-
-        .topic-card-relation {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--bordeaux);
-        }
-
-        .topic-card-title {
-            font-family: "Georgia", serif;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            line-height: 1.3;
-        }
-
-        .topic-card-sub {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.78rem;
-            color: var(--accent-color);
-            line-height: 1.35;
-        }
-
-        .concept-detail-bar {
-            padding: 1.05rem 1.2rem;
-            background-color: #FDFBF7;
-            border: 1px solid #e3dacb;
-            border-left: 4px solid var(--bordeaux);
-            border-radius: 8px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: var(--primary-color);
-        }
-
-        .detail-topic-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            margin-bottom: 0.55rem;
-        }
-
-        .detail-topic-heading {
-            font-weight: 700;
-            color: var(--bordeaux);
-            font-size: 1rem;
-            line-height: 1.35;
-        }
-
-        .detail-srt-pill {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--accent-color);
-            background-color: #f2ede4;
-            padding: 0.18rem 0.55rem;
-            border-radius: 4px;
-        }
-
-        .concept-detail-bar p.srt-text-body {
-            margin: 0;
-            text-align: left;
-            font-size: 0.94rem;
-            line-height: 1.65;
-            color: #2b2b2b;
-        }
-
-        .concept-video-top-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .concept-video-tag {
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #fff;
-            background-color: var(--bordeaux);
-            padding: 0.22rem 0.6rem;
-            border-radius: 4px;
-        }
-
-        .concept-nav-arrows {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-
-        .concept-nav-arrow-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 5px;
-            border: 1px solid #bfe0ce;
-            background-color: #e6f3ec;
-            color: #2f6f4e;
-            font-size: 0.95rem;
-            font-weight: 700;
-            line-height: 1;
-            cursor: pointer;
-            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-        }
-
-        .concept-nav-arrow-btn:hover {
-            background-color: var(--bordeaux);
-            border-color: var(--bordeaux);
-            color: #ffffff;
-        }
-
-        .concept-nav-arrow-btn:active {
-            transform: scale(0.95);
-        }
-
-        .concept-autoplay-badge {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #2f6f4e;
-            background-color: #e6f3ec;
-            border: 1px solid #bfe0ce;
-            padding: 0.18rem 0.55rem;
-            border-radius: 999px;
-        }
-
-        .concept-video-frame-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 8px;
-            overflow: hidden;
-            background-color: #192930;
-            border: 1px solid #d4c5b9;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .concept-video-frame-wrap iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .concept-video-caption {
-            background-color: #FDFBF7;
-            border: 1px solid #e3dacb;
-            border-left: 3px solid var(--bordeaux);
-            border-radius: 6px;
-            padding: 0.85rem 1rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.88rem;
-            color: var(--primary-color);
-            line-height: 1.55;
-        }
-
-        .concept-video-themes-box {
-            background-color: #FDFBF7;
-            border: 1px solid #e3dacb;
-            border-radius: 8px;
-            padding: 0.95rem 1.05rem;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-
-        .concept-themes-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            padding-bottom: 0.45rem;
-            border-bottom: 1px solid #ece3d5;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .concept-video-themes-box.collapsed .concept-themes-header {
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .concept-video-themes-box.collapsed .concept-themes-list {
-            display: none;
-        }
-
-        .concept-themes-chevron {
-            font-size: 0.85rem;
-            color: var(--bordeaux);
-            transition: transform 0.2s ease;
-            display: inline-block;
-        }
-
-        .concept-video-themes-box.collapsed .concept-themes-chevron {
-            transform: rotate(-90deg);
-        }
-
-        .concept-themes-title {
-            font-size: 0.84rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--bordeaux);
-        }
-
-        .concept-themes-source {
-            font-size: 0.73rem;
-            color: var(--accent-color);
-            background-color: #f2ede4;
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        .concept-themes-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-        }
-
-        .concept-theme-row {
-            background-color: #FAF6EF;
-            border: 1px solid #e8dfd1;
-            border-radius: 6px;
-            padding: 0.6rem 0.75rem;
-            line-height: 1.48;
-            font-size: 0.85rem;
-            color: #2b2b2b;
-        }
-
-        .concept-theme-label {
-            font-weight: 700;
-            color: var(--primary-color);
-            display: block;
-            margin-bottom: 0.15rem;
-        }
-
-        .concept-theme-desc {
-            color: var(--accent-color);
-            font-size: 0.82rem;
-            display: block;
         }
 
         /* =====================================================================
@@ -1311,7 +1334,7 @@
         }
 
         @media (max-width: 1024px) {
-            .interactive-concept-split { grid-template-columns: 1fr; }
+            .video-stage-grid { grid-template-columns: 1fr; }
             .top-navbar {
                 padding: 0 1rem 0 128px;
             }
@@ -1352,14 +1375,20 @@
             .article-title-block h1 {
                 font-size: 1.65rem;
             }
-            .concept-map-card {
+            .video-showcase-section {
                 padding: 1.1rem 1rem;
+            }
+            .video-slide-card {
+                flex: 0 0 82%;
+                min-width: 230px;
+            }
+            .slider-edge-btn {
+                width: 36px;
+                height: 36px;
             }
         }
 
         @media (max-width: 640px) {
-            .concept-nodes-grid { grid-template-columns: 1fr; }
-            .concept-topic-card.span-full { max-width: 100%; }
             .top-navbar-title span.brand-label {
                 max-width: 115px;
                 overflow: hidden;
@@ -1400,7 +1429,7 @@
             </svg>
         </button>
         <nav class="page-toc-dropdown" id="pageTocDropdown" aria-label="Dans cette page">
-            <a href="#carte-conceptuelle-projet" class="page-toc-item" onclick="closePageToc()">Carte conceptuelle interactive</a>
+            <a href="#section-videos-projet" class="page-toc-item" onclick="closePageToc()">Capsules vidéo et résumés</a>
         </nav>
     </div>
 
@@ -1553,12 +1582,11 @@
 
                     <div class="article-body">
                         <!-- =========================================================
-                             MODULE INTERACTIF : CARTE CONCEPTUELLE + VIDÉOS DRIVE
-                             (Généré dynamiquement depuis PROJECT_CONFIG.topics)
+                             SECTION VIDÉOS : SLIDER HORIZONTAL + LECTEUR & RÉSUMÉ
                              ========================================================= -->
-                        <div class="concept-map-card" id="carte-conceptuelle-projet">
-                            <div class="concept-map-header">
-                                <span class="concept-map-badge"
+                        <section class="video-showcase-section" id="section-videos-projet" aria-label="Capsules vidéo et résumés">
+                            <div class="video-showcase-header">
+                                <span class="video-showcase-badge"
                                       id="introBadge"
                                       role="button"
                                       tabindex="0"
@@ -1568,62 +1596,44 @@
                                       title="Cliquez pour lire l’introduction">
                                     TÉMOIGNAGES DES LOCATAIRES ET DE LEURS PROCHES — « J’AI MON APPART’ »
                                 </span>
-                                <span class="concept-map-hint">Survolez ou cliquez sur un axe pour lire sa synthèse, puis cliquez sur la vidéo pour la lancer</span>
+                                <span class="video-showcase-hint">Cliquez sur une vignette du slider pour lancer automatiquement la vidéo correspondante</span>
                             </div>
 
-                            <div class="interactive-concept-split">
-                                <!-- CASE 1 (GAUCHE) : GRILLE DES THÈMES + SYNTHÈSE -->
-                                <div class="concept-pane-left">
-                                    <div class="concept-hub-banner">
-                                        <div class="concept-hub-icon" aria-hidden="true">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <circle cx="8" cy="8" r="3.5"></circle>
-                                                <path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"></path>
-                                                <circle cx="17" cy="9" r="3"></circle>
-                                                <path d="M14.5 19c.4-2.3 2.2-4 4.5-4 1.2 0 2.3.5 3 1.3"></path>
-                                            </svg>
-                                        </div>
-                                        <div class="concept-hub-text">
-                                            <h3>L’expérience vécue d’un véritable chez-soi en appartement supervisé</h3>
-                                            <p>Trois axes complémentaires issus des témoignages des locataires et de leurs familles : autonomie quotidienne, soutien des proches et inclusion dans le milieu de vie</p>
-                                        </div>
-                                    </div>
+                            <!-- SLIDER AVEC TOUTES LES VIDÉOS ET BOUTONS AUX EXTRÉMITÉS GAUCHE ET DROITE -->
+                            <div class="video-slider-wrapper" role="region" aria-label="Carrousel des capsules vidéo">
+                                <button type="button"
+                                        class="slider-edge-btn slider-edge-prev"
+                                        id="videoSliderPrevBtn"
+                                        onclick="slideVideoCarousel(-1)"
+                                        aria-label="Vidéo précédente"
+                                        title="Défiler vers la gauche">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </button>
 
-                                    <!-- Les boutons de thèmes sont injectés automatiquement par renderTopicCards() -->
-                                    <div class="concept-nodes-grid" id="concept-nodes-grid" role="tablist" aria-label="Thèmes du dossier"></div>
+                                <div class="video-slider-track" id="video-slider-track" role="tablist" aria-label="Sélection des vidéos"></div>
 
-                                    <!-- Case de repérage des articles similaires depuis inclusionsociale.com -->
-                                    <div class="similar-articles-box" id="similar-articles-box" aria-live="polite">
-                                        <div class="similar-articles-header">
-                                            <span class="similar-articles-title">Articles similaires sur le portail</span>
-                                            <span class="similar-articles-source">inclusionsociale.com</span>
-                                        </div>
-                                        <div class="similar-articles-list" id="similar-articles-list">
-                                            <div class="similar-articles-status">Recherche des articles similaires en cours…</div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <button type="button"
+                                        class="slider-edge-btn slider-edge-next"
+                                        id="videoSliderNextBtn"
+                                        onclick="slideVideoCarousel(1)"
+                                        aria-label="Vidéo suivante"
+                                        title="Défiler vers la droite">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
 
-                                <!-- CASE 2 (DROITE) : LECTEUR VIDÉO DRIVE + QUESTION + THÈMES -->
-                                <div class="concept-pane-right">
-                                    <div class="concept-video-top-strip">
+                            <!-- SECTION INFÉRIEURE À DEUX CASES : GAUCHE = PLAYER VIDÉO, DROITE = QUESTION + RÉSUMÉ -->
+                            <div class="video-stage-grid">
+                                <!-- CASE DE GAUCHE : PLAYER VIDÉO -->
+                                <div class="video-stage-left">
+                                    <div class="stage-top-strip">
                                         <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
-                                            <span class="concept-video-tag" id="concept-video-badge">Vidéo 1/3</span>
-                                            <div class="concept-nav-arrows" role="group" aria-label="Navigation dans les capsules">
-                                                <button type="button"
-                                                        class="concept-nav-arrow-btn"
-                                                        id="prev-concept-subcase-btn"
-                                                        onclick="navigateConceptTopic(-1)"
-                                                        aria-label="Thème précédent"
-                                                        title="Thème précédent">&#8249;</button>
-                                                <button type="button"
-                                                        class="concept-nav-arrow-btn"
-                                                        id="next-concept-subcase-btn"
-                                                        onclick="navigateConceptTopic(1)"
-                                                        aria-label="Thème suivant"
-                                                        title="Thème suivant">&#8250;</button>
-                                            </div>
-                                            <span class="concept-autoplay-badge" id="concept-interviewer-badge">« J’ai mon appart’ »</span>
+                                            <span class="stage-video-tag" id="stage-video-badge">Vidéo 1/3</span>
+                                            <span class="stage-series-badge" id="stage-interviewer-badge">« J’ai mon appart’ »</span>
                                         </div>
                                         <button type="button" class="cinema-mode-btn" id="open-cinema-btn" onclick="openCurrentVideoInCinemaModal()" title="Ouvrir la vidéo dans une très grande fenêtre modale">
                                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1639,35 +1649,48 @@
                                         </button>
                                     </div>
 
-                                    <!-- 1. Cadre vidéo Google Drive -->
-                                    <div class="concept-video-frame-wrap">
-                                        <iframe id="concept-video-iframe"
+                                    <div class="stage-video-frame-wrap">
+                                        <iframe id="stage-video-iframe"
                                                 src=""
                                                 title="Lecture vidéo"
                                                 allow="autoplay; fullscreen"
                                                 allowfullscreen></iframe>
                                     </div>
 
-                                    <!-- 2. Question / légende sous la vidéo -->
-                                    <div class="concept-video-caption" id="concept-video-caption"></div>
+                                    <!-- Articles similaires sur le portail -->
+                                    <div class="similar-articles-box" id="similar-articles-box" aria-live="polite">
+                                        <div class="similar-articles-header">
+                                            <span class="similar-articles-title">Articles similaires sur le portail</span>
+                                            <span class="similar-articles-source">inclusionsociale.com</span>
+                                        </div>
+                                        <div class="similar-articles-list" id="similar-articles-list">
+                                            <div class="similar-articles-status">Recherche des articles similaires en cours…</div>
+                                        </div>
+                                    </div>
+                                </div>
 
-                                    <!-- 3. Synthèse / Titre complet du thème sous la question -->
-                                    <div class="concept-detail-bar" id="concept-detail-bar" aria-live="polite"></div>
+                                <!-- CASE DE DROITE : QUESTION ET RÉSUMÉ LIÉS À CHAQUE VIDÉO -->
+                                <div class="video-stage-right">
+                                    <!-- Question liée à la vidéo -->
+                                    <div class="stage-question-box" id="stage-video-question" aria-live="polite"></div>
 
-                                    <!-- 4. Principaux thèmes abordés dans la vidéo (déployable) -->
-                                    <div class="concept-video-themes-box collapsed" id="concept-video-themes" aria-live="polite">
-                                        <div class="concept-themes-header" role="button" tabindex="0" aria-expanded="false" aria-controls="concept-themes-list" onclick="toggleVideoThemesBox()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoThemesBox();}">
-                                            <span class="concept-themes-title">Principaux thèmes abordés</span>
+                                    <!-- Résumé lié à la vidéo -->
+                                    <div class="stage-summary-box" id="stage-video-summary" aria-live="polite"></div>
+
+                                    <!-- Principaux thèmes abordés dans la vidéo (déployable) -->
+                                    <div class="stage-themes-box collapsed" id="stage-video-themes" aria-live="polite">
+                                        <div class="stage-themes-header" role="button" tabindex="0" aria-expanded="false" aria-controls="stage-themes-list" onclick="toggleVideoThemesBox()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoThemesBox();}">
+                                            <span class="stage-themes-title">Principaux thèmes abordés</span>
                                             <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                                                <span class="concept-themes-source" id="concept-themes-source">Source : Capsule 1</span>
-                                                <span class="concept-themes-chevron" aria-hidden="true">&#9662;</span>
+                                                <span class="stage-themes-source" id="stage-themes-source">Source : Capsule 1</span>
+                                                <span class="stage-themes-chevron" aria-hidden="true">&#9662;</span>
                                             </div>
                                         </div>
-                                        <div class="concept-themes-list" id="concept-themes-list"></div>
+                                        <div class="stage-themes-list" id="stage-themes-list"></div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
                     </div>
                 </article>
             </section>
@@ -1865,9 +1888,9 @@
             if (!dropdown) return;
 
             const items = [];
-            const conceptCard = document.getElementById('carte-conceptuelle-projet');
-            if (conceptCard) {
-                items.push({ href: '#carte-conceptuelle-projet', label: 'Carte conceptuelle interactive' });
+            const videoSection = document.getElementById('section-videos-projet');
+            if (videoSection) {
+                items.push({ href: '#section-videos-projet', label: 'Capsules vidéo et résumés' });
             }
 
             document.querySelectorAll('.article-body h2.subchapter-title').forEach(function(h2, idx) {
@@ -1912,74 +1935,61 @@
         });
 
         /* =====================================================================
-           RENDU ET NAVIGATION DE LA CARTE CONCEPTUELLE INTERACTIVE
+           RENDU DU SLIDER VIDÉO & LECTURE INTERACTIVE
            ===================================================================== */
-        let currentConceptIndex = 0;
-        let hoverConceptTimer = null;
+        let currentVideoIndex = 0;
 
-        function handleTopicHover(index) {
-            if (hoverConceptTimer) {
-                clearTimeout(hoverConceptTimer);
-            }
-            hoverConceptTimer = setTimeout(function() {
-                hoverConceptTimer = null;
-                selectConceptTopic(index, true, false);
-            }, 140);
-        }
-
-        function cancelTopicHover() {
-            if (hoverConceptTimer) {
-                clearTimeout(hoverConceptTimer);
-                hoverConceptTimer = null;
-            }
-        }
-
-        function handleTopicClick(index) {
-            cancelTopicHover();
-            selectConceptTopic(index, true, false);
-        }
-
-        function renderTopicCards() {
-            const grid = document.getElementById('concept-nodes-grid');
+        function renderVideoSlider() {
+            const track = document.getElementById('video-slider-track');
             const topics = PROJECT_CONFIG.topics || [];
-            if (!grid || !topics.length) return;
+            if (!track || !topics.length) return;
 
-            const isOddTotal = (topics.length % 2 === 1);
-
-            grid.onmouseleave = cancelTopicHover;
-
-            grid.innerHTML = topics.map(function(topic, idx) {
-                const isLastOdd = isOddTotal && (idx === topics.length - 1);
-                const classes = 'concept-topic-card' + (idx === 0 ? ' active' : '') + (isLastOdd ? ' span-full' : '');
-                return '<button type="button" class="' + classes + '" id="node-topic-' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" onmouseenter="handleTopicHover(' + idx + ')" onmouseleave="cancelTopicHover()" onclick="handleTopicClick(' + idx + ')">' +
-                    '<div class="topic-infographic-thumb" aria-hidden="true">' + (topic.iconSvg || '') + '</div>' +
-                    '<div class="topic-card-content">' +
-                        '<span class="topic-card-relation">' + topic.relation + '</span>' +
-                        '<span class="topic-card-title">' + topic.title + '</span>' +
-                        '<span class="topic-card-sub">' + topic.subtitle + '</span>' +
+            track.innerHTML = topics.map(function(topic, idx) {
+                const isActive = (idx === 0);
+                return '<button type="button" class="video-slide-card' + (isActive ? ' active' : '') + '" id="video-slide-' + idx + '" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" onclick="selectVideoSlide(' + idx + ', true, true)">' +
+                    '<div class="video-slide-thumb">' +
+                        '<img src="' + topic.posterUrl + '" alt="' + topic.title.replace(/"/g, '&quot;') + '" loading="lazy">' +
+                        '<span class="video-slide-number">Vidéo ' + (idx + 1) + '/' + topics.length + '</span>' +
+                        '<div class="video-slide-thumb-overlay" aria-hidden="true">' +
+                            '<span class="video-slide-play-badge">' +
+                                '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">' +
+                                    '<polygon points="6,4 20,12 6,20"></polygon>' +
+                                '</svg>' +
+                            '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="video-slide-info">' +
+                        '<span class="video-slide-axe">' + topic.relation + '</span>' +
+                        '<span class="video-slide-title">' + topic.title + '</span>' +
                     '</div>' +
                 '</button>';
             }).join('');
         }
 
+        function slideVideoCarousel(direction) {
+            const track = document.getElementById('video-slider-track');
+            const topics = PROJECT_CONFIG.topics || [];
+            if (!track || !topics.length) return;
+
+            const card = track.querySelector('.video-slide-card');
+            const step = card ? (card.offsetWidth + 18) : 300;
+            track.scrollBy({ left: direction * step, behavior: 'smooth' });
+
+            const nextIndex = (currentVideoIndex + direction + topics.length) % topics.length;
+            selectVideoSlide(nextIndex, true, false);
+        }
+
         function toggleVideoThemesBox() {
-            const box = document.getElementById('concept-video-themes');
+            const box = document.getElementById('stage-video-themes');
             if (!box) return;
             const isCollapsed = box.classList.toggle('collapsed');
-            const header = box.querySelector('.concept-themes-header');
+            const header = box.querySelector('.stage-themes-header');
             if (header) {
                 header.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
             }
         }
 
-        function navigateConceptTopic(delta) {
-            const total = PROJECT_CONFIG.topics.length;
-            if (!total) return;
-            const nextIndex = (currentConceptIndex + delta + total) % total;
-            selectConceptTopic(nextIndex, true, false);
-        }
-
-        function selectConceptTopic(index, forceReload, autoPlay) {
+        function selectVideoSlide(index, forceReload, autoPlay) {
             const topics = PROJECT_CONFIG.topics || [];
             const topic = topics[index];
             if (!topic) return;
@@ -1988,31 +1998,38 @@
             const badgeText = 'Vidéo ' + (index + 1) + '/' + total;
 
             for (let i = 0; i < total; i++) {
-                const node = document.getElementById('node-topic-' + i);
-                if (node) {
+                const slideBtn = document.getElementById('video-slide-' + i);
+                if (slideBtn) {
                     const isActive = (i === index);
-                    node.classList.toggle('active', isActive);
-                    node.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    slideBtn.classList.toggle('active', isActive);
+                    slideBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    if (isActive && slideBtn.scrollIntoView) {
+                        slideBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                    }
                 }
             }
 
-            const detailEl = document.getElementById('concept-detail-bar');
-            if (detailEl) {
-                detailEl.innerHTML =
-                    '<div class="detail-topic-header">' +
-                        '<span class="detail-topic-heading">' + topic.heading + '</span>' +
-                        '<span class="detail-srt-pill">' + topic.srtPill + '</span>' +
-                    '</div>' +
-                    '<p class="srt-text-body">' + topic.srtSummary + '</p>';
+            const questionEl = document.getElementById('stage-video-question');
+            if (questionEl) {
+                questionEl.innerHTML = topic.caption;
             }
 
-            if (currentConceptIndex !== index || forceReload) {
-                currentConceptIndex = index;
-                const badgeEl = document.getElementById('concept-video-badge');
-                const iframeEl = document.getElementById('concept-video-iframe');
-                const captionEl = document.getElementById('concept-video-caption');
-                const sourceEl = document.getElementById('concept-themes-source');
-                const listEl = document.getElementById('concept-themes-list');
+            const summaryEl = document.getElementById('stage-video-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML =
+                    '<div class="stage-summary-header">' +
+                        '<span class="stage-summary-heading">' + topic.heading + '</span>' +
+                        '<span class="stage-summary-pill">' + topic.srtPill + '</span>' +
+                    '</div>' +
+                    '<p class="stage-summary-text">' + topic.srtSummary + '</p>';
+            }
+
+            if (currentVideoIndex !== index || forceReload) {
+                currentVideoIndex = index;
+                const badgeEl = document.getElementById('stage-video-badge');
+                const iframeEl = document.getElementById('stage-video-iframe');
+                const sourceEl = document.getElementById('stage-themes-source');
+                const listEl = document.getElementById('stage-themes-list');
 
                 if (badgeEl) badgeEl.textContent = badgeText;
                 if (iframeEl) {
@@ -2037,31 +2054,30 @@
                         overlay.addEventListener('click', function() {
                             iframeEl.src = videoSrc;
                             overlay.remove();
-                            sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                            sendLog('Clic Vidéo (Player)', topic.title + ' — Vidéo');
                         });
                         frameWrap.appendChild(overlay);
                     } else {
                         iframeEl.src = videoSrc;
-                        sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                        sendLog('Clic Vidéo (Slider Autoplay)', topic.title + ' — Vidéo');
                     }
                 }
-                if (captionEl) captionEl.innerHTML = topic.caption;
                 if (sourceEl) sourceEl.textContent = topic.srtFile;
                 if (listEl && Array.isArray(topic.srtThemes)) {
                     listEl.innerHTML = topic.srtThemes.map(function(item) {
-                        return '<div class="concept-theme-row">' +
-                            '<span class="concept-theme-label">' + item.label + '</span>' +
-                            '<span class="concept-theme-desc">' + item.desc + '</span>' +
+                        return '<div class="stage-theme-row">' +
+                            '<span class="stage-theme-label">' + item.label + '</span>' +
+                            '<span class="stage-theme-desc">' + item.desc + '</span>' +
                         '</div>';
                     }).join('');
                 }
             }
         }
 
-        function stopInlineConceptVideo() {
+        function stopInlineStageVideo() {
             const topics = PROJECT_CONFIG.topics || [];
-            const topic = topics[currentConceptIndex] || topics[0];
-            const iframeEl = document.getElementById('concept-video-iframe');
+            const topic = topics[currentVideoIndex] || topics[0];
+            const iframeEl = document.getElementById('stage-video-iframe');
             if (!iframeEl || !topic) return;
 
             iframeEl.src = '';
@@ -2083,7 +2099,7 @@
                 overlay.addEventListener('click', function() {
                     iframeEl.src = videoSrc;
                     overlay.remove();
-                    sendLog('Clic Vidéo (Capsule)', topic.title + ' — Vidéo');
+                    sendLog('Clic Vidéo (Player)', topic.title + ' — Vidéo');
                 });
                 frameWrap.appendChild(overlay);
             }
@@ -2091,7 +2107,7 @@
 
         function openCurrentVideoInCinemaModal() {
             const topics = PROJECT_CONFIG.topics || [];
-            const topic = topics[currentConceptIndex] || topics[0];
+            const topic = topics[currentVideoIndex] || topics[0];
             const modal = document.getElementById('cinemaModal');
             const titleEl = document.getElementById('cinemaModalTitle');
             const stageEl = document.getElementById('cinemaModalStage');
@@ -2099,10 +2115,10 @@
 
             if (!modal || !topic) return;
 
-            stopInlineConceptVideo();
+            stopInlineStageVideo();
             sendLog('Clic Vidéo (Mode cinéma)', topic.title + ' — Vidéo');
 
-            const badgeText = 'Vidéo ' + (currentConceptIndex + 1) + '/' + topics.length;
+            const badgeText = 'Vidéo ' + (currentVideoIndex + 1) + '/' + topics.length;
             if (titleEl) {
                 titleEl.textContent = 'Mode cinéma — ' + badgeText + ' · ' + topic.title;
             }
@@ -2319,11 +2335,11 @@
 
         window.addEventListener('DOMContentLoaded', function() {
             buildPageTocItems();
-            renderTopicCards();
-            selectConceptTopic(0, true, false);
+            renderVideoSlider();
+            selectVideoSlide(0, true, false);
             initIntroModal();
             loadSimilarArticlesFromPortal();
-            sendLog("Ouverture", document.title || "Carte conceptuelle");
+            sendLog("Ouverture", document.title || "Capsules vidéo");
         });
     </script>
 </body>
