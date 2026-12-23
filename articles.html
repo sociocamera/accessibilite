@@ -1080,6 +1080,49 @@
             color: var(--primary-color);
         }
 
+        .sophisticated-bullet-list {
+            list-style: none;
+            margin: 1.15rem 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .sophisticated-bullet-list li {
+            position: relative;
+            padding: 0.7rem 1rem 0.7rem 2.15rem;
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            text-align: justify;
+            color: var(--primary-color);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .sophisticated-bullet-list li:hover {
+            border-color: #cbbba8;
+            border-left-color: #7a2222;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .sophisticated-bullet-list li::before {
+            content: "";
+            position: absolute;
+            left: 0.85rem;
+            top: 1.08rem;
+            width: 8px;
+            height: 8px;
+            background-color: #7a2222;
+            transform: rotate(45deg);
+            border-radius: 1px;
+            box-shadow: 0 0 0 2px rgba(122, 34, 34, 0.15);
+        }
+
         .external-link-icon {
             display: inline-flex;
             align-items: center;
@@ -1568,14 +1611,14 @@
                     <div class="section-header-content">
                         <div class="section-kicker" id="article-kicker"></div>
                         <div class="section-header-titles">
-                            <h1 id="titre-heading">En attente de chargement des données...</h1>
+                            <h1 id="titre-heading">Vérification de sécurité en cours...</h1>
                             <p class="section-lead" id="article-lead" style="display: none;"></p>
                         </div>
                     </div>
                 </header>
 
                 <div id="article-dynamic-body">
-                    <div class="status-banner" id="loading-status">Vérification de sécurité en cours...</div>
+                    <div class="status-banner" id="loading-status">Chargement des données en cours...</div> 
                 </div>
             </section>
         </main>
@@ -1873,45 +1916,76 @@
             if (!text) return "";
             const clean = normalizeSheetText(text);
             const lines = clean.split(/\r?\n/);
-            return lines.map(line => {
+            const output = [];
+            let listItems = [];
+
+            const flushList = () => {
+                if (listItems.length > 0) {
+                    output.push(`<ul class="sophisticated-bullet-list">${listItems.join("")}</ul>`);
+                    listItems = [];
+                }
+            };
+
+            lines.forEach(line => {
                 const trimmed = line.trim();
-                if (!trimmed) return "";
+                if (!trimmed) {
+                    flushList();
+                    return;
+                }
+
+                // Ligne commençant par le symbole de la liste à puces (•, ▪, ‣, ◦, ●, ○, ■, □, ◆, ◇)
+                const bulletMatch = trimmed.match(/^[•▪‣◦●○■□◆◇]\s*(.+)$/);
+                if (bulletMatch) {
+                    listItems.push(`<li>${formatInlineContent(bulletMatch[1])}</li>`);
+                    return;
+                }
+
+                flushList();
 
                 // Ligne contenant uniquement [vidéo: URL ; vignette: URL] -> afficher directement l'encadré vidéo sans balise <p> englobante
                 const standaloneVidMatch = trimmed.match(/^\[vid[ée]o\s*:\s*([^;\]]+?)(?:\s*;\s*vignette\s*:\s*([^\]]*))?\]$/i);
                 if (standaloneVidMatch) {
-                    return buildInlineVideoFrameHtml(standaloneVidMatch[1] || "", standaloneVidMatch[2] || "");
+                    output.push(buildInlineVideoFrameHtml(standaloneVidMatch[1] || "", standaloneVidMatch[2] || ""));
+                    return;
                 }
 
                 // Ligne contenant uniquement [image: URL] -> afficher directement l'image sans balise <p> englobante
                 const standaloneImgMatch = trimmed.match(/^\[image\s*:\s*([^\]]+)\]$/i);
                 if (standaloneImgMatch) {
                     const imgSrc = formatDriveImageUrl(standaloneImgMatch[1].trim());
-                    return `<figure class="article-inline-figure"><img src="${escapeHtml(imgSrc)}" alt="Illustration de l'article" loading="lazy"></figure>`;
+                    output.push(`<figure class="article-inline-figure"><img src="${escapeHtml(imgSrc)}" alt="Illustration de l'article" loading="lazy"></figure>`);
+                    return;
                 }
 
                 // Ligne commençant par "{" et se terminant par "}" -> encadré
                 if (trimmed.startsWith("{") && trimmed.endsWith("}") && trimmed.length >= 2) {
                     const inner = trimmed.slice(1, -1).trim();
-                    return `<div class="text-callout-box">${formatInlineContent(inner)}</div>`;
+                    output.push(`<div class="text-callout-box">${formatInlineContent(inner)}</div>`);
+                    return;
                 }
 
                 // Début de ligne : "***" = <h1>, "**" = <h2>, "*" = <h1>
                 if (/^\*{3}(?!\*)/.test(trimmed)) {
                     const content = trimmed.replace(/^\*{3}\s*/, "");
-                    return `<h1>${formatInlineContent(content)}</h1>`;
+                    output.push(`<h1>${formatInlineContent(content)}</h1>`);
+                    return;
                 }
                 if (/^\*{2}(?!\*)/.test(trimmed) && !/^\*\*[^*]+\*\*$/.test(trimmed)) {
                     const content = trimmed.replace(/^\*{2}\s*/, "");
-                    return `<h2>${formatInlineContent(content)}</h2>`;
+                    output.push(`<h2>${formatInlineContent(content)}</h2>`);
+                    return;
                 }
                 if (/^\*(?!\*)/.test(trimmed) && !/^\*[^*]+\*$/.test(trimmed)) {
                     const content = trimmed.replace(/^\*\s*/, "");
-                    return `<h1>${formatInlineContent(content)}</h1>`;
+                    output.push(`<h1>${formatInlineContent(content)}</h1>`);
+                    return;
                 }
 
-                return `<p>${formatInlineContent(trimmed)}</p>`;
-            }).join("");
+                output.push(`<p>${formatInlineContent(trimmed)}</p>`);
+            });
+
+            flushList();
+            return output.join("");
         }
 
         function findSheetCaseInsensitive(sheetsObj, targetNames) {
@@ -2117,7 +2191,16 @@
             const rankLabel = String(vid["Rang"] || (index + 1)).trim();
 
             if (playerContainer) {
-                if (isDirectVideoFile(rawVideoUrl)) {
+                if (!autoplay && vThumb && rawVideoUrl) {
+                    playerContainer.innerHTML = `
+                        <div class="inline-video-poster-overlay" style="position: relative; width: 100%; height: 100%;" role="button" tabindex="0" aria-label="Lire la vidéo ${escapeHtml(vTitle)}" onclick="selectVideo(${index}, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(${index}, true);}">
+                            <img src="${escapeHtml(vThumb)}" alt="${escapeHtml(vTitle)}" onerror="selectVideo(${index}, true)">
+                            <div class="inline-video-poster-btn">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                            </div>
+                        </div>
+                    `;
+                } else if (isDirectVideoFile(rawVideoUrl)) {
                     playerContainer.innerHTML = `<video controls ${autoplay ? "autoplay" : ""} playsinline ${vThumb ? `poster="${escapeHtml(vThumb)}"` : ""} src="${escapeHtml(rawVideoUrl)}"></video>`;
                 } else if (rawVideoUrl) {
                     const embedUrl = formatDriveVideoEmbedUrl(rawVideoUrl, autoplay);
@@ -2334,7 +2417,7 @@
                             </div>
                             <div class="abstract-card">
                                 <span class="abstract-card-heading">Abstract</span>
-                                ${buildExpandableAbstractHtml(abstractEn, "Not available.", "Afficher plus", "Afficher moins")}
+                                ${buildExpandableAbstractHtml(abstractEn, "Not available.", "Show more...", "Show less...")}
                             </div>
                         </div>
                     </section>
@@ -2352,7 +2435,7 @@
                 navLinks.push(`<a href="#section-videos" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Capsules vidéo')">Capsules vidéo (${CURRENT_ARTICLE_VIDEOS.length})</a>`);
                 html += `
                     <section class="article-block" id="section-videos">
-                        <h2 class="article-block-title">Capsules vidéo associées</h2>
+                        <h2 class="article-block-title">${CURRENT_ARTICLE_VIDEOS.length} ${CURRENT_ARTICLE_VIDEOS.length === 1 ? "Capsule" : "Capsules"} vidéo ${CURRENT_ARTICLE_VIDEOS.length === 1 ? "associée" : "associées"} à cet article</h2>
 
                         <div class="video-slider-wrapper">
                             <button type="button" class="slider-arrow-btn" id="slider-prev-btn" aria-label="Vignettes précédentes" onclick="slideVideos(-1)">
@@ -2405,7 +2488,7 @@
         async function initArticleLoader() {
             const container = document.getElementById("article-dynamic-body");
             if (container) {
-                container.innerHTML = `<div class="status-banner" id="loading-status">Vérification de sécurité en cours...</div>`;
+                container.innerHTML = `<div class="status-banner" id="loading-status">Chargement des données en cours...</div>`;
             }
             try {
                 const db = await fetchAllSheetData(15000);
