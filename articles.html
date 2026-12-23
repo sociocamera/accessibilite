@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Chargement de l'article...</title>
+    <meta name="description" content="Revue de Sociologie Visuelle consacrée à l'inclusion sociale et à l'accessibilité.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, François Routhier, Pierre Fraser, CIRRIS, PSVI">
+    <link rel="canonical" href="https://doi.org/10.13140/RG.2.2.35504.53768">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Revue Sociologie Visuelle">
+    <meta property="og:title" content="Inclusion sociale et accessibilité">
+    <meta property="og:description" content="Revue de Sociologie Visuelle consacrée à l'inclusion sociale et à l'accessibilité.">
+    <meta property="og:url" content="https://inclusionsociale.com/">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1R-6VqA6SZ8t1dall1uf0mj_ehOcj7jNW">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CA">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inclusion sociale et accessibilité">
+    <meta name="twitter:description" content="Revue de Sociologie Visuelle consacrée à l'inclusion sociale et à l'accessibilité.">
+    <meta name="twitter:image" content="https://inclusionsociale.com/images/vignette-inclusion-sociale.jpg">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222; /* Bordeaux de référence */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Barre horizontale permanente supérieure (adaptée mobile, tablette et ordinateur) */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 1.25rem;
+            z-index: 1200;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Bouton et panneau MENU intégrés dans le coin gauche de la barre fixe */
+        .floating-menu-container {
+            position: relative;
+            z-index: 1300;
+            flex-shrink: 0;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Lien Accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .top-navbar-home-brand:hover {
+            color: #7a2222;
+            background-color: #f2ede4;
+        }
+
+        .top-navbar-home-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-title {
+            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE placé juste sous le bouton MENU */
+        .page-nav-container {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 1.25rem;
+            z-index: 1150;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .page-nav-toggle[aria-expanded="true"] .page-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 265px;
+            max-width: calc(100vw - 2.5rem);
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-link {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-nav-link:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 310px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            padding: 1rem;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
+        .floating-menu-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .top-navbar-logo {
+            max-height: 30px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .floating-menu-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .floating-menu-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .floating-menu-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.76rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .floating-menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .submenu {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-left: 1rem;
+            margin-top: -0.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .submenu.open {
+            display: flex;
+        }
+
+        .submenu-item {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+            border-left: 2px solid #d4c5b9;
+        }
+
+        .submenu-item:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Conteneur principal pleine largeur */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 3.4rem 2rem 2.5rem 2rem;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.84rem;
+            transition: background-color 0.2s, border-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: #FAF6EF;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        /* Zone d'affichage dynamique : 70% de la largeur de la page */
+        .editors-section {
+            width: 70%;
+            max-width: none;
+            margin: 0 auto;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .section-header {
+            border-bottom: 2px solid #7a2222;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            align-items: stretch;
+            gap: 1.5rem;
+        }
+
+        .section-header-thumb {
+            flex: 0 0 auto;
+            width: 240px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #f5f0e6;
+        }
+
+        .section-header-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-header-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header-titles {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .section-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--primary-color);
+            line-height: 1.28;
+            margin-bottom: 0;
+            flex: 1 1 280px;
+        }
+
+        .section-lead {
+            font-size: 1.02rem;
+            color: var(--accent-color);
+            margin-bottom: 0;
+            flex: 1 1 260px;
+            border-left: 2px solid #dfd6c7;
+            padding-left: 1.25rem;
+        }
+
+        /* Première section divisée en deux parties : gauche (photo/noms/affiliations auteurs) et droite (citation) */
+        .article-intro-split {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
+            align-items: stretch;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-intro-left {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-authors-list {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .article-author-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed #d8cebe;
+        }
+
+        .article-author-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .article-author-photo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid #e3dacb;
+        }
+
+        .article-author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-author-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .article-author-name {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-author-affiliation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .article-intro-right {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .citation-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+        }
+
+        .citation-text {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .article-block {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-block-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Section suivante : deux cases (gauche Résumé, droite Abstract) */
+        .article-abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .abstract-card {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            font-size: 0.94rem;
+            text-align: justify;
+            line-height: 1.68;
+        }
+
+        .abstract-toggle-btn {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
+        .abstract-card-heading {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Slider de vignettes : 3 vignettes à l'affichage + boutons gauche/droite */
+        .video-slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .slider-arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .slider-arrow-btn:hover:not(:disabled) {
+            background-color: #5e1a1a;
+            transform: scale(1.04);
+        }
+
+        .slider-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .video-thumbs-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .video-thumb-card {
+            background-color: #f5f0e6;
+            border: 2px solid #dfd6c7;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-thumb-card:hover {
+            border-color: #9e4747;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-thumb-card.active {
+            border-color: #7a2222;
+            box-shadow: 0 0 0 2px rgba(122, 34, 34, 0.22);
+        }
+
+        .video-thumb-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            background-color: #1a202c;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .video-thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumb-card:hover .video-thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .video-play-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.26);
+        }
+
+        .video-play-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumb-caption {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .video-thumb-rank {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+        }
+
+        .video-thumb-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Section lecteur vidéo sous le slider : 2 cases (gauche Player, droite Informations vidéo) */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .video-player-box {
+            background-color: #11161d;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            height: auto;
+        }
+
+        .video-player-box iframe,
+        .video-player-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-info-box {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-info-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-info-box::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 4px;
+        }
+
+        .video-info-box::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 4px;
+        }
+
+        .video-info-badge {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+        }
+
+        .video-info-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .video-info-subtitle {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .video-info-question {
+            font-style: italic;
+            font-size: 0.94rem;
+            color: #7a2222;
+            background-color: #FAF6EF;
+            border-left: 3px solid #7a2222;
+            padding: 0.55rem 0.8rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .video-info-summary {
+            font-size: 0.92rem;
+            text-align: justify;
+            line-height: 1.62;
+            color: var(--text-color);
+        }
+
+        .video-themes-accordion {
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #d8cebe;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .video-themes-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background-color: #FAF6EF;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 5px;
+            padding: 0.55rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .video-themes-toggle-btn:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .video-themes-toggle-btn .themes-chevron {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .video-themes-toggle-btn[aria-expanded="true"] .themes-chevron {
+            transform: rotate(180deg);
+        }
+
+        .video-themes-panel {
+            display: none;
+            margin-top: 0.55rem;
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-radius: 5px;
+            padding: 0.75rem 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-themes-panel.open {
+            display: block;
+        }
+
+        .video-themes-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 3px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 3px;
+        }
+
+        .video-themes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-themes-list li {
+            position: relative;
+            padding-left: 0.95rem;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.48;
+            border-bottom: 1px solid #efe9dd;
+            padding-bottom: 0.4rem;
+        }
+
+        .video-themes-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .video-themes-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #7a2222;
+        }
+
+        .video-themes-plain {
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.52;
+            white-space: pre-line;
+        }
+
+        /* Section texte intégral si renseignée */
+        .article-body-text {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-radius: 6px;
+            padding: 1.75rem;
+        }
+
+        .article-body-text p {
+            margin-bottom: 1.15rem;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        .article-body-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-body-text h1,
+        .abstract-card h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .article-body-text h2,
+        .abstract-card h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .abstract-card h1:first-child,
+        .abstract-card h2:first-child,
+        .article-body-text h1:first-child,
+        .article-body-text h2:first-child {
+            margin-top: 0;
+        }
+
+        .abstract-card p {
+            margin-bottom: 0.95rem;
+        }
+
+        .abstract-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-callout-box {
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.15rem 0;
+            color: var(--primary-color);
+        }
+
+        .external-link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a2222;
+            text-decoration: none;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            padding: 0.12rem 0.25rem;
+            border-radius: 4px;
+            background-color: rgba(122, 34, 34, 0.08);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .external-link-icon:hover {
+            background-color: #7a2222;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .article-inline-figure {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .article-inline-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #dfd6c7;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .article-inline-video-frame {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .article-inline-video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #11161d;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+        }
+
+        .article-inline-video-wrapper iframe,
+        .article-inline-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .inline-video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #11161d;
+        }
+
+        .inline-video-poster-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .inline-video-poster-overlay:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        .inline-video-poster-btn {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.94);
+            color: #fff;
+            border: 2px solid #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .inline-video-poster-overlay:hover .inline-video-poster-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-figure,
+            .article-inline-video-frame {
+                max-width: 94%;
+            }
+        }
+
+        .status-banner {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        /* Styles harmonisés des fenêtres modales */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-container {
+            background: var(--bg-color);
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid #d4c5b9;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--modal-header-bg);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+
+        .pdf-frame, .video-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 1200px) {
+            .editors-section {
+                width: 85%;
+            }
+            .main-wrapper {
+                padding: 3.2rem 1.5rem 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .editors-section {
+                width: 95%;
+            }
+            .section-header {
+                flex-direction: column;
+            }
+            .section-header-thumb {
+                width: 100%;
+                max-height: 220px;
+            }
+            .section-lead {
+                border-left: none;
+                padding-left: 0;
+            }
+            .article-intro-split,
+            .article-abstract-grid,
+            .video-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top-navbar {
+                padding: 0 0.85rem;
+            }
+            .top-navbar-left {
+                gap: 0.55rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .page-nav-container {
+                left: 0.85rem;
+            }
+            .main-wrapper {
+                padding: 3.1rem 1rem 1.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .editors-section {
+                width: 100%;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                padding: 0 0.6rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.4rem;
+            }
+            .floating-menu-toggle {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.76rem;
+                gap: 0.35rem;
+            }
+            .top-navbar-home-brand {
+                gap: 0.35rem;
+                padding: 0.25rem 0.3rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.76rem;
+                letter-spacing: 0.04em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-right .btn-header {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.74rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-right .btn-header svg {
+                width: 14px;
+                height: 14px;
+            }
+            .page-nav-container {
+                left: 0.6rem;
+            }
+            .page-nav-toggle {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        .site-footer {
+            width: 70%;
+            margin: 3rem auto 0 auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid #dfd6c7;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 1200px) {
+            .site-footer {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .site-footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <!-- Menu déployable intégré dans le coin gauche de la barre fixe -->
+            <div class="floating-menu-container" id="floatingMenuContainer">
+                <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+                    <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu)')">
+                        <img
+                            src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png"
+                            alt="Logo Inclusion sociale"
+                            class="top-navbar-logo"
+                        >
+                        <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+                    </a>
+
+                    <div class="floating-menu-info-section">
+                        <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+                        </div>
+
+                        <div class="floating-menu-card editor-card">
+                            <div class="editor-info">
+                                <h4>Éditeurs</h4>
+                                <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                                <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-menu-nav">
+                        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                                    </svg>
+                                </span>
+                                <span>Articles et vidéos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                <span>Tournages en cours</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span>Sociofinancement</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                <span>À propos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Contact</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Icône d'accueil + INCLUSION SOCIALE à droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-home-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil - INCLUSION SOCIALE')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span class="top-navbar-brand-title">INCLUSION SOCIALE</span>
+            </a>
+        </div>
+
+        <!-- Boutons À propos et Contact dupliqués dans la portion droite de la barre fixe du haut -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-nav-container" id="pageNavContainer">
+        <button type="button" class="page-nav-toggle" id="pageNavToggle" aria-expanded="false" aria-controls="pageNavPanel" onclick="togglePageNav(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <nav class="page-nav-panel" id="pageNavPanel" aria-label="Dans cette page">
+            <a href="#section-titre" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Titre')">Chargement en cours...</a>
+        </nav>
+    </div>
+
+    <!-- Zone de contenu dynamique (70% de la largeur de la page) -->
+    <div class="main-wrapper">
+        <main>
+            <section class="editors-section" id="section-titre" aria-labelledby="titre-heading">
+                <header class="section-header">
+                    <div class="section-header-thumb" id="article-header-thumb" style="display: none;">
+                        <img id="article-header-img" src="" alt="" onerror="document.getElementById('article-header-thumb').style.display='none'">
+                    </div>
+                    <div class="section-header-content">
+                        <div class="section-kicker" id="article-kicker"></div>
+                        <div class="section-header-titles">
+                            <h1 id="titre-heading">En attente de chargement des données...</h1>
+                            <p class="section-lead" id="article-lead" style="display: none;"></p>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="article-dynamic-body">
+                    <div class="status-banner" id="loading-status">Vérification de sécurité en cours...</div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            Conception et réalisation : Photo|Société + Pierre Fraser (PhD) - <span id="footer-timestamp">décembre 2026</span>
+        </footer>
+    </div>
+
+    <!-- Modal Universel (PDF / Vidéo) -->
+    <div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Titre de la fenêtre</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Proposition d'Article / Projet -->
+    <div class="modal-overlay" id="proposalModal" onclick="closeProposalModalOnOutside(event)">
+        <div class="modal-container" style="max-width: 800px; height: auto;">
+            <div class="modal-header">
+                <h3 id="proposalModalTitle">Proposer une captation ou un article / Nous faire part d'un commentaire</h3>
+                <button class="modal-close" onclick="closeProposalModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
+                <form id="proposalForm" onsubmit="submitProposal(event)" style="display: flex; flex-direction: column; gap: 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <input type="hidden" id="propCategory" value="article">
+                    <div>
+                        <label for="propName" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre nom</label>
+                        <input type="text" id="propName" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propEmail" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre courriel</label>
+                        <input type="email" id="propEmail" required style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propTitle" id="propTitleLabel" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Que désirez-vous nous communiquer ?</label>
+                        <input type="text" id="propTitle" required placeholder="Ex: Analyse de l'accessibilité urbaine..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propDesc" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Description ou résumé</label>
+                        <textarea id="propDesc" rows="4" required placeholder="Décrivez votre proposition en quelques lignes..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: #7a2222; color: #fff; border: none; padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#5e1a1a'" onmouseout="this.style.backgroundColor='#7a2222'">Envoyer la proposition</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+        const SHEETS_DATA_API_URL = "https://script.google.com/macros/s/AKfycbw7CTFqz-4-F2Jt2q6-3nf5QSYZGB-iVuDZzSiXd13wsozyaWdnj2E6Beqa5lsfdAdb/exec";
+
+        // Stockage global des données lues depuis toutes les feuilles
+        window.SHEET_DATABASE = {
+            collaborateurs: [],
+            articles: [],
+            videos: [],
+            rawSheets: {}
+        };
+
+        // État du slider et de la vidéo active
+        let CURRENT_ARTICLE_VIDEOS = [];
+        let SLIDER_START_INDEX = 0;
+        let ACTIVE_VIDEO_INDEX = 0;
+
+        function sendLog(type, target) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, target: target })
+            }).catch(error => {
+                console.error("Erreur lors de l'enregistrement du log :", error);
+            });
+        }
+
+        function extractDriveFileId(url) {
+            if (!url || typeof url !== "string") return "";
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : "";
+        }
+
+        function formatDriveImageUrl(url) {
+            const id = extractDriveFileId(url);
+            return id ? `https://lh3.googleusercontent.com/d/${id}` : (url ? String(url).trim() : "");
+        }
+
+        function formatDriveVideoEmbedUrl(url, autoplay) {
+            if (!url) return "";
+            const trimmed = String(url).trim();
+            const id = extractDriveFileId(trimmed);
+            if (id) {
+                return autoplay
+                    ? `https://drive.google.com/file/d/${id}/preview?autoplay=1`
+                    : `https://drive.google.com/file/d/${id}/preview`;
+            }
+            const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) {
+                return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0${autoplay ? "&autoplay=1" : ""}`;
+            }
+            const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+            if (vimeoMatch) {
+                return `https://player.vimeo.com/video/${vimeoMatch[1]}${autoplay ? "?autoplay=1" : ""}`;
+            }
+            return trimmed;
+        }
+
+        function isDirectVideoFile(url) {
+            if (!url) return false;
+            return /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url).trim());
+        }
+
+        function getField(row, fieldName) {
+            if (!row || typeof row !== "object") return "";
+            if (row[fieldName] !== undefined && row[fieldName] !== null) {
+                return String(row[fieldName]).trim();
+            }
+            const target = fieldName.trim().toLowerCase();
+            const key = Object.keys(row).find(k => k.trim().toLowerCase() === target);
+            return (key && row[key] !== undefined && row[key] !== null) ? String(row[key]).trim() : "";
+        }
+
+        function normalizeSheetText(val) {
+            if (val === null || val === undefined) return "";
+            return String(val)
+                .replace(/\\r\\n/g, "\n")
+                .replace(/\\n/g, "\n")
+                .replace(/\u0000/g, "");
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function buildExternalLinkIconHtml(href) {
+            const safeHref = escapeHtml(href);
+            return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (${safeHref})" aria-label="Lien externe" onclick="sendLog('Clic lien externe', '${safeHref}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>`;
+        }
+
+        function playInlineArticleVideo(overlayEl) {
+            const wrapper = overlayEl.parentElement;
+            if (!wrapper) return;
+            const rawVideoUrl = wrapper.getAttribute("data-video-url") || "";
+            const posterUrl = wrapper.getAttribute("data-poster-url") || "";
+            if (!rawVideoUrl) return;
+
+            if (isDirectVideoFile(rawVideoUrl)) {
+                wrapper.innerHTML = `<video controls autoplay playsinline ${posterUrl ? `poster="${escapeHtml(posterUrl)}"` : ""} src="${escapeHtml(rawVideoUrl)}"></video>`;
+            } else {
+                const embedUrl = formatDriveVideoEmbedUrl(rawVideoUrl, true);
+                wrapper.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" title="Lecteur vidéo de l'article" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+            }
+            sendLog("Lecture vidéo intégrée (Texte)", rawVideoUrl);
+        }
+
+        function buildInlineVideoFrameHtml(rawVideoUrl, rawThumbUrl) {
+            const cleanVideoUrl = (rawVideoUrl || "").trim();
+            const formattedThumbUrl = rawThumbUrl ? formatDriveImageUrl(rawThumbUrl.trim()) : "";
+            const safeVideoAttr = escapeHtml(cleanVideoUrl);
+            const safeThumbAttr = escapeHtml(formattedThumbUrl);
+
+            if (formattedThumbUrl) {
+                return `<figure class="article-inline-video-frame"><div class="article-inline-video-wrapper" data-video-url="${safeVideoAttr}" data-poster-url="${safeThumbAttr}"><div class="inline-video-poster-overlay" role="button" tabindex="0" aria-label="Lire la vidéo" onclick="playInlineArticleVideo(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineArticleVideo(this);}"><img src="${safeThumbAttr}" alt="Vignette de la vidéo" loading="lazy"><div class="inline-video-poster-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div></div></figure>`;
+            }
+
+            if (isDirectVideoFile(cleanVideoUrl)) {
+                return `<figure class="article-inline-video-frame"><div class="article-inline-video-wrapper"><video controls playsinline src="${safeVideoAttr}"></video></div></figure>`;
+            }
+
+            const embedUrl = formatDriveVideoEmbedUrl(cleanVideoUrl, false);
+            return `<figure class="article-inline-video-frame"><div class="article-inline-video-wrapper"><iframe src="${escapeHtml(embedUrl)}" title="Lecteur vidéo de l'article" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></figure>`;
+        }
+
+        function formatInlineContent(rawText) {
+            if (!rawText) return "";
+            let str = String(rawText);
+
+            // Traiter la mention [vidéo: URL ; vignette: URL] si présente dans le texte
+            const preservedVideos = [];
+            str = str.replace(/\[vid[ée]o\s*:\s*([^;\]]+?)(?:\s*;\s*vignette\s*:\s*([^\]]*))?\]/gi, (_, rawVidUrl, rawThumbUrl) => {
+                const videoHtml = buildInlineVideoFrameHtml(rawVidUrl || "", rawThumbUrl || "");
+                const token = `___INLINEVID_${preservedVideos.length}___`;
+                preservedVideos.push(videoHtml);
+                return token;
+            });
+
+            // Traiter la mention [image: URL] si présente dans le texte
+            const preservedImages = [];
+            str = str.replace(/\[image\s*:\s*([^\]]+)\]/gi, (_, rawImgUrl) => {
+                const imgSrc = formatDriveImageUrl(rawImgUrl.trim());
+                const safeSrc = escapeHtml(imgSrc);
+                const imgHtml = `<figure class="article-inline-figure"><img src="${safeSrc}" alt="Illustration de l'article" loading="lazy"></figure>`;
+                const token = `___INLINEIMG_${preservedImages.length}___`;
+                preservedImages.push(imgHtml);
+                return token;
+            });
+
+            // Préserver les hyperliens HTML en dur (<a href="...">...</a>) et ajouter l'icône de lien externe à la fin
+            const preservedAnchors = [];
+            str = str.replace(/<a\b([^>]*?)>([\s\S]*?)<\/a>/gi, (fullMatch, attrs, innerText) => {
+                const hrefMatch = attrs.match(/href\s*=\s*["']([^"']+)["']/i);
+                const href = hrefMatch ? hrefMatch[1].trim() : "";
+                const iconHtml = href ? buildExternalLinkIconHtml(href) : "";
+                const token = `___HTMLANCHOR_${preservedAnchors.length}___`;
+                preservedAnchors.push(`${fullMatch}${iconHtml}`);
+                return token;
+            });
+
+            // Préserver les balises HTML de formatage existantes (ex: <b>, <strong>, <i>, <em>, <u>, <br>, <span>, etc.)
+            const preservedTags = [];
+            str = str.replace(/<\/?(b|strong|i|em|u|s|del|mark|sub|sup|small|span|br)(\s+[^>]*)?>/gi, (match) => {
+                const token = `___HTMLTAG_${preservedTags.length}___`;
+                preservedTags.push(match);
+                return token;
+            });
+
+            // Préserver le formatage Markdown en ligne (**gras**, *italique*, __souligné__)
+            const preservedMd = [];
+            str = str.replace(/\*\*(.+?)\*\*/g, (_, inner) => {
+                const token = `___MD_${preservedMd.length}___`;
+                preservedMd.push(`<strong>${escapeHtml(inner)}</strong>`);
+                return token;
+            });
+            str = str.replace(/__(.+?)__/g, (_, inner) => {
+                const token = `___MD_${preservedMd.length}___`;
+                preservedMd.push(`<u>${escapeHtml(inner)}</u>`);
+                return token;
+            });
+            str = str.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, (_, prefix, inner) => {
+                const token = `___MD_${preservedMd.length}___`;
+                preservedMd.push(`${prefix}<em>${escapeHtml(inner)}</em>`);
+                return token;
+            });
+
+            // Transformer tout hyperlien entre parenthèses (http://... ou https://... ou www....) en icône de lien externe
+            const preservedLinks = [];
+            str = str.replace(/\(\s*((?:https?:\/\/|www\.)[^\s)]+)\s*\)/gi, (_, rawUrl) => {
+                const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+                const iconHtml = buildExternalLinkIconHtml(href);
+                const token = `___EXTLINK_${preservedLinks.length}___`;
+                preservedLinks.push(iconHtml);
+                return token;
+            });
+
+            // Si un hyperlien en dur brut (http://..., https://... ou www....) apparaît dans le texte, ajouter l'icône de lien externe à la fin
+            str = str.replace(/(^|[\s>])((?:https?:\/\/|www\.)[^\s<)]+?)([.,;:!?])?(?=$|[\s<])/gi, (_, prefix, rawUrl, trailingPunct) => {
+                const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+                const safeHref = escapeHtml(href);
+                const safeLabel = escapeHtml(rawUrl);
+                const iconHtml = buildExternalLinkIconHtml(href);
+                const punct = trailingPunct ? escapeHtml(trailingPunct) : "";
+                const linkWithIcon = `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" style="color: #7a2222; text-decoration: underline;" onclick="sendLog('Clic lien externe', '${safeHref}')">${safeLabel}</a>${iconHtml}${punct}`;
+                const token = `___EXTLINK_${preservedLinks.length}___`;
+                preservedLinks.push(linkWithIcon);
+                return `${prefix}${token}`;
+            });
+
+            // Échapper le reste du texte brut
+            str = escapeHtml(str);
+
+            // Restaurer les éléments préservés
+            preservedLinks.forEach((linkHtml, idx) => {
+                str = str.replace(`___EXTLINK_${idx}___`, linkHtml);
+            });
+            preservedMd.forEach((mdHtml, idx) => {
+                str = str.replace(`___MD_${idx}___`, mdHtml);
+            });
+            preservedTags.forEach((tagHtml, idx) => {
+                str = str.replace(`___HTMLTAG_${idx}___`, tagHtml);
+            });
+            preservedAnchors.forEach((anchorHtml, idx) => {
+                str = str.replace(`___HTMLANCHOR_${idx}___`, anchorHtml);
+            });
+            preservedImages.forEach((imgHtml, idx) => {
+                str = str.replace(`___INLINEIMG_${idx}___`, imgHtml);
+            });
+            preservedVideos.forEach((vidHtml, idx) => {
+                str = str.replace(`___INLINEVID_${idx}___`, vidHtml);
+            });
+
+            return str;
+        }
+
+        function formatRichText(text) {
+            if (!text) return "";
+            const clean = normalizeSheetText(text);
+            const lines = clean.split(/\r?\n/);
+            return lines.map(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return "";
+
+                // Ligne contenant uniquement [vidéo: URL ; vignette: URL] -> afficher directement l'encadré vidéo sans balise <p> englobante
+                const standaloneVidMatch = trimmed.match(/^\[vid[ée]o\s*:\s*([^;\]]+?)(?:\s*;\s*vignette\s*:\s*([^\]]*))?\]$/i);
+                if (standaloneVidMatch) {
+                    return buildInlineVideoFrameHtml(standaloneVidMatch[1] || "", standaloneVidMatch[2] || "");
+                }
+
+                // Ligne contenant uniquement [image: URL] -> afficher directement l'image sans balise <p> englobante
+                const standaloneImgMatch = trimmed.match(/^\[image\s*:\s*([^\]]+)\]$/i);
+                if (standaloneImgMatch) {
+                    const imgSrc = formatDriveImageUrl(standaloneImgMatch[1].trim());
+                    return `<figure class="article-inline-figure"><img src="${escapeHtml(imgSrc)}" alt="Illustration de l'article" loading="lazy"></figure>`;
+                }
+
+                // Ligne commençant par "{" et se terminant par "}" -> encadré
+                if (trimmed.startsWith("{") && trimmed.endsWith("}") && trimmed.length >= 2) {
+                    const inner = trimmed.slice(1, -1).trim();
+                    return `<div class="text-callout-box">${formatInlineContent(inner)}</div>`;
+                }
+
+                // Début de ligne : "***" = <h1>, "**" = <h2>, "*" = <h1>
+                if (/^\*{3}(?!\*)/.test(trimmed)) {
+                    const content = trimmed.replace(/^\*{3}\s*/, "");
+                    return `<h1>${formatInlineContent(content)}</h1>`;
+                }
+                if (/^\*{2}(?!\*)/.test(trimmed) && !/^\*\*[^*]+\*\*$/.test(trimmed)) {
+                    const content = trimmed.replace(/^\*{2}\s*/, "");
+                    return `<h2>${formatInlineContent(content)}</h2>`;
+                }
+                if (/^\*(?!\*)/.test(trimmed) && !/^\*[^*]+\*$/.test(trimmed)) {
+                    const content = trimmed.replace(/^\*\s*/, "");
+                    return `<h1>${formatInlineContent(content)}</h1>`;
+                }
+
+                return `<p>${formatInlineContent(trimmed)}</p>`;
+            }).join("");
+        }
+
+        function findSheetCaseInsensitive(sheetsObj, targetNames) {
+            if (!sheetsObj || typeof sheetsObj !== "object") return [];
+            const keys = Object.keys(sheetsObj);
+            for (const target of targetNames) {
+                const exact = sheetsObj[target];
+                if (Array.isArray(exact)) return exact;
+                const foundKey = keys.find(k => k.trim().toLowerCase() === target.trim().toLowerCase());
+                if (foundKey && Array.isArray(sheetsObj[foundKey])) {
+                    return sheetsObj[foundKey];
+                }
+            }
+            return [];
+        }
+
+        /**
+         * Lit tous les champs de toutes les feuilles (Collaborateurs, Articles, Vidéos, etc.)
+         * avec gestion explicite du délai d'attente (timeout) et diagnostic détaillé.
+         */
+        async function fetchAllSheetData(timeoutMs = 15000) {
+            console.info("[InclusionSociale] Début du chargement depuis :", SHEETS_DATA_API_URL);
+            const controller = new AbortController();
+            const timerId = setTimeout(() => controller.abort(), timeoutMs);
+
+            let response;
+            try {
+                response = await fetch(SHEETS_DATA_API_URL, {
+                    method: "GET",
+                    signal: controller.signal
+                });
+            } catch (networkErr) {
+                clearTimeout(timerId);
+                if (networkErr.name === "AbortError") {
+                    throw new Error(`Délai dépassé (${timeoutMs / 1000} s) : le serveur Google Apps Script n'a pas répondu à temps.`);
+                }
+                const isLocalFile = window.location.protocol === "file:";
+                throw new Error(
+                    `Échec réseau ou blocage CORS (${networkErr.message}).` +
+                    (isLocalFile ? " Note : la page est ouverte en local (file://), certains navigateurs ou extensions bloquent les requêtes fetch externes." : "")
+                );
+            }
+            clearTimeout(timerId);
+
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP ${response.status} (${response.statusText || "réponse invalide"})`);
+            }
+
+            const rawText = await response.text();
+            let payload;
+            try {
+                payload = JSON.parse(rawText);
+            } catch (parseErr) {
+                const preview = rawText.slice(0, 180).replace(/\s+/g, " ");
+                throw new Error(`La réponse reçue n'est pas un JSON valide (${parseErr.message}). Aperçu : "${preview}..."`);
+            }
+
+            if (payload && payload.error) {
+                throw new Error(`Erreur retournée par Apps Script : ${payload.error}`);
+            }
+
+            const sheets = (payload && typeof payload.sheets === "object" && payload.sheets !== null)
+                ? payload.sheets
+                : payload;
+
+            window.SHEET_DATABASE.rawSheets = sheets || {};
+            window.SHEET_DATABASE.collaborateurs = findSheetCaseInsensitive(sheets, ["Collaborateurs", "Auteurs"]);
+            window.SHEET_DATABASE.articles = findSheetCaseInsensitive(sheets, ["Articles", "Article"]);
+            window.SHEET_DATABASE.videos = findSheetCaseInsensitive(sheets, ["Vidéos", "Videos", "Vidéo", "Video"]);
+
+            console.info("[InclusionSociale] Feuilles détectées :", Object.keys(window.SHEET_DATABASE.rawSheets));
+            console.info("[InclusionSociale] Compteurs -> Articles:", window.SHEET_DATABASE.articles.length, "| Collaborateurs:", window.SHEET_DATABASE.collaborateurs.length, "| Vidéos:", window.SHEET_DATABASE.videos.length);
+
+            return window.SHEET_DATABASE;
+        }
+
+        function resolveTargetArticle(articles) {
+            // La feuille "Articles" fait foi de tout
+            const validArticles = (articles || []).filter(a => getField(a, "idArticle") || getField(a, "Titre"));
+            if (validArticles.length === 0) {
+                return { article: null, warning: "La feuille 'Articles' est vide ou introuvable dans la réponse JSON." };
+            }
+
+            // Lecture insensible à la casse de ?idarticle=..., ?idArticle=..., ?id=... ou #idarticle=...
+            const params = new URLSearchParams(window.location.search);
+            let idParam = "";
+            for (const [key, value] of params.entries()) {
+                const k = key.trim().toLowerCase();
+                if (k === "idarticle" || k === "id" || k === "article") {
+                    idParam = value.trim();
+                    break;
+                }
+            }
+            if (!idParam && window.location.hash) {
+                const hashClean = window.location.hash.replace(/^#/, "");
+                if (hashClean.includes("=")) {
+                    const hashParams = new URLSearchParams(hashClean);
+                    for (const [key, value] of hashParams.entries()) {
+                        const k = key.trim().toLowerCase();
+                        if (k === "idarticle" || k === "id" || k === "article") {
+                            idParam = value.trim();
+                            break;
+                        }
+                    }
+                } else if (hashClean && !hashClean.startsWith("section-")) {
+                    idParam = hashClean.trim();
+                }
+            }
+            if (idParam) {
+                const foundById = validArticles.find(a => getField(a, "idArticle").toLowerCase() === idParam.trim().toLowerCase());
+                if (foundById) {
+                    return { article: foundById, warning: "" };
+                }
+                const availableIds = validArticles.map(a => getField(a, "idArticle")).filter(Boolean).join(", ");
+                return {
+                    article: validArticles[0],
+                    warning: `L'identifiant demandé dans l'URL ("${idParam}") est introuvable dans la feuille 'Articles'. Affichage du premier article par défaut. Identifiants disponibles : ${availableIds || "aucun"}.`
+                };
+            }
+
+            const currentFile = window.location.pathname.split("/").pop();
+            if (currentFile && !currentFile.startsWith("fichier")) {
+                const foundByFile = validArticles.find(a => getField(a, "Fichier").toLowerCase() === currentFile.toLowerCase());
+                if (foundByFile) {
+                    return { article: foundByFile, warning: "" };
+                }
+            }
+
+            return { article: validArticles[0], warning: "" };
+        }
+
+        function getVisibleThumbCount() {
+            if (window.innerWidth <= 600) return 1;
+            if (window.innerWidth <= 960) return 2;
+            return 3;
+        }
+
+        function renderVideoSlider() {
+            const trackEl = document.getElementById("video-slider-track");
+            const prevBtn = document.getElementById("slider-prev-btn");
+            const nextBtn = document.getElementById("slider-next-btn");
+            if (!trackEl || CURRENT_ARTICLE_VIDEOS.length === 0) return;
+
+            const visibleCount = getVisibleThumbCount();
+            const maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+            if (SLIDER_START_INDEX > maxStart) SLIDER_START_INDEX = maxStart;
+            if (SLIDER_START_INDEX < 0) SLIDER_START_INDEX = 0;
+
+            const slice = CURRENT_ARTICLE_VIDEOS.slice(SLIDER_START_INDEX, SLIDER_START_INDEX + visibleCount);
+
+            trackEl.innerHTML = slice.map((vid, offset) => {
+                const realIndex = SLIDER_START_INDEX + offset;
+                const isActive = realIndex === ACTIVE_VIDEO_INDEX;
+                const vTitle = String(vid["Titre"] || `Capsule ${realIndex + 1}`).trim();
+                const vThumb = formatDriveImageUrl(vid["Vignette"]);
+                const rankLabel = String(vid["Rang"] || (realIndex + 1)).trim();
+
+                return `
+                    <div class="video-thumb-card ${isActive ? "active" : ""}" role="button" tabindex="0" aria-pressed="${isActive ? "true" : "false"}" onclick="selectVideo(${realIndex}, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(${realIndex}, true);}">
+                        <div class="video-thumb-media">
+                            ${vThumb ? `<img src="${escapeHtml(vThumb)}" alt="${escapeHtml(vTitle)}" onerror="this.style.display='none'">` : ""}
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule ${escapeHtml(rankLabel)}</span>
+                            <div class="video-thumb-title">${escapeHtml(vTitle)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            if (prevBtn) prevBtn.disabled = SLIDER_START_INDEX === 0;
+            if (nextBtn) nextBtn.disabled = SLIDER_START_INDEX >= maxStart;
+        }
+
+        function slideVideos(direction) {
+            if (CURRENT_ARTICLE_VIDEOS.length === 0) return;
+            const visibleCount = getVisibleThumbCount();
+            const maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+            SLIDER_START_INDEX = Math.min(maxStart, Math.max(0, SLIDER_START_INDEX + direction));
+            renderVideoSlider();
+        }
+
+        function selectVideo(index, autoplay) {
+            if (!CURRENT_ARTICLE_VIDEOS[index]) return;
+            ACTIVE_VIDEO_INDEX = index;
+            const vid = CURRENT_ARTICLE_VIDEOS[index];
+
+            const playerContainer = document.getElementById("main-video-player");
+            const infoContainer = document.getElementById("main-video-info");
+
+            const rawVideoUrl = String(vid["Vidéo"] || "").trim();
+            const vTitle = String(vid["Titre"] || `Capsule ${index + 1}`).trim();
+            const vSubtitle = String(vid["Sous-titre"] || "").trim();
+            const vQuestion = String(vid["Question"] || "").trim();
+            const vSummary = String(vid["Résumé"] || "").trim();
+            const vThemes = String(vid["Thèmes"] || "").trim();
+            const vThumb = formatDriveImageUrl(vid["Vignette"]);
+            const rankLabel = String(vid["Rang"] || (index + 1)).trim();
+
+            if (playerContainer) {
+                if (isDirectVideoFile(rawVideoUrl)) {
+                    playerContainer.innerHTML = `<video controls ${autoplay ? "autoplay" : ""} playsinline ${vThumb ? `poster="${escapeHtml(vThumb)}"` : ""} src="${escapeHtml(rawVideoUrl)}"></video>`;
+                } else if (rawVideoUrl) {
+                    const embedUrl = formatDriveVideoEmbedUrl(rawVideoUrl, autoplay);
+                    playerContainer.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(vTitle)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+                } else {
+                    playerContainer.innerHTML = `<div style="color:#fff;padding:1.5rem;text-align:center;">Aucune source vidéo disponible pour cette capsule.</div>`;
+                }
+            }
+
+            if (infoContainer) {
+                const themesHtml = buildVideoThemesHtml(vThemes);
+                infoContainer.innerHTML = `
+                    <h3 class="video-info-title">${escapeHtml(vTitle)}</h3>
+                    ${vSubtitle ? `<div class="video-info-subtitle">${escapeHtml(vSubtitle)}</div>` : ""}
+                    ${vQuestion ? `<div class="video-info-question"><strong>Question :</strong> « ${escapeHtml(vQuestion)} »</div>` : ""}
+                    ${vSummary ? `<div class="video-info-summary"><strong>Résumé :</strong> ${escapeHtml(vSummary)}</div>` : ""}
+                    ${themesHtml}
+                `;
+            }
+
+            syncVideoShowcaseHeight();
+            renderVideoSlider();
+
+            if (autoplay) {
+                sendLog("Lecture capsule vidéo", vTitle);
+            }
+        }
+
+        function buildVideoThemesHtml(rawThemes) {
+            return "";
+        }
+
+        function toggleVideoThemes(btn) {
+            const panel = btn.nextElementSibling;
+            if (!panel) return;
+            const isOpening = !panel.classList.contains("open");
+            panel.classList.toggle("open", isOpening);
+            btn.setAttribute("aria-expanded", isOpening ? "true" : "false");
+            syncVideoShowcaseHeight();
+        }
+
+        function syncVideoShowcaseHeight() {
+            const playerBox = document.getElementById("main-video-player");
+            const infoBox = document.getElementById("main-video-info");
+            if (!playerBox || !infoBox) return;
+
+            if (window.innerWidth <= 960) {
+                infoBox.style.height = "auto";
+                infoBox.style.maxHeight = "420px";
+                return;
+            }
+
+            const playerHeight = playerBox.getBoundingClientRect().height;
+            if (playerHeight > 0) {
+                infoBox.style.height = `${Math.round(playerHeight)}px`;
+                infoBox.style.maxHeight = `${Math.round(playerHeight)}px`;
+            }
+        }
+
+        function buildExpandableAbstractHtml(text, fallbackText, moreLabel, lessLabel) {
+            if (!text) return escapeHtml(fallbackText);
+            const clean = normalizeSheetText(text).trim();
+            const plainWords = clean.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean);
+            const fullHtml = formatRichText(clean);
+            if (plainWords.length <= 60) {
+                return `<div>${fullHtml}</div>`;
+            }
+            const shortRaw = clean.split(/\s+/).slice(0, 60).join(" ") + "…";
+            const shortHtml = formatRichText(shortRaw);
+            return `
+                <div class="abstract-text-content" data-state="collapsed" data-short="${escapeHtml(shortHtml)}" data-full="${escapeHtml(fullHtml)}">${shortHtml}</div>
+                <button type="button" class="abstract-toggle-btn" data-more="${escapeHtml(moreLabel)}" data-less="${escapeHtml(lessLabel)}" onclick="toggleAbstractText(this)">${escapeHtml(moreLabel)}</button>
+            `;
+        }
+
+        function toggleAbstractText(btn) {
+            const card = btn.parentElement;
+            const textEl = card.querySelector(".abstract-text-content");
+            if (!textEl) return;
+            const isCollapsed = textEl.getAttribute("data-state") === "collapsed";
+            if (isCollapsed) {
+                textEl.innerHTML = textEl.getAttribute("data-full");
+                textEl.setAttribute("data-state", "expanded");
+                btn.textContent = btn.getAttribute("data-less");
+            } else {
+                textEl.innerHTML = textEl.getAttribute("data-short");
+                textEl.setAttribute("data-state", "collapsed");
+                btn.textContent = btn.getAttribute("data-more");
+            }
+        }
+
+        function renderArticlePage(db) {
+            const resolution = resolveTargetArticle(db.articles);
+            const article = resolution.article;
+            const warningMsg = resolution.warning;
+            const container = document.getElementById("article-dynamic-body");
+            const kickerEl = document.getElementById("article-kicker");
+            const headingEl = document.getElementById("titre-heading");
+            const leadEl = document.getElementById("article-lead");
+            const headerThumbEl = document.getElementById("article-header-thumb");
+            const headerImgEl = document.getElementById("article-header-img");
+            const pageNavPanel = document.getElementById("pageNavPanel");
+
+            if (!article) {
+                const availableSheets = Object.keys(db.rawSheets || {}).join(", ") || "aucune";
+                container.innerHTML = `
+                    <div class="status-banner" style="line-height: 1.6;">
+                        <strong>Aucun article trouvé dans la feuille de calcul.</strong><br>
+                        ${escapeHtml(warningMsg)}<br>
+                        <span style="font-size: 0.82rem;">Feuilles détectées dans le flux JSON : <code>${escapeHtml(availableSheets)}</code></span>
+                    </div>
+                `;
+                return;
+            }
+
+            const articleId = getField(article, "idArticle");
+            const categorie = getField(article, "Entête-Catégorie") || getField(article, "Type");
+            const titrePrincipal = getField(article, "Titre") || getField(article, "Entête-Titre") || "Titre";
+            const enteteResume = normalizeSheetText(getField(article, "Entête-Résumé"));
+            const citation = normalizeSheetText(getField(article, "Citation"));
+            const resumeFr = normalizeSheetText(getField(article, "Résumé"));
+            const abstractEn = normalizeSheetText(getField(article, "Abstract"));
+            const texteComplet = normalizeSheetText(getField(article, "Texte"));
+            const imageHero = formatDriveImageUrl(getField(article, "Image"));
+
+            // Mise à jour du titre de l'onglet et de l'en-tête
+            document.title = `${titrePrincipal} | Inclusion sociale`;
+            if (imageHero && headerThumbEl && headerImgEl) {
+                headerImgEl.src = imageHero;
+                headerImgEl.alt = titrePrincipal;
+                headerThumbEl.style.display = "block";
+            } else if (headerThumbEl) {
+                headerThumbEl.style.display = "none";
+            }
+            if (categorie) {
+                kickerEl.textContent = categorie;
+            }
+            headingEl.textContent = titrePrincipal;
+
+            if (enteteResume) {
+                leadEl.textContent = enteteResume;
+                leadEl.style.display = "block";
+            }
+
+            // Identification des auteurs déclarés dans la feuille maître "Articles" et croisement avec "Collaborateurs"
+            const authorNames = [getField(article, "Auteur 1"), getField(article, "Auteur 2"), getField(article, "Auteur 3")]
+                .filter(Boolean);
+
+            const matchedAuthors = authorNames.map(name => {
+                const found = db.collaborateurs.find(c => getField(c, "Nom").toLowerCase() === name.toLowerCase());
+                return found || { Nom: name };
+            });
+
+            let html = warningMsg
+                ? `<div class="status-banner" style="margin-bottom: 1.5rem;">${escapeHtml(warningMsg)}</div>`
+                : "";
+            const navLinks = [`<a href="#section-titre" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Titre')">Titre</a>`];
+
+            // 1. Première section divisée en deux parties : gauche (image article + photo/noms/affiliations auteurs) et droite (citation)
+            navLinks.push(`<a href="#section-presentation" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Auteurs & Citation')">Auteurs &amp; Citation</a>`);
+            const authorsRowsHtml = matchedAuthors.map(author => {
+                const name = getField(author, "Nom");
+                const initials = name.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase();
+                const imgUrl = formatDriveImageUrl(getField(author, "Image"));
+                const affiliation = getField(author, "Affiliation") || getField(author, "Fonction");
+                const rawLink = getField(author, "Lien");
+                const email = getField(author, "email");
+                const href = rawLink ? (/^https?:\/\//i.test(rawLink) ? rawLink : `https://${rawLink}`) : "";
+
+                const emailIconHtml = email
+                    ? `<a href="mailto:${escapeHtml(email)}" class="external-link-icon" title="Envoyer un courriel à ${escapeHtml(name)} (${escapeHtml(email)})" aria-label="Courriel de ${escapeHtml(name)}" onclick="sendLog('Clic courriel auteur', '${escapeHtml(email)}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>`
+                    : "";
+                const linkIconHtml = href
+                    ? buildExternalLinkIconHtml(href)
+                    : "";
+
+                return `
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="Photo de ${escapeHtml(name)}" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHtml(initials)}';">` : escapeHtml(initials)}
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">${escapeHtml(name)}${emailIconHtml}${linkIconHtml}</div>
+                            ${affiliation ? `<div class="article-author-affiliation">${escapeHtml(affiliation)}</div>` : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            html += `
+                <section class="article-intro-split" id="section-presentation">
+                    <div class="article-intro-left">
+                        ${authorsRowsHtml ? `<div class="article-authors-list">${authorsRowsHtml}</div>` : ""}
+                    </div>
+                    <div class="article-intro-right">
+                        <div>
+                            <div class="citation-label">Citation de l'article</div>
+                            <div class="citation-text">${citation ? escapeHtml(citation) : "Citation non renseignée."}</div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // 2. Section suivante : deux cases (gauche Résumé, droite Abstract)
+            if (resumeFr || abstractEn) {
+                navLinks.push(`<a href="#section-resumes" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Résumé & Abstract')">Résumé &amp; Abstract</a>`);
+                html += `
+                    <section class="article-block" id="section-resumes">
+                        <h2 class="article-block-title">Résumé et Abstract</h2>
+                        <div class="article-abstract-grid">
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading">Résumé</span>
+                                ${buildExpandableAbstractHtml(resumeFr, "Non disponible.", "Afficher plus", "Afficher moins")}
+                            </div>
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading">Abstract</span>
+                                ${buildExpandableAbstractHtml(abstractEn, "Not available.", "Afficher plus", "Afficher moins")}
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+
+            // 3. Section suivante : slider de vignettes (3 vignettes + boutons gauche/droite) et sous le slider lecteur vidéo + informations
+            // La feuille "Articles" fait foi : on prend l'identifiant déclaré dans "Articles" (colonne Vidéos ou idArticle)
+            const videoKey = getField(article, "Vidéos") || articleId;
+            CURRENT_ARTICLE_VIDEOS = db.videos
+                .filter(v => getField(v, "idArticle").toLowerCase() === videoKey.toLowerCase())
+                .sort((a, b) => Number(getField(a, "Rang") || 0) - Number(getField(b, "Rang") || 0));
+
+            if (CURRENT_ARTICLE_VIDEOS.length > 0) {
+                navLinks.push(`<a href="#section-videos" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Capsules vidéo')">Capsules vidéo (${CURRENT_ARTICLE_VIDEOS.length})</a>`);
+                html += `
+                    <section class="article-block" id="section-videos">
+                        <h2 class="article-block-title">Capsules vidéo associées</h2>
+
+                        <div class="video-slider-wrapper">
+                            <button type="button" class="slider-arrow-btn" id="slider-prev-btn" aria-label="Vignettes précédentes" onclick="slideVideos(-1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+
+                            <div class="video-thumbs-grid" id="video-slider-track"></div>
+
+                            <button type="button" class="slider-arrow-btn" id="slider-next-btn" aria-label="Vignettes suivantes" onclick="slideVideos(1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+
+                        <div class="video-showcase-grid">
+                            <div class="video-player-box" id="main-video-player"></div>
+                            <div class="video-info-box" id="main-video-info"></div>
+                        </div>
+                    </section>
+                `;
+            }
+
+            // 4. Si le champ "Texte" est renseigné, afficher le champ texte
+            if (texteComplet) {
+                navLinks.push(`<a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a>`);
+                html += `
+                    <section class="article-block" id="section-texte">
+                        <h2 class="article-block-title">Texte</h2>
+                        <div class="article-body-text">${formatRichText(texteComplet)}</div>
+                    </section>
+                `;
+            }
+
+            container.innerHTML = html;
+            pageNavPanel.innerHTML = navLinks.join("");
+
+            // À l'ouverture de la page, afficher la première vidéo dans le player
+            if (CURRENT_ARTICLE_VIDEOS.length > 0) {
+                SLIDER_START_INDEX = 0;
+                selectVideo(0, false);
+            }
+        }
+
+        window.addEventListener('resize', function() {
+            if (CURRENT_ARTICLE_VIDEOS.length > 0) {
+                renderVideoSlider();
+                syncVideoShowcaseHeight();
+            }
+        });
+
+        async function initArticleLoader() {
+            const container = document.getElementById("article-dynamic-body");
+            if (container) {
+                container.innerHTML = `<div class="status-banner" id="loading-status">Vérification de sécurité en cours...</div>`;
+            }
+            try {
+                const db = await fetchAllSheetData(15000);
+                renderArticlePage(db);
+                sendLog("Ouverture", document.title || "Article");
+            } catch (error) {
+                console.error("[InclusionSociale] Erreur lors de la vérification de sécurité.", error);
+                if (container) {
+                    container.innerHTML = `
+                        <div class="status-banner" style="line-height: 1.65;">
+                            <strong>Impossible de charger les données depuis Google Sheets</strong><br>
+                            <span>Détail : ${escapeHtml(error.message)}</span><br>
+                            <span style="font-size: 0.82rem; display: inline-block; margin-top: 0.35rem;">
+                                Source interrogée : <a href="${escapeHtml(SHEETS_DATA_API_URL)}" target="_blank" rel="noopener noreferrer" style="color: #7a2222; font-weight: 600;">Problème de sécurité non résolu.</a>
+                            </span><br>
+                            <button type="button" onclick="initArticleLoader()" style="margin-top: 0.75rem; background-color: #7a2222; color: #fff; border: none; border-radius: 5px; padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+                                Réessayer le chargement
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initArticleLoader);
+
+        (function() {
+            const el = document.getElementById('footer-timestamp');
+            if (el) {
+                const now = new Date();
+                const formatted = now.toLocaleDateString('fr-CA', { month: 'long', year: 'numeric' });
+                el.textContent = formatted;
+            }
+        })();
+
+
+        function toggleSubmenu(event, submenuId, arrowId) {
+            event.stopPropagation();
+            const submenu = document.getElementById(submenuId);
+            const arrow = document.getElementById(arrowId);
+            const isOpening = !submenu.classList.contains('open');
+            submenu.classList.toggle('open');
+            arrow.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (isOpening) {
+                sendLog("Ouverture sous-menu", submenuId);
+            }
+        }
+
+        function openModal(type, title, url) {
+            const modal = document.getElementById('mediaModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBodyContent = document.getElementById('modalBodyContent');
+
+            modalTitle.textContent = title;
+            modalBodyContent.innerHTML = '';
+
+            if (type === 'pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.className = 'pdf-frame';
+                iframe.src = url;
+                modalBodyContent.appendChild(iframe);
+            } else if (type === 'video') {
+                const iframe = document.createElement('iframe');
+                iframe.className = 'video-frame';
+                iframe.src = url;
+                iframe.setAttribute('allow', 'autoplay; fullscreen');
+                modalBodyContent.appendChild(iframe);
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            sendLog(`Ouverture ${type}`, title);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('mediaModal');
+            modal.style.display = 'none';
+            document.getElementById('modalBodyContent').innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOutside(event) {
+            const modal = document.getElementById('mediaModal');
+            if (event.target === modal) closeModal();
+        }
+
+        function openProposalModal(type) {
+            const proposalModal = document.getElementById('proposalModal');
+            const titleEl = document.getElementById('proposalModalTitle');
+            const categoryEl = document.getElementById('propCategory');
+            const titleLabelEl = document.getElementById('propTitleLabel');
+            const titleInputEl = document.getElementById('propTitle');
+
+            categoryEl.value = type;
+            titleEl.textContent = "Nous faire part d'un commentaire ou d'une proposition (captation ou article)";
+            titleLabelEl.textContent = "Que voulez-vous nous communiquer ?";
+            titleInputEl.placeholder = "Ex: projet de captation, soumettre un article, faire un commentaire...";
+
+            proposalModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            sendLog("Ouverture formulaire proposition", type);
+        }
+
+        function closeProposalModal() {
+            const proposalModal = document.getElementById('proposalModal');
+            proposalModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeProposalModalOnOutside(event) {
+            const proposalModal = document.getElementById('proposalModal');
+            if (event.target === proposalModal) closeProposalModal();
+        }
+
+        function submitProposal(event) {
+            event.preventDefault();
+            const name = document.getElementById('propName').value;
+            const email = document.getElementById('propEmail').value;
+            const category = document.getElementById('propCategory').value;
+            const title = document.getElementById('propTitle').value;
+            const desc = document.getElementById('propDesc').value;
+
+            sendLog("Soumission proposition", `${category} : ${title}`);
+
+            const typeLabel = category === 'captation' ? 'Proposition de captation' : "Proposition d'article";
+            const subject = encodeURIComponent(`${typeLabel} : ${title}`);
+            const body = encodeURIComponent(`Nom : ${name}
+Courriel : ${email}
+Type : ${typeLabel}
+Titre : ${title}
+
+Description :
+${desc}`);
+
+            window.location.href = `mailto:sociocamera@gmail.com?subject=${subject}&body=${body}`;
+            closeProposalModal();
+        }
+
+        function toggleFloatingMenu(event) {
+            if (event) event.stopPropagation();
+            closePageNav();
+            const panel = document.getElementById('floatingMenuPanel');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            const isOpening = !panel.classList.contains('open');
+            panel.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            if (isOpening) {
+                sendLog('Ouverture menu flottant', 'MENU');
+            }
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floatingMenuPanel');
+            const toggleBtn = document.getElementById('floatingMenuToggle');
+            if (panel && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function togglePageNav(event) {
+            if (event) event.stopPropagation();
+            closeFloatingMenu();
+            const panel = document.getElementById('pageNavPanel');
+            const toggleBtn = document.getElementById('pageNavToggle');
+            const isOpening = !panel.classList.contains('open');
+            panel.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            if (isOpening) {
+                sendLog('Ouverture menu page', 'DANS CETTE PAGE');
+            }
+        }
+
+        function closePageNav() {
+            const panel = document.getElementById('pageNavPanel');
+            const toggleBtn = document.getElementById('pageNavToggle');
+            if (panel && panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', function(event) {
+            const menuContainer = document.getElementById('floatingMenuContainer');
+            if (menuContainer && !menuContainer.contains(event.target)) {
+                closeFloatingMenu();
+            }
+            const pageNavContainer = document.getElementById('pageNavContainer');
+            if (pageNavContainer && !pageNavContainer.contains(event.target)) {
+                closePageNav();
+            }
+        });
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeFloatingMenu();
+                closePageNav();
+                closeModal();
+                closeProposalModal();
+            }
+        });
+    </script>
+</body>
+</html>
