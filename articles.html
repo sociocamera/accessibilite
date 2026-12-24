@@ -429,13 +429,14 @@
             padding-bottom: 1.5rem;
             margin-bottom: 2.25rem;
             display: flex;
-            align-items: stretch;
+            align-items: center;
             gap: 1.5rem;
         }
 
         .section-header-thumb {
-            flex: 0 0 auto;
-            width: 240px;
+            flex: 0 0 30%;
+            width: 30%;
+            aspect-ratio: 16 / 9;
             border-radius: 6px;
             overflow: hidden;
             border: 1px solid #dfd6c7;
@@ -450,7 +451,7 @@
         }
 
         .section-header-content {
-            flex: 1;
+            flex: 1 1 70%;
             min-width: 0;
             display: flex;
             flex-direction: column;
@@ -461,7 +462,7 @@
             display: flex;
             align-items: baseline;
             gap: 1.25rem;
-            flex-wrap: wrap;
+            width: 100%;
         }
 
         .section-kicker {
@@ -474,20 +475,31 @@
             margin-bottom: 0.5rem;
         }
 
-        .section-header h1 {
-            font-size: 2rem;
+        .section-header h5 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #7a2222;
+            line-height: 1.35;
+            margin-bottom: 0;
+            flex: 1 1 100%;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
             font-weight: 400;
-            color: var(--primary-color);
+            color: #000000;
             line-height: 1.28;
             margin-bottom: 0;
-            flex: 1 1 280px;
+            flex: 0 0 calc(50 / 70 * 100% - 0.625rem);
+            min-width: 0;
         }
 
         .section-lead {
             font-size: 1.02rem;
             color: var(--accent-color);
             margin-bottom: 0;
-            flex: 1 1 260px;
+            flex: 0 0 calc(20 / 70 * 100% - 0.625rem);
+            min-width: 0;
             border-left: 2px solid #dfd6c7;
             padding-left: 1.25rem;
         }
@@ -1181,6 +1193,85 @@
             overflow-x: auto;
         }
 
+        .article-inline-visuel {
+            margin: 1.85rem auto;
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: minmax(220px, 44%) 1fr;
+            gap: 1.35rem;
+            align-items: center;
+        }
+
+        .article-inline-visuel-media {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #eae3d5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .article-inline-visuel-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .article-inline-visuel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-visuel-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+        }
+
+        .article-inline-visuel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.32;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin: 0;
+        }
+
+        .article-inline-visuel-text {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 1.65;
+            text-align: justify;
+        }
+
+        .article-inline-visuel-text p {
+            margin-bottom: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .article-inline-visuel-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-visuel {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+
         .article-inline-video-wrapper {
             position: relative;
             width: 100%;
@@ -1375,10 +1466,20 @@
             }
             .section-header {
                 flex-direction: column;
+                align-items: stretch;
             }
             .section-header-thumb {
+                flex: none;
                 width: 100%;
-                max-height: 220px;
+                aspect-ratio: 16 / 9;
+            }
+            .section-header-titles {
+                flex-direction: column;
+            }
+            .section-header h2,
+            .section-lead {
+                flex: none;
+                width: 100%;
             }
             .section-lead {
                 border-left: none;
@@ -1644,7 +1745,7 @@
                     <div class="section-header-content">
                         <div class="section-kicker" id="article-kicker"></div>
                         <div class="section-header-titles">
-                            <h4 id="titre-heading" style="color: #7a2222;">Connexion sécurisée en cours...<span class="security-progress-wrapper" id="loading-status" role="progressbar" aria-label="Chargement en cours"><span class="security-progress-bar"></span></span></h4>
+                            <h5 id="titre-heading" style="color: #7a2222;">Connexion sécurisée en cours...<span class="security-progress-wrapper" id="loading-status" role="progressbar" aria-label="Chargement en cours"><span class="security-progress-bar"></span></span></h5>
                             <p class="section-lead" id="article-lead" style="display: none;"></p>
                         </div>
                     </div>
@@ -1711,6 +1812,7 @@
             articles: [],
             videos: [],
             cartes: [],
+            visuels: [],
             rawSheets: {}
         };
 
@@ -1944,7 +2046,34 @@
             return str;
         }
 
-        function formatRichText(text, articleCartes = []) {
+        function buildInlineVisuelHtml(visuelRow, rankLabel) {
+            const rawImg = getField(visuelRow, "VisuelLink") || getField(visuelRow, "VisuelImage") || getField(visuelRow, "Image") || getField(visuelRow, "Vignette") || getField(visuelRow, "URL") || getField(visuelRow, "Lien");
+            const imgSrc = formatDriveImageUrl(rawImg);
+            const titre = normalizeSheetText(getField(visuelRow, "VisuelTitre"));
+            const texte = normalizeSheetText(getField(visuelRow, "VisuelTexte"));
+            const rang = getField(visuelRow, "VisuelRang") || rankLabel;
+
+            const mediaHtml = imgSrc
+                ? `<div class="article-inline-visuel-media"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(titre || `Visuel ${rang}`)}" loading="lazy"></div>`
+                : `<div class="article-inline-visuel-media" style="padding:2rem;text-align:center;color:#7a2222;font-size:0.85rem;">Image non disponible</div>`;
+
+            const formattedTexte = texte
+                ? texte.split(/\r?\n/).filter(l => l.trim()).map(l => `<p>${formatInlineContent(l.trim())}</p>`).join("")
+                : "";
+
+            return `
+                <aside class="article-inline-visuel" data-visuel-rang="${escapeHtml(rang)}">
+                    ${mediaHtml}
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel ${escapeHtml(rang)}</span>
+                        ${titre ? `<h3 class="article-inline-visuel-title">${formatInlineContent(titre)}</h3>` : ""}
+                        ${formattedTexte ? `<div class="article-inline-visuel-text">${formattedTexte}</div>` : ""}
+                    </div>
+                </aside>
+            `;
+        }
+
+        function formatRichText(text, articleCartes = [], articleVisuels = []) {
             if (!text) return "";
             const clean = normalizeSheetText(text);
             const lines = clean.split(/\r?\n/);
@@ -2005,6 +2134,21 @@
                     return;
                 }
 
+                // Ligne contenant uniquement [visuel: X] -> injecter l'encadré sophistiqué correspondant à VisuelRang
+                const standaloneVisuelMatch = trimmed.match(/^\[visuel\s*:\s*([^\]]+)\]$/i);
+                if (standaloneVisuelMatch) {
+                    const targetRang = standaloneVisuelMatch[1].trim().toLowerCase();
+                    const matchedVisuel = (articleVisuels || []).find(
+                        v => getField(v, "VisuelRang").toLowerCase() === targetRang
+                    );
+                    if (matchedVisuel) {
+                        output.push(buildInlineVisuelHtml(matchedVisuel, standaloneVisuelMatch[1].trim()));
+                    } else {
+                        console.warn(`[InclusionSociale] Visuel introuvable pour VisuelRang="${targetRang}"`);
+                    }
+                    return;
+                }
+
                 // Ligne commençant par "{" et se terminant par "}" -> encadré
                 if (trimmed.startsWith("{") && trimmed.endsWith("}") && trimmed.length >= 2) {
                     const inner = trimmed.slice(1, -1).trim();
@@ -2026,6 +2170,27 @@
                 if (/^\*(?!\*)/.test(trimmed) && !/^\*[^*]+\*$/.test(trimmed)) {
                     const content = trimmed.replace(/^\*\s*/, "");
                     output.push(`<h1>${formatInlineContent(content)}</h1>`);
+                    return;
+                }
+
+                if (/\[visuel\s*:\s*[^\]]+\]/i.test(trimmed)) {
+                    const parts = trimmed.split(/(\[visuel\s*:\s*[^\]]+\])/gi);
+                    parts.forEach(part => {
+                        const m = part.match(/^\[visuel\s*:\s*([^\]]+)\]$/i);
+                        if (m) {
+                            const targetRang = m[1].trim().toLowerCase();
+                            const matchedVisuel = (articleVisuels || []).find(
+                                v => getField(v, "VisuelRang").toLowerCase() === targetRang
+                            );
+                            if (matchedVisuel) {
+                                output.push(buildInlineVisuelHtml(matchedVisuel, m[1].trim()));
+                            } else {
+                                console.warn(`[InclusionSociale] Visuel introuvable pour VisuelRang="${targetRang}"`);
+                            }
+                        } else if (part.trim()) {
+                            output.push(`<p>${formatInlineContent(part.trim())}</p>`);
+                        }
+                    });
                     return;
                 }
 
@@ -2104,6 +2269,7 @@
             window.SHEET_DATABASE.articles = findSheetCaseInsensitive(sheets, ["Articles", "Article"]);
             window.SHEET_DATABASE.videos = findSheetCaseInsensitive(sheets, ["Vidéos", "Videos", "Vidéo", "Video"]);
             window.SHEET_DATABASE.cartes = findSheetCaseInsensitive(sheets, ["Cartes", "Carte"]);
+            window.SHEET_DATABASE.visuels = findSheetCaseInsensitive(sheets, ["Visuels", "Visuel"]);
 
             console.info("[InclusionSociale] Feuilles détectées :", Object.keys(window.SHEET_DATABASE.rawSheets));
             console.info("[InclusionSociale] Compteurs -> Articles:", window.SHEET_DATABASE.articles.length, "| Collaborateurs:", window.SHEET_DATABASE.collaborateurs.length, "| Vidéos:", window.SHEET_DATABASE.videos.length);
@@ -2387,7 +2553,16 @@
             if (categorie) {
                 kickerEl.textContent = categorie;
             }
-            headingEl.textContent = titrePrincipal;
+            if (headingEl && headingEl.tagName.toLowerCase() !== "h2") {
+                const h2El = document.createElement("h2");
+                h2El.id = "titre-heading";
+                h2El.style.color = "#000000";
+                h2El.textContent = titrePrincipal;
+                headingEl.replaceWith(h2El);
+            } else if (headingEl) {
+                headingEl.style.color = "#000000";
+                headingEl.textContent = titrePrincipal;
+            }
 
             if (enteteResume) {
                 leadEl.textContent = enteteResume;
@@ -2511,12 +2686,17 @@ ${sliderHtml}
             const articleCartes = (db.cartes || []).filter(
                 c => getField(c, "idArticle").toLowerCase() === articleId.toLowerCase()
             );
+            const allVisuels = db.visuels || [];
+            const hasArticleIdInVisuels = allVisuels.some(v => getField(v, "idArticle") !== "");
+            const articleVisuels = hasArticleIdInVisuels
+                ? allVisuels.filter(v => getField(v, "idArticle").toLowerCase() === articleId.toLowerCase())
+                : allVisuels;
             if (texteComplet) {
                 navLinks.push(`<a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a>`);
                 html += `
                     <section class="article-block" id="section-texte">
                         <h2 class="article-block-title">Texte</h2>
-                        <div class="article-body-text">${formatRichText(texteComplet, articleCartes)}</div>
+                        <div class="article-body-text">${formatRichText(texteComplet, articleCartes, articleVisuels)}</div>
                     </section>
                 `;
             }
@@ -2547,8 +2727,16 @@ ${sliderHtml}
 
         async function initArticleLoader() {
             const container = document.getElementById("article-dynamic-body");
-            const headingEl = document.getElementById("titre-heading");
+            let headingEl = document.getElementById("titre-heading");
+            if (headingEl && headingEl.tagName.toLowerCase() !== "h5") {
+                const h5El = document.createElement("h5");
+                h5El.id = "titre-heading";
+                h5El.style.color = "#7a2222";
+                headingEl.replaceWith(h5El);
+                headingEl = h5El;
+            }
             if (headingEl && !document.getElementById("loading-status")) {
+                headingEl.style.color = "#7a2222";
                 headingEl.innerHTML = `Connexion sécurisée en cours...<span class="security-progress-wrapper" id="loading-status" role="progressbar" aria-label="Chargement en cours"><span class="security-progress-bar"></span></span>`;
             }
             if (container) {
