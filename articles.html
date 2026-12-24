@@ -1255,6 +1255,33 @@
             color: var(--accent-color);
         }
 
+        .security-progress-wrapper {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 0.85rem;
+            width: 180px;
+            max-width: 100%;
+            height: 8px;
+            background-color: #e6dcd0;
+            border: 1px solid #d4c5b9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .security-progress-bar {
+            width: 45%;
+            height: 100%;
+            background-color: #7a2222;
+            border-radius: 999px;
+            animation: securityProgressSlide 1.4s ease-in-out infinite;
+        }
+
+        @keyframes securityProgressSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(240%); }
+        }
+
         /* Styles harmonisés des fenêtres modales */
         .modal-overlay {
             display: none;
@@ -1611,15 +1638,13 @@
                     <div class="section-header-content">
                         <div class="section-kicker" id="article-kicker"></div>
                         <div class="section-header-titles">
-                            <h1 id="titre-heading">Connexion sécurisée en cours...</h1>
+                            <h4 id="titre-heading" style="color: #7a2222;">Connexion sécurisée en cours...<span class="security-progress-wrapper" id="loading-status" role="progressbar" aria-label="Chargement en cours"><span class="security-progress-bar"></span></span></h4>
                             <p class="section-lead" id="article-lead" style="display: none;"></p>
                         </div>
                     </div>
                 </header>
 
-                <div id="article-dynamic-body">
-                    <div class="status-banner" id="loading-status">Chargement des données...</div> 
-                </div>
+                <div id="article-dynamic-body"></div>
             </section>
         </main>
         <footer class="site-footer">
@@ -2433,10 +2458,7 @@
 
             if (CURRENT_ARTICLE_VIDEOS.length > 0) {
                 navLinks.push(`<a href="#section-videos" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Capsules vidéo')">Capsules vidéo (${CURRENT_ARTICLE_VIDEOS.length})</a>`);
-                html += `
-                    <section class="article-block" id="section-videos">
-                        <h2 class="article-block-title">${CURRENT_ARTICLE_VIDEOS.length} ${CURRENT_ARTICLE_VIDEOS.length === 1 ? "Capsule" : "capsules"}</h2>
-
+                const sliderHtml = CURRENT_ARTICLE_VIDEOS.length > 1 ? `
                         <div class="video-slider-wrapper">
                             <button type="button" class="slider-arrow-btn" id="slider-prev-btn" aria-label="Vignettes précédentes" onclick="slideVideos(-1)">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -2447,7 +2469,11 @@
                             <button type="button" class="slider-arrow-btn" id="slider-next-btn" aria-label="Vignettes suivantes" onclick="slideVideos(1)">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
-                        </div>
+                        </div>` : "";
+                html += `
+                    <section class="article-block" id="section-videos">
+                        <h2 class="article-block-title">${CURRENT_ARTICLE_VIDEOS.length} ${CURRENT_ARTICLE_VIDEOS.length === 1 ? "Capsule" : "capsules"}</h2>
+${sliderHtml}
 
                         <div class="video-showcase-grid">
                             <div class="video-player-box" id="main-video-player"></div>
@@ -2487,8 +2513,12 @@
 
         async function initArticleLoader() {
             const container = document.getElementById("article-dynamic-body");
+            const headingEl = document.getElementById("titre-heading");
+            if (headingEl && !document.getElementById("loading-status")) {
+                headingEl.innerHTML = `Connexion sécurisée en cours...<span class="security-progress-wrapper" id="loading-status" role="progressbar" aria-label="Chargement en cours"><span class="security-progress-bar"></span></span>`;
+            }
             if (container) {
-                container.innerHTML = `<div class="status-banner" id="loading-status">Chargement des données en cours...</div>`;
+                container.innerHTML = "";
             }
             try {
                 const db = await fetchAllSheetData(15000);
