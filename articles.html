@@ -1175,6 +1175,12 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
         }
 
+        .article-inline-carte {
+            margin: 1.75rem auto;
+            width: 100%;
+            overflow-x: auto;
+        }
+
         .article-inline-video-wrapper {
             position: relative;
             width: 100%;
@@ -1704,6 +1710,7 @@
             collaborateurs: [],
             articles: [],
             videos: [],
+            cartes: [],
             rawSheets: {}
         };
 
@@ -1937,7 +1944,7 @@
             return str;
         }
 
-        function formatRichText(text) {
+        function formatRichText(text, articleCartes = []) {
             if (!text) return "";
             const clean = normalizeSheetText(text);
             const lines = clean.split(/\r?\n/);
@@ -1979,6 +1986,22 @@
                 if (standaloneImgMatch) {
                     const imgSrc = formatDriveImageUrl(standaloneImgMatch[1].trim());
                     output.push(`<figure class="article-inline-figure"><img src="${escapeHtml(imgSrc)}" alt="Illustration de l'article" loading="lazy"></figure>`);
+                    return;
+                }
+
+                // Ligne contenant uniquement [carte: X] -> injecter le CarteCode correspondant à CartePosition
+                const standaloneCarteMatch = trimmed.match(/^\[carte\s*:\s*([^\]]+)\]$/i);
+                if (standaloneCarteMatch) {
+                    const targetPos = standaloneCarteMatch[1].trim().toLowerCase();
+                    const matchedCarte = (articleCartes || []).find(
+                        c => getField(c, "CartePosition").toLowerCase() === targetPos
+                    );
+                    if (matchedCarte) {
+                        const carteCode = normalizeSheetText(getField(matchedCarte, "CarteCode"));
+                        output.push(`<div class="article-inline-carte" data-carte-pos="${escapeHtml(targetPos)}">${carteCode}</div>`);
+                    } else {
+                        console.warn(`[InclusionSociale] Carte introuvable pour CartePosition="${targetPos}"`);
+                    }
                     return;
                 }
 
@@ -2080,6 +2103,7 @@
             window.SHEET_DATABASE.collaborateurs = findSheetCaseInsensitive(sheets, ["Collaborateurs", "Auteurs"]);
             window.SHEET_DATABASE.articles = findSheetCaseInsensitive(sheets, ["Articles", "Article"]);
             window.SHEET_DATABASE.videos = findSheetCaseInsensitive(sheets, ["Vidéos", "Videos", "Vidéo", "Video"]);
+            window.SHEET_DATABASE.cartes = findSheetCaseInsensitive(sheets, ["Cartes", "Carte"]);
 
             console.info("[InclusionSociale] Feuilles détectées :", Object.keys(window.SHEET_DATABASE.rawSheets));
             console.info("[InclusionSociale] Compteurs -> Articles:", window.SHEET_DATABASE.articles.length, "| Collaborateurs:", window.SHEET_DATABASE.collaborateurs.length, "| Vidéos:", window.SHEET_DATABASE.videos.length);
@@ -2484,17 +2508,27 @@ ${sliderHtml}
             }
 
             // 4. Si le champ "Texte" est renseigné, afficher le champ texte
+            const articleCartes = (db.cartes || []).filter(
+                c => getField(c, "idArticle").toLowerCase() === articleId.toLowerCase()
+            );
             if (texteComplet) {
                 navLinks.push(`<a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a>`);
                 html += `
                     <section class="article-block" id="section-texte">
                         <h2 class="article-block-title">Texte</h2>
-                        <div class="article-body-text">${formatRichText(texteComplet)}</div>
+                        <div class="article-body-text">${formatRichText(texteComplet, articleCartes)}</div>
                     </section>
                 `;
             }
 
             container.innerHTML = html;
+
+            container.querySelectorAll(".article-inline-carte script").forEach(oldScript => {
+                const newScript = document.createElement("script");
+                Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                newScript.textContent = oldScript.textContent;
+                oldScript.parentNode.replaceChild(newScript, oldScript);
+            });
             pageNavPanel.innerHTML = navLinks.join("");
 
             // À l'ouverture de la page, afficher la première vidéo dans le player
