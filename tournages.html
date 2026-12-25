@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com; object-src 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://drive.google.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none';">
     <title>Tournages en cours</title>
     <meta name="description" content="Numéro spécial de la Revue de Sociologie Visuelle consacré à l'inclusion sociale et à l'accessibilité. Contributions empiriques et théoriques dirigées par François Routhier et Pierre Fraser.">
     <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, handicap, transport urbain, éducation inclusive, CIRRIS, PSVI">
@@ -449,9 +449,32 @@
             background: #fff;
             border: 1px dashed #d4c5b9;
             border-radius: 8px;
-            color: var(--accent-color);
+            color: #000000;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 0.9rem;
+        }
+
+        .security-progress-wrapper {
+            width: 100%;
+            max-width: 360px;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 0.85rem auto 0 auto;
+        }
+
+        .security-progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #7a2222;
+            border-radius: 999px;
+            animation: securityProgressFill 1.4s linear forwards;
+        }
+
+        @keyframes securityProgressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
         }
 
         .page-nav-section-title {
@@ -695,25 +718,12 @@
                 <svg id="pageNavArrow" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="page-nav-panel" id="pageNavPanel" onclick="event.stopPropagation()">
-                <div class="page-nav-section-title">Filtrer par statut</div>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('all'); closePageNav();"><span>Tous les tournages</span><span class="status-count" data-nav-count="all">10</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('À faire'); closePageNav();"><span>À faire</span><span class="status-count" data-nav-count="À faire">0</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('En cours'); closePageNav();"><span>En cours</span><span class="status-count" data-nav-count="En cours">0</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('Effectué'); closePageNav();"><span>Effectués</span><span class="status-count" data-nav-count="Effectué">0</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('En montage'); closePageNav();"><span>En montage</span><span class="status-count" data-nav-count="En montage">0</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('En post-production'); closePageNav();"><span>En post-production</span><span class="status-count" data-nav-count="En post-production">0</span></button>
-                <button type="button" class="page-nav-status-item" onclick="filterTournages('Disponible'); closePageNav();"><span>Disponibles</span><span class="status-count" data-nav-count="Disponible">0</span></button>
+                <div class="page-nav-section-title">Filtrer par catégorie</div>
+                <div id="pageNavCategories">
+                    <button type="button" class="page-nav-status-item" onclick="filterTournages('all'); closePageNav();"><span>Tous</span><span class="status-count" data-nav-count="all">0</span></button>
+                </div>
                 <div class="page-nav-section-title">Accès direct par tournage</div>
-                <a href="#tournage-1" class="page-nav-item" onclick="filterTournages('all'); closePageNav();">1. Les préjugés face à la différence</a>
-                <a href="#tournage-2" class="page-nav-item" onclick="closePageNav()">2. Transport adapté à Québec</a>
-                <a href="#tournage-3" class="page-nav-item" onclick="closePageNav()">3. Parcours d'inclusion communautaire</a>
-                <a href="#tournage-4" class="page-nav-item" onclick="closePageNav()">4. Parrainage civique & inclusion sociale</a>
-                <a href="#tournage-5" class="page-nav-item" onclick="closePageNav()">5. Réussir les loisirs inclusifs</a>
-                <a href="#tournage-6" class="page-nav-item" onclick="closePageNav()">6. Bilan du mentorat actif</a>
-                <a href="#tournage-7" class="page-nav-item" onclick="closePageNav()">7. L'expérience inclusive de loisir</a>
-                <a href="#tournage-8" class="page-nav-item" onclick="closePageNav()">8. Devenir entrepreneur.e</a>
-                <a href="#tournage-9" class="page-nav-item" onclick="closePageNav()">9. Implants cochléaires en milieu scolaire</a>
-                <a href="#tournage-10" class="page-nav-item" onclick="closePageNav()">10. Appartements supervisés</a>
+                <div id="pageNavLinks"></div>
             </div>
         </div>
 
@@ -801,259 +811,35 @@
         <main>
             <section>
                 <h2>Suivi et programmation des tournages documentaires</h2>
-                <nav class="status-nav-bar" aria-label="Filtrer les tournages par statut">
-                    <button type="button" class="status-filter-btn active" data-filter="all" onclick="filterTournages('all')">Tous <span class="status-count" data-count="all">10</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="À faire" onclick="filterTournages('À faire')">À faire <span class="status-count" data-count="À faire">0</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="En cours" onclick="filterTournages('En cours')">En cours <span class="status-count" data-count="En cours">0</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="Effectué" onclick="filterTournages('Effectué')">Effectués <span class="status-count" data-count="Effectué">0</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="En montage" onclick="filterTournages('En montage')">En montage <span class="status-count" data-count="En montage">0</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="En post-production" onclick="filterTournages('En post-production')">En post-production <span class="status-count" data-count="En post-production">0</span></button>
-                    <button type="button" class="status-filter-btn" data-filter="Disponible" onclick="filterTournages('Disponible')">Disponibles <span class="status-count" data-count="Disponible">0</span></button>
+                <nav class="status-nav-bar" id="statusNavBar" aria-label="Filtrer les tournages par catégorie">
+                    <button type="button" class="status-filter-btn" data-filter="all" onclick="filterTournages('all')">Tous <span class="status-count" data-count="all">0</span></button>
                 </nav>
-                <p style="font-size: 0.82rem; font-style: italic; color: var(--accent-color); margin-top: 0.65rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">* Les tournages qui devaient être effectués entre les 15 et 22 décembre ont été reportés en janvier 2027.</p>
-                <div class="dynamic-grid">
-                    <div class="empty-filter-msg" id="emptyFilterMsg">Aucun tournage ne correspond actuellement à ce statut.</div>
-                    <!-- Tournage 1 -->
-                    <div class="tournage-card" id="tournage-1">
-                        <div class="tournage-title">Les préjugés face à la différence</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 20 novembre 2026</span>
-                            <span><b>Lieu :</b> Studio de tournage Photo|Société, Québec</span>
-                            <span><b>Intervenant :</b> Olivier Bernard</span>
-                        </div>
-                        <div class="tournage-synopsis">
-                            L'entrevue explorera la peur de la différence face aux personnes en situation de handicap comme défense organique, la souffrance institutionnelle des intervenants, les figures types du préjugé symbolique, l'accélération numérique liée à l'apparence corporelle ou à des incapacités non visibles et les limites des approches juridiques face aux rapports de pouvoir.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" checked data-href="https://inclusionsociale.com/prejuges-mecanismes.html" onclick="if(this.checked && this.dataset.href) window.location.href=this.dataset.href;"> Actif</label>
-                            <a href="https://inclusionsociale.com/prejuges-mecanismes.html" class="btn-disponible">
-                                <span class="status-dot"></span>
-                                Disponible
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                            </a>
-                        </div>
-                    </div>
+                <p style="font-size: 0.82rem; font-style: italic; color: var(--accent-color); margin-top: 0.65rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"></p>
+                <div class="dynamic-grid" id="dynamicGrid">
+                    <div class="empty-filter-msg" id="emptyFilterMsg"><span id="emptyFilterText">Connexion sécurisé en cours...&nbsp;&nbsp;&nbsp; Vérification #<span id="verificationIteration">1</span></span><div class="security-progress-wrapper" id="securityProgressWrapper"><div class="security-progress-bar" id="securityProgressBar"></div></div></div>
 
-                    <!-- Tournage 2 -->
-                    <div class="tournage-card" id="tournage-2">
-                        <div class="tournage-title">Qu'en est-il de la situation du transport adapté à Québec ?</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 1<sup>er</sup> décembre 2026, 15:00h</span>
-                            <span><b>Lieu :</b> Accès transports viables, 870 avenue De Salaberry, bureau 303, Québec</span>
-                            <span><b>Intervenantes :</b> Morgane Bouësseau & Marie-Andrée Jean</span>
+                    <!-- Modèle unique de case d'affichage dynamique (Frame) -->
+                    <template id="tournageCardTemplate">
+                        <div class="tournage-card">
+                            <div class="tournage-title"></div>
+                            <div class="tournage-meta">
+                                <span class="meta-date-row"><b>Date :</b> <span class="field-date"></span></span>
+                                <span class="meta-heure-row"><b>Heure :</b> <span class="field-heure"></span></span>
+                                <span class="meta-lieu-row"><b>Lieu :</b> <span class="field-lieu"></span></span>
+                                <span class="meta-adresse-row"><b>Adresse :</b> <span class="field-adresse"></span></span>
+                                <span class="meta-intervenant-row"><b>Intervenant.e.s :</b> <span class="field-intervenant"></span></span>
+                            </div>
+                            <div class="tournage-synopsis field-resume"></div>
+                            <div class="tournage-checkboxes">
+                                <span class="checkboxes-container" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1rem;"></span>
+                                <a href="#" class="btn-disponible" style="display: none;">
+                                    <span class="status-dot"></span>
+                                    Disponible
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
                         </div>
-                        <div class="tournage-synopsis">
-                           Mettre en lumière, trois ans plus tard, les obstacles structurels et quotidiens entravant la mobilité des personnes en situation de handicap à Québec : l'inadaptation des infrastructures urbaines, les chantiers et le déneigement hivernal déficient, la rigidité du transport adapté et l'accessibilité partielle du réseau collectif, ainsi que l'accumulation d'inégalités liées au genre et aux conditions socio-économiques.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox"  checked data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                            <a href="https://inclusionsociale.com/mobilite-intersectionnelle.html" class="btn-disponible">
-                                <span class="status-dot"></span>
-                                Disponible
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                            </a>
-
-                        </div>
-                    </div>
-
-                    <!-- Tournage 4 -->
-                    <div class="tournage-card" id="tournage-3">
-                        <div class="tournage-title">Parcours d'inclusion communautaire</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 2 décembre 2026, 09:00h</span>
-                            <span><b>Lieu :</b> Studio Photo|Société, Québec</span>
-                            <span><b>Intervenantes :</b> Dave, Christine, Odette, Denis : participants</span>
-                        </div>
-                        <div class="tournage-synopsis">
-À travers quatre capsules documentaires (Dave, Odette, Christine et Denis), ce dossier illustre le Mentorat Actif au sein de milieux communautaires comme Entraide Agapè ou la FADOQ. Chaque récit montre le passage d’un accompagnement rassurant vers une participation citoyenne plus autonome, soutenu par l’ouverture et la bienveillance des groupes d’accueil pour favoriser une inclusion sociale concrète et durable.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox"  checked data-href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                            <a href="https://inclusionsociale.com/mentorat-etudes-de-cas.html" class="btn-disponible">
-                                <span class="status-dot"></span>
-                                Disponible
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                            </a>
-
-                        </div>
-                    </div>
-
-
-                    <!-- Tournage 3 -->
-                    <div class="tournage-card" id="tournage-4">
-                        <div class="tournage-title">Parrainage civique & inclusion sociale</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 4 décembre 2026, 09:00h</span>
-                            <span><b>Lieu :</b> Centre de Parrainage Civique du Trois-Rivières Métropolitain, 110, rue des Forges, 3e étage (Bureau A), Trois-Rivières</span>
-                            <span><b>Intervenantes :</b> Julie Durand & Catryne Lahaie</span>
-                        </div>
-                        <div class="tournage-synopsis">
-                           Des initiatives pour favoriser à la fois l'inclusion sociale (travail, loisirs, bénévolat, culture) afin de briser l'isolement en jumelant des bénévoles (parrains et marraines) avec des personnes vivant avec une incapacité physique, intellectuelle ou psychique, ou des personnes âgées en perte d'autonomie. Comment l'approche de mentorat actif permet-elle de mettre en oeuvre ces initiatives ?
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox"  checked data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                            <a href="https://inclusionsociale.com/parrainage-civique-mentorat-actif.html" class="btn-disponible">
-                                <span class="status-dot"></span>
-                                Disponible
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                            </a>
-                        </div>
-                    </div>
-
-
-                    <!-- Tournage 3 -->
-                    <div class="tournage-card" id="tournage-5">
-                        <div class="tournage-title">Réussir les loisirs inclusifs</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 7 décembre 2026, 10:30h</span>
-                            <span><b>Lieu :</b> ARLPH 03, 875 Bd Charest O bureau 205, Québec</span>
-                            <span><b>Intervenantes :</b> Jacques Laberge</span>
-                        </div>
-                        <div class="tournage-synopsis">
-Ce bilan des trois dernières années du projet de loisir adapté interroge ses réussites et ses limites : la logistique d’accompagnement, les coûts élevés du matériel spécialisé et la dépendance aux subventions. L’entrevue évalue également l’impact concret de la sensibilisation des gestionnaires de sites et identifie les priorités à privilégier pour favoriser une pratique régulière, active et durablement inclusive.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox" checked> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                        </div>
-                    </div>
-
-
-                    <!-- Tournage 4 -->
-                    <div class="tournage-card" id="tournage-6">
-                        <div class="tournage-title">Bilan de la mise en place de solutions de mentorat actif</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 14 décembre 2026, 09:00h</span>
-                            <span><b>Lieu :</b> Centre de Parrainage Civique de Québec, 245 Rue Soumande, Québec</span>
-                            <span><b>Intervenantes :</b> Monique Maltais & Allyson Madore</span>
-                        </div>
-                        <div class="tournage-synopsis">
-                           Un an plus tard, dans quelle mesure le Mentorat Actif a-t-il permis de poser des bases solides pour faire évoluer les pratiques des organismes de parrainage civique du Québec. Les constats actuels montrent qu’il ne s’agit pas simplement d’une nouvelle formule de jumelage, mais bien d’une approche qui amène les organismes à réfléchir autrement aux conditions qui favorisent la participation et l’inclusion sociales.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox"> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label> 
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" checked data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                            <a href="https://inclusionsociale.com/mentorat-actif-quebec.html" class="btn-disponible">
-                                <span class="status-dot"></span>
-                                Disponible
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                            </a>
-
-                        </div>
-                    </div>
-
-                    <!-- Tournage 5 -->
-                    <div class="tournage-card" id="tournage-7">
-                        <div class="tournage-title">L'expérience inclusive de loisir : au-delà de l'accessibilité</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 15 janvier 2027, 10h30</span>
-                            <span><b>Lieu :</b> UQTR, Trois-Rivières</span>
-                            <span><b>Intervenante :</b> Hélène Carbonneau</span>
-                        </div>
-                        <div class="tournage-synopsis">
-Les travaux de Hélène Carbonenau et Valérie Poulin ont montré qu'une expérience inclusive de loisir dépasse l'accessibilité matérielle : elle exige des espaces et équipements adaptés aux aspirations de chacun, la mobilisation de son potentiel et des relations réciproques. Cette entrevue vidéo de suivi, invite à questionner le passage d'une simple présence à un engagement signifiant.                        
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox" checked> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                        </div>
-                    </div>
-
-                    <!-- Tournage 6 -->
-                    <div class="tournage-card" id="tournage-8">
-                        <div class="tournage-title">Devenir entrepreneur.e pour une personne en situation de handicap</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 15 janvier 2027, 13h00</span>
-                            <span><b>Lieu :</b> Capable.Media, Shawinigan</span>
-                            <span><b>Intervenante :</b> Kim Auclair</span>
-                        </div>
-                        <div class="tournage-synopsis">
-Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social sur le handicap afin de privilégier les compétences plutôt que les limitations. Il s'agit d'explorer les obstacles concrets en emploi et en entrepreneuriat, avant de questionner les leviers organisationnels et numériques nécessaires pour alléger la charge d'adaptation pesant sur les individus.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox" checked> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                        </div>
-                    </div>
-
-                    <!-- Tournage 7 -->
-                    <div class="tournage-card" id="tournage-9">
-                        <div class="tournage-title">Implants cochléaires : enjeux et défis en milieu scolaire</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 20 janvier 2027</span>
-                            <span><b>Lieu :</b> Cirris, Québec</span>
-                            <span><b>Intervenant.e.s :</b> Normand Boucher & Louise Duchesne</span>
-                        </div>
-                        <div class="tournage-synopsis">
-                            Lorsque des conditions environnementales gagnantes sont mises en place, plusieurs enfants porteurs d’implants peuvent développer une communication efficace, participer à la vie scolaire et réussir au même titre que les enfants entendants. À ce titre, une connaissance de la situation de surdité et une meilleure compréhension des limites de l’implant cochléaire sont cependant préalables.
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox" checked> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                        </div>
-                    </div>
-
-                    <!-- Tournage 8 -->
-                    <div class="tournage-card" id="tournage-10">
-                        <div class="tournage-title">Appartements supervisés pour personnes ayant une déficience intellectuelle ou autistes</div>
-                        <div class="tournage-meta">
-                            <span><b>Date :</b> 25 janvier 2027</span>
-                            <span><b>Lieu :</b> UQTR, Québec</span>
-                            <span><b>Intervenant.e.s :</b> Martin Caouette & Michèle Lafontaine</span>
-                        </div>
-                        <div class="tournage-synopsis">
-                            Pour que des habitats supervisés s’implantent au sein d’une communauté, un important travail de concertation et de co-construction entre différents acteurs sociaux, communautaires et institutionnels est indispensable. Trois ans plus tard, quelles sont les retombées concrètes au quotidien du projet et comment les locataires vivent-ils leur intégation sociale ?
-                        </div>
-                        <div class="tournage-checkboxes">
-                            <label><input type="checkbox" checked> À faire</label>
-                            <label><input type="checkbox"> En cours</label>
-                            <label><input type="checkbox"> Effectué</label>
-                            <label><input type="checkbox"> En montage</label>
-                            <label><input type="checkbox"> En post-production</label>
-                            <label><input type="checkbox" data-href="#" onclick="if(this.checked && this.dataset.href && this.dataset.href !== '#') window.location.href=this.dataset.href;"> Actif</label>
-                        </div>
-                    </div>
-
+                    </template>
                 </div>
             </section>
         </main>
@@ -1103,7 +889,10 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
     </div>
 
     <script>
-        // Définition de l'URL du script et fonction d'envoi des données
+        // URL d'exécution Google Apps Script pour la feuille "Tournages"
+        const TOURNAGES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7CTFqz-4-F2Jt2q6-3nf5QSYZGB-iVuDZzSiXd13wsozyaWdnj2E6Beqa5lsfdAdb/exec";
+
+        // Définition de l'URL du script de journalisation et fonction d'envoi des données
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
 
         function sendLog(type, target) {
@@ -1118,127 +907,476 @@ Dans cette entrevue, on interroge Kim Auclair sur le changement du regard social
             });
         }
 
-        window.addEventListener('DOMContentLoaded', function() {
-            sendLog("Ouverture", "Tournages");
-        });
+        let currentStatusFilter = 'À faire';
+        let allTournagesData = [];
+        let dynamicCategories = [];
 
-        let currentStatusFilter = 'all';
+        function normalizeKey(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
 
-        function getCardStatuses(card) {
-            const statuses = [];
-            card.querySelectorAll('.tournage-checkboxes label').forEach(label => {
-                const input = label.querySelector('input[type="checkbox"]');
-                if (input && input.checked) {
-                    statuses.push(label.textContent.trim());
+        function formatDateJourMoisAnnee(dateStr) {
+            const raw = String(dateStr || '').trim();
+            if (!raw) return '';
+
+            // Format ISO YYYY-MM-DD ou YYYY-MM-DDTHH:mm:ss...
+            const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
+            if (isoMatch) {
+                return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+            }
+
+            // Format YYYY/MM/DD
+            const slashYmdMatch = raw.match(/^(\d{4})\/(\d{2})\/(\d{2})(?:\s.*)?$/);
+            if (slashYmdMatch) {
+                return `${slashYmdMatch[3]}-${slashYmdMatch[2]}-${slashYmdMatch[1]}`;
+            }
+
+            // Format DD/MM/YYYY ou DD-MM-YYYY
+            const dmyMatch = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmyMatch) {
+                const day = dmyMatch[1].padStart(2, '0');
+                const month = dmyMatch[2].padStart(2, '0');
+                return `${day}-${month}-${dmyMatch[3]}`;
+            }
+
+            // Chaîne de date JS standard (ex: "Wed Oct 14 2026 00:00:00 GMT-0400...")
+            const parsed = new Date(raw);
+            if (!isNaN(parsed.getTime())) {
+                const day = String(parsed.getDate()).padStart(2, '0');
+                const month = String(parsed.getMonth() + 1).padStart(2, '0');
+                const year = parsed.getFullYear();
+                return `${day}-${month}-${year}`;
+            }
+
+            return raw;
+        }
+
+        function formatHeureExacte(heureVal) {
+            if (heureVal === undefined || heureVal === null) return '';
+            const raw = String(heureVal).trim();
+            if (!raw) return '';
+
+            // Si Google Sheets / Apps Script sérialise une cellule Heure en date ISO (ex: 1899-12-30T14:30:00.000Z)
+            const isoTimeMatch = raw.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/);
+            if (isoTimeMatch) {
+                const parsed = new Date(raw);
+                if (!isNaN(parsed.getTime())) {
+                    const hh = String(parsed.getHours()).padStart(2, '0');
+                    const mm = String(parsed.getMinutes()).padStart(2, '0');
+                    return `${hh}:${mm}`;
+                }
+                return `${isoTimeMatch[1]}:${isoTimeMatch[2]}`;
+            }
+
+            return raw;
+        }
+
+        function getField(row, candidates) {
+            if (!row || typeof row !== 'object') return '';
+            for (const c of candidates) {
+                if (row[c] !== undefined && row[c] !== null && String(row[c]).trim() !== '') {
+                    return String(row[c]).trim();
+                }
+            }
+            const keys = Object.keys(row);
+            for (const c of candidates) {
+                const targetNorm = normalizeKey(c);
+                for (const k of keys) {
+                    if (normalizeKey(k) === targetNorm && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') {
+                        return String(row[k]).trim();
+                    }
+                }
+            }
+            return '';
+        }
+
+        function parseTournagesRows(payload) {
+            let rows = [];
+            const source = (payload && typeof payload === 'object' && payload.sheets && typeof payload.sheets === 'object')
+                ? payload.sheets
+                : payload;
+
+            if (Array.isArray(source)) {
+                rows = source;
+            } else if (source && typeof source === 'object') {
+                const possibleArrays = ['Tournages', 'tournages', 'data', 'rows', 'items', 'records', 'values'];
+                for (const key of possibleArrays) {
+                    if (Array.isArray(source[key])) {
+                        rows = source[key];
+                        break;
+                    }
+                }
+                if (rows.length === 0) {
+                    for (const k of Object.keys(source)) {
+                        if (normalizeKey(k) === 'tournages' && Array.isArray(source[k])) {
+                            rows = source[k];
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (rows.length > 0 && Array.isArray(rows[0])) {
+                const headers = rows[0].map(h => String(h || '').trim());
+                return rows.slice(1).map(r => {
+                    const obj = {};
+                    headers.forEach((h, idx) => {
+                        if (h) obj[h] = r[idx] !== undefined && r[idx] !== null ? r[idx] : '';
+                    });
+                    return obj;
+                }).filter(obj => Object.values(obj).some(v => String(v).trim() !== ''));
+            }
+
+            return rows.filter(obj => obj && typeof obj === 'object' && Object.values(obj).some(v => String(v).trim() !== ''));
+        }
+
+        function buildDynamicCategories(items) {
+            const seen = new Map();
+            // Garantir que "À faire" est présent par défaut
+            seen.set(normalizeKey('À faire'), 'À faire');
+
+            items.forEach(item => {
+                const cat = item.categorie;
+                if (cat) {
+                    const norm = normalizeKey(cat);
+                    if (norm !== 'tous' && norm !== 'all' && !seen.has(norm)) {
+                        seen.set(norm, cat);
+                    }
                 }
             });
-            if (card.querySelector('.btn-disponible')) {
-                statuses.push('Disponible');
+
+            dynamicCategories = Array.from(seen.values());
+
+            // 1. Barre de boutons en haut dans la zone d'affichage dynamique
+            const navBar = document.getElementById('statusNavBar');
+            if (navBar) {
+                navBar.innerHTML = '';
+
+                const btnAll = document.createElement('button');
+                btnAll.type = 'button';
+                btnAll.className = 'status-filter-btn';
+                btnAll.dataset.filter = 'all';
+                btnAll.innerHTML = `Tous <span class="status-count" data-count="all">0</span>`;
+                btnAll.addEventListener('click', () => filterTournages('all'));
+                navBar.appendChild(btnAll);
+
+                dynamicCategories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'status-filter-btn';
+                    btn.dataset.filter = cat;
+                    btn.innerHTML = `${escapeHtml(cat)} <span class="status-count" data-count="${escapeHtml(cat)}">0</span>`;
+                    btn.addEventListener('click', () => filterTournages(cat));
+                    navBar.appendChild(btn);
+                });
             }
-            return statuses;
+
+            // 2. Menu "DANS CETTE PAGE"
+            const pageNavCat = document.getElementById('pageNavCategories');
+            if (pageNavCat) {
+                pageNavCat.innerHTML = '';
+                const navAll = document.createElement('button');
+                navAll.type = 'button';
+                navAll.className = 'page-nav-status-item';
+                navAll.innerHTML = `<span>Tous</span><span class="status-count" data-nav-count="all">0</span>`;
+                navAll.addEventListener('click', () => { filterTournages('all'); closePageNav(); });
+                pageNavCat.appendChild(navAll);
+
+                dynamicCategories.forEach(cat => {
+                    const navBtn = document.createElement('button');
+                    navBtn.type = 'button';
+                    navBtn.className = 'page-nav-status-item';
+                    navBtn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="status-count" data-nav-count="${escapeHtml(cat)}">0</span>`;
+                    navBtn.addEventListener('click', () => { filterTournages(cat); closePageNav(); });
+                    pageNavCat.appendChild(navBtn);
+                });
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderTournagesCards(items) {
+            const grid = document.getElementById('dynamicGrid');
+            const template = document.getElementById('tournageCardTemplate');
+            const pageNavLinks = document.getElementById('pageNavLinks');
+            if (!grid || !template) return;
+
+            // Supprimer les anciennes cartes générées tout en conservant emptyFilterMsg et template
+            grid.querySelectorAll('.tournage-card').forEach(el => el.remove());
+            if (pageNavLinks) pageNavLinks.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const clone = template.content.cloneNode(true);
+                const card = clone.querySelector('.tournage-card');
+                const cardId = `tournage-${index + 1}`;
+                card.id = cardId;
+                card.dataset.categorie = item.categorie || '';
+
+                // Titre
+                const titleEl = card.querySelector('.tournage-title');
+                titleEl.textContent = item.titre || 'Sans titre';
+
+                // Date
+                const dateRow = card.querySelector('.meta-date-row');
+                const dateEl = card.querySelector('.field-date');
+                if (item.date) {
+                    dateEl.textContent = formatDateJourMoisAnnee(item.date);
+                } else {
+                    dateRow.style.display = 'none';
+                }
+
+                // Heure
+                const heureRow = card.querySelector('.meta-heure-row');
+                const heureEl = card.querySelector('.field-heure');
+                if (item.heure) {
+                    heureEl.textContent = formatHeureExacte(item.heure);
+                } else {
+                    heureRow.style.display = 'none';
+                }
+
+                // Lieu
+                const lieuRow = card.querySelector('.meta-lieu-row');
+                const lieuEl = card.querySelector('.field-lieu');
+                if (item.lieu) {
+                    lieuEl.textContent = item.lieu;
+                } else {
+                    lieuRow.style.display = 'none';
+                }
+
+                // Adresse
+                const adresseRow = card.querySelector('.meta-adresse-row');
+                const adresseEl = card.querySelector('.field-adresse');
+                if (item.adresse) {
+                    adresseEl.textContent = item.adresse;
+                } else {
+                    adresseRow.style.display = 'none';
+                }
+
+                // Intervenant
+                const intervRow = card.querySelector('.meta-intervenant-row');
+                const intervEl = card.querySelector('.field-intervenant');
+                if (item.intervenant) {
+                    intervEl.textContent = item.intervenant;
+                } else {
+                    intervRow.style.display = 'none';
+                }
+
+                // Résumé
+                const resumeEl = card.querySelector('.field-resume');
+                if (item.resume) {
+                    resumeEl.textContent = item.resume;
+                } else {
+                    resumeEl.style.display = 'none';
+                }
+
+                // Cases à cocher basées sur le champ "Catégorie" de la feuille
+                const cbContainer = card.querySelector('.checkboxes-container');
+                dynamicCategories.forEach(cat => {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.checked = normalizeKey(item.categorie) === normalizeKey(cat);
+                    input.addEventListener('change', function() {
+                        if (this.checked) {
+                            cbContainer.querySelectorAll('input[type="checkbox"]').forEach(other => {
+                                if (other !== this) other.checked = false;
+                            });
+                            card.dataset.categorie = cat;
+                        } else {
+                            card.dataset.categorie = '';
+                        }
+                        updateStatusCounts();
+                        filterTournages(currentStatusFilter);
+                    });
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(' ' + cat));
+                    cbContainer.appendChild(label);
+                });
+
+                // Champ "Disponible"
+                const btnDispo = card.querySelector('.btn-disponible');
+                const dispoVal = item.disponible;
+                if (dispoVal && normalizeKey(dispoVal) !== 'non' && normalizeKey(dispoVal) !== 'false' && dispoVal !== '0') {
+                    btnDispo.style.display = 'inline-flex';
+                    if (/^https?:\/\//i.test(dispoVal)) {
+                        btnDispo.href = dispoVal;
+                        btnDispo.target = '_blank';
+                        btnDispo.rel = 'noopener noreferrer';
+                    } else {
+                        btnDispo.removeAttribute('href');
+                        btnDispo.style.cursor = 'default';
+                    }
+                } else {
+                    btnDispo.style.display = 'none';
+                }
+
+                grid.appendChild(clone);
+
+                // Ajout dans le menu latéral "Accès direct par tournage"
+                if (pageNavLinks) {
+                    const navLink = document.createElement('a');
+                    navLink.href = `#${cardId}`;
+                    navLink.className = 'page-nav-item';
+                    navLink.textContent = `${index + 1}. ${item.titre || 'Tournage'}`;
+                    navLink.addEventListener('click', () => {
+                        filterTournages('all');
+                        closePageNav();
+                    });
+                    pageNavLinks.appendChild(navLink);
+                }
+            });
+
+            updateStatusCounts();
+            filterTournages(currentStatusFilter);
         }
 
         function updateStatusCounts() {
             const cards = document.querySelectorAll('.tournage-card');
-            const counts = {
-                'all': cards.length,
-                'À faire': 0,
-                'En cours': 0,
-                'Effectué': 0,
-                'En montage': 0,
-                'En post-production': 0,
-                'Actif': 0,
-                'Disponible': 0
-            };
+            const counts = { 'all': cards.length };
+            dynamicCategories.forEach(cat => { counts[cat] = 0; });
 
             cards.forEach(card => {
-                const statuses = getCardStatuses(card);
-                statuses.forEach(st => {
-                    if (Object.prototype.hasOwnProperty.call(counts, st)) {
-                        counts[st]++;
+                const cat = card.dataset.categorie || '';
+                dynamicCategories.forEach(c => {
+                    if (normalizeKey(cat) === normalizeKey(c)) {
+                        counts[c]++;
                     }
                 });
             });
 
             Object.keys(counts).forEach(key => {
-                document.querySelectorAll(`[data-count="${key}"], [data-nav-count="${key}"]`).forEach(el => {
-                    el.textContent = counts[key];
+                document.querySelectorAll('[data-count], [data-nav-count]').forEach(el => {
+                    const target = el.dataset.count || el.dataset.navCount;
+                    if (normalizeKey(target) === normalizeKey(key)) {
+                        el.textContent = counts[key];
+                    }
                 });
             });
         }
 
-        const STATUS_PRIORITY = [
-            'À faire',
-            'En cours',
-            'Effectué',
-            'En montage',
-            'En post-production',
-            'Disponible',
-            'Actif'
-        ];
-
-        function getCardPriority(card) {
-            const statuses = getCardStatuses(card);
-            for (let i = 0; i < STATUS_PRIORITY.length; i++) {
-                if (statuses.includes(STATUS_PRIORITY[i])) {
-                    return i;
-                }
-            }
-            return STATUS_PRIORITY.length;
-        }
-
-        function sortTournagesByStatus() {
-            const grid = document.querySelector('.dynamic-grid');
-            if (!grid) return;
-            const cards = Array.from(grid.querySelectorAll('.tournage-card'));
-            cards.sort((a, b) => getCardPriority(a) - getCardPriority(b));
-            cards.forEach(card => grid.appendChild(card));
-        }
-
-        function filterTournages(status) {
-            currentStatusFilter = status;
+        function filterTournages(category) {
+            currentStatusFilter = category;
             const cards = document.querySelectorAll('.tournage-card');
             let visibleCount = 0;
 
             document.querySelectorAll('.status-filter-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.filter === status);
+                const matchBtn = (category === 'all' && btn.dataset.filter === 'all') ||
+                                 (category !== 'all' && normalizeKey(btn.dataset.filter) === normalizeKey(category));
+                btn.classList.toggle('active', matchBtn);
             });
 
             cards.forEach(card => {
-                const statuses = getCardStatuses(card);
-                const match = (status === 'all') || statuses.includes(status);
+                const cardCat = card.dataset.categorie || '';
+                const match = (category === 'all') || (normalizeKey(cardCat) === normalizeKey(category));
                 card.classList.toggle('hidden-by-filter', !match);
                 if (match) visibleCount++;
             });
 
             const emptyMsg = document.getElementById('emptyFilterMsg');
+            const emptyText = document.getElementById('emptyFilterText');
+            const progressWrapper = document.getElementById('securityProgressWrapper');
             if (emptyMsg) {
-                emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+                if (visibleCount === 0) {
+                    if (progressWrapper) progressWrapper.style.display = 'none';
+                    if (emptyText) {
+                        emptyText.textContent = 'Aucun tournage ne correspond actuellement à cette catégorie.';
+                    } else {
+                        emptyMsg.textContent = 'Aucun tournage ne correspond actuellement à cette catégorie.';
+                    }
+                    emptyMsg.style.display = 'block';
+                } else {
+                    emptyMsg.style.display = 'none';
+                }
             }
         }
 
-        function initTournagesCounts() {
-            sortTournagesByStatus();
-            updateStatusCounts();
-            document.querySelectorAll('.tournage-checkboxes input[type="checkbox"]').forEach(cb => {
-                if (!cb.dataset.listenerAttached) {
-                    cb.dataset.listenerAttached = 'true';
-                    cb.addEventListener('change', function() {
-                        sortTournagesByStatus();
-                        updateStatusCounts();
-                        filterTournages(currentStatusFilter);
-                    });
+        async function loadTournagesFromSheet() {
+            const emptyMsg = document.getElementById('emptyFilterMsg');
+            const emptyText = document.getElementById('emptyFilterText');
+            const progressWrapper = document.getElementById('securityProgressWrapper');
+            const progressBar = document.getElementById('securityProgressBar');
+            let iteration = 1;
+            let iterInterval = null;
+
+            if (emptyMsg) {
+                if (emptyText) {
+                    emptyText.innerHTML = 'Connexion sécurisé en cours...&nbsp;&nbsp;&nbsp; Vérification #<span id="verificationIteration">1</span>';
                 }
-            });
+                if (progressWrapper) progressWrapper.style.display = 'block';
+                if (progressBar) {
+                    progressBar.style.animation = 'none';
+                    progressBar.offsetHeight;
+                    progressBar.style.animation = 'securityProgressFill 1.4s linear forwards';
+                }
+                emptyMsg.style.display = 'block';
+
+                iterInterval = setInterval(() => {
+                    iteration++;
+                    const iterEl = document.getElementById('verificationIteration');
+                    if (iterEl) iterEl.textContent = iteration;
+                    if (progressBar) {
+                        progressBar.style.animation = 'none';
+                        progressBar.offsetHeight;
+                        progressBar.style.animation = 'securityProgressFill 1.4s linear forwards';
+                    }
+                }, 1400);
+            }
+
+            try {
+                const urlWithSheet = TOURNAGES_SCRIPT_URL + (TOURNAGES_SCRIPT_URL.includes('?') ? '&' : '?') + 'sheet=Tournages';
+                const minDelay = new Promise(resolve => setTimeout(resolve, 1400));
+                const [response] = await Promise.all([fetch(urlWithSheet), minDelay]);
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP ${response.status}`);
+                }
+                const data = await response.json();
+                clearInterval(iterInterval);
+                const rawRows = parseTournagesRows(data);
+
+                allTournagesData = rawRows.map(row => ({
+                    date: getField(row, ['Date']),
+                    heure: getField(row, ['Heure']),
+                    lieu: getField(row, ['Lieu']),
+                    adresse: getField(row, ['Adresse']),
+                    intervenant: getField(row, ['Intervenant', 'Intervenante', 'Intervenantes', 'Intervenant.e.s']),
+                    categorie: getField(row, ['Catégorie', 'Categorie', 'Catégories', 'Categories']),
+                    disponible: getField(row, ['Disponible']),
+                    titre: getField(row, ['Titre']),
+                    resume: getField(row, ['Résumé', 'Resume', 'Synopsis'])
+                }));
+
+                buildDynamicCategories(allTournagesData);
+                // À l'ouverture, afficher uniquement les tournages dont la catégorie est "À faire"
+                currentStatusFilter = 'À faire';
+                renderTournagesCards(allTournagesData);
+            } catch (err) {
+                clearInterval(iterInterval);
+                console.error('Erreur lors du chargement de la feuille Tournages :', err);
+                buildDynamicCategories([]);
+                if (emptyMsg) {
+                    if (progressWrapper) progressWrapper.style.display = 'none';
+                    if (emptyText) {
+                        emptyText.textContent = 'Impossible de charger les données de la feuille « Tournages » pour le moment.';
+                    } else {
+                        emptyMsg.textContent = 'Impossible de charger les données de la feuille « Tournages » pour le moment.';
+                    }
+                    emptyMsg.style.display = 'block';
+                }
+            }
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initTournagesCounts);
-        } else {
-            initTournagesCounts();
-        }
-        window.addEventListener('load', initTournagesCounts);
-
+        window.addEventListener('DOMContentLoaded', function() {
+            sendLog("Ouverture", "Tournages");
+            loadTournagesFromSheet();
+        });
 
         function toggleFloatingMenu(event) {
             event.stopPropagation();
