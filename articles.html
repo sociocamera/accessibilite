@@ -1144,6 +1144,62 @@
             color: var(--primary-color);
         }
 
+        .article-qh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+            align-items: stretch;
+        }
+
+        .article-qh-card {
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .article-qh-card.hypothese-card {
+            border-top-color: #1a202c;
+        }
+
+        .article-qh-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+        }
+
+        .article-qh-card.hypothese-card .article-qh-header {
+            color: #1a202c;
+        }
+
+        .article-qh-body {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: var(--primary-color);
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .article-qh-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
         .sophisticated-bullet-list {
             list-style: none;
             margin: 1.15rem 0;
@@ -2131,11 +2187,27 @@
             const lines = clean.split(/\r?\n/);
             const output = [];
             let listItems = [];
+            let qhItems = [];
 
             const flushList = () => {
                 if (listItems.length > 0) {
                     output.push(`<ul class="sophisticated-bullet-list">${listItems.join("")}</ul>`);
                     listItems = [];
+                }
+            };
+
+            const flushQH = () => {
+                if (qhItems.length > 0) {
+                    const cardsHtml = qhItems.map(item => {
+                        const isHyp = item.type === "hypothese";
+                        const label = isHyp ? "Hypothèse" : "Question";
+                        const iconSvg = isHyp
+                            ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg>`
+                            : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+                        return `<div class="article-qh-card ${isHyp ? "hypothese-card" : "question-card"}"><div class="article-qh-header">${iconSvg}<span>${label}</span></div><div class="article-qh-body">${formatInlineContent(item.text)}</div></div>`;
+                    }).join("");
+                    output.push(`<div class="article-qh-grid">${cardsHtml}</div>`);
+                    qhItems = [];
                 }
             };
 
@@ -2145,6 +2217,18 @@
                     flushList();
                     return;
                 }
+
+                // Ligne commençant par [Question: ...] ou [Hypothèse: ...]
+                const qhMatch = trimmed.match(/^\[(Question|Hypoth[èe]se)\s*:\s*([^\]]+)\]$/i);
+                if (qhMatch) {
+                    flushList();
+                    const rawType = qhMatch[1].toLowerCase();
+                    const type = rawType.startsWith("hypoth") ? "hypothese" : "question";
+                    qhItems.push({ type: type, text: qhMatch[2].trim() });
+                    return;
+                }
+
+                flushQH();
 
                 // Ligne commençant par le symbole de la liste à puces (•, ▪, ‣, ◦, ●, ○, ■, □, ◆, ◇)
                 const bulletMatch = trimmed.match(/^[•▪‣◦●○■□◆◇]\s*(.+)$/);
@@ -2208,10 +2292,20 @@
                     return;
                 }
 
-                // Début de ligne : "***" = <h1>, "**" = <h2>, "*" = <h1>
+                // Début de ligne : "*****" = <h5>, "****" = <h4>, "***" = <h3>, "**" = <h2>, "*" = <h1>
+                if (/^\*{5}(?!\*)/.test(trimmed)) {
+                    const content = trimmed.replace(/^\*{5}\s*/, "");
+                    output.push(`<h5>${formatInlineContent(content)}</h5>`);
+                    return;
+                }
+                if (/^\*{4}(?!\*)/.test(trimmed)) {
+                    const content = trimmed.replace(/^\*{4}\s*/, "");
+                    output.push(`<h4>${formatInlineContent(content)}</h4>`);
+                    return;
+                }
                 if (/^\*{3}(?!\*)/.test(trimmed)) {
                     const content = trimmed.replace(/^\*{3}\s*/, "");
-                    output.push(`<h1>${formatInlineContent(content)}</h1>`);
+                    output.push(`<h3>${formatInlineContent(content)}</h3>`);
                     return;
                 }
                 if (/^\*{2}(?!\*)/.test(trimmed) && !/^\*\*[^*]+\*\*$/.test(trimmed)) {
@@ -2250,6 +2344,7 @@
             });
 
             flushList();
+            flushQH();
             return output.join("");
         }
 
@@ -2401,17 +2496,15 @@
             if (SLIDER_START_INDEX > maxStart) SLIDER_START_INDEX = maxStart;
             if (SLIDER_START_INDEX < 0) SLIDER_START_INDEX = 0;
 
-            const slice = CURRENT_ARTICLE_VIDEOS.slice(SLIDER_START_INDEX, SLIDER_START_INDEX + visibleCount);
-
-            trackEl.innerHTML = slice.map((vid, offset) => {
-                const realIndex = SLIDER_START_INDEX + offset;
+            trackEl.innerHTML = CURRENT_ARTICLE_VIDEOS.map((vid, realIndex) => {
+                const isVisible = realIndex >= SLIDER_START_INDEX && realIndex < SLIDER_START_INDEX + visibleCount;
                 const isActive = realIndex === ACTIVE_VIDEO_INDEX;
-                const vTitle = String(vid["Titre"] || `Capsule ${realIndex + 1}`).trim();
-                const vThumb = formatDriveImageUrl(vid["Vignette"]);
-                const rankLabel = String(vid["Rang"] || (realIndex + 1)).trim();
+                const vTitle = getField(vid, "Titre") || `Capsule ${realIndex + 1}`;
+                const vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+                const rankLabel = getField(vid, "Rang") || String(realIndex + 1);
 
                 return `
-                    <div class="video-thumb-card ${isActive ? "active" : ""}" role="button" tabindex="0" aria-pressed="${isActive ? "true" : "false"}" onclick="selectVideo(${realIndex}, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(${realIndex}, true);}">
+                    <div class="video-thumb-card ${isActive ? "active" : ""}" style="${isVisible ? "" : "display: none;"}" aria-hidden="${isVisible ? "false" : "true"}" role="button" tabindex="${isVisible ? "0" : "-1"}" aria-pressed="${isActive ? "true" : "false"}" onclick="selectVideo(${realIndex}, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(${realIndex}, true);}">
                         <div class="video-thumb-media">
                             ${vThumb ? `<img src="${escapeHtml(vThumb)}" alt="${escapeHtml(vTitle)}" onerror="this.style.display='none'">` : ""}
                             <div class="video-play-badge">
@@ -2448,14 +2541,14 @@
             const playerContainer = document.getElementById("main-video-player");
             const infoContainer = document.getElementById("main-video-info");
 
-            const rawVideoUrl = String(vid["Vidéo"] || "").trim();
-            const vTitle = String(vid["Titre"] || `Capsule ${index + 1}`).trim();
-            const vSubtitle = String(vid["Sous-titre"] || "").trim();
-            const vQuestion = String(vid["Question"] || "").trim();
-            const vSummary = String(vid["Résumé"] || "").trim();
-            const vThemes = String(vid["Thèmes"] || "").trim();
-            const vThumb = formatDriveImageUrl(vid["Vignette"]);
-            const rankLabel = String(vid["Rang"] || (index + 1)).trim();
+            const rawVideoUrl = getField(vid, "Vidéo");
+            const vTitle = getField(vid, "Titre") || `Capsule ${index + 1}`;
+            const vSubtitle = getField(vid, "Sous-titre");
+            const vQuestion = getField(vid, "Question");
+            const vSummary = getField(vid, "Résumé");
+            const vThemes = getField(vid, "Thèmes");
+            const vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+            const rankLabel = getField(vid, "Rang") || String(index + 1);
 
             if (playerContainer) {
                 if (!autoplay && vThumb && rawVideoUrl) {
@@ -2704,10 +2797,21 @@
             }
 
             // 3. Section suivante : slider de vignettes (3 vignettes + boutons gauche/droite) et sous le slider lecteur vidéo + informations
-            // La feuille "Articles" fait foi : on prend l'identifiant déclaré dans "Articles" (colonne Vidéos ou idArticle)
-            const videoKey = getField(article, "Vidéos") || articleId;
+            // Toutes les vidéos de la feuille "Vidéos" correspondant au idArticle reçu (ou à la colonne Vidéos de l'article)
+            const validVideoKeys = new Set(
+                [articleId, getField(article, "Vidéos")]
+                    .flatMap(val => String(val || "").split(/[,;|]/))
+                    .map(s => s.trim().toLowerCase())
+                    .filter(Boolean)
+            );
             CURRENT_ARTICLE_VIDEOS = db.videos
-                .filter(v => getField(v, "idArticle").toLowerCase() === videoKey.toLowerCase())
+                .filter(v => {
+                    const rowKeys = getField(v, "idArticle")
+                        .split(/[,;|]/)
+                        .map(s => s.trim().toLowerCase())
+                        .filter(Boolean);
+                    return rowKeys.some(k => validVideoKeys.has(k));
+                })
                 .sort((a, b) => Number(getField(a, "Rang") || 0) - Number(getField(b, "Rang") || 0));
 
             if (CURRENT_ARTICLE_VIDEOS.length > 0) {
@@ -2747,11 +2851,16 @@ ${sliderHtml}
                 ? allVisuels.filter(v => getField(v, "idArticle").toLowerCase() === articleId.toLowerCase())
                 : allVisuels;
             if (texteComplet) {
+                const hasAiMention = /\[IA\]/i.test(texteComplet);
+                const texteSansMentionIa = texteComplet.replace(/\[IA\]/gi, "").trim();
+                const aiNoticeHtml = hasAiMention
+                    ? `<div style="margin-top: 1.35rem; padding-top: 0.75rem; border-top: 1px dashed #d8cebe; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.75rem; color: #718096; line-height: 1.45; font-style: italic;">Note de transparence (Règlement européen sur l’intelligence artificielle — AI Act) : ce texte a été généré automatiquement à partir des transcriptions des capsules vidéo associées à cet article.</div>`
+                    : "";
                 navLinks.push(`<a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a>`);
                 html += `
                     <section class="article-block" id="section-texte">
                         <h2 class="article-block-title">Texte</h2>
-                        <div class="article-body-text">${formatRichText(texteComplet, articleCartes, articleVisuels)}</div>
+                        <div class="article-body-text">${formatRichText(texteSansMentionIa, articleCartes, articleVisuels)}${aiNoticeHtml}</div>
                     </section>
                 `;
             }
