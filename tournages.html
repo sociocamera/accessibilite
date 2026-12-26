@@ -828,7 +828,7 @@
                                 <span class="meta-lieu-row"><b>Lieu :</b> <span class="field-lieu"></span></span>
                                 <span class="meta-adresse-row"><b>Adresse :</b> <span class="field-adresse"></span></span>
                                 <span class="meta-intervenant-row"><b>Intervenant.e.s :</b> <span class="field-intervenant"></span></span>
-                            </div>
+                                                            </div>
                             <div class="tournage-synopsis field-resume"></div>
                             <div class="tournage-checkboxes">
                                 <span class="checkboxes-container" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1rem;"></span>
@@ -994,7 +994,7 @@
             return '';
         }
 
-        function parseTournagesRows(payload) {
+        function parseSheetRows(payload, sheetNames) {
             let rows = [];
             const source = (payload && typeof payload === 'object' && payload.sheets && typeof payload.sheets === 'object')
                 ? payload.sheets
@@ -1003,16 +1003,16 @@
             if (Array.isArray(source)) {
                 rows = source;
             } else if (source && typeof source === 'object') {
-                const possibleArrays = ['Tournages', 'tournages', 'data', 'rows', 'items', 'records', 'values'];
-                for (const key of possibleArrays) {
+                for (const key of sheetNames) {
                     if (Array.isArray(source[key])) {
                         rows = source[key];
                         break;
                     }
                 }
                 if (rows.length === 0) {
+                    const normTargets = sheetNames.map(s => normalizeKey(s));
                     for (const k of Object.keys(source)) {
-                        if (normalizeKey(k) === 'tournages' && Array.isArray(source[k])) {
+                        if (normTargets.includes(normalizeKey(k)) && Array.isArray(source[k])) {
                             rows = source[k];
                             break;
                         }
@@ -1036,6 +1036,11 @@
 
         function buildDynamicCategories(items) {
             const seen = new Map();
+            const hasDisponible = items.some(item => normalizeKey(item.categorie) === 'disponible');
+            if (hasDisponible) {
+                const dispItem = items.find(item => normalizeKey(item.categorie) === 'disponible');
+                seen.set('disponible', dispItem ? dispItem.categorie : 'Disponible');
+            }
             // Garantir que "À faire" est présent par défaut
             seen.set(normalizeKey('À faire'), 'À faire');
 
@@ -1201,13 +1206,31 @@
                     cbContainer.appendChild(label);
                 });
 
-                // Champ "Disponible"
+                // Champ "Disponible" et affichage de "Lien : ..."
                 const btnDispo = card.querySelector('.btn-disponible');
+                const lienRow = card.querySelector('.meta-lien-row');
+                const lienEl = card.querySelector('.field-lien');
                 const dispoVal = item.disponible;
                 if (dispoVal && normalizeKey(dispoVal) !== 'non' && normalizeKey(dispoVal) !== 'false' && dispoVal !== '0') {
                     btnDispo.style.display = 'inline-flex';
-                    if (/^https?:\/\//i.test(dispoVal)) {
-                        btnDispo.href = dispoVal;
+                    const articleUrl = item.articleUrl || (/^https?:\/\//i.test(dispoVal) ? dispoVal : '');
+                    if (lienRow && lienEl) {
+                        if (articleUrl) {
+                            const linkAnchor = document.createElement('a');
+                            linkAnchor.href = articleUrl;
+                            linkAnchor.target = '_blank';
+                            linkAnchor.rel = 'noopener noreferrer';
+                            linkAnchor.textContent = articleUrl;
+                            linkAnchor.style.color = '#7a2222';
+                            linkAnchor.style.wordBreak = 'break-all';
+                            lienEl.textContent = '';
+                            lienEl.appendChild(linkAnchor);
+                        } else {
+                            lienEl.textContent = `Aucun lien trouvé (idArticle="${item.idArticle || ''}")`;
+                        }
+                    }
+                    if (articleUrl) {
+                        btnDispo.href = articleUrl;
                         btnDispo.target = '_blank';
                         btnDispo.rel = 'noopener noreferrer';
                     } else {
@@ -1216,6 +1239,7 @@
                     }
                 } else {
                     btnDispo.style.display = 'none';
+                    if (lienRow) lienRow.style.display = 'none';
                 }
 
                 grid.appendChild(clone);
@@ -1331,31 +1355,112 @@
             }
 
             try {
-                const urlWithSheet = TOURNAGES_SCRIPT_URL + (TOURNAGES_SCRIPT_URL.includes('?') ? '&' : '?') + 'sheet=Tournages';
+                const sep = TOURNAGES_SCRIPT_URL.includes('?') ? '&' : '?';
+                const urlTournages = TOURNAGES_SCRIPT_URL + sep + 'sheet=Tournages';
+                const urlArticles = TOURNAGES_SCRIPT_URL + sep + 'sheet=Articles';
                 const minDelay = new Promise(resolve => setTimeout(resolve, 1400));
-                const [response] = await Promise.all([fetch(urlWithSheet), minDelay]);
-                if (!response.ok) {
-                    throw new Error(`Erreur HTTP ${response.status}`);
+                const [responseTournages, responseArticles, responseDefault] = await Promise.all([
+                    fetch(urlTournages),
+                    fetch(urlArticles).catch(() => null),
+                    fetch(TOURNAGES_SCRIPT_URL).catch(() => null),
+                    minDelay
+                ]);
+                if (!responseTournages.ok) {
+                    throw new Error(`Erreur HTTP ${responseTournages.status}`);
                 }
-                const data = await response.json();
+                const data = await responseTournages.json();
+                let articlesData = null;
+                if (responseArticles && responseArticles.ok) {
+                    try { articlesData = await responseArticles.json(); } catch (e) {}
+                }
+                let defaultData = null;
+                if (responseDefault && responseDefault.ok) {
+                    try { defaultData = await responseDefault.json(); } catch (e) {}
+                }
                 clearInterval(iterInterval);
-                const rawRows = parseTournagesRows(data);
+                const rawRows = parseSheetRows(data, ['Tournages', 'tournages', 'data', 'rows', 'items', 'records', 'values']);
+                let rawArticles = parseSheetRows(data, ['Articles', 'articles']);
+                if (rawArticles.length === 0 && defaultData) {
+                    rawArticles = parseSheetRows(defaultData, ['Articles', 'articles']);
+                }
+                if (rawArticles.length === 0 && articlesData) {
+                    rawArticles = parseSheetRows(articlesData, ['Articles', 'articles', 'data', 'rows', 'items', 'records', 'values']);
+                }
 
-                allTournagesData = rawRows.map(row => ({
-                    date: getField(row, ['Date']),
-                    heure: getField(row, ['Heure']),
-                    lieu: getField(row, ['Lieu']),
-                    adresse: getField(row, ['Adresse']),
-                    intervenant: getField(row, ['Intervenant', 'Intervenante', 'Intervenantes', 'Intervenant.e.s']),
-                    categorie: getField(row, ['Catégorie', 'Categorie', 'Catégories', 'Categories']),
-                    disponible: getField(row, ['Disponible']),
-                    titre: getField(row, ['Titre']),
-                    resume: getField(row, ['Résumé', 'Resume', 'Synopsis'])
-                }));
+                const articlesById = new Map();
+                rawArticles.forEach(artRow => {
+                    const artId = getField(artRow, ['idArticle', 'idArticles', 'id_article', 'IDArticle', 'IDArticles', 'id', 'ID', 'Id']);
+                    if (artId) {
+                        const racine = getField(artRow, ['Racine', 'racine', 'RACINE']).trim();
+                        const fichier = getField(artRow, ['Fichier', 'fichier', 'FICHIER']).trim();
+                        let fullUrl = `${racine}${fichier}`;
+                        if (racine && fichier) {
+                            const maxLen = Math.min(racine.length, fichier.length);
+                            let overlap = 0;
+                            for (let i = 1; i <= maxLen; i++) {
+                                if (racine.endsWith(fichier.slice(0, i))) {
+                                    overlap = i;
+                                }
+                            }
+                            if (overlap > 0) {
+                                fullUrl = racine + fichier.slice(overlap);
+                            } else if (!racine.endsWith('/') && !fichier.startsWith('/') && !racine.endsWith('=')) {
+                                fullUrl = `${racine}/${fichier}`;
+                            }
+                        }
+                        articlesById.set(normalizeKey(artId), fullUrl);
+                    }
+                });
+
+                allTournagesData = rawRows.map(row => {
+                    const disponible = getField(row, ['Disponible']);
+                    const explicitId = getField(row, ['idArticle', 'idArticles', 'id_article', 'IDArticle', 'IDArticles']);
+                    const isDispo = disponible && normalizeKey(disponible) !== 'non' && normalizeKey(disponible) !== 'false' && disponible !== '0';
+                    const idArticle = (isDispo && !/^https?:\/\//i.test(disponible) ? disponible : '') || explicitId;
+                    let articleUrl = '';
+                    if (isDispo && idArticle) {
+                        const matchedRow = rawArticles.find(artRow => normalizeKey(getField(artRow, ['idArticle', 'idArticles', 'id_article', 'IDArticle', 'IDArticles', 'id', 'ID', 'Id'])) === normalizeKey(idArticle));
+                        if (matchedRow) {
+                            const racine = getField(matchedRow, ['Racine', 'racine', 'RACINE']).trim();
+                            const fichier = getField(matchedRow, ['Fichier', 'fichier', 'FICHIER']).trim();
+                            let fullUrl = `${racine}${fichier}`;
+                            if (racine && fichier) {
+                                const maxLen = Math.min(racine.length, fichier.length);
+                                let overlap = 0;
+                                for (let i = 1; i <= maxLen; i++) {
+                                    if (racine.endsWith(fichier.slice(0, i))) {
+                                        overlap = i;
+                                    }
+                                }
+                                if (overlap > 0) {
+                                    fullUrl = racine + fichier.slice(overlap);
+                                } else if (!racine.endsWith('/') && !fichier.startsWith('/') && !racine.endsWith('=')) {
+                                    fullUrl = `${racine}/${fichier}`;
+                                }
+                            }
+                            articleUrl = fullUrl;
+                        } else {
+                            articleUrl = articlesById.get(normalizeKey(idArticle)) || '';
+                        }
+                    }
+                    return {
+                        date: getField(row, ['Date']),
+                        heure: getField(row, ['Heure']),
+                        lieu: getField(row, ['Lieu']),
+                        adresse: getField(row, ['Adresse']),
+                        intervenant: getField(row, ['Intervenant', 'Intervenante', 'Intervenantes', 'Intervenant.e.s']),
+                        categorie: getField(row, ['Catégorie', 'Categorie', 'Catégories', 'Categories']),
+                        disponible: disponible,
+                        idArticle: idArticle,
+                        articleUrl: articleUrl,
+                        titre: getField(row, ['Titre']),
+                        resume: getField(row, ['Résumé', 'Resume', 'Synopsis'])
+                    };
+                });
 
                 buildDynamicCategories(allTournagesData);
-                // À l'ouverture, afficher uniquement les tournages dont la catégorie est "À faire"
-                currentStatusFilter = 'À faire';
+                const dispCat = dynamicCategories.find(c => normalizeKey(c) === 'disponible');
+                currentStatusFilter = dispCat || 'À faire';
                 renderTournagesCards(allTournagesData);
             } catch (err) {
                 clearInterval(iterInterval);
