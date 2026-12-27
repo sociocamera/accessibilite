@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Comment fonctionnent les préjugés face à la différence ? | Inclusion sociale</title>
+    <meta name="description" content="Déplacer le regard des intentions individuelles vers les conditions concrètes qui structurent l’ensemble de nos interactions au quotidien face à la différence.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, François Routhier, Pierre Fraser, CIRRIS, PSVI">
+    <link rel="canonical" href="https://inclusionsociale.com/comment-fonctionnent-les-prejuges-face-a-la-difference.html">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Revue Sociologie Visuelle">
+    <meta property="og:title" content="Comment fonctionnent les préjugés face à la différence ?">
+    <meta property="og:description" content="Déplacer le regard des intentions individuelles vers les conditions concrètes qui structurent l’ensemble de nos interactions au quotidien face à la différence.">
+    <meta property="og:url" content="https://inclusionsociale.com/comment-fonctionnent-les-prejuges-face-a-la-difference.html">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1iOxIAYchJeXoGxoI0Vy27nXmwmK37Vyq">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CA">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Comment fonctionnent les préjugés face à la différence ?">
+    <meta name="twitter:description" content="Déplacer le regard des intentions individuelles vers les conditions concrètes qui structurent l’ensemble de nos interactions au quotidien face à la différence.">
+    <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1iOxIAYchJeXoGxoI0Vy27nXmwmK37Vyq">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222; /* Bordeaux de référence */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Barre horizontale permanente supérieure (adaptée mobile, tablette et ordinateur) */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 1.25rem;
+            z-index: 1200;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Bouton et panneau MENU intégrés dans le coin gauche de la barre fixe */
+        .floating-menu-container {
+            position: relative;
+            z-index: 1300;
+            flex-shrink: 0;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Lien Accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .top-navbar-home-brand:hover {
+            color: #7a2222;
+            background-color: #f2ede4;
+        }
+
+        .top-navbar-home-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-title {
+            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE placé juste sous le bouton MENU */
+        .page-nav-container {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 1.25rem;
+            z-index: 1150;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .page-nav-toggle[aria-expanded="true"] .page-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 295px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-nav-sublist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding-left: 0.85rem;
+            margin: 0.1rem 0 0.25rem 0.45rem;
+            border-left: 1.5px solid #d4c5b9;
+        }
+
+        .page-nav-sublink {
+            display: block;
+            font-size: 0.77rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.32rem 0.55rem;
+            border-radius: 4px;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .page-nav-sublink:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+        }
+
+        .article-body-text h1,
+        .article-body-text h2,
+        .article-body-text h3 {
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-link {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-nav-link:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 310px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            padding: 1rem;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
+        .floating-menu-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .top-navbar-logo {
+            max-height: 30px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .floating-menu-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .floating-menu-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .floating-menu-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.76rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .floating-menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .submenu {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-left: 1rem;
+            margin-top: -0.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .submenu.open {
+            display: flex;
+        }
+
+        .submenu-item {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+            border-left: 2px solid #d4c5b9;
+        }
+
+        .submenu-item:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Conteneur principal pleine largeur */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 3.4rem 2rem 2.5rem 2rem;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.84rem;
+            transition: background-color 0.2s, border-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: #FAF6EF;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        /* Zone d'affichage dynamique : 70% de la largeur de la page */
+        .editors-section {
+            width: 70%;
+            max-width: none;
+            margin: 0 auto;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .section-header {
+            border-bottom: 2px solid #7a2222;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .section-header-thumb {
+            flex: 0 0 30%;
+            width: 30%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #f5f0e6;
+        }
+
+        .section-header-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-header-content {
+            flex: 1 1 70%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header-titles {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .section-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h5 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #7a2222;
+            line-height: 1.35;
+            margin-bottom: 0;
+            flex: 1 1 100%;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: #000000;
+            line-height: 1.28;
+            margin-bottom: 0;
+            flex: 0 0 calc(50 / 70 * 100% - 0.625rem);
+            min-width: 0;
+        }
+
+        .section-lead {
+            font-size: 1.02rem;
+            color: var(--accent-color);
+            margin-bottom: 0;
+            flex: 0 0 calc(20 / 70 * 100% - 0.625rem);
+            min-width: 0;
+            border-left: 2px solid #dfd6c7;
+            padding-left: 1.25rem;
+        }
+
+        /* Première section divisée en deux parties : gauche (photo/noms/affiliations auteurs) et droite (citation) */
+        .article-intro-split {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
+            align-items: stretch;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-intro-left {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-authors-list {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .article-author-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed #d8cebe;
+        }
+
+        .article-author-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .article-author-photo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid #e3dacb;
+        }
+
+        .article-author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-author-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .article-author-name {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-author-affiliation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .article-intro-right {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .citation-pdf-link {
+            align-self: flex-end;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #c53030;
+            text-decoration: none;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .citation-pdf-link:hover {
+            color: #9b2c2c;
+            background-color: rgba(197, 48, 48, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .citation-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+        }
+
+        .citation-text {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .article-block {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-block-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Section suivante : deux cases (gauche Résumé, droite Abstract) */
+        .article-abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .abstract-card {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            font-size: 0.94rem;
+            text-align: justify;
+            line-height: 1.68;
+        }
+
+        .abstract-toggle-btn {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
+        .abstract-card-heading {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Slider de vignettes : 3 vignettes à l'affichage + boutons gauche/droite */
+        .video-slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .slider-arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .slider-arrow-btn:hover:not(:disabled) {
+            background-color: #5e1a1a;
+            transform: scale(1.04);
+        }
+
+        .slider-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .video-thumbs-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .video-thumb-card {
+            background-color: #f5f0e6;
+            border: 2px solid #dfd6c7;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-thumb-card:hover {
+            border-color: #9e4747;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-thumb-card.active {
+            border-color: #7a2222;
+            box-shadow: 0 0 0 2px rgba(122, 34, 34, 0.22);
+        }
+
+        .video-thumb-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            background-color: #1a202c;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .video-thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumb-card:hover .video-thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .video-play-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.26);
+        }
+
+        .video-play-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumb-caption {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .video-thumb-rank {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+        }
+
+        .video-thumb-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Section lecteur vidéo sous le slider : 2 cases (gauche Player, droite Informations vidéo) */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .video-player-box {
+            background-color: #11161d;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            height: auto;
+        }
+
+        .video-player-box iframe,
+        .video-player-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-info-box {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-info-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-info-box::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 4px;
+        }
+
+        .video-info-box::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 4px;
+        }
+
+        .video-info-badge {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+        }
+
+        .video-info-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .video-info-subtitle {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .video-info-question {
+            font-style: italic;
+            font-size: 0.94rem;
+            color: #7a2222;
+            background-color: #FAF6EF;
+            border-left: 3px solid #7a2222;
+            padding: 0.55rem 0.8rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .video-info-summary {
+            font-size: 0.92rem;
+            text-align: justify;
+            line-height: 1.62;
+            color: var(--text-color);
+        }
+
+        .video-themes-accordion {
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #d8cebe;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .video-themes-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background-color: #FAF6EF;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 5px;
+            padding: 0.55rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .video-themes-toggle-btn:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .video-themes-toggle-btn .themes-chevron {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .video-themes-toggle-btn[aria-expanded="true"] .themes-chevron {
+            transform: rotate(180deg);
+        }
+
+        .video-themes-panel {
+            display: none;
+            margin-top: 0.55rem;
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-radius: 5px;
+            padding: 0.75rem 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-themes-panel.open {
+            display: block;
+        }
+
+        .video-themes-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 3px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 3px;
+        }
+
+        .video-themes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-themes-list li {
+            position: relative;
+            padding-left: 0.95rem;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.48;
+            border-bottom: 1px solid #efe9dd;
+            padding-bottom: 0.4rem;
+        }
+
+        .video-themes-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .video-themes-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #7a2222;
+        }
+
+        .video-themes-plain {
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.52;
+            white-space: pre-line;
+        }
+
+        /* Section texte intégral si renseignée */
+        .article-body-text {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-radius: 6px;
+            padding: 1.75rem;
+        }
+
+        .article-body-text p {
+            margin-bottom: 1.15rem;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        .article-body-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-body-text h1,
+        .abstract-card h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .article-body-text h2,
+        .abstract-card h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .abstract-card h1:first-child,
+        .abstract-card h2:first-child,
+        .article-body-text h1:first-child,
+        .article-body-text h2:first-child {
+            margin-top: 0;
+        }
+
+        .abstract-card p {
+            margin-bottom: 0.95rem;
+        }
+
+        .abstract-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-callout-box {
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.15rem 0;
+            color: var(--primary-color);
+        }
+
+        .article-qh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+            align-items: stretch;
+        }
+
+        .article-qh-card {
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .article-qh-card.hypothese-card {
+            border-top-color: #1a202c;
+        }
+
+        .article-qh-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+        }
+
+        .article-qh-card.hypothese-card .article-qh-header {
+            color: #1a202c;
+        }
+
+        .article-qh-body {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: var(--primary-color);
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .article-qh-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .sophisticated-bullet-list {
+            list-style-type: disc;
+            margin: 1.15rem 0;
+            padding-left: 1.75rem;
+        }
+
+        .sophisticated-bullet-list li {
+            margin-bottom: 0.45rem;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            text-align: justify;
+            color: var(--text-color);
+        }
+
+        .sophisticated-bullet-list li::marker {
+            color: #7a2222;
+        }
+
+        .sophisticated-bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .external-link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a2222;
+            text-decoration: none;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            padding: 0.12rem 0.25rem;
+            border-radius: 4px;
+            background-color: rgba(122, 34, 34, 0.08);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .external-link-icon:hover {
+            background-color: #7a2222;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .article-inline-figure {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .article-inline-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #dfd6c7;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .article-inline-video-frame {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .article-inline-carte {
+            margin: 1.75rem auto;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .article-inline-tableau {
+            margin: 1.85rem auto;
+            width: 100%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .article-inline-tableau-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1.2rem;
+            background: linear-gradient(90deg, #f3ece0 0%, #FAF6EF 100%);
+            border-bottom: 1px solid #dfd6c7;
+        }
+
+        .article-inline-tableau-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-tableau-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-title {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-inline-tableau-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            background-color: rgba(122, 34, 34, 0.08);
+            border: 1px solid rgba(122, 34, 34, 0.22);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .article-inline-tableau table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            background-color: #FAF6EF;
+        }
+
+        .article-inline-tableau thead th {
+            background-color: #7a2222;
+            color: #FAF6EF;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.78rem 0.95rem;
+            border-bottom: 2px solid #5e1a1a;
+            border-right: 1px solid rgba(250, 246, 239, 0.16);
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .article-inline-tableau thead th:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:nth-child(even) {
+            background-color: #f4eee4;
+        }
+
+        .article-inline-tableau tbody tr:hover {
+            background-color: #ebe2d3;
+            transition: background-color 0.15s ease;
+        }
+
+        .article-inline-tableau tbody td {
+            padding: 0.72rem 0.95rem;
+            border-bottom: 1px solid #dfd6c7;
+            border-right: 1px dashed #e3dacb;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .article-inline-tableau tbody td:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-cell-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .tbl-th-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.4rem;
+            opacity: 0.92;
+        }
+
+        .article-inline-tableau-footer {
+            padding: 0.6rem 1.2rem;
+            background-color: #f3ece0;
+            border-top: 1px solid #dfd6c7;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .article-inline-visuel {
+            margin: 1.85rem auto;
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: minmax(220px, 44%) 1fr;
+            gap: 1.35rem;
+            align-items: center;
+        }
+
+        .article-inline-visuel-media {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #eae3d5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .article-inline-visuel-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .article-inline-visuel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-visuel-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+        }
+
+        .article-inline-visuel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.32;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin: 0;
+        }
+
+        .article-inline-visuel-text {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 1.65;
+            text-align: justify;
+        }
+
+        .article-inline-visuel-text p {
+            margin-bottom: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .article-inline-visuel-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-visuel {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+
+        .article-inline-video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #11161d;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+        }
+
+        .article-inline-video-wrapper iframe,
+        .article-inline-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .inline-video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #11161d;
+        }
+
+        .inline-video-poster-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .inline-video-poster-overlay:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        .inline-video-poster-btn {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.94);
+            color: #fff;
+            border: 2px solid #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .inline-video-poster-overlay:hover .inline-video-poster-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-figure,
+            .article-inline-video-frame {
+                max-width: 94%;
+            }
+        }
+
+        .status-banner {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        .security-progress-wrapper {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 0.85rem;
+            width: 180px;
+            max-width: 100%;
+            height: 8px;
+            background-color: #e6dcd0;
+            border: 1px solid #d4c5b9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .security-progress-bar {
+            width: 45%;
+            height: 100%;
+            background-color: #7a2222;
+            border-radius: 999px;
+            animation: securityProgressSlide 1.4s ease-in-out infinite;
+        }
+
+        @keyframes securityProgressSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(240%); }
+        }
+
+        /* Styles harmonisés des fenêtres modales */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-container {
+            background: var(--bg-color);
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid #d4c5b9;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--modal-header-bg);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+
+        .pdf-frame, .video-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 1200px) {
+            .editors-section {
+                width: 85%;
+            }
+            .main-wrapper {
+                padding: 3.2rem 1.5rem 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .editors-section {
+                width: 95%;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .section-header-thumb {
+                flex: none;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+            .section-header-titles {
+                flex-direction: column;
+            }
+            .section-header h2,
+            .section-lead {
+                flex: none;
+                width: 100%;
+            }
+            .section-lead {
+                border-left: none;
+                padding-left: 0;
+            }
+            .article-intro-split,
+            .article-abstract-grid,
+            .video-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top-navbar {
+                padding: 0 0.85rem;
+            }
+            .top-navbar-left {
+                gap: 0.55rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .page-nav-container {
+                left: 0.85rem;
+            }
+            .main-wrapper {
+                padding: 3.1rem 1rem 1.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .editors-section {
+                width: 100%;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                padding: 0 0.6rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.4rem;
+            }
+            .floating-menu-toggle {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.76rem;
+                gap: 0.35rem;
+            }
+            .top-navbar-home-brand {
+                gap: 0.35rem;
+                padding: 0.25rem 0.3rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.76rem;
+                letter-spacing: 0.04em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-right .btn-header {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.74rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-right .btn-header svg {
+                width: 14px;
+                height: 14px;
+            }
+            .page-nav-container {
+                left: 0.6rem;
+            }
+            .page-nav-toggle {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        .site-footer {
+            width: 70%;
+            margin: 3rem auto 0 auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid #dfd6c7;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 1200px) {
+            .site-footer {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .site-footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <!-- Menu déployable intégré dans le coin gauche de la barre fixe -->
+            <div class="floating-menu-container" id="floatingMenuContainer">
+                <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+                    <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu)')">
+                        <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion sociale" class="top-navbar-logo">
+                        <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+                    </a>
+
+                    <div class="floating-menu-info-section">
+                        <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+                        </div>
+
+                        <div class="floating-menu-card editor-card">
+                            <div class="editor-info">
+                                <h4>Éditeurs</h4>
+                                <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                                <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-menu-nav">
+                        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                                    </svg>
+                                </span>
+                                <span>Articles et vidéos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                <span>Tournages en cours</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span>Sociofinancement</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                <span>À propos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Contact</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Icône d'accueil + INCLUSION SOCIALE à droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-home-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil - INCLUSION SOCIALE')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+                <span class="top-navbar-brand-title">INCLUSION SOCIALE</span>
+            </a>
+        </div>
+
+        <!-- Boutons À propos et Contact dupliqués dans la portion droite de la barre fixe du haut -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-nav-container" id="pageNavContainer">
+        <button type="button" class="page-nav-toggle" id="pageNavToggle" aria-expanded="false" aria-controls="pageNavPanel" onclick="togglePageNav(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <nav class="page-nav-panel" id="pageNavPanel" aria-label="Dans cette page"><a href="#section-titre" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Présentation')">Présentation</a><a href="#section-presentation" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Auteurs &amp; Citation')">Auteurs &amp; Citation</a><a href="#section-resumes" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Résumé')">Résumé</a><div class="page-nav-sublist"><a href="#section-resumes-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Résumé')">Résumé</a><a href="#section-resumes-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Abstract')">Abstract</a></div><a href="#section-videos" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', '5 capsules')">5 capsules</a><a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a><div class="page-nav-sublist"><a href="#section-texte-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Introduction')">Introduction</a><a href="#section-texte-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Question et hypothèse')">Question et hypothèse</a><a href="#section-texte-sub-3" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Arguments proposés dans les vidéos')">Arguments proposés dans les vidéos</a><a href="#section-texte-sub-4" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Conclusion')">Conclusion</a></div></nav>
+    </div>
+
+    <!-- Zone de contenu dynamique (70% de la largeur de la page) -->
+    <div class="main-wrapper">
+        <main>
+            <section class="editors-section" id="section-titre" aria-labelledby="titre-heading">
+                <header class="section-header">
+                    <div class="section-header-thumb" id="article-header-thumb" style="display: block;">
+                        <img id="article-header-img" src="https://lh3.googleusercontent.com/d/1iOxIAYchJeXoGxoI0Vy27nXmwmK37Vyq" alt="Comment fonctionnent les préjugés face à la différence ?" onerror="document.getElementById('article-header-thumb').style.display='none'">
+                    </div>
+                    <div class="section-header-content">
+                        <div class="section-kicker" id="article-kicker">Différence et inclusion</div>
+                        <div class="section-header-titles">
+                            <h2 id="titre-heading" style="color: rgb(0, 0, 0);">Comment fonctionnent les préjugés face à la différence ?</h2>
+                            <p class="section-lead" id="article-lead" style="display: block;">Déplacer le regard des intentions individuelles vers les conditions concrètes qui structurent l’ensemble de nos interactions au quotidien face à la différence.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="article-dynamic-body">
+                <section class="article-intro-split" id="section-presentation">
+                    <div class="article-intro-left">
+                        <div class="article-authors-list">
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            <img src="https://lh3.googleusercontent.com/d/1EHAAdcvdKRCqWJ1GPjHeRRYDvb9SMyRK" alt="Photo de Olivier Bernard" onerror="this.style.display='none'; this.parentElement.textContent='OB';">
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">Olivier Bernard<a href="mailto:olivier.bernard.sociologue@gmail.com" class="external-link-icon" title="Envoyer un courriel à Olivier Bernard (olivier.bernard.sociologue@gmail.com)" aria-label="Courriel de Olivier Bernard" onclick="sendLog('Clic courriel auteur', 'olivier.bernard.sociologue@gmail.com')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><a href="https://www.pulaval.com/autrices-et-auteurs/olivier-bernard" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://www.pulaval.com/autrices-et-auteurs/olivier-bernard)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://www.pulaval.com/autrices-et-auteurs/olivier-bernard')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+                            <div class="article-author-affiliation">Presses de l'Université Laval (PUL).</div>
+                        </div>
+                    </div>
+                
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            <img src="https://lh3.googleusercontent.com/d/1bOs_oPBWkRLWuZExRXS2lgX3Nqm2ZhXM" alt="Photo de Pierre Fraser" onerror="this.style.display='none'; this.parentElement.textContent='PF';">
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">Pierre Fraser<a href="mailto:sociocamera@gmail.com" class="external-link-icon" title="Envoyer un courriel à Pierre Fraser (sociocamera@gmail.com)" aria-label="Courriel de Pierre Fraser" onclick="sendLog('Clic courriel auteur', 'sociocamera@gmail.com')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><a href="https://pierrefraser.com" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://pierrefraser.com)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://pierrefraser.com')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+                            <div class="article-author-affiliation">Revue Sociologie Visuelle, Photo|Société.</div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    <div class="article-intro-right">
+                        <div>
+                            <div class="citation-label">Citer cet article</div>
+                            <div class="citation-text">Bernard, O., Fraser, P. (2026). « Comment fonctionnent les préjugés face à la différence ? », <em>Entretiens vidéos in Sociologie Visuelle, n° 5</em>, François Routhier et Pierre Fraser (éds.), Québec : Photo|Société.</div>
+                        </div>
+                        
+                    </div>
+                </section>
+            
+                    <section class="article-block" id="section-resumes">
+                        <h2 class="article-block-title">Résumé</h2>
+                        <div class="article-abstract-grid">
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-1">Résumé</span>
+                                <div><p>Selon le sociologue Olivier Bernard, nos réactions devant la différence tiennent davantage au contexte social qu’à la méchanceté personnelle. Sous la pression du rendement, des crises économiques et de la vitesse numérique, nos réflexes puisent dans de vieux clichés pour simplifier la complexité. Plutôt que de faire la morale, il faut ralentir et écouter vraiment l’autre.</p></div>
+                            </div>
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-2">Abstract</span>
+                                <div><p>According to sociologist Olivier Bernard, our reactions to difference stem more from social context than personal malice. Pressured by productivity demands, economic strain, and digital speed, people fall back on old clichés to simplify complexity. Rather than lecturing others, reducing prejudice requires slowing down, breaking the rush, and engaging in genuine, attentive conversation with one another.</p></div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="article-block" id="section-videos">
+                        <h2 class="article-block-title">5 capsules</h2>
+
+                        <div class="video-slider-wrapper">
+                            <button type="button" class="slider-arrow-btn" id="slider-prev-btn" aria-label="Vignettes précédentes" onclick="slideVideos(-1)" disabled="">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+
+                            <div class="video-thumbs-grid" id="video-slider-track">
+                    <div class="video-thumb-card active" style="" aria-hidden="false" role="button" tabindex="0" aria-pressed="true" onclick="selectVideo(0, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(0, true);}">
+                        <div class="video-thumb-media">
+                            <img src="https://lh3.googleusercontent.com/d/1zzau9xpeIrpGtx-DUuiWXTHYOMFSViR-" alt="Physiologie sociale et bagages de vie" onerror="this.style.display='none'">
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule 1</span>
+                            <div class="video-thumb-title">Physiologie sociale et bagages de vie</div>
+                        </div>
+                    </div>
+                
+                    <div class="video-thumb-card " style="" aria-hidden="false" role="button" tabindex="0" aria-pressed="false" onclick="selectVideo(1, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(1, true);}">
+                        <div class="video-thumb-media">
+                            <img src="https://lh3.googleusercontent.com/d/1i8RBwzwmM1bPCww1fN_owiDbif_rc-l2" alt="Pression structurelle et fatigue sociale" onerror="this.style.display='none'">
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule 2</span>
+                            <div class="video-thumb-title">Pression structurelle et fatigue sociale</div>
+                        </div>
+                    </div>
+                
+                    <div class="video-thumb-card " style="" aria-hidden="false" role="button" tabindex="0" aria-pressed="false" onclick="selectVideo(2, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(2, true);}">
+                        <div class="video-thumb-media">
+                            <img src="https://lh3.googleusercontent.com/d/1j94zlzPZun3c4dEc7kaWXO57G7RZ9Kc7" alt="Cinq figures typiques des préjugés" onerror="this.style.display='none'">
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule 3</span>
+                            <div class="video-thumb-title">Cinq figures typiques des préjugés</div>
+                        </div>
+                    </div>
+                
+                    <div class="video-thumb-card " style="display: none;" aria-hidden="true" role="button" tabindex="-1" aria-pressed="false" onclick="selectVideo(3, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(3, true);}">
+                        <div class="video-thumb-media">
+                            <img src="https://lh3.googleusercontent.com/d/11rPwWK0M40yvZRN-0nVVkNJAWTGXj-5b" alt="Dictature de la vitesse et réseaux sociaux" onerror="this.style.display='none'">
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule 4</span>
+                            <div class="video-thumb-title">Dictature de la vitesse et réseaux sociaux</div>
+                        </div>
+                    </div>
+                
+                    <div class="video-thumb-card " style="display: none;" aria-hidden="true" role="button" tabindex="-1" aria-pressed="false" onclick="selectVideo(4, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(4, true);}">
+                        <div class="video-thumb-media">
+                            <img src="https://lh3.googleusercontent.com/d/1hrLh_-j5PZF3zqtdjPCfCX6YThiQmExL" alt="Temporalité et rencontre d’autrui" onerror="this.style.display='none'">
+                            <div class="video-play-badge">
+                                <div class="video-play-circle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-thumb-caption">
+                            <span class="video-thumb-rank">Capsule 5</span>
+                            <div class="video-thumb-title">Temporalité et rencontre d’autrui</div>
+                        </div>
+                    </div>
+                </div>
+
+                            <button type="button" class="slider-arrow-btn" id="slider-next-btn" aria-label="Vignettes suivantes" onclick="slideVideos(1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+
+                        <div class="video-showcase-grid">
+                            <div class="video-player-box" id="main-video-player">
+                        <div class="inline-video-poster-overlay" style="position: relative; width: 100%; height: 100%;" role="button" tabindex="0" aria-label="Lire la vidéo Physiologie sociale et bagages de vie" onclick="selectVideo(0, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo(0, true);}">
+                            <img src="https://lh3.googleusercontent.com/d/1zzau9xpeIrpGtx-DUuiWXTHYOMFSViR-" alt="Physiologie sociale et bagages de vie" onerror="selectVideo(0, true)">
+                            <div class="inline-video-poster-btn">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                            </div>
+                        </div>
+                    </div>
+                            <div class="video-info-box" id="main-video-info" style="height: 287px; max-height: 287px;">
+                    <h3 class="video-info-title">Physiologie sociale et bagages de vie</h3>
+                    
+                    <div class="video-info-question"><strong>Question :</strong> « Pourquoi le réflexe de protection identitaire face au handicap ou à la différence corporelle s’explique-t-il par nos parcours de socialisation plutôt que par la psychologie individuelle ? »</div>
+                    <div class="video-info-summary"><strong>Résumé :</strong> La crainte de la différence relève moins d’une faille morale individuelle que d’une physiologie sociale agissant comme un rempart immunitaire collectif. Puisque nous pensons spontanément en termes d’individus imputables de leurs actes, nous recourons à des raccourcis cognitifs face à l’inconnu. Or, ce sont les contextes et les bagages de vie — que nul ne choisit à la naissance — qu’il faut comparer, plutôt que de juger les personnes lorsque l’environnement ne favorise pas la reconnaissance mutuelle.</div>
+                    
+                </div>
+                        </div>
+                    </section>
+                
+                    <section class="article-block" id="section-texte">
+                        <h2 class="article-block-title">Texte</h2>
+                        <div class="article-body-text"><h1 id="section-texte-sub-1">Introduction</h1><p>Ces entretiens déplacent le regard habituel sur l'exclusion et la stigmatisation en les ramenant vers la physiologie sociale et le contexte matériel des interactions. Plutôt que de distribuer des bons points ou des blâmes individuels, l'échange interroge ce qui se joue lorsque des intervenants, des travailleurs, des personnes en situation de handicap ou des immigrants se croisent dans des milieux déjà sous tension. On y voit affleurer une tension tenace : nos sociétés pensent volontiers en termes de mérite et de responsabilité personnelle, alors que les parcours, les codes générationnels et les marges de manœuvre sont façonnés par des structures qui nous dépassent.</p><h2 id="section-texte-sub-2">Question et hypothèse</h2><div class="article-qh-grid"><div class="article-qh-card question-card"><div class="article-qh-header"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Question</span></div><div class="article-qh-body">Comment le préjugé se maintient-il et se réactive-t-il dans les sociétés contemporaines lorsqu'il opère à la fois comme une mémoire sociale ancienne, un mécanisme de défense face aux tensions structurelles et un raccourci cognitif accentué par l'accélération numérique ?</div></div><div class="article-qh-card hypothese-card"><div class="article-qh-header"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg><span>Hypothèse</span></div><div class="article-qh-body">Le préjugé n'est pas d'abord une défaillance morale isolée ni un simple accident d'opinion, mais une institution sociale durable qui se réactive sous l'effet conjoint de la pression économique, de l'impératif de performance et de la compression du temps d'échange, réduisant autrui à une catégorie commode pour préserver un confort collectif.</div></div></div><h1 id="section-texte-sub-3">Arguments proposés dans les vidéos</h1><p>Réduire le préjugé à un défaut de caractère, c'est se payer de mots faciles qui dispensent d'observer l'atelier où se fabrique l'exclusion. Dans les milieux professionnels, les banques alimentaires ou les services publics soumis à la pression du rendement, l'énergie manque pour absorber la complexité d'autrui. Alors on pige dans la vieille boîte des clichés, non par sadisme théorique, mais pour couper court à l'incertitude et sauver la face devant le groupe. L'accélération numérique aggrave ce réflexe en rognant le temps de latence, ce moment ingrat mais indispensable où l'on accepte de ne pas comprendre tout de suite. Les réseaux sociaux monnaient l'attention à la seconde, ce qui aplatit les corps, les accents et les trajectoires en vignettes interchangeables. Même les figures classiques du stéréotype — incompétence, malhonnêteté, responsabilité individuelle — reviennent comme des réflexes d'économie psychique quand la récession ou le choc des générations bouscule nos repères. Comme le rappellent les analyses sociologiques sur l'accélération sociale et la société de performance (notamment dans le sillage des travaux de Hartmut Rosa sur l'accélération du temps social et des lectures critiques de la stigmatisation), la raideur face à la différence tient autant au rythme imposé qu'aux représentations héritées.</p><h1 id="section-texte-sub-4">Conclusion</h1><p>Envisager la temporalité des préjugés oblige à renoncer au mythe confortable d'une société qui en serait un jour définitivement guérie par la seule morale. Les raccourcis reviendront dès que la pression remontera, parce que l'humain cherche toujours à alléger le coût cognitif du réel. Reste une issue concrète, peu spectaculaire et coûteuse en temps : ralentir assez pour écouter le contexte de l'autre, accepter la friction du dialogue et refuser de transformer une personne en dossier.</p><h4>Références</h4><p>Bernard, O. (intervenant), &amp; Fraser, P. (animateur). Entretiens sur la physiologie sociale, les préjugés et l'accélération numérique.</p><p>Rosa, H. (mentionné dans les échanges comme repère conceptuel sur l'accélération du temps social).</p><div style="margin-top: 1.35rem; padding-top: 0.75rem; border-top: 1px dashed #d8cebe; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.75rem; color: #718096; line-height: 1.45; font-style: italic;">Note de transparence (Règlement européen sur l’intelligence artificielle — AI Act) : ce texte a été généré automatiquement à partir des transcriptions des capsules vidéo associées à cet article.</div></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            Conception et réalisation : Photo|Société + Pierre Fraser (PhD) - <span id="footer-timestamp">décembre 2026</span>
+        </footer>
+    </div>
+
+    <!-- Modal Universel (PDF / Vidéo) -->
+    <div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Titre de la fenêtre</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Proposition d'Article / Projet -->
+    <div class="modal-overlay" id="proposalModal" onclick="closeProposalModalOnOutside(event)" style="display: none;">
+        <div class="modal-container" style="max-width: 800px; height: auto;">
+            <div class="modal-header">
+                <h3 id="proposalModalTitle">Proposer une captation ou un article / Nous faire part d'un commentaire</h3>
+                <button class="modal-close" onclick="closeProposalModal()">×</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
+                <form id="proposalForm" onsubmit="submitProposal(event)" style="display: flex; flex-direction: column; gap: 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <input type="hidden" id="propCategory" value="article">
+                    <div>
+                        <label for="propName" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre nom</label>
+                        <input type="text" id="propName" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propEmail" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre courriel</label>
+                        <input type="email" id="propEmail" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propTitle" id="propTitleLabel" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Que désirez-vous nous communiquer ?</label>
+                        <input type="text" id="propTitle" required="" placeholder="Ex: Analyse de l'accessibilité urbaine..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propDesc" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Description ou résumé</label>
+                        <textarea id="propDesc" rows="4" required="" placeholder="Décrivez votre proposition en quelques lignes..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: #7a2222; color: #fff; border: none; padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#5e1a1a'" onmouseout="this.style.backgroundColor='#7a2222'">Envoyer la proposition</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+<script>const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+let CURRENT_ARTICLE_VIDEOS = [{"idArticle":"experience02","Rang":1,"Vidéo":"https://drive.google.com/file/d/1htnmL9SaAVnngTbpp9n3vVpZCnnEGBdv/view?usp=drive_link","Vignette":"https://drive.google.com/file/d/1zzau9xpeIrpGtx-DUuiWXTHYOMFSViR-/view?usp=drive_link","Titre":"Physiologie sociale et bagages de vie","Sous-titre":"","Question":"Pourquoi le réflexe de protection identitaire face au handicap ou à la différence corporelle s’explique-t-il par nos parcours de socialisation plutôt que par la psychologie individuelle ?","Résumé":"La crainte de la différence relève moins d’une faille morale individuelle que d’une physiologie sociale agissant comme un rempart immunitaire collectif. Puisque nous pensons spontanément en termes d’individus imputables de leurs actes, nous recourons à des raccourcis cognitifs face à l’inconnu. Or, ce sont les contextes et les bagages de vie — que nul ne choisit à la naissance — qu’il faut comparer, plutôt que de juger les personnes lorsque l’environnement ne favorise pas la reconnaissance mutuelle.\r\n\r","Thèmes":"","SRT":"1\r\n01:00:00,500 --> 01:00:03,166\r\n<b>Olivier, ton texte paru dans le dernier numéro de</b>\r\n\r\n2\r\n01:00:03,166 --> 01:00:07,000\r\n<b>la revue sociologie visuelle avance l'idée</b>\r\n\r\n3\r\n01:00:07,000 --> 01:00:09,708\r\n<b>que la craigne de la différence ne relève pas tant</b>\r\n\r\n4\r\n01:00:09,708 --> 01:00:12,291\r\n<b>d'une déviance psychologique individuelle</b>\r\n\r\n5\r\n01:00:12,500 --> 01:00:15,083\r\n<b>que d'une certaine forme de physiologie sociale.</b>\r\n\r\n6\r\n01:00:16,500 --> 01:00:19,333\r\n<b>Comment explique-tu que ce réflexe de protection</b>\r\n\r\n7\r\n01:00:19,333 --> 01:00:21,458\r\n<b>identitaire, parce que ça en est vraiment</b>\r\n\r\n8\r\n01:00:21,500 --> 01:00:24,500\r\n<b>heureux, soit aussi efficace quand on constate à</b>\r\n\r\n9\r\n01:00:24,500 --> 01:00:28,333\r\n<b>quel point il sert de rempart en quelque</b>\r\n\r\n10\r\n01:00:28,458 --> 01:00:32,041\r\n<b>genre immunitaire collective contre la différence</b>\r\n\r\n11\r\n01:00:32,041 --> 01:00:34,666\r\n<b>corporelle contre les différemment.</b>\r\n\r\n12\r\n01:00:35,500 --> 01:00:37,375\r\n<b>Les gens sont en situation</b>\r\n\r\n13\r\n01:00:37,375 --> 01:00:40,166\r\n<b>grandicape ou sont différents des autres.</b>\r\n\r\n14\r\n01:00:41,125 --> 01:00:44,708\r\n<b>Bonne question mon champion.</b>\r\n\r\n15\r\n01:00:47,166 --> 01:00:51,833\r\n<b>En fait, la grande difficulté pour répondre à ta</b>\r\n\r\n16\r\n01:00:51,833 --> 01:00:54,916\r\n<b>question, c'est que la réponse est</b>\r\n\r\n17\r\n01:00:54,958 --> 01:00:57,250\r\n<b>sociologique, mais que notre</b>\r\n\r\n18\r\n01:00:57,250 --> 01:00:59,416\r\n<b>mode de pensée, lui, ne l'est pas.</b>\r\n\r\n19\r\n01:00:59,416 --> 01:01:01,791\r\n<b>On pense en termes de personnes, on pense en termes</b>\r\n\r\n20\r\n01:01:01,791 --> 01:01:05,708\r\n<b>d'individus, puis souvent on va</b>\r\n\r\n21\r\n01:01:07,458 --> 01:01:10,041\r\n<b>utiliser des raccourcis pour</b>\r\n\r\n22\r\n01:01:10,041 --> 01:01:12,083\r\n<b>penser ce qu'on ne connaît pas.</b>\r\n\r\n23\r\n01:01:12,750 --> 01:01:15,583\r\n<b>Donc c'est un réflexe qui est tout à fait humain,</b>\r\n\r\n24\r\n01:01:15,958 --> 01:01:17,333\r\n<b>puis il n'y a pas d'un côté des</b>\r\n\r\n25\r\n01:01:17,333 --> 01:01:19,041\r\n<b>personnes qui agissent mal, d'autres qui agissent</b>\r\n\r\n26\r\n01:01:19,041 --> 01:01:21,250\r\n<b>bien, il n'y a pas de bons ou même, de mauvaises</b>\r\n\r\n27\r\n01:01:21,291 --> 01:01:21,750\r\n<b>humains.</b>\r\n\r\n28\r\n01:01:22,916 --> 01:01:26,000\r\n<b>En fait, on est tous des gens avec des expériences,</b>\r\n\r\n29\r\n01:01:26,000 --> 01:01:29,166\r\n<b>qui vivent des émotions, puis ce qu'il</b>\r\n\r\n30\r\n01:01:29,166 --> 01:01:34,000\r\n<b>faut nous amener à voir, c'est que c'est des</b>\r\n\r\n31\r\n01:01:34,000 --> 01:01:37,458\r\n<b>contextes qui sont à comparer et non</b>\r\n\r\n32\r\n01:01:38,000 --> 01:01:38,833\r\n<b>des personnes.</b>\r\n\r\n33\r\n01:01:39,208 --> 01:01:40,500\r\n<b>C'est nos bagages de vie qui</b>\r\n\r\n34\r\n01:01:40,500 --> 01:01:43,666\r\n<b>nous ont menés à être des individus.</b>\r\n\r\n35\r\n01:01:43,666 --> 01:01:46,041\r\n<b>Et c'est ça qui est difficile, c'est de voir le</b>\r\n\r\n36\r\n01:01:46,041 --> 01:01:49,125\r\n<b>caractère immunément social derrière</b>\r\n\r\n37\r\n01:01:49,333 --> 01:01:54,000\r\n<b>les individus parce que les gens quand ils</b>\r\n\r\n38\r\n01:01:54,000 --> 01:01:57,833\r\n<b>réagissent négativement au changement, c'est</b>\r\n\r\n39\r\n01:01:57,875 --> 01:02:00,875\r\n<b>souvent, c'est, en fait, tout le temps, c'est le</b>\r\n\r\n40\r\n01:02:00,875 --> 01:02:02,750\r\n<b>contexte qui ne favorise pas le rappel</b>\r\n\r\n41\r\n01:02:02,750 --> 01:02:05,708\r\n<b>d'une expérience agréable ou on ne se reconnaît</b>\r\n\r\n42\r\n01:02:05,708 --> 01:02:08,541\r\n<b>pas, qui va faire qu'on va considérer les</b>\r\n\r\n43\r\n01:02:08,541 --> 01:02:10,000\r\n<b>autres négativement.</b>\r\n\r\n44\r\n01:02:10,500 --> 01:02:12,333\r\n<b>Puis c'est de ça qu'il faut s'éloigner pour</b>\r\n\r\n45\r\n01:02:12,333 --> 01:02:15,291\r\n<b>comprendre la réalité sociale, c'est</b>\r\n\r\n46\r\n01:02:15,458 --> 01:02:17,958\r\n<b>de s'éloigner de la croyance que l'individu est</b>\r\n\r\n47\r\n01:02:17,958 --> 01:02:20,750\r\n<b>responsable de tout, qu'il est imputable</b>\r\n\r\n48\r\n01:02:20,750 --> 01:02:23,083\r\n<b>de ses réussites et de ses échecs.</b>\r\n\r\n49\r\n01:02:23,416 --> 01:02:24,833\r\n<b>Sociologiquement, c'est faux.</b>\r\n\r\n50\r\n01:02:25,250 --> 01:02:27,000\r\n<b>Mais pour les individus, c'est</b>\r\n\r\n51\r\n01:02:27,000 --> 01:02:28,583\r\n<b>vrai, c'est nos valeurs d'aujourd'hui.</b>\r\n\r\n52\r\n01:02:29,583 --> 01:02:33,291\r\n<b>Donc l'humain en réalité, il y a le résultat de ces</b>\r\n\r\n53\r\n01:02:33,291 --> 01:02:36,000\r\n<b>expériences, mais ces expériences</b>\r\n\r\n54\r\n01:02:36,083 --> 01:02:37,791\r\n<b>sont faites dans un contexte.</b>\r\n\r\n55\r\n01:02:38,166 --> 01:02:41,458\r\n<b>En fait, nos vies sont un contexte où on n'a pas le</b>\r\n\r\n56\r\n01:02:41,458 --> 01:02:43,708\r\n<b>contrôle, où notre vie, on la</b>\r\n\r\n57\r\n01:02:43,708 --> 01:02:45,708\r\n<b>vit de manière un peu involontaire.</b>\r\n\r\n58\r\n01:02:46,708 --> 01:02:48,458\r\n<b>Puis ce que je suis en train de dire, c'est que</b>\r\n\r\n59\r\n01:02:48,458 --> 01:02:51,000\r\n<b>notre socialisation, on ne la choisit pas.</b>\r\n\r\n60\r\n01:02:51,000 --> 01:02:53,125\r\n<b>Notre parcours de vie, on ne le choisit pas.</b>\r\n\r\n61\r\n01:02:53,500 --> 01:02:55,375\r\n<b>À l'intérieur de ça, c'est vrai qu'on fait des</b>\r\n\r\n62\r\n01:02:55,375 --> 01:02:58,375\r\n<b>choix, mais puis qu'on trouve ça important</b>\r\n\r\n63\r\n01:02:58,375 --> 01:03:01,166\r\n<b>puis on défend le fait aujourd'hui de faire des</b>\r\n\r\n64\r\n01:03:01,166 --> 01:03:04,708\r\n<b>choix, sauf que le parcours de nos vies</b>\r\n\r\n65\r\n01:03:04,708 --> 01:03:06,541\r\n<b>nous est lui qui nous forge.</b>\r\n\r\n66\r\n01:03:07,208 --> 01:03:07,458\r\n<b>Ok?</b>\r\n\r\n67\r\n01:03:07,916 --> 01:03:09,875\r\n<b>Donc on ne choisit pas nos parents, on ne choisit</b>\r\n\r\n68\r\n01:03:09,875 --> 01:03:12,500\r\n<b>pas où on est, on ne choisit pas notre</b>\r\n\r\n69\r\n01:03:13,708 --> 01:03:16,458\r\n<b>statut économique dans lequel on vient au monde,</b>\r\n\r\n70\r\n01:03:16,958 --> 01:03:18,833\r\n<b>mais par la suite, on fait des choix</b>\r\n\r\n71\r\n01:03:18,833 --> 01:03:20,791\r\n<b>pour mieux s'orienter, améliorer sa vie.</b>\r\n\r\n72\r\n01:03:21,291 --> 01:03:25,000\r\n<b>Mais le parcours, on semble voir des possibilités,</b>\r\n\r\n73\r\n01:03:25,000 --> 01:03:26,625\r\n<b>mais la vie est beaucoup plus complexe que</b>\r\n\r\n74\r\n01:03:26,625 --> 01:03:28,166\r\n<b>ça, puis elle nous maîtrise</b>\r\n\r\n75\r\n01:03:28,166 --> 01:03:30,666\r\n<b>beaucoup plus qu'on la maîtrise elle.</b>\r\n\r\n76\r\n01:03:32,500 --> 01:03:39,875\r\n<b>Donc à travers tout ça, on peut juste dire que ça</b>\r\n\r\n77\r\n01:03:39,875 --> 01:03:41,041\r\n<b>ne veut pas dire qu'on n'a pas de</b>\r\n\r\n78\r\n01:03:41,083 --> 01:03:43,666\r\n<b>contrôle puis de décision à prendre durant nos</b>\r\n\r\n79\r\n01:03:43,666 --> 01:03:45,958\r\n<b>vies, mais que les possibilités sont</b>\r\n\r\n80\r\n01:03:45,958 --> 01:03:47,708\r\n<b>plus restreintes qui n'y paraît.</b>\r\n\r\n81\r\n01:03:48,291 --> 01:03:51,000\r\n<b>Puis vu que la réalité est complexe, on a souvent</b>\r\n\r\n82\r\n01:03:51,000 --> 01:03:53,500\r\n<b>tendance justement à utiliser notre</b>\r\n\r\n83\r\n01:03:53,541 --> 01:03:56,250\r\n<b>rapport rémotif pour juger les autres, parce que la</b>\r\n\r\n84\r\n01:03:56,250 --> 01:03:58,458\r\n<b>vie est complexe, elle va vite, puis</b>\r\n\r\n85\r\n01:04:00,125 --> 01:04:02,083\r\n<b>ça nous permet de prendre des décisions puis de</b>\r\n\r\n86\r\n01:04:02,083 --> 01:04:03,750\r\n<b>classer rapidement, puis de prendre</b>\r\n\r\n87\r\n01:04:03,750 --> 01:04:05,500\r\n<b>des raccourcis pour classer</b>\r\n\r\n88\r\n01:04:05,500 --> 01:04:06,625\r\n<b>mieux ce qu'on ne comprend pas.</b>\r\n\r"},{"idArticle":"experience02","Rang":2,"Vidéo":"https://drive.google.com/file/d/17wZVmEfvS1jgDW8uUjSkLJusawhUHBzU/view?usp=drive_link","Vignette":"https://drive.google.com/file/d/1i8RBwzwmM1bPCww1fN_owiDbif_rc-l2/view?usp=drive_link","Titre":"Pression structurelle et fatigue sociale","Sous-titre":"","Question":"Comment les tensions économiques et l’exigence de rendement épuisent-elles l’énergie disponible pour accueillir l’autre en milieu professionnel ?","Résumé":"Éducateurs, intervenants, policiers, professionnels de la santé et collègues évoluent sous une double contrainte : répondre à l’éthique formelle d’inclusion tout en subissant une pression de performance accrue. En contexte de récession, de précarité économique ou de mutations technologiques rapides, les individus disposent de moins d’énergie à consacrer à la compassion et au temps d’accompagnement. Cette fatigue humaine pousse alors à blâmer l’autre — ou soi-même — en réactivant de vieux clichés.","Thèmes":"","SRT":"1\r\n01:00:01,166 --> 01:00:01,750\r\n<b>de la corde.</b>\r\n\r\n2\r\n01:00:02,291 --> 01:00:03,541\r\n<b>Vous devriez aller un peu au bord</b>\r\n\r\n3\r\n01:00:03,541 --> 01:00:04,666\r\n<b>de la mer, ça vous ferait du bien.</b>\r\n\r\n4\r\n01:00:06,333 --> 01:00:09,416\r\n<b>On s'installe que les intervénements, les</b>\r\n\r\n5\r\n01:00:09,416 --> 01:00:11,625\r\n<b>éducateurs, les policiers, les professionnels</b>\r\n\r\n6\r\n01:00:11,625 --> 01:00:15,000\r\n<b>de la santé se trouvent souvent pris entre</b>\r\n\r\n7\r\n01:00:15,000 --> 01:00:18,000\r\n<b>l'éthique formelle de l'inclusion des</b>\r\n\r\n8\r\n01:00:18,000 --> 01:00:22,000\r\n<b>programmes de délit des compagnies et la réalité</b>\r\n\r\n9\r\n01:00:22,000 --> 01:00:24,333\r\n<b>des tensions structurelles. C'est</b>\r\n\r\n10\r\n01:00:24,375 --> 01:00:27,625\r\n<b>évidemment tout ça, comme tu l'as exprimé tout à</b>\r\n\r\n11\r\n01:00:27,625 --> 01:00:31,083\r\n<b>l'heure. Déjà, les structures sont</b>\r\n\r\n12\r\n01:00:31,125 --> 01:00:34,500\r\n<b>sous pression. Beuh-dah, ils se retrouvent parfois</b>\r\n\r\n13\r\n01:00:34,500 --> 01:00:36,458\r\n<b>dans une position qui aussi en fait</b>\r\n\r\n14\r\n01:00:36,458 --> 01:00:40,750\r\n<b>s'amuse comme ici, ce que tu as déjà évoqué dans le</b>\r\n\r\n15\r\n01:00:40,750 --> 01:00:42,208\r\n<b>premier texte qui avait eu une clé</b>\r\n\r\n16\r\n01:00:42,208 --> 01:00:46,250\r\n<b>de vie et plusieurs de compagnie. En quoi ces</b>\r\n\r\n17\r\n01:00:46,250 --> 01:00:48,708\r\n<b>manifestations sont-elles ni tout à</b>\r\n\r\n18\r\n01:00:48,708 --> 01:00:52,541\r\n<b>fait des failles morales et personnelles, ni tout à</b>\r\n\r\n19\r\n01:00:52,541 --> 01:00:54,916\r\n<b>fait la manifestation du symptôme</b>\r\n\r\n20\r\n01:00:54,958 --> 01:00:56,750\r\n<b>d'une pression institutionnelle</b>\r\n\r\n21\r\n01:00:56,750 --> 01:00:59,500\r\n<b>qui instrumentalise les préjuges?</b>\r\n\r\n22\r\n01:01:00,666 --> 01:01:06,750\r\n<b>Bon Pierre, pour répondre à ta question, je ne</b>\r\n\r\n23\r\n01:01:06,750 --> 01:01:09,583\r\n<b>tomberai pas dans le discours de victimisation</b>\r\n\r\n24\r\n01:01:09,666 --> 01:01:13,958\r\n<b>des individus qui vivent beaucoup de pression pour</b>\r\n\r\n25\r\n01:01:13,958 --> 01:01:15,583\r\n<b>être performant en société parce qu'on</b>\r\n\r\n26\r\n01:01:15,583 --> 01:01:20,375\r\n<b>l'eut tous. Donc autant la personne qui arrive avec</b>\r\n\r\n27\r\n01:01:20,375 --> 01:01:21,958\r\n<b>une différence dans un milieu</b>\r\n\r\n28\r\n01:01:22,041 --> 01:01:25,750\r\n<b>professionnel, il va essayer quand même de</b>\r\n\r\n29\r\n01:01:25,750 --> 01:01:27,916\r\n<b>performer, il va essayer de se mouler à</b>\r\n\r\n30\r\n01:01:27,916 --> 01:01:31,208\r\n<b>ce qu'on demande parce que tout le monde veut avoir</b>\r\n\r\n31\r\n01:01:31,208 --> 01:01:32,208\r\n<b>un peu de reconnaissance, veut</b>\r\n\r\n32\r\n01:01:32,208 --> 01:01:33,958\r\n<b>être aimé pour ce qu'il fait, veut bien s'intégrer</b>\r\n\r\n33\r\n01:01:33,958 --> 01:01:35,416\r\n<b>à un groupe. Mais de l'autre</b>\r\n\r\n34\r\n01:01:35,416 --> 01:01:38,250\r\n<b>côté aussi, les gens qui travaillent avec cette</b>\r\n\r\n35\r\n01:01:38,250 --> 01:01:39,958\r\n<b>personne-là essaient de l'intégrer</b>\r\n\r\n36\r\n01:01:39,958 --> 01:01:42,208\r\n<b>mais vivent de la pression pour que cette</b>\r\n\r\n37\r\n01:01:42,208 --> 01:01:44,458\r\n<b>personne-là s'intègre et devienne aussi</b>\r\n\r\n38\r\n01:01:44,458 --> 01:01:49,208\r\n<b>performante. Donc on a à considérer comme deux</b>\r\n\r\n39\r\n01:01:49,208 --> 01:01:50,916\r\n<b>camps ou deux vecteurs de force qui se</b>\r\n\r\n40\r\n01:01:51,000 --> 01:01:55,250\r\n<b>rencontrent pour essayer que ça fonctionne. Là où</b>\r\n\r\n41\r\n01:01:55,250 --> 01:01:57,166\r\n<b>ça devient intéressant sociologiquement,</b>\r\n\r\n42\r\n01:01:57,416 --> 01:02:01,375\r\n<b>c'est quand les individus vivent dans un contexte</b>\r\n\r\n43\r\n01:02:01,375 --> 01:02:04,208\r\n<b>où leur pression de devenir performant</b>\r\n\r\n44\r\n01:02:04,208 --> 01:02:08,125\r\n<b>ou de rendre les autres performants devient plus</b>\r\n\r\n45\r\n01:02:08,125 --> 01:02:12,125\r\n<b>important que le fait de bien fonctionner.</b>\r\n\r\n46\r\n01:02:12,583 --> 01:02:15,791\r\n<b>Par exemple, quand il y a un contexte de difficulté</b>\r\n\r\n47\r\n01:02:15,791 --> 01:02:17,958\r\n<b>économique, quand on est en récession, quand</b>\r\n\r\n48\r\n01:02:18,416 --> 01:02:21,250\r\n<b>il y a des changements sociaux importants, il y a</b>\r\n\r\n49\r\n01:02:21,250 --> 01:02:24,791\r\n<b>plus d'immigration, il y a plus de</b>\r\n\r\n50\r\n01:02:25,166 --> 01:02:28,791\r\n<b>gens qui vont dans les banques alimentaires, il y a</b>\r\n\r\n51\r\n01:02:28,791 --> 01:02:32,125\r\n<b>des conflits générationnels qui sont</b>\r\n\r\n52\r\n01:02:32,125 --> 01:02:34,166\r\n<b>plus importants parce que la technologie change.</b>\r\n\r\n53\r\n01:02:34,583 --> 01:02:37,916\r\n<b>Tout ça vient ajouter des difficultés parce</b>\r\n\r\n54\r\n01:02:37,916 --> 01:02:40,041\r\n<b>que les gens ont moins d'énergie à mettre sur la</b>\r\n\r\n55\r\n01:02:40,041 --> 01:02:41,958\r\n<b>compassion puis le temps passé avec</b>\r\n\r\n56\r\n01:02:42,125 --> 01:02:47,791\r\n<b>les autres. Donc le réflexe qu'on a socialement,</b>\r\n\r\n57\r\n01:02:48,041 --> 01:02:53,208\r\n<b>qui est le plus commun qui arrive dans la majorité</b>\r\n\r\n58\r\n01:02:53,208 --> 01:02:57,208\r\n<b>des cas, c'est de jeter la faute sur l'autre ou de</b>\r\n\r\n59\r\n01:02:57,208 --> 01:02:59,125\r\n<b>la jeter sur soi-même pour dire « ah,</b>\r\n\r\n60\r\n01:02:59,125 --> 01:03:00,958\r\n<b>l'autre ne fait pas son travail, il y a mal</b>\r\n\r\n61\r\n01:03:00,958 --> 01:03:04,666\r\n<b>intégré, il y a mal fait le suivi avec la personne</b>\r\n\r\n62\r\n01:03:04,666 --> 01:03:06,250\r\n<b>qui était différente ou la personne qui est</b>\r\n\r\n63\r\n01:03:06,250 --> 01:03:08,791\r\n<b>différente à de la mauvaise volonté, elle</b>\r\n\r\n64\r\n01:03:08,833 --> 01:03:10,958\r\n<b>ne veut pas, mais en réalité, ce n'est pas ça.</b>\r\n\r\n65\r\n01:03:10,958 --> 01:03:12,750\r\n<b>C'est le contexte qui met de la pression qui nous</b>\r\n\r\n66\r\n01:03:12,750 --> 01:03:17,750\r\n<b>fait utiliser les vieux raccourcis qui sont, je ne</b>\r\n\r\n67\r\n01:03:17,750 --> 01:03:19,291\r\n<b>dirais pas vieux comme le monde, mais qui ont</b>\r\n\r\n68\r\n01:03:19,291 --> 01:03:22,333\r\n<b>plusieurs centaines d'années. Donc les clichés, les</b>\r\n\r\n69\r\n01:03:22,333 --> 01:03:24,708\r\n<b>stéréotypes sont encore présents, puis quand</b>\r\n\r\n70\r\n01:03:24,708 --> 01:03:28,458\r\n<b>on est fatigué, je veux dire fatigué, fatigué</b>\r\n\r\n71\r\n01:03:28,458 --> 01:03:31,791\r\n<b>humainement, puis qu'on vit beaucoup de pression,</b>\r\n\r\n72\r\n01:03:31,791 --> 01:03:35,333\r\n<b>puis qu'on a moins d'énergie à consacrer, à autrui,</b>\r\n\r\n73\r\n01:03:35,333 --> 01:03:37,208\r\n<b>aux autres pour leur bien-être dans</b>\r\n\r\n74\r\n01:03:37,250 --> 01:03:41,083\r\n<b>un milieu du travail, que ce soit du côté des</b>\r\n\r\n75\r\n01:03:41,083 --> 01:03:42,416\r\n<b>personnes qui essaient de s'intégrer ou</b>\r\n\r\n76\r\n01:03:42,416 --> 01:03:45,541\r\n<b>qui essaient d'intégrer les autres, il y a autant</b>\r\n\r\n77\r\n01:03:45,541 --> 01:03:47,791\r\n<b>de préjugés qui peuvent être utilisés d'un côté</b>\r\n\r\n78\r\n01:03:47,791 --> 01:03:48,708\r\n<b>que de l'autre.</b>\r\n\r"},{"idArticle":"experience02","Rang":3,"Vidéo":"https://drive.google.com/file/d/1iSMmMsaEUnMTHiWtq4SBDy7O4J1_tyo8/view?usp=drive_link","Vignette":"https://drive.google.com/file/d/1j94zlzPZun3c4dEc7kaWXO57G7RZ9Kc7/view?usp=drive_link","Titre":"Cinq figures typiques des préjugés","Sous-titre":"","Question":"En quoi les préjugés forment-ils une véritable institution sociale transmise dans le temps plutôt que de simples opinions personnelles ?\r\n","Résumé":"L’analyse dégage cinq grandes figures typiques du préjugé : l’irresponsabilité, l’incompétence, l’oisiveté, l’immoralité et l’ego. Loin d’être de simples opinions individuelles flottantes, ces catégories cognitives partagées fonctionnent comme une vieille institution poussiéreuse dans laquelle on puise pour remettre de l’ordre lorsqu’on vit une détresse sociale et que l’on cherche à se rassurer au sein de son groupe d’appartenance.","Thèmes":"","SRT":"1\r\n01:00:00,125 --> 01:00:01,875\r\n<b>égovié la soie les cochonneries.</b>\r\n\r\n2\r\n01:00:01,875 --> 01:00:03,250\r\n<b>C'est ça. Vas-y.</b>\r\n\r\n3\r\n01:00:04,583 --> 01:00:06,958\r\n<b>Un, deux, trois.</b>\r\n\r\n4\r\n01:00:10,000 --> 01:00:10,208\r\n<b>Oigner.</b>\r\n\r\n5\r\n01:00:11,708 --> 01:00:15,041\r\n<b>Dans ton texte publié il y a trois ans, tu</b>\r\n\r\n6\r\n01:00:15,041 --> 01:00:16,333\r\n<b>identiques cinq grandes</b>\r\n\r\n7\r\n01:00:16,333 --> 01:00:18,000\r\n<b>figures typiques du préjugé.</b>\r\n\r\n8\r\n01:00:18,625 --> 01:00:21,750\r\n<b>Donc, des responsabilités, l'incompetence,</b>\r\n\r\n9\r\n01:00:22,458 --> 01:00:25,000\r\n<b>l'hoiseté, l'immoréité et l'égo.</b>\r\n\r\n10\r\n01:00:26,250 --> 01:00:28,916\r\n<b>Comment ces représentations se sont structurées,</b>\r\n\r\n11\r\n01:00:29,125 --> 01:00:31,750\r\n<b>injustes, non pas comme des opinions flottantes,</b>\r\n\r\n12\r\n01:00:32,625 --> 01:00:35,500\r\n<b>et là c'est vraiment important, flottantes, mais</b>\r\n\r\n13\r\n01:00:35,500 --> 01:00:38,708\r\n<b>comme des catégories cognitives, ça, ça m'a partagé</b>\r\n\r\n14\r\n01:00:39,000 --> 01:00:42,041\r\n<b>qui légitinent parfois la violence s'évoler, la</b>\r\n\r\n15\r\n01:00:42,041 --> 01:00:43,791\r\n<b>pertincie, violence s'évoler,</b>\r\n\r\n16\r\n01:00:44,500 --> 01:00:45,833\r\n<b>et réduisent pourtant la</b>\r\n\r\n17\r\n01:00:45,833 --> 01:00:47,958\r\n<b>gentilité des personnes marginalisées.</b>\r\n\r\n18\r\n01:00:48,708 --> 01:00:49,000\r\n<b>Ok.</b>\r\n\r\n19\r\n01:00:49,000 --> 01:00:51,166\r\n<b>En pire, tu l'as mentionné, il</b>\r\n\r\n20\r\n01:00:51,166 --> 01:00:52,541\r\n<b>y a un rapport avec l'opinion,</b>\r\n\r\n21\r\n01:00:52,541 --> 01:00:55,500\r\n<b>puis l'opinion, c'est des émotions qu'on vit puis</b>\r\n\r\n22\r\n01:00:55,500 --> 01:00:57,375\r\n<b>qu'on partage avec d'autres. Ok.</b>\r\n\r\n23\r\n01:00:58,125 --> 01:01:00,625\r\n<b>Donc, ces opinions-là, si on les partage avec</b>\r\n\r\n24\r\n01:01:00,625 --> 01:01:01,791\r\n<b>d'autres, ça veut dire</b>\r\n\r\n25\r\n01:01:01,791 --> 01:01:03,291\r\n<b>qu'elles ne nous appartiennent pas.</b>\r\n\r\n26\r\n01:01:03,750 --> 01:01:04,500\r\n<b>Ça veut dire qu'ils ont un</b>\r\n\r\n27\r\n01:01:04,500 --> 01:01:06,375\r\n<b>caractère social qui est important,</b>\r\n\r\n28\r\n01:01:07,250 --> 01:01:10,541\r\n<b>puis en fait, je pourrais imager les préjugés comme</b>\r\n\r\n29\r\n01:01:10,541 --> 01:01:13,375\r\n<b>une vieille institution qui perdure dans le temps.</b>\r\n\r\n30\r\n01:01:13,708 --> 01:01:14,000\r\n<b>Ok.</b>\r\n\r\n31\r\n01:01:14,000 --> 01:01:18,875\r\n<b>Donc, tous les clichés puis les stéréotypes qu'on</b>\r\n\r\n32\r\n01:01:18,875 --> 01:01:22,125\r\n<b>connaît existent vraiment depuis longtemps,</b>\r\n\r\n33\r\n01:01:22,625 --> 01:01:25,375\r\n<b>sauf qu'on s'aperçoit que c'est des clichés puis</b>\r\n\r\n34\r\n01:01:25,375 --> 01:01:26,750\r\n<b>que c'est des idées toutes faites</b>\r\n\r\n35\r\n01:01:26,750 --> 01:01:29,583\r\n<b>quand on sort de notre confort des</b>\r\n\r\n36\r\n01:01:29,583 --> 01:01:31,458\r\n<b>gens avec qui on côtoie d'habitude,</b>\r\n\r\n37\r\n01:01:31,458 --> 01:01:33,541\r\n<b>de nos groupes d'appartenance, soit</b>\r\n\r\n38\r\n01:01:33,541 --> 01:01:35,416\r\n<b>au travail avec des amis, la famille,</b>\r\n\r\n39\r\n01:01:36,000 --> 01:01:39,000\r\n<b>puis quand on va dans des pays étrangers,</b>\r\n\r\n40\r\n01:01:39,000 --> 01:01:40,375\r\n<b>ou quand on s'envoie en</b>\r\n\r\n41\r\n01:01:40,375 --> 01:01:44,208\r\n<b>voyage, ou quand on change de milieu,</b>\r\n\r\n42\r\n01:01:44,208 --> 01:01:45,458\r\n<b>pas besoin d'aller très loin, et</b>\r\n\r\n43\r\n01:01:45,458 --> 01:01:47,000\r\n<b>des fois, juste de changer de région,</b>\r\n\r\n44\r\n01:01:47,458 --> 01:01:50,875\r\n<b>la manière d'aborder les autres, d'utiliser les</b>\r\n\r\n45\r\n01:01:50,875 --> 01:01:52,375\r\n<b>idées qu'on a habituellement,</b>\r\n\r\n46\r\n01:01:52,791 --> 01:01:54,083\r\n<b>ça varie. Ok.</b>\r\n\r\n47\r\n01:01:54,333 --> 01:01:55,708\r\n<b>Donc, quand il s'agit des</b>\r\n\r\n48\r\n01:01:55,708 --> 01:01:59,791\r\n<b>clichés, en fait, les stéréotypes,</b>\r\n\r\n49\r\n01:02:00,166 --> 01:02:01,583\r\n<b>puis les clichés qui sont les</b>\r\n\r\n50\r\n01:02:01,583 --> 01:02:04,000\r\n<b>préjugés sont souvent négatifs,</b>\r\n\r\n51\r\n01:02:05,000 --> 01:02:09,666\r\n<b>parce qu'on les utilise quand le contexte social va</b>\r\n\r\n52\r\n01:02:09,666 --> 01:02:11,250\r\n<b>mal, comme nous le disions tout à l'heure,</b>\r\n\r\n53\r\n01:02:11,583 --> 01:02:15,333\r\n<b>puis qu'on veut remettre de l'ordre parce qu'on se</b>\r\n\r\n54\r\n01:02:15,333 --> 01:02:17,541\r\n<b>sent, on est en détresse personnellement,</b>\r\n\r\n55\r\n01:02:17,750 --> 01:02:23,125\r\n<b>mais vu que c'est pas valorisé de dire qu'on est en</b>\r\n\r\n56\r\n01:02:23,125 --> 01:02:24,750\r\n<b>détresse puis qu'on va mal,</b>\r\n\r\n57\r\n01:02:24,750 --> 01:02:27,500\r\n<b>on va utiliser des choses qui sont rassurantes.</b>\r\n\r\n58\r\n01:02:27,791 --> 01:02:30,750\r\n<b>Donc, on va utiliser des clichés pour faire rentrer</b>\r\n\r\n59\r\n01:02:30,750 --> 01:02:32,958\r\n<b>dans l'ordre quelque chose qui nous semble mal allé</b>\r\n\r\n60\r\n01:02:33,000 --> 01:02:35,750\r\n<b>puis qui est carottique et que ça n'a pas de bon</b>\r\n\r\n61\r\n01:02:35,750 --> 01:02:37,208\r\n<b>sens de la manière dont ça fonctionne.</b>\r\n\r\n62\r\n01:02:37,708 --> 01:02:41,208\r\n<b>Ok. Donc, on va piger dans la</b>\r\n\r\n63\r\n01:02:41,208 --> 01:02:43,208\r\n<b>vieille boîte de l'institution,</b>\r\n\r\n64\r\n01:02:43,208 --> 01:02:46,500\r\n<b>qui est pleine de poussières, on tasse ça, puis on</b>\r\n\r\n65\r\n01:02:46,500 --> 01:02:47,833\r\n<b>réutilise des choses qu'on</b>\r\n\r\n66\r\n01:02:47,833 --> 01:02:49,375\r\n<b>pense qui n'ont jamais existé,</b>\r\n\r\n67\r\n01:02:49,375 --> 01:02:51,208\r\n<b>mais qui semblent solides. Ok.</b>\r\n\r\n68\r\n01:02:52,708 --> 01:02:56,083\r\n<b>Donc, on pêche dans cette boîte-là, puis ça vient</b>\r\n\r\n69\r\n01:02:56,083 --> 01:02:58,000\r\n<b>de nous rassurer du moment où on se rend compte</b>\r\n\r\n70\r\n01:02:58,000 --> 01:03:00,458\r\n<b>que les autres les utilisent aussi.</b>\r\n\r\n71\r\n01:03:01,041 --> 01:03:03,666\r\n<b>Puis c'est ça qui fait la force de l'analyse</b>\r\n\r\n72\r\n01:03:03,666 --> 01:03:04,916\r\n<b>sociologique et qui montre</b>\r\n\r\n73\r\n01:03:04,916 --> 01:03:06,958\r\n<b>que c'est plus grand que nous.</b>\r\n\r\n74\r\n01:03:08,208 --> 01:03:11,916\r\n<b>Donc, le comportement des gens qui utilisent les</b>\r\n\r\n75\r\n01:03:11,916 --> 01:03:14,708\r\n<b>clichés, dans le fond, ce qui est recherché,</b>\r\n\r\n76\r\n01:03:15,000 --> 01:03:21,791\r\n<b>c'est de se rassurer eux-mêmes, mais ce confort-là</b>\r\n\r\n77\r\n01:03:21,791 --> 01:03:24,000\r\n<b>de se rassurer n'arrive seulement au moment</b>\r\n\r\n78\r\n01:03:24,000 --> 01:03:25,958\r\n<b>où les gens découvrent que les</b>\r\n\r\n79\r\n01:03:25,958 --> 01:03:27,708\r\n<b>autres utilisent les mêmes clichés qu'eux,</b>\r\n\r\n80\r\n01:03:27,708 --> 01:03:29,041\r\n<b>parce qu'ils ont un caractère</b>\r\n\r\n81\r\n01:03:29,041 --> 01:03:30,583\r\n<b>social qui existe depuis longtemps,</b>\r\n\r\n82\r\n01:03:31,166 --> 01:03:33,666\r\n<b>puis à chaque fois, on pense redécouvrir un peu la</b>\r\n\r\n83\r\n01:03:33,666 --> 01:03:36,500\r\n<b>roue en utilisant des notions</b>\r\n\r\n84\r\n01:03:36,500 --> 01:03:38,625\r\n<b>qui viennent remettre de l'ordre</b>\r\n\r\n85\r\n01:03:38,916 --> 01:03:40,208\r\n<b>et qui confinent quelque chose de</b>\r\n\r\n86\r\n01:03:40,208 --> 01:03:42,208\r\n<b>compliqué en quelque chose de simple,</b>\r\n\r\n87\r\n01:03:42,208 --> 01:03:44,875\r\n<b>parce que c'est nous qui est en détresse, puis être</b>\r\n\r\n88\r\n01:03:44,875 --> 01:03:46,458\r\n<b>en détresse, ça se fait pas.</b>\r\n\r\n89\r\n01:03:47,250 --> 01:03:48,333\r\n<b>Je ne pourrais pas pouvoir</b>\r\n\r\n90\r\n01:03:48,333 --> 01:03:51,000\r\n<b>l'éliminer. Oui, ma douche.</b>\r\n\r\n91\r\n01:03:52,166 --> 01:03:53,791\r\n<b>Donc, malheureusement, une chose qui arrive quand</b>\r\n\r\n92\r\n01:03:53,791 --> 01:03:55,791\r\n<b>on utilise des préjugés, des stéréotypes,</b>\r\n\r\n93\r\n01:03:56,166 --> 01:03:58,500\r\n<b>puis des clichés, c'est</b>\r\n\r\n94\r\n01:03:58,500 --> 01:04:02,375\r\n<b>qu'il y a un effet réducteur,</b>\r\n\r\n95\r\n01:04:02,375 --> 01:04:05,083\r\n<b>vu que c'est des concepts, puis des notions simples</b>\r\n\r\n96\r\n01:04:05,083 --> 01:04:08,000\r\n<b>qui remettent de l'ordre dans le monde,</b>\r\n\r\n97\r\n01:04:08,291 --> 01:04:11,666\r\n<b>ça réduit les personnes visées par nos stéréotypes,</b>\r\n\r\n98\r\n01:04:12,416 --> 01:04:14,750\r\n<b>à les simplifier, puis à les</b>\r\n\r\n99\r\n01:04:14,750 --> 01:04:17,000\r\n<b>réduire à des choses qui ne sont pas,</b>\r\n\r\n100\r\n01:04:17,000 --> 01:04:19,416\r\n<b>parce qu'en réalité, quand on</b>\r\n\r\n101\r\n01:04:19,416 --> 01:04:22,500\r\n<b>les définit par un stéréotype,</b>\r\n\r\n102\r\n01:04:22,875 --> 01:04:25,500\r\n<b>que ce soit les femmes, que ce soit les immigrants,</b>\r\n\r\n103\r\n01:04:25,833 --> 01:04:30,583\r\n<b>que ce soit les personnes en situation de pauvreté,</b>\r\n\r\n104\r\n01:04:30,875 --> 01:04:32,458\r\n<b>quand on les réduit à des clichés,</b>\r\n\r\n105\r\n01:04:32,458 --> 01:04:33,541\r\n<b>ça ne sont plus des humains</b>\r\n\r\n106\r\n01:04:33,541 --> 01:04:36,166\r\n<b>mais des idées simplifiées,</b>\r\n\r\n107\r\n01:04:36,375 --> 01:04:39,291\r\n<b>unidimensionnelles, dépourvues du caractère humain</b>\r\n\r\n108\r\n01:04:39,291 --> 01:04:41,291\r\n<b>qui fait de nous des gens si</b>\r\n\r\n109\r\n01:04:41,291 --> 01:04:42,666\r\n<b>complexes et si merveilleux.</b>\r\n\r\n110\r\n01:04:43,125 --> 01:04:48,666\r\n<b>Donc, avec tout ça, ça crée des difficultés,</b>\r\n\r\n111\r\n01:04:48,666 --> 01:04:50,875\r\n<b>puis ce sont les gens concibles avec</b>\r\n\r\n112\r\n01:04:50,875 --> 01:04:52,458\r\n<b>les préjugés qui en font les frais.</b>\r\n\r\n113\r\n01:04:53,125 --> 01:04:55,416\r\n<b>Si j'en fais une petite analogie, c'est un peu</b>\r\n\r\n114\r\n01:04:55,416 --> 01:04:57,791\r\n<b>comme vouloir nettoyer sa piscine.</b>\r\n\r\n115\r\n01:04:58,125 --> 01:05:00,541\r\n<b>Quand on veut nettoyer une piscine, on veut que</b>\r\n\r\n116\r\n01:05:00,541 --> 01:05:02,500\r\n<b>l'eau soit claire, que soit limpide,</b>\r\n\r\n117\r\n01:05:02,833 --> 01:05:06,041\r\n<b>que soit attrayante, donc ce qu'on enlève, c'est</b>\r\n\r\n118\r\n01:05:06,041 --> 01:05:06,958\r\n<b>plus des feuilles mortes,</b>\r\n\r\n119\r\n01:05:07,000 --> 01:05:10,000\r\n<b>c'est plus les feuilles d'un</b>\r\n\r\n120\r\n01:05:10,000 --> 01:05:12,458\r\n<b>boulot, c'est plus des samarres,</b>\r\n\r\n121\r\n01:05:12,458 --> 01:05:17,666\r\n<b>c'est plus des mouches, c'est plus des coccinelles,</b>\r\n\r\n122\r\n01:05:18,041 --> 01:05:19,625\r\n<b>on enlève des coches enneries.</b>\r\n\r\n123\r\n01:05:19,875 --> 01:05:22,208\r\n<b>On les unidimensionalise, on fait</b>\r\n\r\n124\r\n01:05:22,208 --> 01:05:23,666\r\n<b>quelque chose de simple avec ça,</b>\r\n\r\n125\r\n01:05:24,125 --> 01:05:26,083\r\n<b>parce qu'on veut les tercer, on veut qu'ils</b>\r\n\r\n126\r\n01:05:26,083 --> 01:05:27,250\r\n<b>rentrent dans la petite case,</b>\r\n\r\n127\r\n01:05:27,583 --> 01:05:30,416\r\n<b>mais en réalité, c'est nous qui n'a pas la</b>\r\n\r\n128\r\n01:05:30,416 --> 01:05:32,000\r\n<b>patience, puis c'est le contexte.</b>\r\n\r\n129\r\n01:05:32,000 --> 01:05:35,291\r\n<b>C'est pas de notre faute, c'est nous qui faisons</b>\r\n\r\n130\r\n01:05:35,291 --> 01:05:36,916\r\n<b>les frais du contexte social</b>\r\n\r\n131\r\n01:05:36,916 --> 01:05:40,125\r\n<b>qui met de la pression sur nous, puis on la déverse</b>\r\n\r\n132\r\n01:05:40,125 --> 01:05:43,583\r\n<b>chez ceux qui ne sont pas là</b>\r\n\r\n133\r\n01:05:43,583 --> 01:05:45,125\r\n<b>présentement pour se défendre.</b>\r\n\r"},{"idArticle":"experience02","Rang":4,"Vidéo":"https://drive.google.com/file/d/17wZVmEfvS1jgDW8uUjSkLJusawhUHBzU/view?usp=drive_link","Vignette":"https://drive.google.com/file/d/11rPwWK0M40yvZRN-0nVVkNJAWTGXj-5b/view?usp=drive_link","Titre":"Dictature de la vitesse et réseaux sociaux","Sous-titre":"","Question":"De quelle manière l’accélération numérique appauvrit-elle la profondeur symbolique des interactions et réduit-elle autrui à son apparence immédiate ?","Résumé":"À l’ère des réseaux sociaux, l’omniprésence de l’image instantanée du corps et l’accélération du temps social exercent une coercition subtile. Tournés vers l’action immédiate et la captation d’attention, les échanges perdent en durée et en capacité symbolique : il ne reste plus assez de temps pour laisser vaguer son esprit, exercer un retour réflexif sur soi et construire un imaginaire nuancé qui humanise pleinement la personne différente.","Thèmes":"","SRT":"1\r\n01:00:00,000 --> 01:00:01,791\r\n<b>Normalement, l'aborder, je vais l'aborder, c'est</b>\r\n\r\n2\r\n01:00:01,791 --> 01:00:02,875\r\n<b>prévu dans ma tête, ça fait</b>\r\n\r\n3\r\n01:00:02,875 --> 01:00:04,375\r\n<b>que je vais me donner un joyeux.</b>\r\n\r\n4\r\n01:00:04,708 --> 01:00:08,083\r\n<b>1, 2, 3, question 4.</b>\r\n\r\n5\r\n01:00:09,666 --> 01:00:13,083\r\n<b>En cette période d'attirations</b>\r\n\r\n6\r\n01:00:13,083 --> 01:00:15,166\r\n<b>généralisées via les réseaux sociaux,</b>\r\n\r\n7\r\n01:00:16,875 --> 01:00:18,791\r\n<b>l'importance accordée à l'apparence</b>\r\n\r\n8\r\n01:00:18,791 --> 01:00:21,750\r\n<b>physique est devenue interrêptique.</b>\r\n\r\n9\r\n01:00:22,458 --> 01:00:24,250\r\n<b>Mais il dit que du et souvent élu à l'image</b>\r\n\r\n10\r\n01:00:24,250 --> 01:00:27,375\r\n<b>instantanée de son corps, c'est qu'il projette de</b>\r\n\r\n11\r\n01:00:27,375 --> 01:00:29,375\r\n<b>sa représentation corporelle en quelque chose.</b>\r\n\r\n12\r\n01:00:30,583 --> 01:00:33,375\r\n<b>En quoi cette dictature de la vitesse à l'air du</b>\r\n\r\n13\r\n01:00:33,375 --> 01:00:36,583\r\n<b>numérique et de la parenthèse du corporel</b>\r\n\r\n14\r\n01:00:36,583 --> 01:00:39,875\r\n<b>transforme-t-elle préjugée envers l'homme</b>\r\n\r\n15\r\n01:00:40,208 --> 01:00:42,083\r\n<b>en un recoursis d'une</b>\r\n\r\n16\r\n01:00:42,083 --> 01:00:45,125\r\n<b>efficacité actuellement re-loutable ?</b>\r\n\r\n17\r\n01:00:46,083 --> 01:00:50,583\r\n<b>Et tout ça, pourquoi ? Qu'est-ce qui se passe avec</b>\r\n\r\n18\r\n01:00:50,583 --> 01:00:53,708\r\n<b>la complexité des interactions à l'heure actuelle,</b>\r\n\r\n19\r\n01:00:54,208 --> 01:00:58,083\r\n<b>à l'ongle de ce que j'ai de l'expérience ?</b>\r\n\r\n20\r\n01:00:58,708 --> 01:00:59,875\r\n<b>1, 2, 3.</b>\r\n\r\n21\r\n01:01:01,541 --> 01:01:05,958\r\n<b>Donc, Pierre, pour répondre à ta question, j'y</b>\r\n\r\n22\r\n01:01:05,958 --> 01:01:08,041\r\n<b>répondrai en disant que</b>\r\n\r\n23\r\n01:01:08,041 --> 01:01:09,458\r\n<b>c'est une forme de coercition.</b>\r\n\r\n24\r\n01:01:10,208 --> 01:01:14,000\r\n<b>C'est pas que les gens veulent réduire les autres à</b>\r\n\r\n25\r\n01:01:14,000 --> 01:01:16,916\r\n<b>leur image ou à une simple information, c'est que</b>\r\n\r\n26\r\n01:01:16,916 --> 01:01:19,166\r\n<b>l'accélération du temps social</b>\r\n\r\n27\r\n01:01:19,708 --> 01:01:24,208\r\n<b>fait que nos interactions ont réduit en termes</b>\r\n\r\n28\r\n01:01:24,208 --> 01:01:28,500\r\n<b>de... pas tant de qualité, mais en termes de temps.</b>\r\n\r\n29\r\n01:01:28,833 --> 01:01:32,458\r\n<b>Ce qui fait que la qualité perd, parce qu'on a</b>\r\n\r\n30\r\n01:01:32,458 --> 01:01:33,416\r\n<b>moins de temps pour partager</b>\r\n\r\n31\r\n01:01:33,416 --> 01:01:34,791\r\n<b>des informations sur l'autre.</b>\r\n\r\n32\r\n01:01:35,291 --> 01:01:39,500\r\n<b>Puis ça, c'est l'effet... oui, dans l'accélération</b>\r\n\r\n33\r\n01:01:39,500 --> 01:01:42,291\r\n<b>du temps social, mais l'effet est qu'on est de plus</b>\r\n\r\n34\r\n01:01:42,291 --> 01:01:44,250\r\n<b>en plus tourné vers l'action.</b>\r\n\r\n35\r\n01:01:45,208 --> 01:01:48,625\r\n<b>Puis, vu qu'on veut faire beaucoup d'actions, on a</b>\r\n\r\n36\r\n01:01:48,625 --> 01:01:52,458\r\n<b>tout configuré autour de la culture numérique pour</b>\r\n\r\n37\r\n01:01:52,458 --> 01:01:54,000\r\n<b>aller rapidement, échanger</b>\r\n\r\n38\r\n01:01:54,000 --> 01:01:55,333\r\n<b>des informations rapidement</b>\r\n\r\n39\r\n01:01:55,333 --> 01:01:58,666\r\n<b>pour que tout se fasse plus vite</b>\r\n\r\n40\r\n01:01:58,666 --> 01:02:00,166\r\n<b>en pensant que ça allait être mieux.</b>\r\n\r\n41\r\n01:02:00,625 --> 01:02:04,500\r\n<b>Sauf qu'on a perdu en qualité, on a perdu en</b>\r\n\r\n42\r\n01:02:04,500 --> 01:02:08,166\r\n<b>profondeur culturel, mais chez l'individu, ça</b>\r\n\r\n43\r\n01:02:08,166 --> 01:02:12,041\r\n<b>serait percut comme un</b>\r\n\r\n44\r\n01:02:12,041 --> 01:02:14,166\r\n<b>sentiment de manque de temps.</b>\r\n\r\n45\r\n01:02:14,208 --> 01:02:17,291\r\n<b>Et moins de capacités symboliques. Ce que je veux</b>\r\n\r\n46\r\n01:02:17,291 --> 01:02:19,791\r\n<b>dire par là, c'est qu'on a moins... l'être humain a</b>\r\n\r\n47\r\n01:02:19,791 --> 01:02:21,791\r\n<b>moins l'occasion, en société,</b>\r\n\r\n48\r\n01:02:22,708 --> 01:02:28,666\r\n<b>d'avoir du temps de réflexion et de profondeur</b>\r\n\r\n49\r\n01:02:28,666 --> 01:02:31,083\r\n<b>d'échange avec les autres et</b>\r\n\r\n50\r\n01:02:31,083 --> 01:02:34,500\r\n<b>d'avoir un retour réflexif sur soi.</b>\r\n\r\n51\r\n01:02:34,708 --> 01:02:37,250\r\n<b>Et sur les interactions qu'on a eues avec les</b>\r\n\r\n52\r\n01:02:37,250 --> 01:02:40,625\r\n<b>autres pour bien enregistrer, pour avoir le temps</b>\r\n\r\n53\r\n01:02:40,625 --> 01:02:43,083\r\n<b>de s'offre créer un imaginaire de l'autre</b>\r\n\r\n54\r\n01:02:43,208 --> 01:02:46,500\r\n<b>qui fait qu'il devient profondément humain dans</b>\r\n\r\n55\r\n01:02:46,500 --> 01:02:49,250\r\n<b>notre manière de le percevoir, de le concevoir et</b>\r\n\r\n56\r\n01:02:49,250 --> 01:02:52,125\r\n<b>de lier ça à nos émotions, à nous.</b>\r\n\r\n57\r\n01:02:53,625 --> 01:02:56,958\r\n<b>Donc, tout ce temps-là qu'on ne met plus, les</b>\r\n\r\n58\r\n01:02:56,958 --> 01:03:00,375\r\n<b>sollicités ont dit souvent que les réseaux sociaux,</b>\r\n\r\n59\r\n01:03:00,750 --> 01:03:03,000\r\n<b>leur objectif, c'est</b>\r\n\r\n60\r\n01:03:03,000 --> 01:03:05,125\r\n<b>d'accaparer du temps de cerveau.</b>\r\n\r\n61\r\n01:03:06,208 --> 01:03:08,375\r\n<b>Et d'aller chercher de solliciter chez l'être</b>\r\n\r\n62\r\n01:03:08,375 --> 01:03:12,875\r\n<b>humain tout le temps qu'avant, il mettait sur de la</b>\r\n\r\n63\r\n01:03:12,875 --> 01:03:15,250\r\n<b>réflexion, sur le fait de</b>\r\n\r\n64\r\n01:03:15,250 --> 01:03:17,333\r\n<b>laisser vaguer son esprit,</b>\r\n\r\n65\r\n01:03:17,750 --> 01:03:21,125\r\n<b>puis d'avoir des réflexions, puis de se laisser</b>\r\n\r\n66\r\n01:03:21,125 --> 01:03:23,791\r\n<b>aller dans toutes sortes de choses. Et c'est</b>\r\n\r\n67\r\n01:03:23,791 --> 01:03:25,583\r\n<b>quelque chose qui est documenté,</b>\r\n\r\n68\r\n01:03:26,000 --> 01:03:29,166\r\n<b>qui est considéré comme une perte.</b>\r\n\r\n69\r\n01:03:29,708 --> 01:03:32,041\r\n<b>Parce qu'on a plus cette capacité-là, c'est ce qui</b>\r\n\r\n70\r\n01:03:32,041 --> 01:03:35,041\r\n<b>rend les êtres humains créatifs. On s'est tournés</b>\r\n\r\n71\r\n01:03:35,041 --> 01:03:38,250\r\n<b>vers le numérique, mais on perd en compétence.</b>\r\n\r\n72\r\n01:03:38,750 --> 01:03:42,875\r\n<b>Donc, il y a une accélération du temps, mais une</b>\r\n\r\n73\r\n01:03:42,875 --> 01:03:47,791\r\n<b>perte de choses qui étaient utiles. Donc, il y a eu</b>\r\n\r\n74\r\n01:03:47,791 --> 01:03:51,000\r\n<b>des pertes et il y a aussi ce qu'on appelle,</b>\r\n\r\n75\r\n01:03:52,208 --> 01:03:55,041\r\n<b>pas nécessairement un amoîtrissement, mais une</b>\r\n\r\n76\r\n01:03:55,041 --> 01:03:58,083\r\n<b>forme d'apauvrissement culturel,</b>\r\n\r\n77\r\n01:03:58,750 --> 01:04:01,666\r\n<b>dans le sens où la culture, c'est une grille de</b>\r\n\r\n78\r\n01:04:01,666 --> 01:04:04,875\r\n<b>lecture de la vie des autres en société.</b>\r\n\r\n79\r\n01:04:05,583 --> 01:04:08,083\r\n<b>Donc, nos capacités d'échange sont diminuées parce</b>\r\n\r\n80\r\n01:04:08,083 --> 01:04:11,208\r\n<b>qu'on a de moins en moins de langages communs pour</b>\r\n\r\n81\r\n01:04:11,208 --> 01:04:12,916\r\n<b>échanger avec les autres.</b>\r\n\r\n82\r\n01:04:14,458 --> 01:04:19,875\r\n<b>Donc, quand on échange, on est obligé de réduire</b>\r\n\r\n83\r\n01:04:19,875 --> 01:04:23,500\r\n<b>l'autre de plus en plus à soit une image, une</b>\r\n\r\n84\r\n01:04:23,500 --> 01:04:24,791\r\n<b>notion, une information</b>\r\n\r\n85\r\n01:04:24,791 --> 01:04:26,625\r\n<b>qu'on a sur cette personne-là.</b>\r\n\r\n86\r\n01:04:27,458 --> 01:04:34,333\r\n<b>Puis, on a un éventail de relations aussi qui est</b>\r\n\r\n87\r\n01:04:34,333 --> 01:04:35,250\r\n<b>beaucoup plus grand qu'avant.</b>\r\n\r\n88\r\n01:04:36,208 --> 01:04:39,041\r\n<b>Donc, ça a des conséquences sur le fait que tout</b>\r\n\r\n89\r\n01:04:39,041 --> 01:04:43,833\r\n<b>s'accélère, tout augmente en volume, puis on a des</b>\r\n\r\n90\r\n01:04:43,833 --> 01:04:45,166\r\n<b>difficultés à gérer qu'on a</b>\r\n\r\n91\r\n01:04:45,166 --> 01:04:47,833\r\n<b>remplacé par de la technologie.</b>\r\n\r\n92\r\n01:04:48,333 --> 01:04:54,291\r\n<b>Donc, on va changer, on va se transformer, on va</b>\r\n\r\n93\r\n01:04:54,291 --> 01:04:57,541\r\n<b>s'adapter, mais il y a des choses qu'on a perdu</b>\r\n\r\n94\r\n01:04:57,541 --> 01:05:00,166\r\n<b>pour être capable de fonctionner</b>\r\n\r\n95\r\n01:05:00,708 --> 01:05:03,833\r\n<b>dans l'injonction des valeurs sociales qui sont</b>\r\n\r\n96\r\n01:05:03,833 --> 01:05:05,875\r\n<b>maintenant, ce qu'on appelle,</b>\r\n\r\n97\r\n01:05:06,125 --> 01:05:08,708\r\n<b>l'Herrenberg, la société de performance.</b>\r\n\r\n98\r\n01:05:09,708 --> 01:05:14,916\r\n<b>Mais, il faut pas oublier qu'on parle des choses au</b>\r\n\r\n99\r\n01:05:14,916 --> 01:05:15,708\r\n<b>travers. C'est peut-être le</b>\r\n\r\n100\r\n01:05:15,708 --> 01:05:17,583\r\n<b>traditionnaliste en moi qui parle,</b>\r\n\r\n101\r\n01:05:17,583 --> 01:05:22,083\r\n<b>ou la personne qui a des choses quelques dizaines</b>\r\n\r\n102\r\n01:05:22,083 --> 01:05:24,375\r\n<b>d'années de vie qui est derrière elle.</b>\r\n\r\n103\r\n01:05:25,208 --> 01:05:28,375\r\n<b>Mais, il n'y en reste pas moins qu'il y a des</b>\r\n\r\n104\r\n01:05:28,375 --> 01:05:31,416\r\n<b>choses qui changent qualitativement chez l'individu</b>\r\n\r\n105\r\n01:05:31,416 --> 01:05:34,791\r\n<b>qui sont le résultat du contexte social.</b>\r\n\r\n106\r\n01:05:35,208 --> 01:05:39,125\r\n<b>Donc, quand on le réfléchit sociologiquement, c'est</b>\r\n\r\n107\r\n01:05:39,125 --> 01:05:42,125\r\n<b>les interactions entre les individus qui se forment</b>\r\n\r\n108\r\n01:05:42,125 --> 01:05:45,875\r\n<b>à l'intérieur de cette société de performance-là.</b>\r\n\r\n109\r\n01:05:46,708 --> 01:05:50,583\r\n<b>C'est la nature des interactions qui sont</b>\r\n\r\n110\r\n01:05:50,583 --> 01:05:52,208\r\n<b>différentes et on le voit très</b>\r\n\r\n111\r\n01:05:52,208 --> 01:05:54,875\r\n<b>bien dans le clash des générations.</b>\r\n\r\n112\r\n01:05:55,166 --> 01:05:59,958\r\n<b>À chaque génération, c'est propre code, chaque</b>\r\n\r\n113\r\n01:05:59,958 --> 01:06:02,750\r\n<b>génération c'est propre code, mais vu que la</b>\r\n\r\n114\r\n01:06:02,750 --> 01:06:05,708\r\n<b>technologie et le rapport au monde changent vite,</b>\r\n\r\n115\r\n01:06:06,125 --> 01:06:07,583\r\n<b>on le sait parce que nos téléphones, on les change</b>\r\n\r\n116\r\n01:06:07,583 --> 01:06:10,666\r\n<b>rapidement, l'IA change rapidement aussi,</b>\r\n\r\n117\r\n01:06:11,208 --> 01:06:13,875\r\n<b>donc une génération, on passait de 30 ans à 10 ans.</b>\r\n\r\n118\r\n01:06:14,083 --> 01:06:16,916\r\n<b>Donc, les codes sociaux sont tellement différents</b>\r\n\r\n119\r\n01:06:16,916 --> 01:06:18,375\r\n<b>d'une génération qui sont</b>\r\n\r\n120\r\n01:06:18,375 --> 01:06:19,666\r\n<b>de plus en plus raccourcis</b>\r\n\r\n121\r\n01:06:19,666 --> 01:06:21,041\r\n<b>qu'on ait la difficulté à se</b>\r\n\r\n122\r\n01:06:21,041 --> 01:06:23,291\r\n<b>parler entre nous en tranche d'âge.</b>\r\n\r\n123\r\n01:06:24,208 --> 01:06:26,833\r\n<b>Donc, je conclurai là-dessus en disant que la</b>\r\n\r\n124\r\n01:06:26,833 --> 01:06:28,083\r\n<b>société se transforme rapidement,</b>\r\n\r\n125\r\n01:06:28,958 --> 01:06:30,875\r\n<b>notre manière d'être socialisée</b>\r\n\r\n126\r\n01:06:30,875 --> 01:06:32,416\r\n<b>se transforme rapidement aussi,</b>\r\n\r\n127\r\n01:06:33,375 --> 01:06:37,875\r\n<b>puis qu'on est dans des défis qui sont importants</b>\r\n\r\n128\r\n01:06:37,875 --> 01:06:40,125\r\n<b>pour les prochaines années.</b>\r\n\r\n"},{"idArticle":"experience02","Rang":5,"Vidéo":"https://drive.google.com/file/d/1Es_vMbBU1h9bwd7fhOj6qmu1VW2W51fv/view?usp=drive_link","Vignette":"https://drive.google.com/file/d/1hrLh_-j5PZF3zqtdjPCfCX6YThiQmExL/view?usp=drive_link","Titre":"Temporalité et rencontre d’autrui","Sous-titre":"","Question":"Pourquoi le fantasme d’un passé plus simple alimente-t-il les préjugés, et comment la parole partagée permet-elle de les dénouer ?","Résumé":"Les préjugés s’inscrivent dans une temporalité longue dont les sociétés humaines ne se débarrassent jamais totalement, car simplifier l’autre permet d’économiser de l’énergie mentale face à la complexité du réel. Croire que le passé était plus simple relève toutefois d’un fantasme : la réalité humaine a toujours été complexe, et cette simplification réductrice ne se dénoue véritablement que lorsqu’on va à la rencontre de l’autre et qu’on prend le temps de se parler.\r\n\r","Thèmes":"","SRT":"1\r\n01:00:01,000 --> 01:00:06,041\r\n<b>En guise de conclusion, comment faut-il envisager</b>\r\n\r\n2\r\n01:00:06,041 --> 01:00:08,500\r\n<b>la question, peut-être plus,</b>\r\n\r\n3\r\n01:00:08,500 --> 01:00:11,500\r\n<b>la notion de préjugé? Un, deux, trois.</b>\r\n\r\n4\r\n01:00:13,666 --> 01:00:16,208\r\n<b>S'il y a une chose que j'aimerais que vous reteniez</b>\r\n\r\n5\r\n01:00:16,208 --> 01:00:21,166\r\n<b>de ce que j'ai dit et de ce que</b>\r\n\r\n6\r\n01:00:21,166 --> 01:00:23,000\r\n<b>Pierre m'a posé comme question,</b>\r\n\r\n7\r\n01:00:23,000 --> 01:00:29,083\r\n<b>c'est la temporalité des préjugés. Parce que c'est</b>\r\n\r\n8\r\n01:00:29,083 --> 01:00:31,833\r\n<b>une chose dont on ne se débarrassera jamais,</b>\r\n\r\n9\r\n01:00:32,125 --> 01:00:36,833\r\n<b>parce que c'est un mécanisme des sociétés humaines</b>\r\n\r\n10\r\n01:00:36,833 --> 01:00:41,250\r\n<b>de simplifier les autres quand ils deviennent</b>\r\n\r\n11\r\n01:00:41,250 --> 01:00:44,791\r\n<b>un problème à gérer. Quand il complexifie notre</b>\r\n\r\n12\r\n01:00:44,791 --> 01:00:47,625\r\n<b>vie, on essaie de simplifier tout ça,</b>\r\n\r\n13\r\n01:00:47,625 --> 01:00:53,166\r\n<b>de réduire le problème pour ne viendra plus</b>\r\n\r\n14\r\n01:00:53,166 --> 01:00:56,333\r\n<b>déranger notre confort de nos expériences</b>\r\n\r\n15\r\n01:00:56,333 --> 01:01:00,291\r\n<b>antérieures. C'était tellement simple avant. Mais</b>\r\n\r\n16\r\n01:01:00,291 --> 01:01:02,500\r\n<b>ça, c'est un fantasme des</b>\r\n\r\n17\r\n01:01:02,500 --> 01:01:03,625\r\n<b>êtres humains qui essaient</b>\r\n\r\n18\r\n01:01:03,625 --> 01:01:05,625\r\n<b>de retourner à quelque chose qui est confortable</b>\r\n\r\n19\r\n01:01:05,625 --> 01:01:09,458\r\n<b>mentalement, mais qui tire moins d'énergie</b>\r\n\r\n20\r\n01:01:09,458 --> 01:01:12,916\r\n<b>parce que ce serait plus simple. Mais ce n'est</b>\r\n\r\n21\r\n01:01:12,916 --> 01:01:16,500\r\n<b>jamais la réalité, ça ne l'a jamais été non plus.</b>\r\n\r\n22\r\n01:01:17,500 --> 01:01:19,666\r\n<b>Qu'on retourne où on veut dans le passé, ça a</b>\r\n\r\n23\r\n01:01:19,666 --> 01:01:22,041\r\n<b>toujours été complexe. Il y a des moments</b>\r\n\r\n24\r\n01:01:22,041 --> 01:01:25,916\r\n<b>d'académie dans les sociétés des temps de paix,</b>\r\n\r\n25\r\n01:01:26,291 --> 01:01:29,500\r\n<b>mais la réalité humaine a toujours été complexe.</b>\r\n\r\n26\r\n01:01:29,500 --> 01:01:32,708\r\n<b>Et tout ça se dénoue quand on va à la rencontre de</b>\r\n\r\n27\r\n01:01:32,708 --> 01:01:35,375\r\n<b>l'autre et qu'on prend le temps de se parler.</b>\r\n\r\n"}];
+let SLIDER_START_INDEX = 0;
+let ACTIVE_VIDEO_INDEX = 0;
+function sendLog(type, target) {
+    if (!GOOGLE_SCRIPT_URL) return;
+    fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, target: target }) }).catch(function() {});
+}
+function extractDriveFileId(url) {
+    if (!url || typeof url !== "string") return "";
+    var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : "";
+}
+function formatDriveImageUrl(url) {
+    var id = extractDriveFileId(url);
+    return id ? ("https://lh3.googleusercontent.com/d/" + id) : (url ? String(url).trim() : "");
+}
+function formatDriveVideoEmbedUrl(url, autoplay) {
+    if (!url) return "";
+    var trimmed = String(url).trim();
+    var id = extractDriveFileId(trimmed);
+    if (id) return "https://drive.google.com/file/d/" + id + "/preview" + (autoplay ? "?autoplay=1" : "");
+    var yt = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) return "https://www.youtube.com/embed/" + yt[1] + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+    var vim = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vim) return "https://player.vimeo.com/video/" + vim[1] + (autoplay ? "?autoplay=1" : "");
+    return trimmed;
+}
+function isDirectVideoFile(url) {
+    return !!url && /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url).trim());
+}
+function getField(row, fieldName) {
+    if (!row || typeof row !== "object") return "";
+    if (row[fieldName] !== undefined && row[fieldName] !== null) return String(row[fieldName]).trim();
+    var target = fieldName.trim().toLowerCase();
+    var key = Object.keys(row).find(function(k) { return k.trim().toLowerCase() === target; });
+    return (key && row[key] !== undefined && row[key] !== null) ? String(row[key]).trim() : "";
+}
+function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+function playInlineArticleVideo(overlayEl) {
+    var wrapper = overlayEl.parentElement;
+    if (!wrapper) return;
+    var rawVideoUrl = wrapper.getAttribute("data-video-url") || "";
+    var posterUrl = wrapper.getAttribute("data-poster-url") || "";
+    if (!rawVideoUrl) return;
+    if (isDirectVideoFile(rawVideoUrl)) {
+        wrapper.innerHTML = '<video controls autoplay playsinline ' + (posterUrl ? 'poster="' + escapeHtml(posterUrl) + '"' : '') + ' src="' + escapeHtml(rawVideoUrl) + '"></video>';
+    } else {
+        wrapper.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, true)) + '" title="Lecteur vidéo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    }
+    sendLog("Lecture vidéo intégrée (Statique)", rawVideoUrl);
+}
+function getVisibleThumbCount() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 960) return 2;
+    return 3;
+}
+function renderVideoSlider() {
+    var trackEl = document.getElementById("video-slider-track");
+    var prevBtn = document.getElementById("slider-prev-btn");
+    var nextBtn = document.getElementById("slider-next-btn");
+    if (!trackEl || CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    if (SLIDER_START_INDEX > maxStart) SLIDER_START_INDEX = maxStart;
+    if (SLIDER_START_INDEX < 0) SLIDER_START_INDEX = 0;
+    trackEl.innerHTML = CURRENT_ARTICLE_VIDEOS.map(function(vid, realIndex) {
+        var isVisible = realIndex >= SLIDER_START_INDEX && realIndex < SLIDER_START_INDEX + visibleCount;
+        var isActive = realIndex === ACTIVE_VIDEO_INDEX;
+        var vTitle = getField(vid, "Titre") || ("Capsule " + (realIndex + 1));
+        var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+        var rankLabel = getField(vid, "Rang") || String(realIndex + 1);
+        return '<div class="video-thumb-card ' + (isActive ? "active" : "") + '" style="' + (isVisible ? "" : "display: none;") + '" role="button" tabindex="' + (isVisible ? "0" : "-1") + '" onclick="selectVideo(' + realIndex + ', true)">' +
+            '<div class="video-thumb-media">' + (vThumb ? '<img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '">' : '') +
+            '<div class="video-play-badge"><div class="video-play-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div></div>' +
+            '<div class="video-thumb-caption"><span class="video-thumb-rank">Capsule ' + escapeHtml(rankLabel) + '</span><div class="video-thumb-title">' + escapeHtml(vTitle) + '</div></div></div>';
+    }).join("");
+    if (prevBtn) prevBtn.disabled = SLIDER_START_INDEX === 0;
+    if (nextBtn) nextBtn.disabled = SLIDER_START_INDEX >= maxStart;
+}
+function slideVideos(direction) {
+    if (CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    SLIDER_START_INDEX = Math.min(maxStart, Math.max(0, SLIDER_START_INDEX + direction));
+    renderVideoSlider();
+}
+function selectVideo(index, autoplay) {
+    if (!CURRENT_ARTICLE_VIDEOS[index]) return;
+    ACTIVE_VIDEO_INDEX = index;
+    var vid = CURRENT_ARTICLE_VIDEOS[index];
+    var playerContainer = document.getElementById("main-video-player");
+    var infoContainer = document.getElementById("main-video-info");
+    var rawVideoUrl = getField(vid, "Vidéo");
+    var vTitle = getField(vid, "Titre") || ("Capsule " + (index + 1));
+    var vSubtitle = getField(vid, "Sous-titre");
+    var vQuestion = getField(vid, "Question");
+    var vSummary = getField(vid, "Résumé");
+    var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+    if (playerContainer) {
+        if (!autoplay && vThumb && rawVideoUrl) {
+            playerContainer.innerHTML = '<div class="inline-video-poster-overlay" style="position:relative;width:100%;height:100%;" role="button" tabindex="0" onclick="selectVideo(' + index + ', true)"><img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '"><div class="inline-video-poster-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div>';
+        } else if (isDirectVideoFile(rawVideoUrl)) {
+            playerContainer.innerHTML = '<video controls ' + (autoplay ? "autoplay " : "") + 'playsinline src="' + escapeHtml(rawVideoUrl) + '"></video>';
+        } else if (rawVideoUrl) {
+            playerContainer.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, autoplay)) + '" title="' + escapeHtml(vTitle) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        }
+    }
+    if (infoContainer) {
+        infoContainer.innerHTML = '<h3 class="video-info-title">' + escapeHtml(vTitle) + '</h3>' +
+            (vSubtitle ? '<div class="video-info-subtitle">' + escapeHtml(vSubtitle) + '</div>' : '') +
+            (vQuestion ? '<div class="video-info-question"><strong>Question :</strong> « ' + escapeHtml(vQuestion) + ' »</div>' : '') +
+            (vSummary ? '<div class="video-info-summary"><strong>Résumé :</strong> ' + escapeHtml(vSummary) + '</div>' : '');
+    }
+    syncVideoShowcaseHeight();
+    renderVideoSlider();
+    if (autoplay) sendLog("Lecture capsule vidéo (Statique)", vTitle);
+}
+function syncVideoShowcaseHeight() {
+    var playerBox = document.getElementById("main-video-player");
+    var infoBox = document.getElementById("main-video-info");
+    if (!playerBox || !infoBox) return;
+    if (window.innerWidth <= 960) { infoBox.style.height = "auto"; infoBox.style.maxHeight = "420px"; return; }
+    var h = playerBox.getBoundingClientRect().height;
+    if (h > 0) { infoBox.style.height = Math.round(h) + "px"; infoBox.style.maxHeight = Math.round(h) + "px"; }
+}
+function toggleAbstractText(btn) {
+    var card = btn.parentElement;
+    var textEl = card.querySelector(".abstract-text-content");
+    if (!textEl) return;
+    var isCollapsed = textEl.getAttribute("data-state") === "collapsed";
+    if (isCollapsed) { textEl.innerHTML = textEl.getAttribute("data-full"); textEl.setAttribute("data-state", "expanded"); btn.textContent = btn.getAttribute("data-less"); }
+    else { textEl.innerHTML = textEl.getAttribute("data-short"); textEl.setAttribute("data-state", "collapsed"); btn.textContent = btn.getAttribute("data-more"); }
+}
+function toggleFloatingMenu(e) { if (e) e.stopPropagation(); closePageNav(); var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closeFloatingMenu() { var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function togglePageNav(e) { if (e) e.stopPropagation(); closeFloatingMenu(); var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closePageNav() { var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function closeModal() { var m = document.getElementById("mediaModal"); if (m) m.style.display = "none"; var b = document.getElementById("modalBodyContent"); if (b) b.innerHTML = ""; document.body.style.overflow = "auto"; }
+function closeModalOnOutside(e) { if (e.target === document.getElementById("mediaModal")) closeModal(); }
+function closeProposalModal() { var m = document.getElementById("proposalModal"); if (m) m.style.display = "none"; document.body.style.overflow = "auto"; }
+function closeProposalModalOnOutside(e) { if (e.target === document.getElementById("proposalModal")) closeProposalModal(); }
+function submitProposal(e) { e.preventDefault(); var n = document.getElementById("propName").value; var em = document.getElementById("propEmail").value; var t = document.getElementById("propTitle").value; var d = document.getElementById("propDesc").value; window.location.href = "mailto:sociocamera@gmail.com?subject=" + encodeURIComponent(t) + "&body=" + encodeURIComponent("Nom : " + n + "\nCourriel : " + em + "\n\n" + d); closeProposalModal(); }
+document.addEventListener("click", function(e) { var mc = document.getElementById("floatingMenuContainer"); if (mc && !mc.contains(e.target)) closeFloatingMenu(); var pc = document.getElementById("pageNavContainer"); if (pc && !pc.contains(e.target)) closePageNav(); });
+window.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeFloatingMenu(); closePageNav(); closeModal(); closeProposalModal(); } });
+window.addEventListener("resize", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { renderVideoSlider(); syncVideoShowcaseHeight(); } });
+window.addEventListener("DOMContentLoaded", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { SLIDER_START_INDEX = 0; selectVideo(0, false); } sendLog("Ouverture (Statique)", document.title || "Article"); });</script></body></html>
