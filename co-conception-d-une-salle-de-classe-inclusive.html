@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a2222'/%3E%3Ccircle cx='32' cy='19' r='5.5' fill='%23FAF6EF'/%3E%3Ccircle cx='17' cy='25' r='4.5' fill='%23FAF6EF'/%3E%3Ccircle cx='47' cy='25' r='4.5' fill='%23FAF6EF'/%3E%3Cpath d='M14 44c3-7 9-11 18-11s15 4 18 11' fill='none' stroke='%23FAF6EF' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M22 48c2.5-5 6-7.5 10-7.5s7.5 2.5 10 7.5' fill='none' stroke='%23FAF6EF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <title id="page-title">Co-conception d'une salle de classe inclusive | Inclusion sociale</title>
+    <meta name="description" content="Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, François Routhier, Pierre Fraser, CIRRIS, PSVI">
+    <link rel="canonical" href="https://inclusionsociale.com/co-conception-d-une-salle-de-classe-inclusive.html">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Revue Sociologie Visuelle">
+    <meta property="og:title" id="og-title" content="Co-conception d'une salle de classe inclusive">
+    <meta property="og:description" id="og-description" content="Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.">
+    <meta property="og:url" id="og-url" content="https://inclusionsociale.com/co-conception-d-une-salle-de-classe-inclusive.html">
+    <meta property="og:image" id="og-image" content="https://lh3.googleusercontent.com/d/1-lpFoecNO3XT-lTVigkN4vtPCin5oTt5">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CA">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twitter-title" content="Co-conception d'une salle de classe inclusive">
+    <meta name="twitter:description" id="twitter-description" content="Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.">
+    <meta name="twitter:image" id="twitter-image" content="https://lh3.googleusercontent.com/d/1-lpFoecNO3XT-lTVigkN4vtPCin5oTt5">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222; /* Bordeaux de référence */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Barre horizontale permanente supérieure (adaptée mobile, tablette et ordinateur) */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 1.25rem;
+            z-index: 1200;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Bouton et panneau MENU intégrés dans le coin gauche de la barre fixe */
+        .floating-menu-container {
+            position: relative;
+            z-index: 1300;
+            flex-shrink: 0;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Lien Accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .top-navbar-home-brand:hover {
+            color: #7a2222;
+            background-color: #f2ede4;
+        }
+
+        .top-navbar-home-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-title {
+            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE placé juste sous le bouton MENU */
+        .page-nav-container {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 1.25rem;
+            z-index: 1150;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .page-nav-toggle[aria-expanded="true"] .page-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 295px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-nav-sublist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding-left: 0.85rem;
+            margin: 0.1rem 0 0.25rem 0.45rem;
+            border-left: 1.5px solid #d4c5b9;
+        }
+
+        .page-nav-sublink {
+            display: block;
+            font-size: 0.77rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.32rem 0.55rem;
+            border-radius: 4px;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .page-nav-sublink:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+        }
+
+        .article-body-text h1,
+        .article-body-text h2,
+        .article-body-text h3 {
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-link {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-nav-link:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 310px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            padding: 1rem;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
+        .floating-menu-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .top-navbar-logo {
+            max-height: 30px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .floating-menu-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .floating-menu-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .floating-menu-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.76rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .floating-menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .submenu {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-left: 1rem;
+            margin-top: -0.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .submenu.open {
+            display: flex;
+        }
+
+        .submenu-item {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+            border-left: 2px solid #d4c5b9;
+        }
+
+        .submenu-item:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Conteneur principal pleine largeur */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 3.4rem 2rem 2.5rem 2rem;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.84rem;
+            transition: background-color 0.2s, border-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: #FAF6EF;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        /* Zone d'affichage dynamique : 70% de la largeur de la page */
+        .editors-section {
+            width: 70%;
+            max-width: none;
+            margin: 0 auto;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .section-header {
+            border-bottom: 2px solid #7a2222;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .section-header-thumb {
+            flex: 0 0 30%;
+            width: 30%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #f5f0e6;
+        }
+
+        .section-header-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-header-content {
+            flex: 1 1 70%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header-titles {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .section-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h5 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #7a2222;
+            line-height: 1.35;
+            margin-bottom: 0;
+            flex: 1 1 100%;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: #000000;
+            line-height: 1.28;
+            margin-bottom: 0;
+            flex: 0 0 calc(50 / 70 * 100% - 0.625rem);
+            min-width: 0;
+        }
+
+        .section-lead {
+            font-size: 1.02rem;
+            color: var(--accent-color);
+            margin-bottom: 0;
+            flex: 0 0 calc(20 / 70 * 100% - 0.625rem);
+            min-width: 0;
+            border-left: 2px solid #dfd6c7;
+            padding-left: 1.25rem;
+        }
+
+        /* Première section divisée en deux parties : gauche (photo/noms/affiliations auteurs) et droite (citation) */
+        .article-intro-split {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
+            align-items: stretch;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-intro-left {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-authors-list {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .article-author-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed #d8cebe;
+        }
+
+        .article-author-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .article-author-photo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid #e3dacb;
+        }
+
+        .article-author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-author-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .article-author-name {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-author-affiliation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .article-intro-right {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .citation-pdf-link {
+            align-self: flex-end;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #c53030;
+            text-decoration: none;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .citation-pdf-link:hover {
+            color: #9b2c2c;
+            background-color: rgba(197, 48, 48, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .citation-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+        }
+
+        .citation-text {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .article-block {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-block-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Section suivante : deux cases (gauche Résumé, droite Abstract) */
+        .article-abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .abstract-card {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            font-size: 0.94rem;
+            text-align: justify;
+            line-height: 1.68;
+        }
+
+        .abstract-toggle-btn {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
+        .abstract-card-heading {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Slider de vignettes : 3 vignettes à l'affichage + boutons gauche/droite */
+        .video-slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .slider-arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .slider-arrow-btn:hover:not(:disabled) {
+            background-color: #5e1a1a;
+            transform: scale(1.04);
+        }
+
+        .slider-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .video-thumbs-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .video-thumb-card {
+            background-color: #f5f0e6;
+            border: 2px solid #dfd6c7;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-thumb-card:hover {
+            border-color: #9e4747;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-thumb-card.active {
+            border-color: #7a2222;
+            box-shadow: 0 0 0 2px rgba(122, 34, 34, 0.22);
+        }
+
+        .video-thumb-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            background-color: #1a202c;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .video-thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumb-card:hover .video-thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .video-play-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.26);
+        }
+
+        .video-play-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumb-caption {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .video-thumb-rank {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+        }
+
+        .video-thumb-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Section lecteur vidéo sous le slider : 2 cases (gauche Player, droite Informations vidéo) */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .video-player-box {
+            background-color: #11161d;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            height: auto;
+        }
+
+        .video-player-box iframe,
+        .video-player-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-info-box {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-info-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-info-box::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 4px;
+        }
+
+        .video-info-box::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 4px;
+        }
+
+        .video-info-badge {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+        }
+
+        .video-info-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .video-info-subtitle {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .video-info-question {
+            font-style: italic;
+            font-size: 0.94rem;
+            color: #7a2222;
+            background-color: #FAF6EF;
+            border-left: 3px solid #7a2222;
+            padding: 0.55rem 0.8rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .video-info-summary {
+            font-size: 0.92rem;
+            text-align: justify;
+            line-height: 1.62;
+            color: var(--text-color);
+        }
+
+        .video-themes-accordion {
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #d8cebe;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .video-themes-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background-color: #FAF6EF;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 5px;
+            padding: 0.55rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .video-themes-toggle-btn:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .video-themes-toggle-btn .themes-chevron {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .video-themes-toggle-btn[aria-expanded="true"] .themes-chevron {
+            transform: rotate(180deg);
+        }
+
+        .video-themes-panel {
+            display: none;
+            margin-top: 0.55rem;
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-radius: 5px;
+            padding: 0.75rem 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-themes-panel.open {
+            display: block;
+        }
+
+        .video-themes-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 3px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 3px;
+        }
+
+        .video-themes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-themes-list li {
+            position: relative;
+            padding-left: 0.95rem;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.48;
+            border-bottom: 1px solid #efe9dd;
+            padding-bottom: 0.4rem;
+        }
+
+        .video-themes-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .video-themes-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #7a2222;
+        }
+
+        .video-themes-plain {
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.52;
+            white-space: pre-line;
+        }
+
+        /* Section texte intégral si renseignée */
+        .article-body-text {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-radius: 6px;
+            padding: 1.75rem;
+        }
+
+        .article-body-text p {
+            margin-bottom: 1.15rem;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        .article-body-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-body-text h1,
+        .abstract-card h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .article-body-text h2,
+        .abstract-card h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .abstract-card h1:first-child,
+        .abstract-card h2:first-child,
+        .article-body-text h1:first-child,
+        .article-body-text h2:first-child {
+            margin-top: 0;
+        }
+
+        .abstract-card p {
+            margin-bottom: 0.95rem;
+        }
+
+        .abstract-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-callout-box {
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.15rem 0;
+            color: var(--primary-color);
+        }
+
+        .article-qh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+            align-items: stretch;
+        }
+
+        .article-qh-card {
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .article-qh-card.hypothese-card {
+            border-top-color: #1a202c;
+        }
+
+        .article-qh-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+        }
+
+        .article-qh-card.hypothese-card .article-qh-header {
+            color: #1a202c;
+        }
+
+        .article-qh-body {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: var(--primary-color);
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .article-qh-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .sophisticated-bullet-list {
+            list-style-type: disc;
+            margin: 1.15rem 0;
+            padding-left: 1.75rem;
+        }
+
+        .sophisticated-bullet-list li {
+            margin-bottom: 0.45rem;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            text-align: justify;
+            color: var(--text-color);
+        }
+
+        .sophisticated-bullet-list li::marker {
+            color: #7a2222;
+        }
+
+        .sophisticated-bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .external-link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a2222;
+            text-decoration: none;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            padding: 0.12rem 0.25rem;
+            border-radius: 4px;
+            background-color: rgba(122, 34, 34, 0.08);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .external-link-icon:hover {
+            background-color: #7a2222;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .author-bio-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+        }
+
+        .author-bio-trigger {
+            cursor: help;
+            border: none;
+            font-family: inherit;
+        }
+
+        .author-bio-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            width: 310px;
+            max-width: 80vw;
+            background-color: #FAF6EF;
+            color: var(--text-color);
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.75rem 0.95rem;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: justify;
+            white-space: normal;
+            z-index: 1400;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+        }
+
+        .author-bio-tooltip::after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent #7a2222 transparent;
+        }
+
+        .author-bio-tooltip-title {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.35rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid #dfd6c7;
+            text-align: left;
+        }
+
+        .author-bio-wrapper:hover .author-bio-tooltip,
+        .author-bio-wrapper:focus-within .author-bio-tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .article-inline-figure {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .article-inline-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #dfd6c7;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .article-inline-video-frame {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .article-inline-carte {
+            margin: 1.75rem auto;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .article-inline-tableau {
+            margin: 1.85rem auto;
+            width: 100%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .article-inline-tableau-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1.2rem;
+            background: linear-gradient(90deg, #f3ece0 0%, #FAF6EF 100%);
+            border-bottom: 1px solid #dfd6c7;
+        }
+
+        .article-inline-tableau-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-tableau-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-title {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-inline-tableau-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            background-color: rgba(122, 34, 34, 0.08);
+            border: 1px solid rgba(122, 34, 34, 0.22);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .article-inline-tableau table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            background-color: #FAF6EF;
+        }
+
+        .article-inline-tableau thead th {
+            background-color: #7a2222;
+            color: #FAF6EF;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.78rem 0.95rem;
+            border-bottom: 2px solid #5e1a1a;
+            border-right: 1px solid rgba(250, 246, 239, 0.16);
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .article-inline-tableau thead th:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:nth-child(even) {
+            background-color: #f4eee4;
+        }
+
+        .article-inline-tableau tbody tr:hover {
+            background-color: #ebe2d3;
+            transition: background-color 0.15s ease;
+        }
+
+        .article-inline-tableau tbody td {
+            padding: 0.72rem 0.95rem;
+            border-bottom: 1px solid #dfd6c7;
+            border-right: 1px dashed #e3dacb;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .article-inline-tableau tbody td:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-cell-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .tbl-th-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.4rem;
+            opacity: 0.92;
+        }
+
+        .article-inline-tableau-footer {
+            padding: 0.6rem 1.2rem;
+            background-color: #f3ece0;
+            border-top: 1px solid #dfd6c7;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .article-inline-visuel {
+            margin: 1.85rem auto;
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: minmax(220px, 44%) 1fr;
+            gap: 1.35rem;
+            align-items: center;
+        }
+
+        .article-inline-visuel-media {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #eae3d5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .article-inline-visuel-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .article-inline-visuel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-visuel-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+        }
+
+        .article-inline-visuel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.32;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin: 0;
+        }
+
+        .article-inline-visuel-text {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 1.65;
+            text-align: justify;
+        }
+
+        .article-inline-visuel-text p {
+            margin-bottom: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .article-inline-visuel-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-inline-visuels-pair {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.85rem auto;
+            align-items: stretch;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel {
+            margin: 0;
+            grid-template-columns: 1fr;
+            align-content: start;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel-media {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #eae3d5;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-visuel {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .article-inline-visuels-pair {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        .article-inline-video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #11161d;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+        }
+
+        .article-inline-video-wrapper iframe,
+        .article-inline-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .inline-video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #11161d;
+        }
+
+        .inline-video-poster-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .inline-video-poster-overlay:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        .inline-video-poster-btn {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.94);
+            color: #fff;
+            border: 2px solid #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .inline-video-poster-overlay:hover .inline-video-poster-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-figure,
+            .article-inline-video-frame {
+                max-width: 94%;
+            }
+        }
+
+        .status-banner {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        .security-progress-wrapper {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 0.85rem;
+            width: 180px;
+            max-width: 100%;
+            height: 8px;
+            background-color: #e6dcd0;
+            border: 1px solid #d4c5b9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .security-progress-bar {
+            width: 45%;
+            height: 100%;
+            background-color: #7a2222;
+            border-radius: 999px;
+            animation: securityProgressSlide 1.4s ease-in-out infinite;
+        }
+
+        @keyframes securityProgressSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(240%); }
+        }
+
+        /* Styles harmonisés des fenêtres modales */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-container {
+            background: var(--bg-color);
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid #d4c5b9;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--modal-header-bg);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+
+        .pdf-frame, .video-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 1200px) {
+            .editors-section {
+                width: 85%;
+            }
+            .main-wrapper {
+                padding: 3.2rem 1.5rem 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .editors-section {
+                width: 95%;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .section-header-thumb {
+                flex: none;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+            .section-header-titles {
+                flex-direction: column;
+            }
+            .section-header h2,
+            .section-lead {
+                flex: none;
+                width: 100%;
+            }
+            .section-lead {
+                border-left: none;
+                padding-left: 0;
+            }
+            .article-intro-split,
+            .article-abstract-grid,
+            .video-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top-navbar {
+                padding: 0 0.85rem;
+            }
+            .top-navbar-left {
+                gap: 0.55rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .page-nav-container {
+                left: 0.85rem;
+            }
+            .main-wrapper {
+                padding: 3.1rem 1rem 1.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .editors-section {
+                width: 100%;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                padding: 0 0.6rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.4rem;
+            }
+            .floating-menu-toggle {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.76rem;
+                gap: 0.35rem;
+            }
+            .top-navbar-home-brand {
+                gap: 0.35rem;
+                padding: 0.25rem 0.3rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.76rem;
+                letter-spacing: 0.04em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-right .btn-header {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.74rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-right .btn-header svg {
+                width: 14px;
+                height: 14px;
+            }
+            .page-nav-container {
+                left: 0.6rem;
+            }
+            .page-nav-toggle {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        .site-footer {
+            width: 70%;
+            margin: 3rem auto 0 auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid #dfd6c7;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 1200px) {
+            .site-footer {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .site-footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <!-- Menu déployable intégré dans le coin gauche de la barre fixe -->
+            <div class="floating-menu-container" id="floatingMenuContainer">
+                <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+                    <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu)')">
+                        <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion sociale" class="top-navbar-logo">
+                        <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+                    </a>
+
+                    <div class="floating-menu-info-section">
+                        <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+                        </div>
+
+                        <div class="floating-menu-card editor-card">
+                            <div class="editor-info">
+                                <h4>Éditeurs</h4>
+                                <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                                <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-menu-nav">
+                        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                                    </svg>
+                                </span>
+                                <span>Articles et vidéos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                <span>Tournages en cours</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span>Sociofinancement</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                <span>À propos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Contact</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Icône d'accueil + INCLUSION SOCIALE à droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-home-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil - INCLUSION SOCIALE')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+                <span class="top-navbar-brand-title">INCLUSION SOCIALE</span>
+            </a>
+        </div>
+
+        <!-- Boutons À propos et Contact dupliqués dans la portion droite de la barre fixe du haut -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-nav-container" id="pageNavContainer">
+        <button type="button" class="page-nav-toggle" id="pageNavToggle" aria-expanded="false" aria-controls="pageNavPanel" onclick="togglePageNav(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <nav class="page-nav-panel" id="pageNavPanel" aria-label="Dans cette page"><a href="#section-titre" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Présentation')">Présentation</a><a href="#section-presentation" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Auteurs &amp; Citation')">Auteurs &amp; Citation</a><a href="#section-resumes" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Résumé')">Résumé</a><div class="page-nav-sublist"><a href="#section-resumes-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Résumé')">Résumé</a><a href="#section-resumes-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Abstract')">Abstract</a></div><a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a><div class="page-nav-sublist"><a href="#section-texte-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Introduction')">Introduction</a><a href="#section-texte-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', '1. Besoins exprimés par le milieu scolaire')">1. Besoins exprimés par le milieu scolaire</a><a href="#section-texte-sub-3" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Objectifs de recherche')">Objectifs de recherche</a><a href="#section-texte-sub-4" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', '2. Méthodologie')">2. Méthodologie</a><a href="#section-texte-sub-5" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 1. Comprendre les besoins en matière d’aménagement des salles de classe inclusives dans les écoles spécialisées de l’Envol et Joseph-Paquin')">Étape 1. Comprendre les besoins en matière d’aménagement des salles de classe inclusives dans les écoles spécialisées de l’Envol et Joseph-Paquin</a><a href="#section-texte-sub-6" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 2. Prioriser des aménagements inclusifs par le groupe nominal')">Étape 2. Prioriser des aménagements inclusifs par le groupe nominal</a><a href="#section-texte-sub-7" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 3. Sessions de co-conception')">Étape 3. Sessions de co-conception</a><a href="#section-texte-sub-8" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', '3. Résultats')">3. Résultats</a><a href="#section-texte-sub-9" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 1. Comprendre les besoins en matière d’aménagement d’une salle de classe inclusive dans les écoles spécialisées de l’Envol et Joseph-Paquin')">Étape 1. Comprendre les besoins en matière d’aménagement d’une salle de classe inclusive dans les écoles spécialisées de l’Envol et Joseph-Paquin</a><a href="#section-texte-sub-10" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 2 : Priorisation des aménagements inclusifs par le groupe nominal')">Étape 2 : Priorisation des aménagements inclusifs par le groupe nominal</a><a href="#section-texte-sub-11" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Étape 3. Sessions de co-conception')">Étape 3. Sessions de co-conception</a><a href="#section-texte-sub-12" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Résultats des deuxièmes sessions de conception avec le personnel')">Résultats des deuxièmes sessions de conception avec le personnel</a><a href="#section-texte-sub-13" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', '4. Discussion')">4. Discussion</a><a href="#section-texte-sub-14" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Conclusion')">Conclusion</a><a href="#section-texte-sub-15" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Références')">Références</a></div></nav>
+    </div>
+
+    <!-- Zone de contenu dynamique (70% de la largeur de la page) -->
+    <div class="main-wrapper">
+        <main>
+            <section class="editors-section" id="section-titre" aria-labelledby="titre-heading">
+                <header class="section-header">
+                    <div class="section-header-thumb" id="article-header-thumb" style="display: block;">
+                        <img id="article-header-img" src="https://lh3.googleusercontent.com/d/1-lpFoecNO3XT-lTVigkN4vtPCin5oTt5" alt="Co-conception d'une salle de classe inclusive" onerror="document.getElementById('article-header-thumb').style.display='none'">
+                    </div>
+                    <div class="section-header-content">
+                        <div class="section-kicker" id="article-kicker">Pédagogie et espace</div>
+                        <div class="section-header-titles">
+                            <h2 id="titre-heading" style="color: rgb(0, 0, 0);">Co-conception d'une salle de classe inclusive</h2>
+                            <p class="section-lead" id="article-lead" style="display: block;">Examen des critères architecturaux et pédagogiques nécessaires pour repenser l'ergonomie des espaces d'apprentissage ordinaires.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="article-dynamic-body">
+                <section class="article-intro-split" id="section-presentation">
+                    <div class="article-intro-left">
+                        <div class="article-authors-list">
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            <img src="https://lh3.googleusercontent.com/d/1U-IJ3tNTWLfkTzGJ7A4jKScgQn9tZXR1" alt="Photo de Ernesto Morales" onerror="this.style.display='none'; this.parentElement.textContent='EM';">
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">Ernesto Morales<span class="author-bio-wrapper"><button type="button" class="external-link-icon author-bio-trigger" aria-label="Biographie de Ernesto Morales"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><span class="author-bio-tooltip" role="tooltip"><span class="author-bio-tooltip-title">Biographie — Ernesto Morales</span>Ernesto Morales a une formation en architecture et design. Ses intérêts de recherche portent sur deux sujets : 1. L’accessibilité inclusive et les solutions de design pour améliorer la qualité de vie des personnes ayant une incapacité (soit cognitive, motrice, visuelle) au niveau des objets, des espaces ou de design urbain. 2. Les institutions de santé (de soins de courte et de longue durée) en particulier les milieux de vie des patients et l’environnement de travail du personnel soignant.</span></span><a href="mailto:ernesto.morales@fmed.ulaval.ca" class="external-link-icon" title="Envoyer un courriel à Ernesto Morales (ernesto.morales@fmed.ulaval.ca)" aria-label="Courriel de Ernesto Morales" onclick="sendLog('Clic courriel auteur', 'ernesto.morales@fmed.ulaval.ca')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><a href="https://cirris.ulaval.ca/researchers/ernesto-morales/" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://cirris.ulaval.ca/researchers/ernesto-morales/)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://cirris.ulaval.ca/researchers/ernesto-morales/')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+                            <div class="article-author-affiliation">École des sciences de la réadaptation (Faculté de médecine) de l'Université Laval. Chercheur régulier au Centre interdisciplinaire de recherche en réadaptation et intégration sociale (Cirris).</div>
+                        </div>
+                    </div>
+                
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            <img src="https://lh3.googleusercontent.com/d/1Hv29FOZ4Ol3y2BPA3XtBicjS5LoIx7be" alt="Photo de Julie Ruel" onerror="this.style.display='none'; this.parentElement.textContent='JR';">
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">Julie Ruel<span class="author-bio-wrapper"><button type="button" class="external-link-icon author-bio-trigger" aria-label="Biographie de Julie Ruel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><span class="author-bio-tooltip" role="tooltip"><span class="author-bio-tooltip-title">Biographie — Julie Ruel</span>Les recherches deJulie Ruel ont été axées sur les usages sociaux de la littératie, dont l’accessibilité à l’information en contextes variés : santé, services publics, villes ou institutions financières. Elle a exploré la façon dont les milieux et les services peuvent mieux desservir les populations à risque d’exclusion. Ses recherches visaient l’inclusion et une plus grande participation citoyenne. Elle s’intéressait également aux transitions, particulièrement les transitions scolaires pour les élèves ayant des besoins particuliers ou à risque.</span></span><a href="mailto:julie.ruel@uqo.ca" class="external-link-icon" title="Envoyer un courriel à Julie Ruel (julie.ruel@uqo.ca)" aria-label="Courriel de Julie Ruel" onclick="sendLog('Clic courriel auteur', 'julie.ruel@uqo.ca')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><a href="https://uqo.ca/profil/ruelju01" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://uqo.ca/profil/ruelju01)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://uqo.ca/profil/ruelju01')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+                            <div class="article-author-affiliation">Faculté des sciences de l’éducation, Département des sciences de l’éducation / Université du Québec en Outaouais. Centre interdisciplinaire de recherche en réadaptation et intégration sociale (Cirris).</div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    <div class="article-intro-right">
+                        <div>
+                            <div class="citation-label">Citer cet article</div>
+                            <div class="citation-text">Morales, E., Ruel, J. et als. (2023), « Coconception d’une salle de classe inclusive », <em>Sociologie Visuelle, n° 4</em>, François Routhier et Pierre Fraser (éds.), Québec : Photo|Société, pp. 43-62.
+
+(Consortium : Projet financé par le consortium Société inclusive en partenariat avec les écoles spécialisées de l’Envol et Joseph-Paquin.)</div>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1q82k5X5VObZLB5XmxRfx1OKRfSErCqSE/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="citation-pdf-link" title="Télécharger / ouvrir le PDF dans un autre onglet" aria-label="Télécharger le PDF" onclick="sendLog('Clic PDF article', 'https://drive.google.com/file/d/1q82k5X5VObZLB5XmxRfx1OKRfSErCqSE/view?usp=drive_link')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" fill="#d32f2f" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round"></path><path d="M14 2V8H20" fill="#ef5350" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round"></path><text x="12" y="17.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.3">PDF</text></svg></a>
+                    </div>
+                </section>
+            
+                    <section class="article-block" id="section-resumes">
+                        <h2 class="article-block-title">Résumé</h2>
+                        <div class="article-abstract-grid">
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-1">Résumé</span>
+                                
+                <div class="abstract-text-content" data-state="collapsed" data-short="&lt;p&gt;Au Québec, le réseau des écoles publiques compte 3 300 établissements, dont 3 000 doivent être rénovés. La majorité de ces écoles (69 %) ont été construites entre 1948 et 1973. Ainsi, plusieurs centres de services scolaires (CSS) et directions d’école devront planifier et effectuer d’importants travaux visant le maintien, l’agrandissement ou la construction de nouvelles infrastructures scolaires au cours…&lt;/p&gt;" data-full="&lt;p&gt;Au Québec, le réseau des écoles publiques compte 3 300 établissements, dont 3 000 doivent être rénovés. La majorité de ces écoles (69 %) ont été construites entre 1948 et 1973. Ainsi, plusieurs centres de services scolaires (CSS) et directions d’école devront planifier et effectuer d’importants travaux visant le maintien, l’agrandissement ou la construction de nouvelles infrastructures scolaires au cours des années à venir Ces travaux pourraient contribuer à implanter des milieux scolaires plus inclusifs. Des salles de classe inclusives répondent aux besoins de tous les élèves en général tout en répondant aux besoins des élèves handicapés ou en difficulté d’adaptation ou d’apprentissage (EHDAA) en particulier. Or, les connaissances sur les meilleures pratiques en matière d’aménagement de salles de classe inclusives sont peu connues par les CSS, par les directions des écoles ou par les architectes responsables de déployer les aménagements scolaires. Cet article présente les résultats d’une recherche réalisée en partenariat avec les écoles spécialisées de l’Envol et Joseph-Paquin du CSS des Premières-Seigneuries situé dans l’arrondissement Charlesbourg de la ville de Québec. Elle a été réalisée à la suite d’une première recherche portant sur l’aménagement d’une bibliothèque inclusive, dont les résultats sont présentés dans un autre article de cette revue. Le présent projet a été financé par le consortium Société inclusive.&lt;/p&gt;"><p>Au Québec, le réseau des écoles publiques compte 3 300 établissements, dont 3 000 doivent être rénovés. La majorité de ces écoles (69 %) ont été construites entre 1948 et 1973. Ainsi, plusieurs centres de services scolaires (CSS) et directions d’école devront planifier et effectuer d’importants travaux visant le maintien, l’agrandissement ou la construction de nouvelles infrastructures scolaires au cours…</p></div>
+                <button type="button" class="abstract-toggle-btn" data-more="Afficher plus" data-less="Afficher moins" onclick="toggleAbstractText(this)">Afficher plus</button>
+            
+                            </div>
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-2">Abstract</span>
+                                
+                <div class="abstract-text-content" data-state="collapsed" data-short="&lt;p&gt;In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments Inclusive classrooms address the needs of all…&lt;/p&gt;" data-full="&lt;p&gt;In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments Inclusive classrooms address the needs of all students while specifically supporting students with disabilities or adjustment and learning difficulties (EHDAA). However, best practices in inclusive classroom design remain largely unfamiliar to school administrators and architects. This article presents the findings of a participatory co-design study conducted in partnership with two specialized schools—l’Envol and Joseph-Paquin—within the CSS des Premières-Seigneuries in Quebec City (Charlesbourg), building upon an earlier study on inclusive school libraries1. Funded by the Société inclusive consortium, the study identifies enabling spatial configurations, sensory-adaptable lighting, and modular furniture prototypes co-created with students and school staff.&lt;/p&gt;"><p>In Quebec, the public school network comprises 3,300 institutions, 3,000 of which require renovation, with the majority (69%) built between 1948 and 1973. Consequently, school service centers (CSS) and school principals must plan major maintenance, expansion, or new construction projects in the coming years—representing a key opportunity to implement more inclusive educational environments Inclusive classrooms address the needs of all…</p></div>
+                <button type="button" class="abstract-toggle-btn" data-more="Show more..." data-less="Show less..." onclick="toggleAbstractText(this)">Show more...</button>
+            
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="article-block" id="section-texte">
+                        <h2 class="article-block-title">Texte</h2>
+                        <div class="article-body-text"><h1 style="color: #7a2222;" id="section-texte-sub-1">Introduction</h1><p>Au cours des dernières années, les milieux scolaires ont été appelés à s’adapter aux défis du 21e siècle et à former des élèves empathiques, créatifs, capables de coopérer, de s’adapter rapidement, d’utiliser les nouvelles technologies et d’avoir une pensée critique (Organisation de coopération et de développement économique [OCDE], 2005 ; Stuchlikova, 2016). La réalisation de tels objectifs demande des milieux d’apprentissage flexibles, confortables, inspirants et favorisant les interactions sociales et l’autodétermination (Nair et al., 2005). Certaines pistes de solutions ont été proposées pour matérialiser cette vision inclusive telles qu’offrir des expériences d’apprentissage multisensorielles, proposer des stations d’apprentissage variées, aménager des espaces de travail et du mobilier modulaires et avoir une luminosité et une ventilation naturelles (Ashburner et al., 2008 ; Kinnealy et al., 2012 ; Pfeiffer et al., 2008). Une étude de la portée, menée dans le cadre de la présente recherche, conclut que ces propositions ont été formulées à l’intention de l’ensemble des élèves. Jusqu’à présent, elles ont été peu expérimentées scientifiquement auprès des EHDAA. Pour ces élèves, quelques études ont montré l’importance d’une ambiance sonore et visuelle relaxante (Kinnealy et al., 2012), d’une amplification de la voix du professeur (Ashburner et al., 2008) ou de mobilier adapté (Pfeiffer et al., 2008). Selon l’étude de la portée, peu de chercheurs se sont intéressés aux autres aménagements physiques pouvant être déployés dans les salles de classe afin de soutenir les apprentissages, la participation sociale, l’autodétermination et le bien-être des EHDAA.</p><p>Il semble que très peu de projets architecturaux réalisés dans les salles de classe des écoles québécoises ont été en mesure d’intégrer des aménagements intérieurs répondant simultanément aux besoins des élèves ayant des incapacités physiques, sensorielles, intellectuelles ou un trouble du spectre de l’autisme (TSA). En effet, rares sont les institutions scolaires ayant développé des stratégies visant l’adaptation de leurs installations physiques pour favoriser les apprentissages de la lecture et l’accès aux différentes ressources informationnelles disponibles (Beaulieu &amp; Langevin, 2014 ; Pfeiffer et al., 2008).</p><p>En 2017, le gouvernement québécois annonçait l’investissement de neuf milliards de dollars pour le maintien, l’agrandissement et la construction de nouvelles infrastructures scolaires au cours des dix prochaines années (Gouvernement du Québec, 2017). Or, les meilleures pratiques en matière d’aménagement de classes inclusives sont peu nombreuses et peu connues. Il n’y a pas de guide permettant d’aider et de soutenir les concepteurs d’infrastructures scolaires dans leurs décisions et dans l’exécution des travaux permettant le déploiement de milieux éducatifs plus inclusifs. En conséquence, nous doutons que les investissements promis contribuent à améliorer le niveau d’accessibilité et d’inclusion des EHDAA dans les salles de classe québécoises.</p><h2 style="color: #7a2222;" id="section-texte-sub-2">1. Besoins exprimés par le milieu scolaire</h2><p>La direction des écoles spécialisées de l’Envol et Joseph-Paquin a communiqué avec nous afin que nous utilisions les infrastructures de ces deux écoles comme des lieux d’expérimentation pour valider les meilleures pratiques en matière d’aménagement de salles de classe inclusives. De plus, cette expérimentation permettrait d’élaborer un guide pour le déploiement de milieux éducatifs plus inclusifs pour les écoles du Québec. Cette initiative s’inscrit dans la continuité de notre projet de recherche réalisé avec l’école de l’Envol (Morales et al., 2023) dont une partie des résultats font l’objet de l’article précédent de ce numéro. Cette fois-ci, la demande s’étendait aux deux écoles spécialisées, sous une même direction qui voulait étendre l’aménagement de milieux inclusifs aux salles de classe. La réalisation de ces deux projets de recherche permet d’assurer une cohérence architecturale entre ces deux lieux d’apprentissage : bibliothèque scolaire et salle de classe.</p><p>Rappelons que l’école spécialisée de l’Envol accueille environ 120 élèves allant du préscolaire jusqu’à l’âge adulte (4 à 21 ans). Ils vivent avec une déficience intellectuelle (DI) moyenne à profonde, à laquelle peuvent s’ajouter d’autres troubles associés tels que le TSA, une déficience langagière, physique, ou une déficience visuelle. Pour sa part, l’école Joseph-Paquin accueille des élèves présentant des incapacités auditives et des troubles du langage modérés à sévères (4 à 21 ans). Certains élèves présentent un TSA, avec ou sans troubles du langage.</p><p>À partir des résultats de notre recherche, nous souhaitons influencer la conception et l’aménagement de futures salles de classe pour qu’elles prennent davantage en compte les enjeux de l’accessibilité universelle, qu’elles soient en milieu ordinaire ou spécialisé.</p><p>Une perspective conceptuelle à considérer</p><p>La solution du design d’une salle de classe inclusive repose sur le concept d’environnement capacitant. Il tire son origine de la discipline de l’ergonomie dont l’objectif est l’adaptation du travail, des environnements et des machines à l’humain. Ce n’est donc pas l’humain qui doit s’adapter à son environnement physique et social, mais plutôt l’inverse (Falzon, 2013).</p><p>Le concept d’environnement capacitant a été développé à partir des travaux d’Amartya Kumar Sen (Sen, 2010). Ce dernier a proposé le concept de « capabilités », lequel est défini comme l’ensemble des fonctions pouvant être réalisées par un individu. Les capabilités supposent la disponibilité de capacités, soit des connaissances ou des compétences, mais supposent aussi la possibilité réelle de mise en œuvre de ces capacités. L’exercice des capacités demande donc des conditions physiques et sociales favorables qui rendent possible cet exercice. L’environnement capacitant permet donc l’exercice des capabilités. Il répond à trois critères, tels que préventif, universel et développemental (Falzon, 2005) :</p><ul class="sophisticated-bullet-list"><li>Préventif : un environnement capacitant n’a pas d’effets négatifs sur l’utilisateur. Il préserve ainsi ses capacités futures d’agir. Il détecte et prévient les risques, les conditions ou les exigences qui entrainent à long terme des déficiences ou des effets psychologiques négatifs ;</li><li>Universel : un environnement capacitant considère les différences interindividuelles (caractéristiques personnelles, âge, genre, culture, religion, etc.) et il compense les déficiences et les incapacités individuelles, peu importe leurs sources — c’est donc un environnement qui favorise l’inclusion sociale ;</li><li>Développemental : un environnement capacitant permet aux personnes et aux collectivités de réussir, c’est-à-dire de mettre en œuvre leurs capacités et compétences de façon efficace et profitable. Il s’agit d’un environnement qui, non seulement n’entrave pas les capacités, mais rend les personnes aptes à développer de nouvelles connaissances et compétences, d’élargir leurs possibilités d’action, leur niveau de contrôle sur les tâches à faire et sur la façon dont elles les réalisent. Un environnement capacitant contribue à l’autonomie personnelle.</li></ul><p>Dans le cadre de la recherche et de cet article, une salle de classe inclusive veut répondre à ces caractéristiques d’un environnement capacitant.</p><h3 style="color: #7a2222;" id="section-texte-sub-3">Objectifs de recherche</h3><p>Notre recherche veut contribuer à créer et à valider les meilleures pratiques en matière d’aménagement ou de réaménagement de salles de classe inclusives. Également, elle veut outiller les directions, les professionnels en adaptation scolaire et les enseignants en développant un guide d’aide à l’aménagement de salles de classe inclusives adaptées à la réalité des écoles québécoises. Pour y arriver, la recherche a visé l’atteinte des objectifs spécifiques suivants :</p><ul class="sophisticated-bullet-list"><li>comprendre les besoins des élèves et les souhaits du personnel scolaire en matière de ressources matérielles et informationnelles dans leurs salles de classe pour qu’elles soient inclusives ;</li><li>proposer un plan de réaménagement de quatre salles de classe à partir des meilleures pratiques et des besoins identifiés par les participants ;</li><li>développer un guide d’aménagement de classes inclusives auprès du personnel scolaire œuvrant en milieu ordinaire ou spécialisé.</li></ul><p>Les deux premiers objectifs sont traités dans le cadre de cet article.</p><h2 style="color: #7a2222;" id="section-texte-sub-4">2. Méthodologie</h2><p>La recherche est principalement qualitative et participative. Elle est qualitative et a été réalisée avec les parties prenantes, partenaires des écoles spécialisées de l’Envol et Joseph-Paquin. Les participants et le déroulement de la recherche sont précisés pour chacune de ces trois étapes de réalisation qui comportent, chacune d’elles, un mode de collecte de données particulier.</p><div class="article-inline-carte" data-carte-pos="2"><style>
+.concept-map-card {
+    background-color: #FFFDF9;
+    border: 1px solid #dfd5c5;
+    border-left: 4px solid #7a2222;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 3px 10px rgba(122, 34, 34, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-card .concept-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+.concept-map-card .concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f7ecec;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+}
+.concept-map-card .concept-map-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a202c;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+.concept-map-card .concept-map-instruction {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+.concept-map-card .concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #ebe4d8;
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+.concept-map-card .concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.concept-map-card .svg-node {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.concept-map-card .svg-node:hover rect,
+.concept-map-card .svg-node:hover circle,
+.concept-map-card .svg-node:hover polygon {
+    stroke: #7a2222;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.18));
+}
+.concept-map-card .svg-node.active rect,
+.concept-map-card .svg-node.active circle {
+    stroke: #7a2222;
+    stroke-width: 3px;
+    fill: #fdf3f3;
+}
+.concept-map-card .concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border: 1px solid #e2d9ca;
+    border-radius: 6px;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #2b2b2b;
+}
+.concept-map-card .concept-detail-panel strong {
+    color: #7a2222;
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+</style>
+<div class="concept-map-card" id="map-methodo">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive • Protocole de recherche</span>
+        <div class="concept-map-title">Démarche participative en trois étapes auprès des écoles de l’Envol et Joseph-Paquin</div>
+    </div>
+    <div class="concept-map-instruction">Sélectionnez une étape ou un sous-groupe du processus de co-design pour afficher les modalités de collecte de données.</div>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 860 270" role="img" aria-label="Diagramme interactif de la méthodologie en 3 étapes">
+            <defs>
+                <marker id="arrowStep-ed04-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2222"></path>
+                </marker>
+            </defs>
+            <line x1="255" y1="125" x2="298" y2="125" stroke="#7a2222" stroke-width="2.5" marker-end="url(#arrowStep-ed04-2)"></line>
+            <line x1="545" y1="125" x2="588" y2="125" stroke="#7a2222" stroke-width="2.5" marker-end="url(#arrowStep-ed04-2)"></line>
+
+            <g class="svg-node active" data-node="etape1">
+                <rect x="15" y="30" width="240" height="190" rx="10" fill="#FAF6EF" stroke="#7a2222" stroke-width="2"></rect>
+                <rect x="15" y="30" width="240" height="36" rx="10" fill="#7a2222"></rect>
+                <text x="135" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 1 : Entrevues (n = 18)</text>
+                <text x="135" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a202c">Compréhension des besoins</text>
+                <text x="135" y="114" text-anchor="middle" font-size="11" fill="#333">• 9 pers. à l’Envol + 9 à JP</text>
+                <text x="135" y="133" text-anchor="middle" font-size="11" fill="#333">• Durée : 30 à 60 minutes</text>
+                <text x="135" y="152" text-anchor="middle" font-size="11" fill="#333">• Obstacles, lecture, routine</text>
+                <text x="135" y="185" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a2222">Explorer l’expérience vécue →</text>
+            </g>
+
+            <g class="svg-node" data-node="etape2">
+                <rect x="305" y="30" width="240" height="190" rx="10" fill="#FAF6EF" stroke="#b89f8d" stroke-width="2"></rect>
+                <rect x="305" y="30" width="240" height="36" rx="10" fill="#5e1a1a"></rect>
+                <text x="425" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 2 : Groupes nominaux (n = 60)</text>
+                <text x="425" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a202c">Hiérarchisation par consensus</text>
+                <text x="425" y="114" text-anchor="middle" font-size="11" fill="#333">• 30 pers. à l’Envol + 30 à JP</text>
+                <text x="425" y="133" text-anchor="middle" font-size="11" fill="#333">• Durée : 120 min / école</text>
+                <text x="425" y="152" text-anchor="middle" font-size="11" fill="#333">• Classement Top 1 à 5 (3 axes)</text>
+                <text x="425" y="185" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a2222">Prioriser les interventions →</text>
+            </g>
+
+            <g class="svg-node" data-node="etape3">
+                <rect x="595" y="30" width="250" height="190" rx="10" fill="#FAF6EF" stroke="#b89f8d" stroke-width="2"></rect>
+                <rect x="595" y="30" width="250" height="36" rx="10" fill="#7a2222"></rect>
+                <text x="720" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ÉTAPE 3 : Co-conception (2 phases)</text>
+                <text x="720" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a202c">Modélisation &amp; validation</text>
+                <text x="720" y="114" text-anchor="middle" font-size="11" fill="#333">• Phase 3A : Élèves (11-13 ans)</text>
+                <text x="720" y="133" text-anchor="middle" font-size="11" fill="#333">• Phase 3B : Personnel (Zoom, 60m)</text>
+                <text x="720" y="152" text-anchor="middle" font-size="11" fill="#333">• Plans 2D/3D et mobilier évolutif</text>
+                <text x="720" y="185" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a2222">Valider les prototypes →</text>
+            </g>
+        </svg>
+    </div>
+    <div class="concept-detail-panel" id="map2-detail">
+        <strong>Étape 1 — Entrevues individuelles semi-dirigées (n = 18)</strong>
+        Réalisées auprès de 17 femmes et 1 homme (âge moyen : 42 ans, dont 15 ayant plus de 10 ans d’expérience), incluant les directions des deux écoles, pour cerner les freins quotidiens liés à l’espace, au rangement et à la régulation sensorielle.
+    </div>
+</div>
+<script>
+(function() {
+    const container = document.getElementById('map-methodo');
+    if (!container) return;
+    const data = {
+        etape1: {
+            title: "Étape 1 — Entrevues individuelles semi-dirigées (n = 18)",
+            text: "Réalisées auprès de 17 femmes et 1 homme (âge moyen : 42 ans, dont 15 ayant plus de 10 ans d’expérience), incluant les directions des deux écoles, pour cerner les freins quotidiens liés à l’espace, au rangement et à la régulation sensorielle."
+        },
+        etape2: {
+            title: "Étape 2 — Groupes nominaux (n = 60 participants)",
+            text: "Deux séances de 120 minutes (30 participants par école, répartis en sous-groupes de 5 à 6) permettant de classer par consensus (top 1 à 5) les priorités en matière d’aménagement physique, d’activités et de technologies."
+        },
+        etape3: {
+            title: "Étape 3 — Sessions de co-conception (Élèves & Personnel)",
+            text: "D’abord menées auprès d’élèves de 11 à 13 ans (avec traduction en langue des signes à Joseph-Paquin et soutien pédagogique à l’Envol), puis validées en deux séances Zoom de 60 minutes avec le personnel scolaire sur plans et prototypes."
+        }
+    };
+    const detailPanel = container.querySelector('#map2-detail');
+    const nodes = container.querySelectorAll('.svg-node');
+    nodes.forEach(function(node) {
+        const activate = function() {
+            nodes.forEach(function(n) { n.classList.remove('active'); });
+            node.classList.add('active');
+            const key = node.getAttribute('data-node');
+            const info = data[key];
+            if (detailPanel && info) {
+                detailPanel.innerHTML = '<strong>' + info.title + '</strong>' + info.text;
+            }
+        };
+        node.addEventListener('click', activate);
+        node.addEventListener('mouseenter', activate);
+    });
+})();
+</script></div><h3 style="color: #7a2222;" id="section-texte-sub-5">Étape 1. Comprendre les besoins en matière d’aménagement des salles de classe inclusives dans les écoles spécialisées de l’Envol et Joseph-Paquin</h3><p>Pour comprendre les besoins des milieux scolaires, 18 entrevues individuelles semi-dirigées ont été réalisées. Ces entrevues ont duré de 30 à 60 minutes. Elles ont été effectuées auprès de 18 membres du personnel des écoles spécialisées de l’Envol (n=9) et Joseph-Paquin (n=9) incluant les directrice et co-directrice des écoles. Les participants étaient principalement des femmes (n=17) et 15 possédaient plus de 10 ans d’expérience. La moyenne d’âge des participants était de 42 ans.</p><p>Ces entrevues ont servi à mieux comprendre les problèmes rencontrés par les EHDAA, les professionnels en adaptation scolaire et les enseignants lorsque ces personnes utilisent la salle de classe et lors des activités d’apprentissage, de lecture en particulier. Les entrevues ont aussi servi à établir leur vision d’une salle de classe idéale et d’identifier les principaux besoins et désirs de ces futurs utilisateurs de la classe inclusive.</p><h3 style="color: #7a2222;" id="section-texte-sub-6">Étape 2. Prioriser des aménagements inclusifs par le groupe nominal</h3><p>Deux groupes nominaux (Maguire et al., 2022) ont été réalisés. Ils ont duré 120 minutes chacun et ils ont été réalisés auprès de professionnels, enseignants et membres de la direction des écoles spécialisées de l’Envol (n=30 participants) et Joseph-Paquin (n=30 participants).</p><p>Pour chaque groupe nominal, les participants ont d’abord été regroupés par équipe de 5 ou 6 personnes, en s’assurant que les membres représentent une diversité selon le genre, l’âge, l’expertise, les années d’expérience, etc. L’équipe de recherche a ensuite présenté les objectifs du projet, les différentes étapes à réaliser, ainsi que différents modèles de salles de classe innovantes et inclusives, issus de l’étude de la portée et pouvant répondre aux besoins identifiés à l’étape 1, lors des entrevues semi-dirigées. Trois questions ont par la suite été soumises aux participants concernant (1) les aménagements physiques ; (2) les activités pédagogiques et les ressources didactiques ; ainsi que (3) les équipements technologiques.</p><p>Pour chacune de ces questions, les participants ont : (1) répondu individuellement à la question sur une feuille de papier, (2) discuté de leurs idées en équipe et (3) dressé une liste de priorités, de 1 à 5, parmi toutes les idées ressorties lors de l’activité et discutées en équipe.</p><p>L’équipe de recherche était sur place pour animer le groupe nominal et pour veiller à ce que les activités se déroulent en respectant le temps voulu. Elle a compilé les réponses des différentes équipes aux trois questions. Cette compilation a permis de présenter aux participants les priorités les plus fréquemment rapportées. Ils ont pu ensuite discuter et s’approprier les résultats obtenus afin de dégager les orientations à privilégier dans le projet de réaménagement d’une salle de classe inclusive. Les consensus ont été effectués pour chacune des écoles participantes.</p><h3 style="color: #7a2222;" id="section-texte-sub-7">Étape 3. Sessions de co-conception</h3><p>La 3e étape repose sur l’utilisation d’une méthodologie qualitative de type co-conception (co-design). Elle nécessite la participation active des acteurs concernés, où chacun est considéré comme un « expert » de sa propre expérience, dans la recherche et la conception de solutions concrètes (Visser et al., 2005).</p><h4 style="color: #000000;">Premières sessions de co-conception</h4><p>Dans un premier temps, une première session de co-conception a été organisée auprès des élèves eux-mêmes, soit une par école. Les groupes d’élèves de première année du secondaire, âgés de 11 à 13 ans y ont participé. Ils ont été choisis, car la plupart de ces élèves se situent entre l’enfance et l’adolescence, permettant de recueillir des résultats répondant à deux réalités, soit la réalité du primaire et du secondaire. Le premier auteur de cet article (Ernesto Morales) a animé les premières sessions de co-conception dans les deux écoles.</p><p>La session à l’école Joseph-Paquin (JP) s’est déroulée avec le soutien de l’enseignant. En effet, la plupart des élèves de cette classe utilisent la langue des signes. EM posait les questions, l’enseignant les signait aux élèves et les réponses des élèves en langue des signes étaient dites oralement par l’enseignant à EM. À ce moment-là, EM dessinait sur le tableau blanc électronique les idées de la salle inclusive idéale selon les élèves.</p><p>La session à l’école de l’Envol (Env) a été animée par EM, avec le soutien de l’enseignant et de l’assistant pédagogique afin de faciliter l’interaction et la communication entre l’animateur et les élèves présentant une DI, puisque celui-ci avait parfois de la difficulté à saisir et à comprendre ce que les élèves présentant une DI exprimaient et inversement.</p><h4 style="color: #000000;">Deuxièmes sessions de co-conception</h4><p>Les participants aux deuxièmes sessions de co-conception sont les mêmes que ceux recrutés à l’étape 2, formant deux groupes de co-conception de 60 minutes, l’un pour l’école spécialisée de l’Envol et l’autre pour l’école spécialisée Joseph-Paquin.</p><p>Avant ces rencontres de co-conception, l’équipe de recherche s’est appuyée sur les résultats obtenus aux étapes précédentes, dont la rencontre avec les élèves pour concevoir et proposer aux participants un plan d’aménagement d’une classe inclusive. Le plan de réaménagement conçu par l’équipe de recherche a été présenté aux participants avec les choix possibles en matière d’organisation spatiale, de mobilier, de systèmes de classement, d’ambiance physique, etc. En contexte de pandémie, ces deuxièmes sessions de co-conception ont été réalisées par modalité Zoom. Les participants ont pu commenter les choix proposés et ils avaient l’occasion de les questionner, de les critiquer et de les améliorer. Les sessions ont été enregistrées en format audio et les croquis ont été gardés comme traces de cette démarche de co-conception.</p><h4 style="color: #000000;">Considérations éthiques</h4><p>La recherche a respecté les règles éthiques du CIUSSS-CN. Le chercheur principal a obtenu un certificat éthique de son comité d’éthique.</p><h1 style="color: #7a2222;" id="section-texte-sub-8">3. Résultats</h1><p>Les résultats sont présentés en fonction de chaque étape du projet.</p><h3 style="color: #7a2222;" id="section-texte-sub-9">Étape 1. Comprendre les besoins en matière d’aménagement d’une salle de classe inclusive dans les écoles spécialisées de l’Envol et Joseph-Paquin</h3><p>En ce qui concerne les entretiens individuels, plusieurs constats ont été identifiés :</p><ul class="sophisticated-bullet-list"><li>difficulté à répondre aux besoins différents des élèves ;</li><li>besoins entre une classe plus épurée ou avec plus de matériel ;</li><li>situation à l’Envol : les enfants autistes sont facilement sur stimulés alors que les enfants ayant une DI ont souvent besoin d’être stimulés ;</li><li>situation à Joseph-Paquin : les personnes autistes sont facilement sur stimulés alors que les enfants ayant un trouble auditif ont besoin de nombreux rappels ou soutiens visuels pour apprendre.</li></ul><p>Il ressort des liens clairs entre les besoins ou comportements des élèves, l’environnement de classe et le déroulement des activités. En fait, l’environnement peut favoriser ou nuire aux apprentissages des élèves, car il influence le comportement ou l’attention de ceux-ci et donc, la tenue des activités. Ainsi, l’apprentissage des élèves peut être modulé partiellement par l’environnement. À l’inverse, certaines activités vont moduler les comportements des élèves. Par exemple, les activités sportives vont venir calmer ceux qui sont en recherche sensorielle alors que des activités plus calmes vont apaiser ceux qui sont en surcharge sensorielle. Ainsi, la réalisation de ces activités influence l’environnement de la classe : besoin d’un coin repos, d’un espace pour bouger, de matériel ou de meubles spéciaux.</p><p>Le manque d’espace est manifeste, principalement à Joseph-Paquin où les classes sont très petites. Cependant, l’accès à d’autres locaux pour certaines activités (ex. : robotique) est intéressant sur le plan de l’espace. Toutefois, cela peut soulever des difficultés au niveau des déplacements entre les locaux.</p><p>La problématique du rangement revient fréquemment. Il y a un besoin d’armoires pour ranger tout le matériel, mais cela prend énormément d’espace. Les avis exprimés étaient mitigés par rapport aux armoires ouvertes ou fermées et à la nécessité de les barrer ou non. Le fait d’avoir des armoires ouvertes ou débarrées permet aux élèves d’aller chercher le matériel eux-mêmes. Cependant, certains élèves peuvent y aller lorsque ce n’est pas le bon moment ou encore la vue des objets peuvent les déranger ou les sur stimuler. Toutefois, tout ça pourrait servir à pratiquer leur autonomie et le contrôle de leurs pulsions ou de leurs envies.</p><p>Au niveau des activités d’apprentissage, les principales activités en salles de classe sont au plan des « activités liées à la vie quotidienne, à l’autonomie et à l’autodétermination », aux « activités de littératie », ainsi qu’aux « activités d’éveil, de stimulation sensorielle, d’apaisement et de repos ».</p><p>Le besoin est exprimé d’avoir une multitude de coins ayant une fonction particulière :</p><ul class="sophisticated-bullet-list"><li>coin lecture et/ou détente ;</li><li>coin repas ;</li><li>coin travaux individuels ;</li><li>coin travaux d’équipe (selon certains, peut être jumelé avec le coin repas) ;</li><li>coin stimulation sensorielle ;</li><li>coin noir (sans stimulation sensorielle) ;</li><li>coin jeu ;</li><li>coin hygiène.</li></ul><p>À noter que certaines classes n’auront pas besoin de tous les coins. Par exemple, celles ayant des élèves ayant une DI sévère à profonde n’auront pas nécessairement besoin d’un coin pour des bureaux individuels, alors que le coin d’hygiène sera très important.</p><p>Lors des entretiens semi-dirigés, les participants ont exprimé plusieurs suggestions pour aménager une salle de classe inclusive :</p><ul class="sophisticated-bullet-list"><li>plusieurs mentionnent être en accord avec l’idée d’un projecteur qui permettrait de facilement augmenter ou diminuer la quantité d’informations au mur selon la situation et les besoins des élèves ;</li><li>au niveau des décorations, des participants ont suggéré de suspendre du matériel tel que des plantes pour éviter que les élèves se blessent ou les manipulent avec le risque de les briser ;</li><li>la flexibilité de l’espace est ressortie dans toutes les entrevues, soit la facilité de déplacer les meubles et le matériel — en effet, l’évolution des élèves, de leurs besoins et de leur niveau d’apprentissage, modifie la dynamique de la salle de classe, dont les activités qui sont réalisées et les interactions entre les élèves et les adultes, ce qui requiert du matériel flexible ;</li><li>l’idée de la salle de classe flexible a été identifiée à plusieurs reprises et elle intéressait les participants. Certains l’avaient déjà adoptée partiellement en laissant plus de choix aux élèves sur l’endroit où ils s’installent dans la classe ou sur leur choix de collation, etc.</li></ul><p>En quelque sorte, l’idée de la salle de classe flexible fournit une réponse à l’inquiétude de certaines participantes. Il est préférable d’offrir aux élèves de s’autoréguler au regard d’un encadrement diversifié de l’adulte combiné à un environnement flexible. L’environnement flexible permet cette possibilité.</p><div class="article-inline-carte" data-carte-pos="3"><style>
+.concept-map-card {
+    background-color: #FFFDF9;
+    border: 1px solid #dfd5c5;
+    border-left: 4px solid #7a2222;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 3px 10px rgba(122, 34, 34, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-card .concept-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+.concept-map-card .concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f7ecec;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+}
+.concept-map-card .concept-map-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a202c;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+.concept-map-card .concept-map-instruction {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+.concept-map-card .concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #ebe4d8;
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+.concept-map-card .concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.concept-map-card .svg-node {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.concept-map-card .svg-node:hover rect,
+.concept-map-card .svg-node:hover circle,
+.concept-map-card .svg-node:hover polygon {
+    stroke: #7a2222;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.18));
+}
+.concept-map-card .svg-node.active rect,
+.concept-map-card .svg-node.active circle {
+    stroke: #7a2222;
+    stroke-width: 3px;
+    fill: #fdf3f3;
+}
+.concept-map-card .concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border: 1px solid #e2d9ca;
+    border-radius: 6px;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #2b2b2b;
+}
+.concept-map-card .concept-detail-panel strong {
+    color: #7a2222;
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+</style>
+<div class="concept-map-card" id="map-zonage">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive • Écologie spatiale</span>
+        <div class="concept-map-title">Zonage fonctionnel de la salle de classe inclusive et régulation des besoins sensoriels</div>
+    </div>
+    <div class="concept-map-instruction">Cliquez sur une zone fonctionnelle du plan schématique pour visualiser les exigences d’aménagement et l’équilibre entre stimulation et apaisement.</div>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 860 310" role="img" aria-label="Schéma interactif des zones fonctionnelles de la salle de classe inclusive">
+            <rect x="20" y="20" width="820" height="270" rx="12" fill="#FAF6EF" stroke="#7a2222" stroke-width="2.5" stroke-dasharray="6 3"></rect>
+            <text x="430" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2222" letter-spacing="1">ENVELOPPE FLEXIBLE : ÉCLAIRAGE DE ZONE RÉGLABLE + INSONORISATION + VENTILATION SILENCIEUSE</text>
+
+            <g class="svg-node active" data-node="zoneImmersion">
+                <rect x="40" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#7a2222" stroke-width="2"></rect>
+                <text x="162" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Littératie &amp; Immersion</text>
+                <text x="162" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">TBI + Double projection murale</text>
+                <text x="162" y="126" text-anchor="middle" font-size="11" fill="#2b2b2b">Armoires blanches lisses (écran)</text>
+                <text x="162" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">Modulation de la charge visuelle</text>
+            </g>
+
+            <g class="svg-node" data-node="zoneModulaire">
+                <rect x="307" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="430" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Travail Modulaire</text>
+                <text x="430" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">Bureaux ajustables (ressort)</text>
+                <text x="430" y="126" text-anchor="middle" font-size="11" fill="#2b2b2b">Assises variées &amp; élastiques</text>
+                <text x="430" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">Individuel, sous-groupe ou repas</text>
+            </g>
+
+            <g class="svg-node" data-node="zoneSensorielle">
+                <rect x="575" y="60" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="697" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Régulation Sensorielle</text>
+                <text x="697" y="109" text-anchor="middle" font-size="11" fill="#2b2b2b">Coin noir (hypo-stimulation)</text>
+                <text x="697" y="126" text-anchor="middle" font-size="11" fill="#2b2b2b">Coin éveil &amp; panneaux velcro</text>
+                <text x="697" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">Contention sécurisante &amp; calme</text>
+            </g>
+
+            <g class="svg-node" data-node="zoneMouvement">
+                <rect x="40" y="175" width="380" height="95" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="230" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Mouvement, Lecture &amp; Détente</text>
+                <text x="230" y="224" text-anchor="middle" font-size="11" fill="#2b2b2b">Hamac, canapé 3 places, tapis, vélo stationnaire, piste avec écouteurs</text>
+                <text x="230" y="242" text-anchor="middle" font-size="10.5" fill="#64748b">Canalise la recherche sensorielle et favorise le retour au calme</text>
+            </g>
+
+            <g class="svg-node" data-node="zoneAutonomie">
+                <rect x="440" y="175" width="380" height="95" rx="8" fill="#FFFFFF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="630" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a2222">Zone Vie Quotidienne, Rangement &amp; Hygiène</text>
+                <text x="630" y="224" text-anchor="middle" font-size="11" fill="#2b2b2b">Double rangement (accès élève vs enseignant) + Coin hygiène adapté</text>
+                <text x="630" y="242" text-anchor="middle" font-size="10.5" fill="#64748b">Apprentissage de l’autodétermination et contrôle des impulsions</text>
+            </g>
+        </svg>
+    </div>
+    <div class="concept-detail-panel" id="map3-detail">
+        <strong>Zone Littératie &amp; Immersion (Projection modulable)</strong>
+        Les projecteurs muraux et les armoires à surface blanche lisse permettent d’afficher ou de retirer instantanément les repères visuels : essentiels pour les élèves sourds/malentendants (Joseph-Paquin) tout en évitant la surcharge visuelle chez les élèves autistes (l’Envol).
+    </div>
+</div>
+<script>
+(function() {
+    const container = document.getElementById('map-zonage');
+    if (!container) return;
+    const data = {
+        zoneImmersion: {
+            title: "Zone Littératie & Immersion (Projection modulable)",
+            text: "Les projecteurs muraux et les armoires à surface blanche lisse permettent d’afficher ou de retirer instantanément les repères visuels : essentiels pour les élèves sourds/malentendants (Joseph-Paquin) tout en évitant la surcharge visuelle chez les élèves autistes (l’Envol)."
+        },
+        zoneModulaire: {
+            title: "Zone Travail Modulaire & Collaboratif",
+            text: "Permet de passer rapidement du travail individuel au travail en sous-groupe ou au coin repas grâce à des bureaux légers, empilables, ajustables en hauteur et dotés d’assises diversifiées."
+        },
+        zoneSensorielle: {
+            title: "Zone Régulation Sensorielle (Éveil & Coin noir)",
+            text: "Articule deux pôles complémentaires : un espace d’éveil pour les élèves ayant besoin de stimulation et un coin noir / panneau séparateur sécurisant pour contenir la désorganisation sans isoler du regard bienveillant de l’adulte."
+        },
+        zoneMouvement: {
+            title: "Zone Mouvement, Lecture & Détente",
+            text: "Intègre un hamac en tissu, un canapé à trois places, des coussins de lecture, un vélo stationnaire face à la fenêtre et une piste de danse avec écouteurs pour canaliser l’énergie motrice."
+        },
+        zoneAutonomie: {
+            title: "Zone Vie Quotidienne, Rangement & Hygiène",
+            text: "Combine un coin hygiène adapté (crucial pour la DI moyenne à profonde) et des rangements doubles : accessibles aux élèves pour exercer leur autonomie, et sécurisés pour le matériel réservé à l’enseignant."
+        }
+    };
+    const detailPanel = container.querySelector('#map3-detail');
+    const nodes = container.querySelectorAll('.svg-node');
+    nodes.forEach(function(node) {
+        const activate = function() {
+            nodes.forEach(function(n) { n.classList.remove('active'); });
+            node.classList.add('active');
+            const key = node.getAttribute('data-node');
+            const info = data[key];
+            if (detailPanel && info) {
+                detailPanel.innerHTML = '<strong>' + info.title + '</strong>' + info.text;
+            }
+        };
+        node.addEventListener('click', activate);
+        node.addEventListener('mouseenter', activate);
+    });
+})();
+</script></div><h3 style="color: #7a2222;" id="section-texte-sub-10">Étape 2 : Priorisation des aménagements inclusifs par le groupe nominal</h3><p>Les résultats les plus importants du groupe nominal sont présentés dans les tableaux suivants. Parfois, les réponses des participants contenaient plus d’un thème. Le chiffre figurant à côté de chaque thème indique le nombre de personnes qui l’ont proposé.</p><h4 style="color: #000000;">Question 1 – Quels aménagements physiques devraient être présents dans votre salle de classe inclusive idéale (mobilier, éclairage, système de rangement, etc.) ?</h4>
+                            <figure class="article-inline-tableau" data-tableau-pos="1">
+                                <figcaption class="article-inline-tableau-header">
+                                    <div class="article-inline-tableau-title-wrap">
+                                        <span class="article-inline-tableau-icon" aria-hidden="true">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                                        </span>
+                                        <span class="article-inline-tableau-title">Tableau 1</span>
+                                    </div>
+                                    <span class="article-inline-tableau-badge">Tableau 1</span>
+                                </figcaption>
+                                <div class="article-inline-tableau-scroll article-inline-carte"><!-- Tableau 1 autonome : Aménagements physiques (JP vs Env) -->
+<div class="sv-table1-wrapper">
+    <style>
+        .sv-table1-wrapper {
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #dfd6c7;
+            background-color: #FFFDFA;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+        .sv-table1-wrapper .sv-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #2b2b2b;
+        }
+        .sv-table1-wrapper .sv-data-table th {
+            background-color: #7a2222;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #681c1c;
+        }
+        .sv-table1-wrapper .sv-data-table th.sv-score-col,
+        .sv-table1-wrapper .sv-data-table td.sv-score-col {
+            text-align: center;
+            width: 65px;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .sv-table1-wrapper .sv-data-table td {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #e5ddd0;
+            vertical-align: top;
+        }
+        .sv-table1-wrapper .sv-data-table tr:nth-child(even) td {
+            background-color: #FAF6EF;
+        }
+    </style>
+    <table class="sv-data-table">
+        <thead>
+            <tr>
+                <th>Thématiques – École Joseph-Paquin</th>
+                <th class="sv-score-col">JP</th>
+                <th>Thématiques – École de l’Envol</th>
+                <th class="sv-score-col">Env</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mobilier amovible, modulaire, empilable et s’adaptant aux différentes positions souhaitées par les élèves et les enseignants</td>
+                <td class="sv-score-col">44</td>
+                <td>Mobilier amovible, modulaire, empilable et s’adaptant aux différentes positions souhaitées par les élèves et les enseignants</td>
+                <td class="sv-score-col">52</td>
+            </tr>
+            <tr>
+                <td>Aménagement d’espaces de travail variés favorisant le calme ainsi que des expériences multisensorielles</td>
+                <td class="sv-score-col">38</td>
+                <td>Éclairage naturel suffisant ou éclairage artificiel de zone et ajustable</td>
+                <td class="sv-score-col">39</td>
+            </tr>
+            <tr>
+                <td>Éclairage naturel suffisant ou éclairage artificiel de zone et ajustable</td>
+                <td class="sv-score-col">36</td>
+                <td>Aménagement d’espaces de travail variés et favorisant le calme ainsi que des expériences multisensorielles</td>
+                <td class="sv-score-col">33</td>
+            </tr>
+            <tr>
+                <td>Système de rangement intégré, fonctionnel, épuré et facilement disponible aux élèves</td>
+                <td class="sv-score-col">29</td>
+                <td>Système de rangement intégré, fonctionnel, épuré et disponible aux élèves</td>
+                <td class="sv-score-col">30</td>
+            </tr>
+            <tr>
+                <td>Ambiance, design et couleurs neutres ou stimulantes</td>
+                <td class="sv-score-col">14</td>
+                <td>Disponibilité d’équipements sanitaires et pour les soins personnels</td>
+                <td class="sv-score-col">11</td>
+            </tr>
+            <tr>
+                <td>Classes ayant un espace suffisant pour y circuler et y réaliser des activités d’apprentissage, physiques et de loisir</td>
+                <td class="sv-score-col">12</td>
+                <td>Disponibilité de systèmes de chauffage, de climatisation, électrique et WIFI répondant aux besoins</td>
+                <td class="sv-score-col">9</td>
+            </tr>
+            <tr>
+                <td>Disponibilité de systèmes de chauffage, de climatisation, électrique et WIFI répondant aux besoins</td>
+                <td class="sv-score-col">11</td>
+                <td>Ambiance, design et couleurs neutres ou stimulantes</td>
+                <td class="sv-score-col">9</td>
+            </tr>
+            <tr>
+                <td>Murs et fenêtre permettant l’affichage et la réalisation d’activités</td>
+                <td class="sv-score-col">8</td>
+                <td>Classes ayant un espace suffisant pour y circuler et y réaliser des activités d’apprentissage, physiques et de loisir</td>
+                <td class="sv-score-col">8</td>
+            </tr>
+            <tr>
+                <td>Disponibilité d’équipements sanitaires et pour les soins personnels</td>
+                <td class="sv-score-col">6</td>
+                <td>Amélioration de l’accessibilité physique de la classe</td>
+                <td class="sv-score-col">3</td>
+            </tr>
+            <tr>
+                <td>Accès à une terrasse sur le toit</td>
+                <td class="sv-score-col">2</td>
+                <td>Disponibilité d’équipements de cuisine</td>
+                <td class="sv-score-col">0</td>
+            </tr>
+        </tbody>
+    </table>
+</div></div>
+                                
+                            </figure>
+                        <p>Ce qui est intéressant dans ces résultats, comme le souligne le tableau ci-dessus, c’est que les quatre priorités sont exactement les mêmes dans les deux écoles. La seule différence est que pour l’école Joseph-Paquin intégrant des élèves vivant avec des incapacités auditives et des troubles du langage ainsi que ceux autistes avec ou sans troubles du langage, l’espace de travail est plus important, car les dimensions actuelles de la salle de classe sont plus petites comparativement à L’Envol qui intègre des élèves ayant une DI à laquelle s’ajoutent d’autres troubles associés. Le mobilier ressort comme l’élément le plus important à considérer.</p><h4 style="color: #000000;">Question 2 – Quelles activités souhaiteriez-vous réaliser dans votre salle de classe inclusive idéale ?</h4>
+                            <figure class="article-inline-tableau" data-tableau-pos="2">
+                                <figcaption class="article-inline-tableau-header">
+                                    <div class="article-inline-tableau-title-wrap">
+                                        <span class="article-inline-tableau-icon" aria-hidden="true">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                                        </span>
+                                        <span class="article-inline-tableau-title">Tableau 2</span>
+                                    </div>
+                                    <span class="article-inline-tableau-badge">Tableau 2</span>
+                                </figcaption>
+                                <div class="article-inline-tableau-scroll article-inline-carte"><!-- Tableau 2 autonome : Activités souhaitées (JP vs Env) -->
+<div class="sv-table2-wrapper">
+    <style>
+        .sv-table2-wrapper {
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #dfd6c7;
+            background-color: #FFFDFA;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+        .sv-table2-wrapper .sv-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #2b2b2b;
+        }
+        .sv-table2-wrapper .sv-data-table th {
+            background-color: #7a2222;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #681c1c;
+        }
+        .sv-table2-wrapper .sv-data-table th.sv-score-col,
+        .sv-table2-wrapper .sv-data-table td.sv-score-col {
+            text-align: center;
+            width: 65px;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .sv-table2-wrapper .sv-data-table td {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #e5ddd0;
+            vertical-align: top;
+        }
+        .sv-table2-wrapper .sv-data-table tr:nth-child(even) td {
+            background-color: #FAF6EF;
+        }
+    </style>
+    <table class="sv-data-table">
+        <thead>
+            <tr>
+                <th>Thématiques – École Joseph-Paquin</th>
+                <th class="sv-score-col">JP</th>
+                <th>Thématiques – École de l’Envol</th>
+                <th class="sv-score-col">Env</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Activités liées à l’autonomie fonctionnelle, la vie quotidienne et les habiletés sociales</td>
+                <td class="sv-score-col">26</td>
+                <td>Activités liées à l’autonomie fonctionnelle, la vie quotidienne et les habiletés sociales</td>
+                <td class="sv-score-col">41</td>
+            </tr>
+            <tr>
+                <td>Activités physiques</td>
+                <td class="sv-score-col">22</td>
+                <td>Activités de travail en groupe, en sous-groupe ou individuel</td>
+                <td class="sv-score-col">28</td>
+            </tr>
+            <tr>
+                <td>Activités interactives, scientifiques et technologiques</td>
+                <td class="sv-score-col">23</td>
+                <td>Activités individuelles de lecture, d’apaisement et de repos</td>
+                <td class="sv-score-col">23</td>
+            </tr>
+            <tr>
+                <td>Activités d’éveil et de stimulation sensorielle</td>
+                <td class="sv-score-col">21</td>
+                <td>Activités physiques</td>
+                <td class="sv-score-col">20</td>
+            </tr>
+            <tr>
+                <td>Activités de travail en groupe, en sous-groupe ou individuel</td>
+                <td class="sv-score-col">17</td>
+                <td>Activités culturelles, créatives, artistiques et de spectacle</td>
+                <td class="sv-score-col">15</td>
+            </tr>
+            <tr>
+                <td>Activités individuelles de lecture, d’apaisement et de repos</td>
+                <td class="sv-score-col">16</td>
+                <td>Activités interactives, scientifiques et technologiques</td>
+                <td class="sv-score-col">17</td>
+            </tr>
+            <tr>
+                <td>Activités horticoles, écologiques et zoothérapie</td>
+                <td class="sv-score-col">12</td>
+                <td>Activités d’éveil et de stimulation sensorielle</td>
+                <td class="sv-score-col">9</td>
+            </tr>
+            <tr>
+                <td>Activités culturelles, créatives, artistiques et de spectacle</td>
+                <td class="sv-score-col">4</td>
+                <td>Activités horticoles, écologiques et zoothérapie</td>
+                <td class="sv-score-col">9</td>
+            </tr>
+            <tr>
+                <td>Activité de préparation au marché du travail</td>
+                <td class="sv-score-col">3</td>
+                <td>Activité de préparation au marché du travail</td>
+                <td class="sv-score-col">7</td>
+            </tr>
+        </tbody>
+    </table>
+</div></div>
+                                
+                            </figure>
+                        <p>Comme le souligne ce tableau, les priorités dans le sens d’activités varient d’une école à l’autre, sauf pour les activités liées à l’autonomie fonctionnelle. Cette variation peut s’expliquer par des différences dans les caractéristiques des élèves fréquentant ces deux écoles, par leurs programmes distincts d’éducation physique, ainsi que par les approches pédagogiques de chaque école qui peuvent varier.</p><h4 style="color: #000000;">(Question 3 – Quels équipements technologiques, ressources didactiques ou matériels devraient être disponibles dans votre salle de classe inclusive idéale ?</h4>
+                            <figure class="article-inline-tableau" data-tableau-pos="3">
+                                <figcaption class="article-inline-tableau-header">
+                                    <div class="article-inline-tableau-title-wrap">
+                                        <span class="article-inline-tableau-icon" aria-hidden="true">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                                        </span>
+                                        <span class="article-inline-tableau-title">Tableau 3</span>
+                                    </div>
+                                    <span class="article-inline-tableau-badge">Tableau 3</span>
+                                </figcaption>
+                                <div class="article-inline-tableau-scroll article-inline-carte"><!-- Tableau 3 autonome : Équipements technologiques et ressources (JP vs Env) -->
+<div class="sv-table3-wrapper">
+    <style>
+        .sv-table3-wrapper {
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #dfd6c7;
+            background-color: #FFFDFA;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+        .sv-table3-wrapper .sv-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #2b2b2b;
+        }
+        .sv-table3-wrapper .sv-data-table th {
+            background-color: #7a2222;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #681c1c;
+        }
+        .sv-table3-wrapper .sv-data-table th.sv-score-col,
+        .sv-table3-wrapper .sv-data-table td.sv-score-col {
+            text-align: center;
+            width: 65px;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .sv-table3-wrapper .sv-data-table td {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #e5ddd0;
+            vertical-align: top;
+        }
+        .sv-table3-wrapper .sv-data-table tr:nth-child(even) td {
+            background-color: #FAF6EF;
+        }
+    </style>
+    <table class="sv-data-table">
+        <thead>
+            <tr>
+                <th>Thématiques – École Joseph-Paquin</th>
+                <th class="sv-score-col">JP</th>
+                <th>Thématiques – École de l’Envol</th>
+                <th class="sv-score-col">Env</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Outils technologiques récents favorisant la littératie, la lecture et les expériences immersives</td>
+                <td class="sv-score-col">70</td>
+                <td>Outils technologiques récents favorisant la littératie, la lecture et les expériences immersives</td>
+                <td class="sv-score-col">76</td>
+            </tr>
+            <tr>
+                <td>Matériels didactiques et pédagogiques disponibles en plusieurs formats et adaptés aux niveaux et aux besoins des élèves</td>
+                <td class="sv-score-col">27</td>
+                <td>Matériels éducatifs et outils sensoriels favorisant l’autonomie, l’exploration et la réalisation d’activités thématiques</td>
+                <td class="sv-score-col">33</td>
+            </tr>
+            <tr>
+                <td>Matériels éducatifs et outils sensoriels favorisant l’autonomie, l’exploration et la réalisation d’activités thématiques</td>
+                <td class="sv-score-col">14</td>
+                <td>Matériels didactiques et pédagogiques disponibles en plusieurs formats et adaptés aux niveaux et aux besoins des élèves</td>
+                <td class="sv-score-col">24</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+```[cite: 1]</div>
+                                
+                            </figure>
+                        <p>Dans le cas des équipements technologiques, la variation est minime, de sorte que les besoins identifiés sont pratiquement les mêmes d’une école à l’autre.</p><h3 style="color: #7a2222;" id="section-texte-sub-11">Étape 3. Sessions de co-conception</h3><p>Résultats des premières rencontres de co-conception avec les élèves sur leur salle de classe idéale</p><p>Les premières sessions de co-conception ont été réalisées auprès des élèves eux-mêmes. À l’école JP, les élèves ont exprimé leurs idées d’une salle de classe inclusive idéale. L’animateur EM a dessiné sur le tableau blanc interactif ce que les élèves ont exprimé. La figure 1 illustre ce que les élèves ont nommé.</p>
+                <aside class="article-inline-visuel" data-visuel-rang="2">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1pdLZiUb3_r3oclCBvuq-WrMgTub0VSED" alt="Visuel 2" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 2</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Ainsi, la salle de classe est divisée en deux parties, l’une avec les bureaux faisant face au tableau blanc interactif, et l’autre partie de la pièce, avec un canapé à trois places et un hamac en tissu faisant face à un mur sur lequel est projetée une carte du monde. Au milieu de l’image se trouve un distributeur automatique de nourriture saine. Les élèves ont également mentionné qu’ils souhaitaient une grande diversité de chaises. Enfin, ils voulaient aussi une piste de danse avec des écouteurs pour ne pas déranger les autres.</p></div>
+                    </div>
+                </aside>
+            <p>À gauche de la figure, nous trouvons de grandes armoires pour stocker tout le matériel. Les armoires ont une surface blanche et lisse pour permettre la projection d’images, de sorte qu’avec le tableau blanc et la projection sur les armoires, les élèves peuvent mieux s’immerger dans le sujet de la leçon.</p>
+                <aside class="article-inline-visuel" data-visuel-rang="3">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1XKDyhSR49z_CJtiOBZUdej9acOGHPZOH" alt="Visuel 3" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 3</span>
+                        
+                        <div class="article-inline-visuel-text"><p>À l’école de l’Envol, la même démarche a été réalisée. Les élèves décrivaient aussi leur salle de classe idéale en deux parties. Les figures 2 et 3 montrent chaque partie de la même pièce. Sur la figure 2, nous trouvons les bureaux avec différents types de chaises positionnées vers un tableau blanc interactif.</p></div>
+                    </div>
+                </aside>
+            <p>Figure 3. Partie 2 de la salle de classe idéale des élèves de L’Envol</p><p>Cette figure montre l’autre côté de la salle de classe qui dispose d’une chaise à trois places, d’un tapis et de coussins pour s’asseoir lors des lectures en classe. Il y a également un hamac en tissu, un vélo stationnaire face à la fenêtre. En face, on trouve un calendrier avec une guitare et, en arrière-plan, les photos des élèves les plus remarquables du mois, avec un éclairage spécial pour les faire ressortir.</p><h3 style="color: #7a2222;" id="section-texte-sub-12">Résultats des deuxièmes sessions de conception avec le personnel</h3><p>Un aspect important qui est ressorti des entretiens, des groupes nominaux et des séances de co-conception avec les élèves est le mobilier. Sur cette base, différentes propositions ont été réalisées et présentées pour validation. L’idée principale était de fabriquer un meuble flexible, multifonctionnel, facile à construire et suffisamment économique pour être intégré au budget de l’école. Les modèles de mobilier présentés comprenaient un bureau (visionner les vidéos 1, 2, 3 sur le site ; Penser l'accessibilité, s. d.), un mobilier de soutien pour les élèves et les enseignants (visionner vidéos 4 et 5) et un panneau de séparation pour gérer les situations durant lesquelles les élèves ont besoin d’un espace pour un retour au calme (visionner vidéo 6). Lors de la session de validation, les enseignants des deux écoles se sont déclarés emballés. Ils étaient d’accord avec les propositions de la salle de classe et du mobilier qui répondaient en principe aux besoins exprimés. Aucun élément supplémentaire n’a été mentionné.</p><div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="4">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1V-sVZUFyxhgIVSmrcdVrOs5MbsJIPJXZ" alt="Visuel 4" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 4</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Ainsi, un principe directeur dans la conception du mobilier était de pouvoir faire un modèle simple de base, auquel d’autres dispositifs pourraient être ajoutés pour mieux répondre aux différents besoins.</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="5">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1OEO7qy5yOpy-BEFejNW6HAtw6LLRvKz8" alt="Visuel 5" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 5</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Il est possible d’ajouter des roues, un tiroir, une base pour mettre la bouteille d’eau ou encore des élastiques que les élèves peuvent pousser avec les pieds en permanence. Selon les participants, ce type de dispositif peut augmenter la concentration des élèves autistes et ceux ayant un problème d’attention.</p></div>
+                    </div>
+                </aside>
+            </div><div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="6">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1C7-jMG36RJiYoULnJzjfLsHJFfB3Bw-i" alt="Visuel 6" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 6</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Le bureau peut également être équipé d’une table qui peut changer de position pour pouvoir dessiner ou écrire sur une table qui n’est pas parallèle au sol et aussi pour pouvoir mettre en place un écran lorsqu’un peu plus d’intimité est nécessaire</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="7">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1AS7fh5ClzLeEAhwmyL0nF-6a_VjQVs5u" alt="Visuel 7" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 7</span>
+                        
+                        <div class="article-inline-visuel-text"><p>La hauteur du bureau peut être modifiée avec un simple système de ressort mécanique à différents niveaux. La hauteur maximale permet à un élève québécois, de taille moyenne, en sixième année du primaire, de l’utiliser en position debout</p></div>
+                    </div>
+                </aside>
+            </div><div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="8">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1UMuyYPhw6-72IyONr4K_Tl0GTYnm9sqy" alt="Visuel 8" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 8</span>
+                        
+                        <div class="article-inline-visuel-text"><p>La configuration du mobilier d’appoint pour les étudiants et les enseignants aspire à être le plus flexible possible, soit avec des tablettes, des tiroirs, deux portes ou une seule.</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="9">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1XA_DcyYh_2aDPQyOXyy4pPfxIr_xgam-" alt="Visuel 9" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 9</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Elle offre également la possibilité de soulever le panneau arrière pour créer une division au cas où l’élève aurait besoin de plus d’intimité ou de calme</p></div>
+                    </div>
+                </aside>
+            </div><div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="10">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1hpVwUd2NJIjjOvZLDPr9ewSmtEMLkPjP" alt="Visuel 10" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 10</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Avec un système d’ancrage simple, le mobilier peut servir de cloison mobile au sein de la salle de classe, pour donner à l’enseignant plus de flexibilité lorsqu’il donne ses cours</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="11">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1mjPGa9O9tbGW_Mb61-ZtTMMD0I3aCpE_" alt="Visuel 11" loading="lazy"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 11</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Un problème formulé dans les deux écoles concerne la « gestion de la désorganisation » des élèves. Les enseignants souhaitaient trouver un moyen de séparer suffisamment les élèves pour qu’ils ne dérangent pas le reste de la classe, tout en pouvant les observer. C’est ainsi qu’est née l’idée d’un panneau séparateur conçu de manière qu’il ne soit pas trop haut, mais suffisamment pour que l’élève puisse se sentir en sécurité, dans un espace séparé qui l’aide à se contenir. Différents objets peuvent être collés sur le panneau à l’aide de velcro. On peut aussi ajouter une petite table de support pour écrire ou dessiner.</p></div>
+                    </div>
+                </aside>
+            </div><div class="article-inline-carte" data-carte-pos="4"><style>
+.concept-map-card {
+    background-color: #FFFDF9;
+    border: 1px solid #dfd5c5;
+    border-left: 4px solid #7a2222;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 3px 10px rgba(122, 34, 34, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-card .concept-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+.concept-map-card .concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f7ecec;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+}
+.concept-map-card .concept-map-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a202c;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+.concept-map-card .concept-map-instruction {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+.concept-map-card .concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #ebe4d8;
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+.concept-map-card .concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.concept-map-card .svg-node {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.concept-map-card .svg-node:hover rect,
+.concept-map-card .svg-node:hover circle,
+.concept-map-card .svg-node:hover polygon {
+    stroke: #7a2222;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.18));
+}
+.concept-map-card .svg-node.active rect,
+.concept-map-card .svg-node.active circle {
+    stroke: #7a2222;
+    stroke-width: 3px;
+    fill: #fdf3f3;
+}
+.concept-map-card .concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border: 1px solid #e2d9ca;
+    border-radius: 6px;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #2b2b2b;
+}
+.concept-map-card .concept-detail-panel strong {
+    color: #7a2222;
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+</style>
+<div class="concept-map-card" id="map-mobilier">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive • Design industriel</span>
+        <div class="concept-map-title">Architecture modulaire du mobilier co-conçu (Base commune &amp; adaptations ciblées)</div>
+    </div>
+    <div class="concept-map-instruction">Cliquez sur chaque module du système pour afficher sa fonction ergonomique et pédagogique.</div>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Diagramme interactif de l'architecture modulaire du mobilier">
+            <defs>
+                <marker id="arrowMob-ed04-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2222"></path>
+                </marker>
+            </defs>
+            <path d="M 310 140 L 215 65" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowMob-ed04-4)"></path>
+            <path d="M 310 140 L 215 215" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowMob-ed04-4)"></path>
+            <path d="M 550 140 L 645 65" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowMob-ed04-4)"></path>
+            <path d="M 550 140 L 645 215" stroke="#7a2222" stroke-width="2" marker-end="url(#arrowMob-ed04-4)"></path>
+
+            <g class="svg-node active" data-node="noyau">
+                <rect x="310" y="85" width="240" height="110" rx="12" fill="#f7ecec" stroke="#7a2222" stroke-width="2.5"></rect>
+                <text x="430" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2222">MODÈLE SIMPLE DE BASE</text>
+                <text x="430" y="142" text-anchor="middle" font-size="11" fill="#2b2b2b">Économique, robuste, évolutif</text>
+                <text x="430" y="160" text-anchor="middle" font-size="11" fill="#2b2b2b">Intégrable au budget scolaire</text>
+                <text x="430" y="180" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a2222">[Noyau éco-conçu]</text>
+            </g>
+
+            <g class="svg-node" data-node="motrice">
+                <rect x="20" y="20" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="127" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Régulation motrice &amp; posture</text>
+                <text x="127" y="68" text-anchor="middle" font-size="11" fill="#2b2b2b">Ressort mécanique (assis/debout)</text>
+                <text x="127" y="85" text-anchor="middle" font-size="11" fill="#2b2b2b">Élastiques aux pieds &amp; roulettes</text>
+            </g>
+
+            <g class="svg-node" data-node="cognitive">
+                <rect x="20" y="175" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="127" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Ergonomie de tâche &amp; intimité</text>
+                <text x="127" y="223" text-anchor="middle" font-size="11" fill="#2b2b2b">Plateau inclinable (dessin/écriture)</text>
+                <text x="127" y="240" text-anchor="middle" font-size="11" fill="#2b2b2b">Écran amovible &amp; porte-bouteille</text>
+            </g>
+
+            <g class="svg-node" data-node="appoint">
+                <rect x="625" y="20" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="732" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Mobilier d’appoint &amp; ancrage</text>
+                <text x="732" y="68" text-anchor="middle" font-size="11" fill="#2b2b2b">Cloison mobile avec ancrage</text>
+                <text x="732" y="85" text-anchor="middle" font-size="11" fill="#2b2b2b">Panneau arrière relevable</text>
+            </g>
+
+            <g class="svg-node" data-node="separateur">
+                <rect x="625" y="175" width="215" height="85" rx="8" fill="#FAF6EF" stroke="#b89f8d" stroke-width="1.8"></rect>
+                <text x="732" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2222">Panneau séparateur apaisant</text>
+                <text x="732" y="223" text-anchor="middle" font-size="11" fill="#2b2b2b">Hauteur calibrée (supervision)</text>
+                <text x="732" y="240" text-anchor="middle" font-size="11" fill="#2b2b2b">Velcro sensoriel &amp; tablette</text>
+            </g>
+        </svg>
+    </div>
+    <div class="concept-detail-panel" id="map4-detail">
+        <strong>Principe du modèle simple de base</strong>
+        Plutôt que d’imposer un mobilier spécialisé coûteux et stigmatisant, l’équipe a conçu une structure de base standardisée à laquelle s’ajoutent des modules selon l’évolution des besoins de l’élève au fil de l’année scolaire.
+    </div>
+</div>
+<script>
+(function() {
+    const container = document.getElementById('map-mobilier');
+    if (!container) return;
+    const data = {
+        noyau: {
+            title: "Principe du modèle simple de base",
+            text: "Plutôt que d’imposer un mobilier spécialisé coûteux et stigmatisant, l’équipe a conçu une structure de base standardisée à laquelle s’ajoutent des modules selon l’évolution des besoins de l’élève au fil de l’année scolaire."
+        },
+        motrice: {
+            title: "Module Régulation motrice & posture",
+            text: "Un ressort mécanique ajuste la hauteur jusqu’à la position debout (calibrée pour un élève québécois moyen de 6e année), tandis que les élastiques sous le bureau permettent un mouvement continu des pieds favorisant l’attention."
+        },
+        cognitive: {
+            title: "Module Ergonomie de tâche & intimité",
+            text: "Le plateau s’incline pour faciliter l’écriture ou le dessin, s’accompagne d’un support à bouteille d’eau et peut recevoir un écran amovible pour réduire les distractions périphériques."
+        },
+        appoint: {
+            title: "Module Mobilier d’appoint & cloisonnement",
+            text: "Doté de tablettes, tiroirs, portes modulables et d’un système d’ancrage simple, ce meuble se transforme en cloison mobile ou déploie un panneau arrière relevable pour isoler un coin calme."
+        },
+        separateur: {
+            title: "Module Panneau séparateur apaisant",
+            text: "Conçu pour gérer les épisodes de désorganisation : sa hauteur permet à l’élève de se sentir contenu en sécurité tout en restant visible par l’enseignant ; il intègre des bandes velcro sensorielles et une tablette rabattable."
+        }
+    };
+    const detailPanel = container.querySelector('#map4-detail');
+    const nodes = container.querySelectorAll('.svg-node');
+    nodes.forEach(function(node) {
+        const activate = function() {
+            nodes.forEach(function(n) { n.classList.remove('active'); });
+            node.classList.add('active');
+            const key = node.getAttribute('data-node');
+            const info = data[key];
+            if (detailPanel && info) {
+                detailPanel.innerHTML = '<strong>' + info.title + '</strong>' + info.text;
+            }
+        };
+        node.addEventListener('click', activate);
+        node.addEventListener('mouseenter', activate);
+    });
+})();
+</script></div><p>De quoi avons-nous besoin pour avoir une classe inclusive ?</p><p>Les données recueillies dans le cadre de notre projet lors des entretiens, des groupes nominaux et des séances de co-conception, nous permettent d’identifier les points les plus importants à retenir pour concevoir une salle de classe inclusive. En résumé, il est suggéré de disposer :</p><ul class="sophisticated-bullet-list"><li>d’un mobilier flexible, qui s’adapte facilement aux besoins de chaque élève et qui est facile à déplacer ;</li><li>d’un espace suffisant pour permettre différentes configurations afin d’inclure différentes zones : travail individuel, travail en groupe, coin • de stimulation sensorielle, coin de jeu, etc. ;</li><li>d’un système de rangement permettant à la fois de rendre disponible du matériel destiné aux élèves et un autre lieu de rangement disponible seulement à l’enseignant ;</li><li>d’une technologie immersive, avec quelques projecteurs par classe pour que l’apprentissage passe par une expérience sensorielle qui a un plus grand impact sur l’apprenant ;</li><li>d’un éclairage naturel et artificiel qui peut être facilement régulé et qui répond aux différents besoins des divers coins de la salle de classe. Il est possible aussi de diviser l’espace de la classe à l’aide de la lumière ;</li><li>de matériaux insonorisants afin d’isoler le bruit d’une salle de classe à l’autre ainsi que du couloir ;</li></ul><p>d’un système de ventilation efficace qui produit le moins de bruit possible.</p><p>La salle de classe inclusive permet de développer facilement des activités intellectuelles et physiques ainsi que des activités liées à l’autonomie fonctionnelle.</p><h1 style="color: #7a2222;" id="section-texte-sub-13">4. Discussion</h1><p>Le concept d’environnement capacitant, introduit par Falzon (2013), est particulièrement intéressant dans la salle de classe, car il vise à considérer toutes les ressources positives d’un milieu afin de développer de nouvelles compétences et connaissances des élèves. Il élargit aussi les possibilités d’action et de contrôle sur ses propres activités. Comme mentionné précédemment, l’environnement capacitant est donc un environnement qui offre diverses possibilités pour « mettre en capacité » et placer les individus en situation de développement de leurs compétences. Ce concept est à envisager de manière large et comprendrait des facteurs physiques de l’environnement (aménagement, architecture, mobilier, etc.) mais aussi sociaux (enseignantes, autres élèves, professionnels, etc.). Un environnement capacitant compenserait les difficultés liées par exemple à l’âge, aux maladies ou aux incapacités. Il s’agit d’un concept qui va au-delà des notions courantes d’accessibilité.</p><p>Ce projet veut permettre aux élèves d’une école inclusive de développer leurs capacités, entre autres, parce que le mobilier répond à leurs besoins, que l’éclairage contrôlable les aide à accéder aux informations nécessaires à leurs apprentissages et que l’environnement physique est si flexible que l’élève peut développer ou réaliser une grande variété d’activités en relation avec l’acquisition de nouvelles capacités.</p><p>La technologie est apparue comme un élément très important des salles de classe actuelles. En fait, les priorités dans ce domaine sont alignées sur le remplacement du tableau noir, par un ordinateur et un tableau blanc interactif où le professeur dessine, écrit et montre une grande variété de matériel graphique et vidéo en utilisant deux projecteurs sur les murs, probablement dans un coin de la classe, un projecteur pour chaque mur. Ces outils technologiques aident l’élève à s’immerger complètement dans le contenu présenté en classe. Une telle option peut aider non seulement les étudiants présentant une déficience intellectuelle ou de l’autisme, mais aussi tout autre élève. De plus, pour un étudiant rencontrant des difficultés de concentration, cette solution semble être la plus efficace.</p><p>Un autre résultat qui est apparu comme une priorité à développer concerne le mobilier scolaire. Il est nécessaire d’offrir aux élèves un bureau avec lequel ils peuvent changer la hauteur de la table, l’option d’avoir des roues ou des élastiques pour les pieds afin d’aider certains élèves à se concentrer tout en déplaçant leurs pieds contre les élastiques. En bref, c’est un bureau qui offre la plus grande flexibilité possible afin que l’élève puisse mieux apprendre et que le professeur puisse mieux enseigner.</p><h1 style="color: #7a2222;" id="section-texte-sub-14">Conclusion</h1><p>Il faut souligner que nous ne présentons pas ces recommandations comme une liste exhaustive et complète pour la conception d’une salle de classe inclusive. Les recommandations qui ont émergé de ce projet de recherche ne sont qu’un début de cette conception de la salle de classe inclusive. Elles servent à identifier certains aspects pour la conception d’environnements d’apprentissage capacitants, sains et fonctionnels. Elles ne doivent pas être utilisées comme un seul modèle ou un prototype unique de la façon dont un élément donné d’une salle particulière doit être conçue. Les concepteurs d’écoles doivent considérer ces aspects comme un point de départ pour développer et pour enrichir leurs propres designs.</p><p>Il est essentiel de sensibiliser toutes les écoles aux questions d’accessibilité, de milieux inclusifs et capacitants. Il est nécessaire d’introduire un nouveau paradigme de conception de la salle de classe autre que celui dicté par les normes qui ont été appliquées pendant des décennies sur la base de certaines mesures standard. Personne n’est standard en tout, surtout lorsqu’il s’agit de jeunes en formation. La sensibilisation doit se faire dès la formation en architecture et dans tous les domaines du design, qu’ils soient industriel, graphique, urbain, intérieur, paysager, etc., ainsi que dans l’environnement éducatif des écoles.</p><h3 style="color: #7a2222;" id="section-texte-sub-15">Références</h3><p>Ashburner, J., Ziviani, J., &amp; Rodger, S. (2008). Sensory processing and classroom emotional, behavioral, and educational outcomes in children with autism spectrum disorder. <em>The American Journal of Occupational Therapy</em>, <em>62</em>(5), 564–573.</p><p>Beaulieu, J., &amp; Langevin, J. (2014). L’élève qui a des incapacités intellectuelles et la lecture. <em>Revue francophone de la déficience intellectuelle</em>, <em>25</em>, 52–69. [https://doi.org/10.7202/1027327ar]<a href="https://doi.org/10.7202/1027327ar" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://doi.org/10.7202/1027327ar)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://doi.org/10.7202/1027327ar')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Falzon, P. (2005, septembre). <em>Ergonomie, conception et développement</em> [Conférence introductive]. 40e Congrès de la Société d'Ergonomie de Langue Française (SELF), Saint-Denis, La Réunion.</p><p>Falzon, P. (2013). Pour une ergonomie constructive. Dans P. Falzon (dir.), <em>Ergonomie constructive</em> (p. 1–15). Presses Universitaires de France.</p><p>Gouvernement du Québec. (2017). <em>Les infrastructures publiques du Québec : Plan québécois des infrastructures 2017-2027 et plans annuels de gestion des investissements publics en infrastructures 2017-2018</em>. Secrétariat du Conseil du trésor.</p><p>Kinnealy, M., Pfeiffer, B., Miller, J., Kowta, S., Owens, S., &amp; Holtz, M. (2012). Effect of classroom modification on attention and engagement of students with autism or dyspraxia. <em>The American Journal of Occupational Therapy</em>, <em>66</em>(5), 511–519.</p><p>Maguire, T., Garvey, L., Ryan, J., &amp; McKenna, B. (2022). Using the Nominal Group Technique to determine a nursing framework for a forensic mental health service: A discussion paper. <em>International Journal of Mental Health Nursing</em>, <em>31</em>(4), 1030–1038. [https://doi.org/10.1111/inm.13023]<a href="https://doi.org/10.1111/inm.13023" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://doi.org/10.1111/inm.13023)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://doi.org/10.1111/inm.13023')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Morales, E., Ruel, J., et al. (2023). Co-conception d’une bibliothèque scolaire inclusive. Dans F. Routhier &amp; P. Fraser (dir.), <em>Sociologie Visuelle</em>, (4), 27–44. Photo|Société.</p><p>Nair, P., Fielding, R., &amp; Lackney, J. (2005). <em>The language of school design: Design patterns for 21st century schools</em>. DesignShare.</p><p>Organisation de coopération et de développement économique. (2005). <em>Regards sur l’éducation 2005 : Indicateurs de l’OCDE</em>. Éditions OCDE. [https://doi.org/10.1787/eag-2005-fr]<a href="https://doi.org/10.1787/eag-2005-fr" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://doi.org/10.1787/eag-2005-fr)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://doi.org/10.1787/eag-2005-fr')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Penser l'accessibilité. (s. d.). <em>Co-conception d'une salle de classe inclusive</em>. [http://penseraccessibilite.com/coconception-salle-de-classe-inclusive/]<a href="http://penseraccessibilite.com/coconception-salle-de-classe-inclusive/" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (http://penseraccessibilite.com/coconception-salle-de-classe-inclusive/)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'http://penseraccessibilite.com/coconception-salle-de-classe-inclusive/')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Pfeiffer, B., Henry, A., Miller, S., &amp; Witherell, S. (2008). The effectiveness of Disc ‘O’ Sit cushions on attention to task in second-grade students with attention difficulties. <em>The American Journal of Occupational Therapy</em>, <em>62</em>(3), 274–281.</p><p>Sen, A. (2010). <em>L’idée de justice</em> (P. Chemla, trad.). Flammarion. (Ouvrage original publié en 2009).</p><p>Stuchlikova, L. (2016, novembre). Challenges of education in the 21st century. Dans <em>2016 International Conference on Emerging eLearning Technologies and Applications (ICETA)</em> (p. 335–340). IEEE.</p><p>Visser, F. S., Stappers, P. J., van der Lugt, R., &amp; Sanders, E. B.-N. (2005). Contextmapping: Experiences from practice. <em>CoDesign</em>, <em>1</em>(2), 119–149. [https://doi.org/10.1080/15710880500135987]<a href="https://doi.org/10.1080/15710880500135987" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://doi.org/10.1080/15710880500135987)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://doi.org/10.1080/15710880500135987')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            Conception et réalisation : Photo|Société + Pierre Fraser (PhD) - <span id="footer-timestamp">décembre 2026</span>
+        </footer>
+    </div>
+
+    <!-- Modal Universel (PDF / Vidéo) -->
+    <div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Titre de la fenêtre</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Proposition d'Article / Projet -->
+    <div class="modal-overlay" id="proposalModal" onclick="closeProposalModalOnOutside(event)" style="display: none;">
+        <div class="modal-container" style="max-width: 800px; height: auto;">
+            <div class="modal-header">
+                <h3 id="proposalModalTitle">Proposer une captation ou un article / Nous faire part d'un commentaire</h3>
+                <button class="modal-close" onclick="closeProposalModal()">×</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
+                <form id="proposalForm" onsubmit="submitProposal(event)" style="display: flex; flex-direction: column; gap: 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <input type="hidden" id="propCategory" value="article">
+                    <div>
+                        <label for="propName" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre nom</label>
+                        <input type="text" id="propName" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propEmail" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre courriel</label>
+                        <input type="email" id="propEmail" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propTitle" id="propTitleLabel" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Que désirez-vous nous communiquer ?</label>
+                        <input type="text" id="propTitle" required="" placeholder="Ex: Analyse de l'accessibilité urbaine..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propDesc" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Description ou résumé</label>
+                        <textarea id="propDesc" rows="4" required="" placeholder="Décrivez votre proposition en quelques lignes..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: #7a2222; color: #fff; border: none; padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#5e1a1a'" onmouseout="this.style.backgroundColor='#7a2222'">Envoyer la proposition</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+<script>const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+let CURRENT_ARTICLE_VIDEOS = [];
+let SLIDER_START_INDEX = 0;
+let ACTIVE_VIDEO_INDEX = 0;
+function sendLog(type, target) {
+    if (!GOOGLE_SCRIPT_URL) return;
+    fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, target: target }) }).catch(function() {});
+}
+function extractDriveFileId(url) {
+    if (!url || typeof url !== "string") return "";
+    var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : "";
+}
+function formatDriveImageUrl(url) {
+    var id = extractDriveFileId(url);
+    return id ? ("https://lh3.googleusercontent.com/d/" + id) : (url ? String(url).trim() : "");
+}
+function formatDriveVideoEmbedUrl(url, autoplay) {
+    if (!url) return "";
+    var trimmed = String(url).trim();
+    var id = extractDriveFileId(trimmed);
+    if (id) return "https://drive.google.com/file/d/" + id + "/preview" + (autoplay ? "?autoplay=1" : "");
+    var yt = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) return "https://www.youtube.com/embed/" + yt[1] + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+    var vim = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vim) return "https://player.vimeo.com/video/" + vim[1] + (autoplay ? "?autoplay=1" : "");
+    return trimmed;
+}
+function isDirectVideoFile(url) {
+    return !!url && /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url).trim());
+}
+function getField(row, fieldName) {
+    if (!row || typeof row !== "object") return "";
+    if (row[fieldName] !== undefined && row[fieldName] !== null) return String(row[fieldName]).trim();
+    var target = fieldName.trim().toLowerCase();
+    var key = Object.keys(row).find(function(k) { return k.trim().toLowerCase() === target; });
+    return (key && row[key] !== undefined && row[key] !== null) ? String(row[key]).trim() : "";
+}
+function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+function playInlineArticleVideo(overlayEl) {
+    var wrapper = overlayEl.parentElement;
+    if (!wrapper) return;
+    var rawVideoUrl = wrapper.getAttribute("data-video-url") || "";
+    var posterUrl = wrapper.getAttribute("data-poster-url") || "";
+    if (!rawVideoUrl) return;
+    if (isDirectVideoFile(rawVideoUrl)) {
+        wrapper.innerHTML = '<video controls autoplay playsinline ' + (posterUrl ? 'poster="' + escapeHtml(posterUrl) + '"' : '') + ' src="' + escapeHtml(rawVideoUrl) + '"></video>';
+    } else {
+        wrapper.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, true)) + '" title="Lecteur vidéo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    }
+    sendLog("Lecture vidéo intégrée (Statique)", rawVideoUrl);
+}
+function getVisibleThumbCount() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 960) return 2;
+    return 3;
+}
+function renderVideoSlider() {
+    var trackEl = document.getElementById("video-slider-track");
+    var prevBtn = document.getElementById("slider-prev-btn");
+    var nextBtn = document.getElementById("slider-next-btn");
+    if (!trackEl || CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    if (SLIDER_START_INDEX > maxStart) SLIDER_START_INDEX = maxStart;
+    if (SLIDER_START_INDEX < 0) SLIDER_START_INDEX = 0;
+    trackEl.innerHTML = CURRENT_ARTICLE_VIDEOS.map(function(vid, realIndex) {
+        var isVisible = realIndex >= SLIDER_START_INDEX && realIndex < SLIDER_START_INDEX + visibleCount;
+        var isActive = realIndex === ACTIVE_VIDEO_INDEX;
+        var vTitle = getField(vid, "Titre") || ("Capsule " + (realIndex + 1));
+        var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+        var rankLabel = getField(vid, "Rang") || String(realIndex + 1);
+        return '<div class="video-thumb-card ' + (isActive ? "active" : "") + '" style="' + (isVisible ? "" : "display: none;") + '" role="button" tabindex="' + (isVisible ? "0" : "-1") + '" onclick="selectVideo(' + realIndex + ', true)">' +
+            '<div class="video-thumb-media">' + (vThumb ? '<img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '">' : '') +
+            '<div class="video-play-badge"><div class="video-play-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div></div>' +
+            '<div class="video-thumb-caption"><span class="video-thumb-rank">Capsule ' + escapeHtml(rankLabel) + '</span><div class="video-thumb-title">' + escapeHtml(vTitle) + '</div></div></div>';
+    }).join("");
+    if (prevBtn) prevBtn.disabled = SLIDER_START_INDEX === 0;
+    if (nextBtn) nextBtn.disabled = SLIDER_START_INDEX >= maxStart;
+}
+function slideVideos(direction) {
+    if (CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    SLIDER_START_INDEX = Math.min(maxStart, Math.max(0, SLIDER_START_INDEX + direction));
+    renderVideoSlider();
+}
+function selectVideo(index, autoplay) {
+    if (!CURRENT_ARTICLE_VIDEOS[index]) return;
+    ACTIVE_VIDEO_INDEX = index;
+    var vid = CURRENT_ARTICLE_VIDEOS[index];
+    var playerContainer = document.getElementById("main-video-player");
+    var infoContainer = document.getElementById("main-video-info");
+    var rawVideoUrl = getField(vid, "Vidéo");
+    var vTitle = getField(vid, "Titre") || ("Capsule " + (index + 1));
+    var vSubtitle = getField(vid, "Sous-titre");
+    var vQuestion = getField(vid, "Question");
+    var vSummary = getField(vid, "Résumé");
+    var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+    if (playerContainer) {
+        if (!autoplay && vThumb && rawVideoUrl) {
+            playerContainer.innerHTML = '<div class="inline-video-poster-overlay" style="position:relative;width:100%;height:100%;" role="button" tabindex="0" onclick="selectVideo(' + index + ', true)"><img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '"><div class="inline-video-poster-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div>';
+        } else if (isDirectVideoFile(rawVideoUrl)) {
+            playerContainer.innerHTML = '<video controls ' + (autoplay ? "autoplay " : "") + 'playsinline src="' + escapeHtml(rawVideoUrl) + '"></video>';
+        } else if (rawVideoUrl) {
+            playerContainer.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, autoplay)) + '" title="' + escapeHtml(vTitle) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        }
+    }
+    if (infoContainer) {
+        infoContainer.innerHTML = '<h3 class="video-info-title">' + escapeHtml(vTitle) + '</h3>' +
+            (vSubtitle ? '<div class="video-info-subtitle">' + escapeHtml(vSubtitle) + '</div>' : '') +
+            (vQuestion ? '<div class="video-info-question"><strong>Question :</strong> « ' + escapeHtml(vQuestion) + ' »</div>' : '') +
+            (vSummary ? '<div class="video-info-summary"><strong>Résumé :</strong> ' + escapeHtml(vSummary) + '</div>' : '');
+    }
+    syncVideoShowcaseHeight();
+    renderVideoSlider();
+    if (autoplay) sendLog("Lecture capsule vidéo (Statique)", vTitle);
+}
+function syncVideoShowcaseHeight() {
+    var playerBox = document.getElementById("main-video-player");
+    var infoBox = document.getElementById("main-video-info");
+    if (!playerBox || !infoBox) return;
+    if (window.innerWidth <= 960) { infoBox.style.height = "auto"; infoBox.style.maxHeight = "420px"; return; }
+    var h = playerBox.getBoundingClientRect().height;
+    if (h > 0) { infoBox.style.height = Math.round(h) + "px"; infoBox.style.maxHeight = Math.round(h) + "px"; }
+}
+function toggleAbstractText(btn) {
+    var card = btn.parentElement;
+    var textEl = card.querySelector(".abstract-text-content");
+    if (!textEl) return;
+    var isCollapsed = textEl.getAttribute("data-state") === "collapsed";
+    if (isCollapsed) { textEl.innerHTML = textEl.getAttribute("data-full"); textEl.setAttribute("data-state", "expanded"); btn.textContent = btn.getAttribute("data-less"); }
+    else { textEl.innerHTML = textEl.getAttribute("data-short"); textEl.setAttribute("data-state", "collapsed"); btn.textContent = btn.getAttribute("data-more"); }
+}
+function toggleFloatingMenu(e) { if (e) e.stopPropagation(); closePageNav(); var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closeFloatingMenu() { var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function togglePageNav(e) { if (e) e.stopPropagation(); closeFloatingMenu(); var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closePageNav() { var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function closeModal() { var m = document.getElementById("mediaModal"); if (m) m.style.display = "none"; var b = document.getElementById("modalBodyContent"); if (b) b.innerHTML = ""; document.body.style.overflow = "auto"; }
+function closeModalOnOutside(e) { if (e.target === document.getElementById("mediaModal")) closeModal(); }
+function closeProposalModal() { var m = document.getElementById("proposalModal"); if (m) m.style.display = "none"; document.body.style.overflow = "auto"; }
+function closeProposalModalOnOutside(e) { if (e.target === document.getElementById("proposalModal")) closeProposalModal(); }
+function submitProposal(e) { e.preventDefault(); var n = document.getElementById("propName").value; var em = document.getElementById("propEmail").value; var t = document.getElementById("propTitle").value; var d = document.getElementById("propDesc").value; window.location.href = "mailto:sociocamera@gmail.com?subject=" + encodeURIComponent(t) + "&body=" + encodeURIComponent("Nom : " + n + "\nCourriel : " + em + "\n\n" + d); closeProposalModal(); }
+document.addEventListener("click", function(e) { var mc = document.getElementById("floatingMenuContainer"); if (mc && !mc.contains(e.target)) closeFloatingMenu(); var pc = document.getElementById("pageNavContainer"); if (pc && !pc.contains(e.target)) closePageNav(); });
+window.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeFloatingMenu(); closePageNav(); closeModal(); closeProposalModal(); } });
+window.addEventListener("resize", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { renderVideoSlider(); syncVideoShowcaseHeight(); } });
+window.addEventListener("DOMContentLoaded", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { SLIDER_START_INDEX = 0; selectVideo(0, false); } sendLog("Ouverture (Statique)", document.title || "Article"); });</script></body></html>
