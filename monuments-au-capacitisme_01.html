@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a2222'/%3E%3Ccircle cx='32' cy='19' r='5.5' fill='%23FAF6EF'/%3E%3Ccircle cx='17' cy='25' r='4.5' fill='%23FAF6EF'/%3E%3Ccircle cx='47' cy='25' r='4.5' fill='%23FAF6EF'/%3E%3Cpath d='M14 44c3-7 9-11 18-11s15 4 18 11' fill='none' stroke='%23FAF6EF' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M22 48c2.5-5 6-7.5 10-7.5s7.5 2.5 10 7.5' fill='none' stroke='%23FAF6EF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <title id="page-title">Monuments au capacitisme | Inclusion sociale</title>
+    <meta name="description" content="Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.">
+    <meta name="keywords" content="inclusion sociale, accessibilité, sociologie visuelle, François Routhier, Pierre Fraser, CIRRIS, PSVI">
+    <link rel="canonical" href="https://inclusionsociale.com/monuments-au-capacitisme.html">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Revue Sociologie Visuelle">
+    <meta property="og:title" id="og-title" content="Monuments au capacitisme">
+    <meta property="og:description" id="og-description" content="Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.">
+    <meta property="og:url" id="og-url" content="https://inclusionsociale.com/monuments-au-capacitisme.html">
+    <meta property="og:image" id="og-image" content="https://lh3.googleusercontent.com/d/12fQvuJlwcyX0ONgb11SjMk7tB_xJbRjk">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CA">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twitter-title" content="Monuments au capacitisme">
+    <meta name="twitter:description" id="twitter-description" content="Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.">
+    <meta name="twitter:image" id="twitter-image" content="https://lh3.googleusercontent.com/d/12fQvuJlwcyX0ONgb11SjMk7tB_xJbRjk">
+
+    <style>
+        :root {
+            --bg-color: #FAF6EF;
+            --text-color: #2b2b2b;
+            --primary-color: #1a202c;
+            --accent-color: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #FAF6EF;
+            --hover-border: #cbd5e0;
+            --max-width: 1400px;
+            --topbar-height: 60px;
+            --modal-header-bg: #7a2222; /* Bordeaux de référence */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Barre horizontale permanente supérieure (adaptée mobile, tablette et ordinateur) */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 1.25rem;
+            z-index: 1200;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .top-navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Bouton et panneau MENU intégrés dans le coin gauche de la barre fixe */
+        .floating-menu-container {
+            position: relative;
+            z-index: 1300;
+            flex-shrink: 0;
+        }
+
+        .floating-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            border-radius: 6px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .floating-menu-toggle:hover {
+            background-color: #5e1a1a;
+        }
+
+        /* Lien Accueil + INCLUSION SOCIALE à droite de MENU */
+        .top-navbar-home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .top-navbar-home-brand:hover {
+            color: #7a2222;
+            background-color: #f2ede4;
+        }
+
+        .top-navbar-home-brand svg {
+            color: #7a2222;
+            flex-shrink: 0;
+        }
+
+        .top-navbar-brand-title {
+            font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Bouton déployable DANS CETTE PAGE placé juste sous le bouton MENU */
+        .page-nav-container {
+            position: fixed;
+            top: calc(var(--topbar-height) + 8px);
+            left: 1.25rem;
+            z-index: 1150;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .page-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #f5f0e6;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-nav-toggle:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .page-nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .page-nav-toggle[aria-expanded="true"] .page-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        .page-nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 295px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .page-nav-sublist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding-left: 0.85rem;
+            margin: 0.1rem 0 0.25rem 0.45rem;
+            border-left: 1.5px solid #d4c5b9;
+        }
+
+        .page-nav-sublink {
+            display: block;
+            font-size: 0.77rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.32rem 0.55rem;
+            border-radius: 4px;
+            line-height: 1.35;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .page-nav-sublink:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+        }
+
+        .article-body-text h1,
+        .article-body-text h2,
+        .article-body-text h3 {
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .page-nav-panel.open {
+            display: flex;
+        }
+
+        .page-nav-link {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 5px;
+            border-left: 2px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .page-nav-link:hover {
+            background-color: #eae3d5;
+            color: #7a2222;
+            border-left-color: #7a2222;
+        }
+
+        .floating-menu-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 310px;
+            max-width: calc(100vw - 2.5rem);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            padding: 1rem;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .floating-menu-panel.open {
+            display: flex;
+        }
+
+        .floating-menu-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .top-navbar-logo {
+            max-height: 30px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-navbar-sublabel {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .floating-menu-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .floating-menu-card {
+            background-color: #FAF6EF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-align: justify;
+        }
+
+        .floating-menu-card.editor-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .editor-info h4 {
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .editor-info p {
+            font-size: 0.76rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .floating-menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #FAF6EF;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        .submenu {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-left: 1rem;
+            margin-top: -0.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .submenu.open {
+            display: flex;
+        }
+
+        .submenu-item {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.15s, color 0.15s;
+            border-left: 2px solid #d4c5b9;
+        }
+
+        .submenu-item:hover {
+            background-color: #eae3d5;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Conteneur principal pleine largeur */
+        .main-wrapper {
+            margin-left: 0;
+            margin-top: var(--topbar-height);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 3.4rem 2rem 2.5rem 2rem;
+        }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.84rem;
+            transition: background-color 0.2s, border-color 0.2s;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .btn-header.secondary {
+            background: #FAF6EF;
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-header.secondary:hover {
+            background-color: #eae3d5;
+            border-color: var(--hover-border);
+        }
+
+        /* Zone d'affichage dynamique : 70% de la largeur de la page */
+        .editors-section {
+            width: 70%;
+            max-width: none;
+            margin: 0 auto;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .section-header {
+            border-bottom: 2px solid #7a2222;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .section-header-thumb {
+            flex: 0 0 30%;
+            width: 30%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #f5f0e6;
+        }
+
+        .section-header-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-header-content {
+            flex: 1 1 70%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header-titles {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .section-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h5 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #7a2222;
+            line-height: 1.35;
+            margin-bottom: 0;
+            flex: 1 1 100%;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: #000000;
+            line-height: 1.28;
+            margin-bottom: 0;
+            flex: 0 0 calc(50 / 70 * 100% - 0.625rem);
+            min-width: 0;
+        }
+
+        .section-lead {
+            font-size: 1.02rem;
+            color: var(--accent-color);
+            margin-bottom: 0;
+            flex: 0 0 calc(20 / 70 * 100% - 0.625rem);
+            min-width: 0;
+            border-left: 2px solid #dfd6c7;
+            padding-left: 1.25rem;
+        }
+
+        /* Première section divisée en deux parties : gauche (photo/noms/affiliations auteurs) et droite (citation) */
+        .article-intro-split {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
+            align-items: stretch;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-intro-left {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-authors-list {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .article-author-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed #d8cebe;
+        }
+
+        .article-author-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .article-author-photo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid #e3dacb;
+        }
+
+        .article-author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-author-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .article-author-name {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-author-affiliation {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .article-intro-right {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .citation-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .citation-doi-link {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-color);
+            line-height: 1.4;
+            word-break: break-all;
+        }
+
+        .citation-doi-link a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .citation-doi-link a:hover {
+            text-decoration: underline;
+        }
+
+        .citation-pdf-link {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #c53030;
+            text-decoration: none;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .citation-pdf-link:hover {
+            color: #9b2c2c;
+            background-color: rgba(197, 48, 48, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .citation-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            margin-bottom: 0.65rem;
+        }
+
+        .citation-text {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .article-block {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: calc(var(--topbar-height) + 52px);
+        }
+
+        .article-block-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Section suivante : deux cases (gauche Résumé, droite Abstract) */
+        .article-abstract-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .abstract-card {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            font-size: 0.94rem;
+            text-align: justify;
+            line-height: 1.68;
+        }
+
+        .abstract-toggle-btn {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: none;
+            border: none;
+            color: #7a2222;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .abstract-toggle-btn:hover {
+            color: #5e1a1a;
+        }
+
+        .abstract-card-heading {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Slider de vignettes : 3 vignettes à l'affichage + boutons gauche/droite */
+        .video-slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .slider-arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #7a2222;
+            color: #fff;
+            border: 1px solid #5e1a1a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .slider-arrow-btn:hover:not(:disabled) {
+            background-color: #5e1a1a;
+            transform: scale(1.04);
+        }
+
+        .slider-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .video-thumbs-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .video-thumb-card {
+            background-color: #f5f0e6;
+            border: 2px solid #dfd6c7;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-thumb-card:hover {
+            border-color: #9e4747;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-thumb-card.active {
+            border-color: #7a2222;
+            box-shadow: 0 0 0 2px rgba(122, 34, 34, 0.22);
+        }
+
+        .video-thumb-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            background-color: #1a202c;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .video-thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumb-card:hover .video-thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .video-play-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.26);
+        }
+
+        .video-play-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.92);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumb-caption {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .video-thumb-rank {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7a2222;
+        }
+
+        .video-thumb-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Section lecteur vidéo sous le slider : 2 cases (gauche Player, droite Informations vidéo) */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .video-player-box {
+            background-color: #11161d;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            height: auto;
+        }
+
+        .video-player-box iframe,
+        .video-player-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-info-box {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-top: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-info-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-info-box::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 4px;
+        }
+
+        .video-info-box::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 4px;
+        }
+
+        .video-info-badge {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+        }
+
+        .video-info-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .video-info-subtitle {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .video-info-question {
+            font-style: italic;
+            font-size: 0.94rem;
+            color: #7a2222;
+            background-color: #FAF6EF;
+            border-left: 3px solid #7a2222;
+            padding: 0.55rem 0.8rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .video-info-summary {
+            font-size: 0.92rem;
+            text-align: justify;
+            line-height: 1.62;
+            color: var(--text-color);
+        }
+
+        .video-themes-accordion {
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #d8cebe;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .video-themes-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background-color: #FAF6EF;
+            color: #7a2222;
+            border: 1px solid #d4c5b9;
+            border-left: 3px solid #7a2222;
+            border-radius: 5px;
+            padding: 0.55rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .video-themes-toggle-btn:hover {
+            background-color: #eae3d5;
+            border-color: #7a2222;
+        }
+
+        .video-themes-toggle-btn .themes-chevron {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .video-themes-toggle-btn[aria-expanded="true"] .themes-chevron {
+            transform: rotate(180deg);
+        }
+
+        .video-themes-panel {
+            display: none;
+            margin-top: 0.55rem;
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-radius: 5px;
+            padding: 0.75rem 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+        }
+
+        .video-themes-panel.open {
+            display: block;
+        }
+
+        .video-themes-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 3px;
+        }
+
+        .video-themes-panel::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 3px;
+        }
+
+        .video-themes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-themes-list li {
+            position: relative;
+            padding-left: 0.95rem;
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.48;
+            border-bottom: 1px solid #efe9dd;
+            padding-bottom: 0.4rem;
+        }
+
+        .video-themes-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .video-themes-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.48rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #7a2222;
+        }
+
+        .video-themes-plain {
+            font-size: 0.82rem;
+            color: var(--primary-color);
+            line-height: 1.52;
+            white-space: pre-line;
+        }
+
+        /* Section texte intégral si renseignée */
+        .article-body-text {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-radius: 6px;
+            padding: 1.75rem;
+        }
+
+        .article-body-text p {
+            margin-bottom: 1.15rem;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        .article-body-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-body-text h1,
+        .abstract-card h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .article-body-text h2,
+        .abstract-card h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .abstract-card h1:first-child,
+        .abstract-card h2:first-child,
+        .article-body-text h1:first-child,
+        .article-body-text h2:first-child {
+            margin-top: 0;
+        }
+
+        .abstract-card p {
+            margin-bottom: 0.95rem;
+        }
+
+        .abstract-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-callout-box {
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.15rem 0;
+            color: var(--primary-color);
+        }
+
+        .article-qh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+            align-items: stretch;
+        }
+
+        .article-qh-card {
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .article-qh-card.hypothese-card {
+            border-top-color: #1a202c;
+        }
+
+        .article-qh-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+        }
+
+        .article-qh-card.hypothese-card .article-qh-header {
+            color: #1a202c;
+        }
+
+        .article-qh-body {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: var(--primary-color);
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .article-qh-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .sophisticated-bullet-list {
+            list-style-type: disc;
+            margin: 1.15rem 0;
+            padding-left: 1.75rem;
+        }
+
+        .sophisticated-bullet-list li {
+            margin-bottom: 0.45rem;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            text-align: justify;
+            color: var(--text-color);
+        }
+
+        .sophisticated-bullet-list li::marker {
+            color: #7a2222;
+        }
+
+        .sophisticated-bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .external-link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a2222;
+            text-decoration: none;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            padding: 0.12rem 0.25rem;
+            border-radius: 4px;
+            background-color: rgba(122, 34, 34, 0.08);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .external-link-icon:hover {
+            background-color: #7a2222;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .author-bio-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+        }
+
+        .author-bio-trigger {
+            cursor: help;
+            border: none;
+            font-family: inherit;
+        }
+
+        .author-bio-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            width: 310px;
+            max-width: 80vw;
+            background-color: #FAF6EF;
+            color: var(--text-color);
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.75rem 0.95rem;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: justify;
+            white-space: normal;
+            z-index: 1400;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+        }
+
+        .author-bio-tooltip::after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent #7a2222 transparent;
+        }
+
+        .author-bio-tooltip-title {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.35rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid #dfd6c7;
+            text-align: left;
+        }
+
+        .author-bio-wrapper:hover .author-bio-tooltip,
+        .author-bio-wrapper:focus-within .author-bio-tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .article-inline-figure {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .article-inline-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #dfd6c7;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .article-inline-video-frame {
+            margin: 1.75rem auto;
+            max-width: 72%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 3px solid #7a2222;
+            border-radius: 8px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .article-inline-video-unique {
+            margin: 1.85rem auto;
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.4rem;
+            align-items: start;
+        }
+
+        .article-inline-video-unique-media {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .article-inline-video-unique-content {
+            background-color: #FAF6EF;
+            border: 1px solid #dfd6c7;
+            border-left: 3px solid #7a2222;
+            border-radius: 6px;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7a2222 #eae3d5;
+            font-size: 0.94rem;
+            color: var(--text-color);
+            line-height: 1.65;
+            text-align: left;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .article-inline-video-unique-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .article-inline-video-unique-content::-webkit-scrollbar-track {
+            background: #eae3d5;
+            border-radius: 4px;
+        }
+
+        .article-inline-video-unique-content::-webkit-scrollbar-thumb {
+            background-color: #7a2222;
+            border-radius: 4px;
+        }
+
+        .article-inline-video-unique-header {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #7a2222;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .article-inline-video-unique-title {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .article-inline-video-unique-author {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #7a2222;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px dashed #d8cebe;
+            margin-bottom: 0.25rem;
+        }
+
+        .article-inline-video-unique-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .article-inline-video-unique-body p {
+            margin-bottom: 0;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .article-inline-video-unique-stanza-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+            background-color: rgba(122, 34, 34, 0.08);
+            border-left: 2px solid #7a2222;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0 4px 4px 0;
+            align-self: flex-start;
+            margin: 0.2rem 0;
+        }
+
+        @media (max-width: 960px) {
+            .article-inline-video-unique {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .article-inline-video-unique-content {
+                height: auto !important;
+                max-height: 360px !important;
+            }
+        }
+
+        .article-inline-carte {
+            margin: 1.75rem auto;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .article-inline-tableau {
+            margin: 1.85rem auto;
+            width: 100%;
+            background-color: #FAF6EF;
+            border: 1px solid #d4c5b9;
+            border-top: 4px solid #7a2222;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .article-inline-tableau-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1.2rem;
+            background: linear-gradient(90deg, #f3ece0 0%, #FAF6EF 100%);
+            border-bottom: 1px solid #dfd6c7;
+        }
+
+        .article-inline-tableau-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-tableau-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background-color: #7a2222;
+            color: #FAF6EF;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-title {
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .article-inline-tableau-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            background-color: rgba(122, 34, 34, 0.08);
+            border: 1px solid rgba(122, 34, 34, 0.22);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .article-inline-tableau-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .article-inline-tableau table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            background-color: #FAF6EF;
+        }
+
+        .article-inline-tableau thead th {
+            background-color: #7a2222;
+            color: #FAF6EF;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.78rem 0.95rem;
+            border-bottom: 2px solid #5e1a1a;
+            border-right: 1px solid rgba(250, 246, 239, 0.16);
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .article-inline-tableau thead th:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:nth-child(even) {
+            background-color: #f4eee4;
+        }
+
+        .article-inline-tableau tbody tr:hover {
+            background-color: #ebe2d3;
+            transition: background-color 0.15s ease;
+        }
+
+        .article-inline-tableau tbody td {
+            padding: 0.72rem 0.95rem;
+            border-bottom: 1px solid #dfd6c7;
+            border-right: 1px dashed #e3dacb;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .article-inline-tableau tbody td:last-child {
+            border-right: none;
+        }
+
+        .article-inline-tableau tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-cell-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .tbl-th-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.14em;
+            margin-right: 0.4rem;
+            opacity: 0.92;
+        }
+
+        .article-inline-tableau-footer {
+            padding: 0.6rem 1.2rem;
+            background-color: #f3ece0;
+            border-top: 1px solid #dfd6c7;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .article-inline-visuel {
+            margin: 1.85rem auto;
+            background: linear-gradient(135deg, #FAF6EF 0%, #f3ece0 100%);
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: minmax(220px, 44%) 1fr;
+            gap: 1.35rem;
+            align-items: center;
+        }
+
+        .article-inline-visuel-media {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+            background-color: #eae3d5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .article-inline-visuel-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .article-inline-visuel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .article-inline-visuel-kicker {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7a2222;
+        }
+
+        .article-inline-visuel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.32;
+            border-bottom: 1px solid #dfd6c7;
+            padding-bottom: 0.45rem;
+            margin: 0;
+        }
+
+        .article-inline-visuel-text {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 1.65;
+            text-align: justify;
+        }
+
+        .article-inline-visuel-text p {
+            margin-bottom: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .article-inline-visuel-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .article-inline-visuels-pair {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.85rem auto;
+            align-items: stretch;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel {
+            margin: 0;
+            grid-template-columns: 1fr;
+            align-content: start;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel-media {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #eae3d5;
+        }
+
+        .article-inline-visuels-pair .article-inline-visuel-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-visuel {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .article-inline-visuels-pair {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        .article-inline-video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #11161d;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #dfd6c7;
+        }
+
+        .article-inline-video-wrapper iframe,
+        .article-inline-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .inline-video-poster-overlay {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #11161d;
+        }
+
+        .inline-video-poster-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .inline-video-poster-overlay:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        .inline-video-poster-btn {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: rgba(122, 34, 34, 0.94);
+            color: #fff;
+            border: 2px solid #FAF6EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .inline-video-poster-overlay:hover .inline-video-poster-btn {
+            transform: scale(1.08);
+            background-color: #5e1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .article-inline-figure,
+            .article-inline-video-frame {
+                max-width: 94%;
+            }
+        }
+
+        .status-banner {
+            background-color: #f5f0e6;
+            border: 1px solid #dfd6c7;
+            border-left: 4px solid #7a2222;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        .security-progress-wrapper {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 0.85rem;
+            width: 180px;
+            max-width: 100%;
+            height: 8px;
+            background-color: #e6dcd0;
+            border: 1px solid #d4c5b9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .security-progress-bar {
+            width: 45%;
+            height: 100%;
+            background-color: #7a2222;
+            border-radius: 999px;
+            animation: securityProgressSlide 1.4s ease-in-out infinite;
+        }
+
+        @keyframes securityProgressSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(240%); }
+        }
+
+        /* Styles harmonisés des fenêtres modales */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-container {
+            background: var(--bg-color);
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid #d4c5b9;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--modal-header-bg);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+
+
+        .clickable-article-img {
+            cursor: zoom-in;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .clickable-article-img:hover {
+            transform: scale(1.015);
+            box-shadow: 0 6px 18px rgba(122, 34, 34, 0.16);
+        }
+        .modal-container.modal-large {
+            max-width: 94vw;
+            width: 94vw;
+            height: 92vh;
+        }
+        .image-modal-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            background-color: var(--bg-color);
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+            gap: 1rem;
+        }
+        .image-modal-caption {
+            background-color: #f5f0e6;
+            border: 1px solid #d4c5b9;
+            border-left: 4px solid #7a2222;
+            border-radius: 6px;
+            padding: 0.9rem 1.15rem;
+            font-family: "Georgia", "Cambria", "Times New Roman", serif;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: var(--primary-color);
+            text-align: justify;
+            flex-shrink: 0;
+        }
+        .image-modal-caption-title {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a2222;
+            margin-bottom: 0.35rem;
+        }
+        .image-modal-figure {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3ece0;
+            border: 1px solid #dfd6c7;
+            border-radius: 6px;
+            padding: 1rem;
+        }
+        .image-modal-figure img {
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: unset;
+            border-radius: 4px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .pdf-frame, .video-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 1200px) {
+            .editors-section {
+                width: 85%;
+            }
+            .main-wrapper {
+                padding: 3.2rem 1.5rem 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .editors-section {
+                width: 95%;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .section-header-thumb {
+                flex: none;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+            .section-header-titles {
+                flex-direction: column;
+            }
+            .section-header h2,
+            .section-lead {
+                flex: none;
+                width: 100%;
+            }
+            .section-lead {
+                border-left: none;
+                padding-left: 0;
+            }
+            .article-intro-split,
+            .article-abstract-grid,
+            .video-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top-navbar {
+                padding: 0 0.85rem;
+            }
+            .top-navbar-left {
+                gap: 0.55rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .page-nav-container {
+                left: 0.85rem;
+            }
+            .main-wrapper {
+                padding: 3.1rem 1rem 1.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .editors-section {
+                width: 100%;
+            }
+            .video-thumbs-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                padding: 0 0.6rem;
+                gap: 0.4rem;
+            }
+            .top-navbar-left {
+                gap: 0.4rem;
+            }
+            .floating-menu-toggle {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.76rem;
+                gap: 0.35rem;
+            }
+            .top-navbar-home-brand {
+                gap: 0.35rem;
+                padding: 0.25rem 0.3rem;
+            }
+            .top-navbar-brand-title {
+                font-size: 0.76rem;
+                letter-spacing: 0.04em;
+            }
+            .top-navbar-right {
+                gap: 0.35rem;
+            }
+            .top-navbar-right .btn-header {
+                padding: 0.38rem 0.55rem;
+                font-size: 0.74rem;
+                gap: 0.3rem;
+            }
+            .top-navbar-right .btn-header svg {
+                width: 14px;
+                height: 14px;
+            }
+            .page-nav-container {
+                left: 0.6rem;
+            }
+            .page-nav-toggle {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        .site-footer {
+            width: 70%;
+            margin: 3rem auto 0 auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid #dfd6c7;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 1200px) {
+            .site-footer {
+                width: 85%;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .site-footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre horizontale permanente supérieure -->
+    <header class="top-navbar">
+        <div class="top-navbar-left">
+            <!-- Menu déployable intégré dans le coin gauche de la barre fixe -->
+            <div class="floating-menu-container" id="floatingMenuContainer">
+                <button type="button" class="floating-menu-toggle" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel" onclick="toggleFloatingMenu(event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="floating-menu-panel" id="floatingMenuPanel" aria-label="Menu principal">
+                    <a href="https://inclusionsociale.com" class="floating-menu-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Logo / Accueil (Menu)')">
+                        <img src="https://raw.githubusercontent.com/sociocamera/accessibilite/main/Logo_Inclusion_Sociale.png" alt="Logo Inclusion sociale" class="top-navbar-logo">
+                        <span class="top-navbar-sublabel">INCLUSION SOCIALE</span>
+                    </a>
+
+                    <div class="floating-menu-info-section">
+                        <div style="font-size: 0.72rem; color: #718096; text-align: left; margin-bottom: 0.05rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            DOI : <a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; opacity: 0.85;" onclick="sendLog('Clic lien externe', 'DOI 10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a>
+                        </div>
+
+                        <div class="floating-menu-card editor-card">
+                            <div class="editor-info">
+                                <h4>Éditeurs</h4>
+                                <p><b>François Routhier &amp; Pierre Fraser</b></p>
+                                <p>Plus de 18 équipes de recherche mobilisées afin de saisir comment le milieu façonne et articule l'accès aux services et à l'inclusion sociale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-menu-nav">
+                        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #7a2222; letter-spacing: 0.05em; margin-bottom: 0.25rem; padding-left: 0.25rem;">NAVIGATION SUR LE SITE</div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/index.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.25rem;" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                                    </svg>
+                                </span>
+                                <span>Articles et vidéos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/tournages.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                <span>Tournages en cours</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/sociofinancement.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span>Sociofinancement</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/apropos.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                <span>À propos</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="https://inclusionsociale.com/contacter.html" class="nav-btn" style="font-weight: normal; justify-content: flex-start; gap: 0.6rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Contact</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Icône d'accueil + INCLUSION SOCIALE à droite de MENU -->
+            <a href="https://inclusionsociale.com/" class="top-navbar-home-brand" aria-label="Inclusion sociale — Accueil" onclick="sendLog('Clic navigation', 'Accueil - INCLUSION SOCIALE')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+                <span class="top-navbar-brand-title">INCLUSION SOCIALE</span>
+            </a>
+        </div>
+
+        <!-- Boutons À propos et Contact dupliqués dans la portion droite de la barre fixe du haut -->
+        <div class="top-navbar-right">
+            <a href="https://inclusionsociale.com/apropos.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'À propos (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>À propos</span>
+            </a>
+
+            <a href="https://inclusionsociale.com/contacter.html" class="btn-header secondary" onclick="sendLog('Clic navigation', 'Contact (Barre supérieure)')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bouton déployable DANS CETTE PAGE sous le bouton MENU -->
+    <div class="page-nav-container" id="pageNavContainer">
+        <button type="button" class="page-nav-toggle" id="pageNavToggle" aria-expanded="false" aria-controls="pageNavPanel" onclick="togglePageNav(event)">
+            <span>DANS CETTE PAGE</span>
+            <svg class="page-nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <nav class="page-nav-panel" id="pageNavPanel" aria-label="Dans cette page"><a href="#section-titre" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Présentation')">Présentation</a><a href="#section-presentation" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Auteurs &amp; Citation')">Auteurs &amp; Citation</a><a href="#section-resumes" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Résumé')">Résumé</a><div class="page-nav-sublist"><a href="#section-resumes-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Résumé')">Résumé</a><a href="#section-resumes-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Abstract')">Abstract</a></div><a href="#section-texte" class="page-nav-link" onclick="closePageNav(); sendLog('Navigation page', 'Texte')">Texte</a><div class="page-nav-sublist"><a href="#section-texte-sub-1" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Introduction')">Introduction</a><a href="#section-texte-sub-2" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Station De l’Église')">Station De l’Église</a><a href="#section-texte-sub-3" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Une loi discriminatoire')">Une loi discriminatoire</a><a href="#section-texte-sub-4" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Encore des escaliers')">Encore des escaliers</a><a href="#section-texte-sub-5" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Ségrégation institutionnalisée')">Ségrégation institutionnalisée</a><a href="#section-texte-sub-6" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Et maintenant ?')">Et maintenant ?</a><a href="#section-texte-sub-7" class="page-nav-sublink" onclick="closePageNav(); sendLog('Navigation sous-section', 'Conclusion')">Conclusion</a></div></nav>
+    </div>
+
+    <!-- Zone de contenu dynamique (70% de la largeur de la page) -->
+    <div class="main-wrapper">
+        <main>
+            <section class="editors-section" id="section-titre" aria-labelledby="titre-heading">
+                <header class="section-header">
+                    <div class="section-header-thumb" id="article-header-thumb" style="display: block;">
+                        <img id="article-header-img" src="https://lh3.googleusercontent.com/d/12fQvuJlwcyX0ONgb11SjMk7tB_xJbRjk" alt="Monuments au capacitisme" onerror="document.getElementById('article-header-thumb').style.display='none'" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image">
+                    </div>
+                    <div class="section-header-content">
+                        <div class="section-kicker" id="article-kicker">Analyse critique</div>
+                        <div class="section-header-titles">
+                            <h2 id="titre-heading" style="color: rgb(0, 0, 0);">Monuments au capacitisme</h2>
+                            <p class="section-lead" id="article-lead" style="display: block;">Réflexion critique sur l'architecture monumentale et les symboles urbains qui perpétuent l'exclusion physique et sociale.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="article-dynamic-body">
+                <section class="article-intro-split" id="section-presentation">
+                    <div class="article-intro-left">
+                        <div class="article-authors-list">
+                    <div class="article-author-row">
+                        <div class="article-author-photo">
+                            <img src="https://lh3.googleusercontent.com/d/1tHFoiqtrLd-S3ADMllDMJIuJt4-nSSbZ" alt="Photo de Jérôme Saunier" onerror="this.style.display='none'; this.parentElement.textContent='JS';">
+                        </div>
+                        <div class="article-author-details">
+                            <div class="article-author-name">Jérôme Saunier<span class="author-bio-wrapper"><button type="button" class="external-link-icon author-bio-trigger" aria-label="Biographie de Jérôme Saunier"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><span class="author-bio-tooltip" role="tooltip"><span class="author-bio-tooltip-title">Biographie — Jérôme Saunier</span>Citoyen et militant de Verdun à Montréal, Jérôme Saunier défend activement l’accessibilité universelle et les droits des personnes en situation de handicap. Ses interventions publiques dénoncent les obstacles physiques dans l’espace urbain et le manque d’inclusivité des infrastructures municipales. Il s’est notamment mobilisé pour l’ajout d’ascenseurs dans les stations de métro de l’arrondissement et a fait corriger l’affichage trompeur d’aménagements prétendument accessibles sur la rue Wellington, tout en appuyant la participation citoyenne.</span></span><a href="mailto:jeromesaunier@videotron.ca" class="external-link-icon" title="Envoyer un courriel à Jérôme Saunier (jeromesaunier@videotron.ca)" aria-label="Courriel de Jérôme Saunier" onclick="sendLog('Clic courriel auteur', 'jeromesaunier@videotron.ca')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><a href="https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+                            <div class="article-author-affiliation">Militant pour les droits des personnes en situation de handicap.</div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    <div class="article-intro-right">
+                        <div>
+                            <div class="citation-label">Citer cet article</div>
+                            <div class="citation-text">Saunier, J. (2023), « Monuments au capacitisme », <em>Sociologie Visuelle, n° 4</em>, François Routhier et Pierre Fraser (éds.), Québec : Photo|Société, pp. 111-120.</div>
+                        </div>
+                        <div class="citation-footer-row"><div class="citation-doi-link">DOI &nbsp;<a href="https://doi.org/10.13140/RG.2.2.35504.53768" target="_blank" rel="noopener noreferrer" onclick="sendLog('Clic DOI article', 'https://doi.org/10.13140/RG.2.2.35504.53768')">10.13140/RG.2.2.35504.53768</a></div><a href="https://drive.google.com/file/d/1WRPL5qCCaF1_ObT4Um2ZFVXpj2uG6Kih/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="citation-pdf-link" title="Télécharger / ouvrir le PDF dans un autre onglet" aria-label="Télécharger le PDF" onclick="sendLog('Clic PDF article', 'https://drive.google.com/file/d/1WRPL5qCCaF1_ObT4Um2ZFVXpj2uG6Kih/view?usp=drive_link')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" fill="#d32f2f" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round"></path><path d="M14 2V8H20" fill="#ef5350" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round"></path><text x="12" y="17.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.3">PDF</text></svg></a></div>
+                    </div>
+                </section>
+            
+                    <section class="article-block" id="section-resumes">
+                        <h2 class="article-block-title">Résumé</h2>
+                        <div class="article-abstract-grid">
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-1">Résumé</span>
+                                
+                <div class="abstract-text-content" data-state="collapsed" data-short="&lt;p&gt;Qu’est-ce que le capacitisme ? Selon le collectif handi-féministe Les Dévalideuses, « c’est l’ensemble des préjugés et comportements discriminatoires à l’encontre des personnes porteuses d’un handicap, visible ou invisible. Le [capacitisme], à l’échelle de la société, repose sur l’idée qu’une personne handicapée est moins capable qu’une personne valide, que sa vie même a moins de valeur1 ». Il établit une…&lt;/p&gt;" data-full="&lt;p&gt;Qu’est-ce que le capacitisme ? Selon le collectif handi-féministe Les Dévalideuses, « c’est l’ensemble des préjugés et comportements discriminatoires à l’encontre des personnes porteuses d’un handicap, visible ou invisible. Le [capacitisme], à l’échelle de la société, repose sur l’idée qu’une personne handicapée est moins capable qu’une personne valide, que sa vie même a moins de valeur1 ». Il établit une hiérarchie entre les corps et les esprits selon leurs capacités supposées. La norme corporelle et mentale qu’il instaure dévalorise les personnes qui ont des incapacités. À l’instar du racisme ou du sexisme, auxquels il est lié, c’est une forme d’oppression systémique séculaire dont la portée reste considérable dans la société québécoise. Dans ce texte, nous verrons concrètement comment les préjugés et le maintien ou la création d’obstacles contribuent à la discrimination, la stigmatisation et l’exclusion sociale des personnes handicapées.&lt;/p&gt;"><p>Qu’est-ce que le capacitisme ? Selon le collectif handi-féministe Les Dévalideuses, « c’est l’ensemble des préjugés et comportements discriminatoires à l’encontre des personnes porteuses d’un handicap, visible ou invisible. Le [capacitisme], à l’échelle de la société, repose sur l’idée qu’une personne handicapée est moins capable qu’une personne valide, que sa vie même a moins de valeur1 ». Il établit une…</p></div>
+                <button type="button" class="abstract-toggle-btn" data-more="Afficher plus" data-less="Afficher moins" onclick="toggleAbstractText(this)">Afficher plus</button>
+            
+                            </div>
+                            <div class="abstract-card">
+                                <span class="abstract-card-heading" id="section-resumes-sub-2">Abstract</span>
+                                
+                <div class="abstract-text-content" data-state="collapsed" data-short="&lt;p&gt;What is ableism? According to the disabled feminist collective Les Dévalideuses, “it is the set of prejudices and discriminatory behaviours against people with a visible or invisible disability. [Ableism], on a societal scale, is based on the idea that a disabled person is less capable than an able-bodied person, that their very life has less value.” It establishes a hierarchy…&lt;/p&gt;" data-full="&lt;p&gt;What is ableism? According to the disabled feminist collective Les Dévalideuses, “it is the set of prejudices and discriminatory behaviours against people with a visible or invisible disability. [Ableism], on a societal scale, is based on the idea that a disabled person is less capable than an able-bodied person, that their very life has less value.” It establishes a hierarchy between bodies and minds according to their supposed abilities. The bodily and mental norm it sets up devalues people with disabilities. Like racism or sexism, to which it is linked, it is a centuries-old form of systemic oppression whose impact remains considerable in Quebec society. In this text, we will see concretely how prejudices and the maintenance or creation of barriers contribute to the discrimination, stigmatization, and social exclusion of disabled people.&lt;/p&gt;"><p>What is ableism? According to the disabled feminist collective Les Dévalideuses, “it is the set of prejudices and discriminatory behaviours against people with a visible or invisible disability. [Ableism], on a societal scale, is based on the idea that a disabled person is less capable than an able-bodied person, that their very life has less value.” It establishes a hierarchy…</p></div>
+                <button type="button" class="abstract-toggle-btn" data-more="Show more..." data-less="Show less..." onclick="toggleAbstractText(this)">Show more...</button>
+            
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="article-block" id="section-texte">
+                        <h2 class="article-block-title">Texte</h2>
+                        <div class="article-body-text"><h1 style="color: #7a2222;" id="section-texte-sub-1">Introduction</h1><p>Selon la Société de transport de Montréal (STM), la station de métro De l’Église, dans l’arrondissement de Verdun, ne deviendra pas accessible en fauteuil roulant avant 2028 (Société de transport de Montréal [STM], 2022). Mise en service en 1978 avec le prolongement de la ligne verte jusqu’au terminus Angrignon, elle aura alors cinquante ans. Par une singulière coïncidence, c’est en 1978 que l’Assemblée nationale a modifié la Charte des droits et libertés de la personne pour interdire la discrimination fondée sur le handicap (<em>Loi assurant l’exercice des droits des personnes handicapées</em>, 1978, art. 112). La même année, il a été accordé aux personnes handicapées un nouveau « droit à la reconnaissance et à l’exercice, en pleine égalité, des droits et libertés de la personne » (<em>Liste des stations du métro de Montréal</em>, s. d.) et ouvert simultanément des stations qui maintenaient la discrimination introduite à l’inauguration du métro, en 1966. Il aura fallu un demi-siècle pour que la station De l’Église soit enfin conforme à la charte.</p><h2 style="color: #7a2222;" id="section-texte-sub-2">Station De l’Église</h2><div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="1">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/16ly7CTWYPnXJX-W1gLO2nan8byP5D1ju" alt="Visuel 1" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 1</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Plongeant sur les marches striées et le marquage jaune de la station De l’Église, ce cadrage brutal révèle la mécanique froide du capacitisme. L’escalier commande tout. L’architecture codifie un corps valide imaginaire. Sans ascenseur malgré des décennies de promesses, ces parois grises transforment un service public essentiel en frontière durable, rappelant qu’une société valide fabrique l’exclusion marche après marche. © Jérôme Saunier.</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="2">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/17jFJmCcQPUa0iMx1tBDNfiF5hGrjs0JE" alt="Visuel 2" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 2</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Sous un ciel lourd, les arches de béton et l’emblème du métro accueillent des usagers que les cadres légaux ont longtemps laissés sur le carreau. Ce seuil illustre le capacitisme institutionnel. Les barrières matérielles résultent de choix politiques. L’entrée paraît banale, presque rassurante, mais elle trie les citoyennes et citoyens selon leur capacité à gravir ces marches au quotidien. © Jérôme Saunier.</p></div>
+                    </div>
+                </aside>
+            </div><p>Ce bâtiment emblématique de Verdun est un véritable monument à ce qui, à l’époque, ne portait pas encore le nom de capacitisme. Il en va de même pour les autres stations construites sans ascenseurs, et notamment de celles qui ont vu le jour dans les années 1980 sur les lignes orange et bleue. Théoriquement, les vingt-cinq stations aménagées après l’entrée en vigueur des modifications de la charte (au cours de la décennie suivant le prolongement de la ligne verte) auraient dû être conçues selon les principes de l’accessibilité universelle. Elles représentaient tout de même 38,4 % du réseau de soixante-cinq stations existant en 1988. Or ce n’est qu’en 2007, lors du prolongement de la ligne orange à Laval, que les trois premières stations accessibles ont ouvert leurs portes. Au moment d’écrire ces lignes (avril 2023), vingt-trois autres stations avaient été rendues accessibles, ce qui ne représentait toujours que 38,2 % du réseau ; et il en restait quarante-deux à adapter.</p><div class="article-inline-carte" data-carte-pos="1"><style>
+.concept-map-card {
+    background-color: #FDFBF7;
+    border: 1px solid #dfd3c3;
+    border-top: 4px solid #7a2222;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin: 2.25rem 0;
+    box-shadow: 0 4px 14px rgba(43, 43, 43, 0.04);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid #ece3d5;
+    padding-bottom: 0.65rem;
+}
+.concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f5ebe8;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+.concept-map-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1a202c;
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    margin: 0;
+}
+.concept-map-instruction {
+    font-size: 0.82rem;
+    color: #5a6577;
+    margin: 0 0 1rem 0;
+    font-style: italic;
+}
+.concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FEFCF9;
+    border: 1px solid #ebe2d4;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+.concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 640px;
+}
+.svg-node {
+    cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.svg-node:hover {
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.2));
+}
+.svg-node.active rect,
+.svg-node.active circle,
+.svg-node.active polygon {
+    stroke: #7a2222 !important;
+    stroke-width: 2.8px !important;
+}
+.concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border-left: 3px solid #7a2222;
+    border-radius: 0 6px 6px 0;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #2b2b2b;
+    transition: all 0.2s ease;
+}
+.concept-detail-panel h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #7a2222;
+    margin: 0 0 0.3rem 0;
+}
+.concept-detail-panel p {
+    margin: 0;
+}
+</style>
+
+<aside class="concept-map-card" id="concept-map-mobilite03-1" aria-label="Carte conceptuelle interactive : Chronologie et mécanique juridique de l'inaccessibilité">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive 1</span>
+        <h4 class="concept-map-title">Trajectoire juridique et architecturale de l’exclusion (1966–2028)</h4>
+    </div>
+    <p class="concept-map-instruction">Cliquez sur une étape de la frise ou sur un bloc d’analyse pour explorer les contradictions entre les droits proclamés et les dérogations légales.</p>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme chronologique et juridique de l'inaccessibilité du métro et des bâtiments au Québec">
+            <defs>
+                <marker id="arrowBordeaux-m03-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2222"></path>
+                </marker>
+                <marker id="arrowSlate-m03-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a5568"></path>
+                </marker>
+            </defs>
+
+            <rect x="20" y="16" width="840" height="42" rx="6" fill="#f3ede2" stroke="#dfd3c3"></rect>
+            <text x="36" y="42" font-size="12" font-weight="700" fill="#7a2222" letter-spacing="0.5">SPHÈRE DES DROITS PROCLAMÉS &amp; NORMES</text>
+            <text x="844" y="42" font-size="11" fill="#5a6577" text-anchor="end">Charte &amp; Code de construction</text>
+
+            <line x1="55" y1="150" x2="825" y2="150" stroke="#7a2222" stroke-width="3" marker-end="url(#arrowBordeaux-m03-1)"></line>
+
+            <g class="svg-node active" data-index="0">
+                <rect x="25" y="74" width="128" height="56" rx="7" fill="#FAF6EF" stroke="#7a2222" stroke-width="2.5"></rect>
+                <text x="89" y="96" font-size="13" font-weight="700" fill="#7a2222" text-anchor="middle">1966</text>
+                <text x="89" y="114" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Inauguration</text>
+                <text x="89" y="126" font-size="10.5" fill="#2b2b2b" text-anchor="middle">du métro</text>
+                <circle cx="89" cy="150" r="7" fill="#7a2222"></circle>
+            </g>
+
+            <g class="svg-node" data-index="1">
+                <rect x="175" y="74" width="154" height="56" rx="7" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="252" y="96" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">1976 – 1978</text>
+                <text x="252" y="114" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Charte modifiée &amp;</text>
+                <text x="252" y="126" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Station De l’Église</text>
+                <circle cx="252" cy="150" r="7" fill="#4a5568"></circle>
+            </g>
+
+            <g class="svg-node" data-index="2">
+                <rect x="352" y="74" width="154" height="56" rx="7" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="429" y="96" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">1980 – 1988</text>
+                <text x="429" y="114" font-size="10.5" fill="#2b2b2b" text-anchor="middle">25 stations bâties</text>
+                <text x="429" y="126" font-size="10.5" fill="#2b2b2b" text-anchor="middle">sans ascenseurs</text>
+                <circle cx="429" cy="150" r="7" fill="#4a5568"></circle>
+            </g>
+
+            <g class="svg-node" data-index="3">
+                <rect x="529" y="74" width="154" height="56" rx="7" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="606" y="96" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">2004 – 2007</text>
+                <text x="606" y="114" font-size="10.5" fill="#2b2b2b" text-anchor="middle">Abrogation tardive &amp;</text>
+                <text x="606" y="126" font-size="10.5" fill="#2b2b2b" text-anchor="middle">3 stations à Laval</text>
+                <circle cx="606" cy="150" r="7" fill="#4a5568"></circle>
+            </g>
+
+            <g class="svg-node" data-index="4">
+                <rect x="706" y="74" width="154" height="56" rx="7" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="783" y="96" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">2023 – 2028</text>
+                <text x="783" y="114" font-size="10.5" fill="#2b2b2b" text-anchor="middle">38,2 % accessible ;</text>
+                <text x="783" y="126" font-size="10.5" fill="#2b2b2b" text-anchor="middle">50 ans d’attente</text>
+                <circle cx="783" cy="150" r="7" fill="#4a5568"></circle>
+            </g>
+
+            <line x1="252" y1="157" x2="252" y2="188" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowSlate-m03-1)"></line>
+            <line x1="429" y1="157" x2="429" y2="188" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowSlate-m03-1)"></line>
+            <line x1="606" y1="157" x2="606" y2="188" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowSlate-m03-1)"></line>
+
+            <g class="svg-node" data-index="5">
+                <rect x="145" y="192" width="235" height="96" rx="8" fill="#f7f1e7" stroke="#d4c5b9" stroke-width="1.5"></rect>
+                <text x="262" y="214" font-size="11.5" font-weight="700" fill="#7a2222" text-anchor="middle">Les « bémols » de la loi de 1978</text>
+                <text x="262" y="233" font-size="10.5" fill="#2b2b2b" text-anchor="middle">• Art. 70 : exemption pour coût « injustifiable »</text>
+                <text x="262" y="250" font-size="10.5" fill="#2b2b2b" text-anchor="middle">• Art. 71–72 : immunité des immeubles</text>
+                <text x="262" y="265" font-size="10.5" fill="#2b2b2b" text-anchor="middle">avant 1976 et du transport collectif</text>
+            </g>
+
+            <g class="svg-node" data-index="6">
+                <rect x="425" y="192" width="315" height="96" rx="8" fill="#f7f1e7" stroke="#d4c5b9" stroke-width="1.5"></rect>
+                <text x="582" y="214" font-size="11.5" font-weight="700" fill="#7a2222" text-anchor="middle">Inertie réglementaire post-2004</text>
+                <text x="582" y="233" font-size="10.5" fill="#2b2b2b" text-anchor="middle">• Art. 69 : règlement sur les bâtiments pré-1976</text>
+                <text x="582" y="248" font-size="10.5" fill="#2b2b2b" text-anchor="middle">jamais adopté par le gouvernement</text>
+                <text x="582" y="265" font-size="10.5" fill="#2b2b2b" text-anchor="middle">• 42 stations sur 68 toujours inaccessibles en 2023</text>
+            </g>
+        </svg>
+    </div>
+    <div class="concept-detail-panel">
+        <h5>1966 — L’exclusion inscrite dans le béton dès l’origine</h5>
+        <p>Lors de l’inauguration du métro de Montréal en 1966, l’ensemble du réseau est conçu exclusivement autour d’escaliers fixes et mécaniques. L’absence totale d’ascenseurs érige d’emblée une frontière physique entre usagers valides et personnes à mobilité réduite.</p>
+    </div>
+</aside>
+
+<script>
+(function() {
+    const card = document.getElementById('concept-map-mobilite03-1');
+    if (!card) return;
+    const nodesData = [
+        {
+            title: "1966 — L’exclusion inscrite dans le béton dès l’origine",
+            text: "Lors de l’inauguration du métro de Montréal en 1966, l’ensemble du réseau est conçu exclusivement autour d’escaliers fixes et mécaniques. L’absence totale d’ascenseurs érige d’emblée une frontière physique entre usagers valides et personnes à mobilité réduite."
+        },
+        {
+            title: "1976 – 1978 — Le paradoxe de la Charte et de la station De l’Église",
+            text: "Alors que le Code de construction voit le jour en 1976 et que la Charte des droits et libertés de la personne interdit en 1978 la discrimination fondée sur le handicap, la station De l’Église ouvre la même année sans ascenseur, protégée par des dérogations législatives."
+        },
+        {
+            title: "1980 – 1988 — 25 nouvelles stations inaccessibles en toute légalité",
+            text: "Au cours de la décennie suivant le prolongement de la ligne verte, vingt-cinq stations sont aménagées sur les lignes orange et bleue sans accès universel, représentant 38,4 % des 65 stations existant en 1988."
+        },
+        {
+            title: "2004 – 2007 — Fin des dérogations mais démarrage tardif",
+            text: "Il faut attendre 2004 (un quart de siècle plus tard) pour que l’Assemblée nationale abroge les dérogations de 1978, et 2007 pour l’ouverture des trois premières stations accessibles lors du prolongement vers Laval."
+        },
+        {
+            title: "2023 – 2028 — Un demi-siècle d’attente pour la conformité",
+            text: "En avril 2023, seules 26 stations sur 68 (38,2 % du réseau) sont accessibles, laissant 42 stations à adapter. La station De l’Église ne sera accessible en fauteuil roulant qu’en 2028, cinquante ans après son inauguration."
+        },
+        {
+            title: "Les « bémols » de la loi de 1978 (Articles 70, 71 et 72)",
+            text: "Sous l’influence du lobby des propriétaires immobiliers, la loi de 1978 interdit tout recours pour inaccessibilité des immeubles bâtis avant 1976 et du transport collectif, tout en permettant au gouvernement d’écarter le droit à l’égalité si le coût est jugé « injustifiable »."
+        },
+        {
+            title: "L’inertie réglementaire post-2004 (Article 69 non adopté)",
+            text: "Même après l’abrogation des dérogations en 2004, le règlement prévu à l’article 69 pour imposer des normes d’accessibilité aux immeubles construits avant 1976 n’a jamais été adopté par le gouvernement du Québec."
+        }
+    ];
+    const panel = card.querySelector('.concept-detail-panel');
+    const nodes = card.querySelectorAll('.svg-node');
+    function activate(index, el) {
+        nodes.forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        const item = nodesData[index];
+        if (item && panel) {
+            panel.innerHTML = '<h5>' + item.title + '</h5><p>' + item.text + '</p>';
+        }
+    }
+    nodes.forEach(node => {
+        const idx = parseInt(node.getAttribute('data-index'), 10);
+        node.addEventListener('click', () => activate(idx, node));
+        node.addEventListener('mouseenter', () => activate(idx, node));
+    });
+})();
+</script></div><h2 style="color: #7a2222;" id="section-texte-sub-3">Une loi discriminatoire</h2><p>Que s’est-il passé ? La loi de 1978 prévoyait des dérogations à la charte qui interdisaient aux personnes handicapées d’alléguer discrimination pour inaccessibilité des bâtiments construits avant 1976 (donc non assujettis au Code de construction du Québec adopté cette année-là) et des moyens de transport collectif (<em>Loi assurant l’exercice des droits des personnes handicapées</em>, 1978, art. 71-72). Ces dérogations n’ont été abrogées qu’en 2004, soit un quart de siècle après l’entrée en vigueur de la loi de 1978 (<em>Loi modifiant la Loi assurant l’exercice des droits des personnes handicapées et d’autres dispositions législatives</em>, 2004, art. 49). Pendant ce temps, les transports en commun et les bâtiments ont pu demeurer légalement inaccessibles aux personnes handicapées.</p><p>En octroyant le droit à la pleine égalité aux personnes handicapées, la loi de 1978 garantissait l’égalité d’accès, mais elle donnait en même temps au gouvernement le pouvoir de passer outre à ce droit, notamment s’il estimait que le coût des modifications ne justifiait pas d’assurer l’accessibilité d’un immeuble à ces personnes (<em>Loi assurant l’exercice des droits des personnes handicapées</em>, 1978, art. 70). En 1978, l’Assemblée nationale a donc apporté un « bémol » [sic] au nouveau droit des personnes handicapées. Cette « restriction des possibilités de recours en vertu de la Charte des droits et libertés » aurait été le fruit d’un compromis « avec les différents milieux », « en corollaire de l’obligation des propriétaires d’immeubles ». On en déduit que le lobby des propriétaires a été entendu même si l’article 70 a « été vivement critiqué par certains […] à l’époque » (Assemblée nationale du Québec, 2004). Le bémol apporté aux obligations des organismes de transport en commun est tout aussi révoltant, d’autant plus que le ministre responsable avait paradoxalement déclaré, en déposant son projet de loi en 1978 : « Dorénavant, avec l’adoption d’un tel projet de loi, le transport des personnes handicapées sera assumé par les mécanismes normaux utilisés pour le transport de toute la population » (Assemblée nationale du Québec, 1978). En 2004, le gouvernement a fini par reconnaître « qu’on ne peut justifier de maintenir ces articles-là » (c’est-à-dire les dérogations) (Assemblée nationale du Québec, 2004). Toutes ces restrictions des droits ont perpétué jusqu’à aujourd’hui des pratiques et une mentalité ségrégationnistes. Si toutes les stations de métro des années 1980 ont pu être mises en service légalement malgré la charte, il n’est pas étonnant que d’autres structures discriminatoires aient continué d’apparaître dans le paysage. Comme nous le verrons, il se pratique encore une architecture inaccessible malgré le fait que l’interdiction de la discrimination soit encore pleinement en vigueur.</p><h2 style="color: #7a2222;" id="section-texte-sub-4">Encore des escaliers</h2><p>Parmi les monuments remarquables qui ont été récemment érigés à la gloire du capacitisme, il convient de mentionner le belvédère du parc de l’Île-Bizard (2020), le Biodôme (2020) et le grand escalier de la Place Ville-Marie (2022). Le belvédère n’est qu’un assemblage totalement inaccessible de plateformes et d’escaliers (Ville de Montréal, 2020a).</p>
+                <aside class="article-inline-visuel" data-visuel-rang="3">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1vZ7hMtKc0YlcKr1CCPOOsfDbRVY5ZiwJ" alt="Visuel 3" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 3</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Monumental et glacé, le grand escalier de la Place Ville-Marie incarne une esthétique urbaine où la rampe d’accès reste un pis-aller périlleux. Le capacitisme s’affiche ici sans fard. L’accessibilité ajoutée après coup trahit la norme dominante. Derrière le prestige du centre-ville, cette géométrie rigide rappelle que la sécurité des personnes handicapées passe souvent après l’effet spectaculaire. © Marie-Ève Veilleux.</p></div>
+                    </div>
+                </aside>
+            <div class="article-inline-visuels-pair">
+                <aside class="article-inline-visuel" data-visuel-rang="4">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/15ZSoorp_CrkJirenAGOE4xHNIUPf6C_M" alt="Visuel 4" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 4</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Planté au cœur d’un parc naturel, le belvédère du Bois-de-l’Île-Bizard empile des volées d’escaliers qui condamnent l’accès panoramique. C’est du capacitisme en plein air. L’espace public désigne qui mérite d’être présent. Sous couvert de mise en valeur paysagère, cet assemblage excluant transforme la nature commune en privilège sélectif, réservant l’horizon aux seuls corps jugés conformes. © Ville de Montréal.</p></div>
+                    </div>
+                </aside>
+            
+                <aside class="article-inline-visuel" data-visuel-rang="5">
+                    <div class="article-inline-visuel-media"><img src="https://lh3.googleusercontent.com/d/1Qdre9C5fWFQk5xNYyS0hC7E_cxj5oXLK" alt="Visuel 5" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 5</span>
+                        
+                        <div class="article-inline-visuel-text"><p>Rénové à grands frais, le Biodôme oppose une passerelle aérienne convoitée à un ascenseur clos pour les personnes handicapées. Ce partage inégal cristallise le capacitisme contemporain. Les futurs désirables restent balisés par la validité. Même dans un lieu voué au vivant, la hiérarchie des parcours rappelle que l’inclusion partielle demeure une forme polie de relégation sociale. © Biodôme de Montréal.</p></div>
+                    </div>
+                </aside>
+            </div><p>Aux personnes qui visitent le Biodôme, entièrement rénové, on propose un parcours partiellement accessible : tandis que les personnes handicapées doivent se contenter d’un ascenseur clos pour accéder à la mezzanine, les personnes non handicapées peuvent s’y rendre en empruntant une jolie passerelle surélevée qui traverse la cime des arbres sous la verrière (Ville de Montréal, 2020b). Le grand escalier de la Place Ville-Marie, quant à lui, est bien muni d’une rampe conçue pour être empruntée en fauteuil roulant, mais elle est tout sauf sécuritaire.</p><p>Il faut aussi mentionner un projet à venir de la Ville de Montréal qui, s’il est réalisé conformément aux esquisses publiées, deviendra un énième monument au capacitisme montréalais. Il s’agit d’Espace Rivière, bâtiment faisant office de bibliothèque municipale et de centre communautaire qui verra le jour dans l’arrondissement Rivière-des-Prairies-Pointe-aux-Tremble d’ici quelques années. Comme le Biodôme, Espace Rivière serait traversé par une passerelle interne réservée aux personnes qui n’éprouvent aucune difficulté à gravir des escaliers et inaccessible pour les personnes à mobilité réduite (Design Montréal, 2022). Ailleurs au Québec, l’escalier du sentier des Grands-Domaines sur le promontoire de Sillery est digne de mention (Lachaussée, 2022 ; Renaud, 2022).</p><p>Compte tenu de l’énorme retard accumulé en matière d’accessibilité du réseau ordinaire, la vie de très nombreuses personnes à mobilité réduite reste soumise aux aléas et aux rigidités du transport adapté de la STM. L’accès au métro, encore en grande partie interdit parce que l’État en a décidé ainsi en 1978, aurait donné aux personnes capables de se déplacer seules l’autonomie dont elles ont le droit de jouir à titre de citoyennes. Or, les autorités ont sciemment maintenu la nature d’espace ségrégationniste du métro. C’est dans ce contexte qu’il faut comprendre la création, au début des années 1980, du service ségrégué de transport adapté. Celui-ci répond évidemment à des besoins que le métro ne saurait combler, mais il dénote également le refus implicite de faire du métro un espace inclusif (Parent, 2010).</p><p>La pente à remonter pour rendre accessibles les espaces commerciaux situés dans le cadre bâti antérieur (et même postérieur) à 1976 est, pour sa part, plus vertigineuse que jamais. Les quartiers à échelle humaine que l’on vante tant n’offrent pas la même qualité de vie selon qu’on est ou non en mesure d’entrer dans les commerces et restaurants qui bordent leurs artères et d’y recevoir les mêmes services que le reste de la population (conformément à la charte). En effet, outre la discrimination instaurée par la loi de 1978, le Code de construction prévoit des exceptions pour les bâtiments de petit gabarit, en vertu desquelles les exigences d’accessibilité ne s’appliquent pas aux innombrables bâtisses qui longent les rues commerciales, ce qui compromet la mise en accessibilité d’une part considérable de nos villes. Cette réglementation-là relève des municipalités, qui traînent les pieds depuis longtemps.</p><div class="article-inline-carte" data-carte-pos="2"><style>
+.concept-map-card {
+    background-color: #FDFBF7;
+    border: 1px solid #dfd3c3;
+    border-top: 4px solid #7a2222;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin: 2.25rem 0;
+    box-shadow: 0 4px 14px rgba(43, 43, 43, 0.04);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid #ece3d5;
+    padding-bottom: 0.65rem;
+}
+.concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f5ebe8;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+.concept-map-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1a202c;
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    margin: 0;
+}
+.concept-map-instruction {
+    font-size: 0.82rem;
+    color: #5a6577;
+    margin: 0 0 1rem 0;
+    font-style: italic;
+}
+.concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FEFCF9;
+    border: 1px solid #ebe2d4;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+.concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 640px;
+}
+.svg-node {
+    cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.svg-node:hover {
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.2));
+}
+.svg-node.active rect,
+.svg-node.active circle,
+.svg-node.active polygon {
+    stroke: #7a2222 !important;
+    stroke-width: 2.8px !important;
+}
+.concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border-left: 3px solid #7a2222;
+    border-radius: 0 6px 6px 0;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #2b2b2b;
+    transition: all 0.2s ease;
+}
+.concept-detail-panel h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #7a2222;
+    margin: 0 0 0.3rem 0;
+}
+.concept-detail-panel p {
+    margin: 0;
+}
+</style>
+
+<aside class="concept-map-card" id="concept-map-mobilite03-2" aria-label="Carte conceptuelle interactive : Typologie des monuments au capacitisme">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive 2</span>
+        <h4 class="concept-map-title">Cartographie des « monuments au capacitisme » dans l’espace urbain</h4>
+    </div>
+    <p class="concept-map-instruction">Sélectionnez un pôle architectural ou urbain dans le schéma ci-dessous pour comparer la conception dominante avec ses effets d’exclusion.</p>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme radial des quatre formes de monuments au capacitisme">
+            <line x1="440" y1="170" x2="185" y2="75" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 3"></line>
+            <line x1="440" y1="170" x2="695" y2="75" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 3"></line>
+            <line x1="440" y1="170" x2="185" y2="265" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 3"></line>
+            <line x1="440" y1="170" x2="695" y2="265" stroke="#7a2222" stroke-width="2" stroke-dasharray="5 3"></line>
+
+            <g class="svg-node active" data-index="0">
+                <rect x="315" y="122" width="250" height="96" rx="48" fill="#7a2222" stroke="#5e1a1a" stroke-width="2.5"></rect>
+                <text x="440" y="156" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">HÉGÉMONIE DE L’ESCALIER</text>
+                <text x="440" y="175" font-size="11" fill="#f5ebe8" text-anchor="middle">&amp; Norme du corps valide</text>
+                <text x="440" y="193" font-size="10" fill="#e2d8c8" text-anchor="middle">(Architecture contemporaine et héritée)</text>
+            </g>
+
+            <g class="svg-node" data-index="1">
+                <rect x="25" y="24" width="265" height="98" rx="8" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="42" y="48" font-size="12" font-weight="700" fill="#7a2222">1. Équipements culturels récents</text>
+                <text x="42" y="68" font-size="10.5" fill="#2b2b2b">• Biodôme (2020) : passerelle vs ascenseur clos</text>
+                <text x="42" y="84" font-size="10.5" fill="#2b2b2b">• Belvédère Île-Bizard (2020) : 100 % escaliers</text>
+                <text x="42" y="100" font-size="10.5" fill="#2b2b2b">• Projet Espace Rivière : passerelle réservée</text>
+            </g>
+
+            <g class="svg-node" data-index="2">
+                <rect x="590" y="24" width="265" height="98" rx="8" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="607" y="48" font-size="12" font-weight="700" fill="#7a2222">2. Espaces civiques &amp; belvédères</text>
+                <text x="607" y="68" font-size="10.5" fill="#2b2b2b">• Place Ville-Marie (2022) : rampe non sécuritaire</text>
+                <text x="607" y="84" font-size="10.5" fill="#2b2b2b">• Promontoire de Sillery : escalier monumental</text>
+                <text x="607" y="100" font-size="10.5" fill="#2b2b2b">• Esthétisme architectural primant sur la sécurité</text>
+            </g>
+
+            <g class="svg-node" data-index="3">
+                <rect x="25" y="216" width="265" height="98" rx="8" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="42" y="240" font-size="12" font-weight="700" fill="#7a2222">3. Mobilité &amp; transport ségrégué</text>
+                <text x="42" y="260" font-size="10.5" fill="#2b2b2b">• Réseau ordinaire du métro largement fermé</text>
+                <text x="42" y="276" font-size="10.5" fill="#2b2b2b">• Transport adapté (années 1980) : service</text>
+                <text x="42" y="290" font-size="10.5" fill="#2b2b2b">parallèle rigide limitant la spontanéité</text>
+            </g>
+
+            <g class="svg-node" data-index="4">
+                <rect x="590" y="216" width="265" height="98" rx="8" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="607" y="240" font-size="12" font-weight="700" fill="#7a2222">4. Artères commerciales de quartier</text>
+                <text x="607" y="260" font-size="10.5" fill="#2b2b2b">• Exceptions du Code pour petits gabarits</text>
+                <text x="607" y="276" font-size="10.5" fill="#2b2b2b">• Commerces et restaurants inaccessibles</text>
+                <text x="607" y="290" font-size="10.5" fill="#2b2b2b">• Inaction réglementaire des municipalités</text>
+            </g>
+        </svg>
+    </div>
+    <div class="concept-detail-panel">
+        <h5>Noyau conceptuel — L’hégémonie de l’escalier comme norme spatiale</h5>
+        <p>Comme le souligne Laurence Parent (2010), l’omniprésence de l’escalier dans l’architecture publique n’est pas un simple choix esthétique : elle matérialise une conception capacitiste de l’espace où le corps valide constitue l’unique étalon de mesure.</p>
+    </div>
+</aside>
+
+<script>
+(function() {
+    const card = document.getElementById('concept-map-mobilite03-2');
+    if (!card) return;
+    const nodesData = [
+        {
+            title: "Noyau conceptuel — L’hégémonie de l’escalier comme norme spatiale",
+            text: "Comme le souligne Laurence Parent (2010), l’omniprésence de l’escalier dans l’architecture publique n’est pas un simple choix esthétique : elle matérialise une conception capacitiste de l’espace où le corps valide constitue l’unique étalon de mesure."
+        },
+        {
+            title: "1. Équipements culturels récents : accès différencié ou exclusion totale",
+            text: "Au Biodôme rénové (2020), les personnes handicapées sont reléguées à un ascenseur clos tandis que les personnes valides profitent d’une passerelle panoramique dans la cime des arbres — un modèle reproduit dans les esquisses d’Espace Rivière. Le belvédère de l’Île-Bizard (2020) n’est quant à lui qu’un assemblage d’escaliers."
+        },
+        {
+            title: "2. Espaces civiques et belvédères : l’accessibilité sacrifiée",
+            text: "Le grand escalier de la Place Ville-Marie (2022) comporte une rampe jugée non sécuritaire pour les fauteuils roulants, tandis qu’à Québec, l’escalier du sentier des Grands-Domaines sur le promontoire de Sillery illustre la persistance de cette architecture excluante."
+        },
+        {
+            title: "3. Mobilité urbaine et transport adapté ségrégué",
+            text: "Le maintien de l’inaccessibilité du métro a justifié la création au début des années 1980 d’un service parallèle de transport adapté. Bien qu’utile, ce dispositif palliatif consacre la ségrégation spatiale et prive les citoyennes et citoyens d’une mobilité spontanée."
+        },
+        {
+            title: "4. Artères commerciales de quartier et petits gabarits",
+            text: "Outre les immeubles antérieurs à 1976, le Code de construction exempte les bâtiments de petit gabarit des exigences d’accessibilité. En l’absence d’action réglementaire des municipalités, la majorité des commerces et restaurants de quartier demeurent fermés aux personnes handicapées."
+        }
+    ];
+    const panel = card.querySelector('.concept-detail-panel');
+    const nodes = card.querySelectorAll('.svg-node');
+    function activate(index, el) {
+        nodes.forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        const item = nodesData[index];
+        if (item && panel) {
+            panel.innerHTML = '<h5>' + item.title + '</h5><p>' + item.text + '</p>';
+        }
+    }
+    nodes.forEach(node => {
+        const idx = parseInt(node.getAttribute('data-index'), 10);
+        node.addEventListener('click', () => activate(idx, node));
+        node.addEventListener('mouseenter', () => activate(idx, node));
+    });
+})();
+</script></div><h2 style="color: #7a2222;" id="section-texte-sub-5">Ségrégation institutionnalisée</h2><p>La loi de 1978 et le Code de construction sont à l’origine de cette discrimination qu’on peut qualifier à juste titre de systémique, puisque, en l’occurrence, elle a été instaurée et maintenue par l’État. C’est la preuve, s’il en fallait, du rôle prééminent que joue la politique dans la construction du handicap, c’est-à-dire dans presque tous les cas de figure, le handicap est un choix politique : le choix de la majorité non handicapée (plus petite qu’on ne le croit) d’ignorer les besoins légitimes de la minorité handicapée sur la base de préjugés qui la dévalorisent, et de prendre soin de ses seuls intérêts en brandissant la norme sociale du corps non handicapé. C’est en choisissant de créer des obstacles handicapants ou de ne pas les supprimer qu’on met les corps et les esprits « non conformes » en situation de handicap, qu’on les relègue à un statut de seconde zone, celui de personne handicapée. Ce processus de construction est d’autant plus difficile à saisir et semble d’autant plus éloigné du sens commun que le capacitisme l’invisibilise en naturalisant le handicap sur la base des différences fonctionnelles, qui en seraient la véritable cause, abstraction faite de l’environnement physique et sociopolitique.</p><p>Par ailleurs, la dérogation prévue par la loi de 1978 pour coût des modifications « injustifiable » est révélatrice des fondements capitalistes du capacitisme, notre système économique accordant davantage d’importance aux profits à l’argent qu’aux personnes. Cette mentalité règne aussi bien dans le secteur privé qu’au sein des administrations publiques. Dans ce contexte, tous les moyens sont bons pour maintenir les privilèges, même les moyens franchement incompatibles avec la décence humaine. Entre, dans cette catégorie, la décision de déclarer en quelque sorte nulle et non avenue, pour tout un pan de la société, une disposition essentielle de la loi suprême du Québec. La force d’inertie que produit le capacitisme est telle que la nouvelle obligation de non-discrimination n’a pas pesé très lourd dans la balance : malgré cette mesure progressiste, le statu quo a immédiatement repris ses droits.</p><p>Les conséquences catastrophiques de la loi de 1978 et du Code de construction se font encore sentir. Le gouvernement ayant malencontreusement montré le mauvais exemple, on ne s’étonne plus de la réticence quasi générale à appliquer les principes de l’accessibilité universelle ni de la méconnaissance des dispositions en vigueur. Pire, en adoptant des dérogations et une réglementation discriminatoires, il a repoussé de plusieurs décennies la mise en accessibilité des infrastructures publiques et privées au Québec. Au lieu d’assurer l’exercice des droits des personnes handicapées, il en a garanti le non-respect. Ou plutôt, il a confirmé l’absence de droit, pour ces personnes, de vivre en pleine égalité. Il a normalisé la ségrégation en codifiant le « droit » coutumier de les discriminer, comme si la discrimination était dans l’ordre naturel des choses. Il a accrédité l’idée que la mise en accessibilité est un fardeau financier déraisonnable. Il a cimenté le statut de citoyennes de seconde zone des personnes handicapées. Les monuments au capacitisme sont là pour en témoigner.</p><h2 style="color: #7a2222;" id="section-texte-sub-6">Et maintenant ?</h2><p>Pour transformer le Québec en société inclusive qui fait de l’équité une valeur cardinale, il n’est pas réaliste de s’en remettre à une supposée amélioration « naturelle » de l’accessibilité qui serait dictée par les lois du marché (Régie du bâtiment du Québec [RBQ], 2006). Cette position attentiste ne profite jamais qu’aux intérêts des lobbys en reportant le respect des droits aux calendes grecques. Attendre que chaque entreprise privée fournisse des efforts de manière volontaire est la recette de l’échec. Il serait tout aussi futile de compter sur les modifications épisodiques du Code de construction, qui se produisent beaucoup trop lentement, elles aussi (RBQ, 2022).</p><p>Sur le terrain, on constate que beaucoup d’individus sont ouverts au changement, voire déterminés à améliorer le quotidien des personnes handicapées. Mais leur bonne volonté se heurte souvent aux obstacles systémiques que nous avons évoqués. Que faire ? Il faut garantir dès maintenant les droits fondamentaux au moyen d’une loi sur l’accessibilité universelle assortie de cibles contraignantes et de pénalités dissuasives ainsi que d’un cadre réglementaire efficace et de solides mécanismes de mise en œuvre, comme il en existe dans d’autres provinces et pays, dont l’Ontario, le Manitoba, le Canada au palier fédéral et les États-Unis. Sans quoi, on pourra difficilement lutter contre la discrimination. Or aucune loi n’est actuellement sur la table à Québec. Le règlement sur les catégories d’immeubles construits avant 1976 à rendre accessibles et les normes d’accessibilité à respecter, dont l’adoption était prévue par la Loi assurant l’exercice des droits des personnes handicapées en vue de leur intégration scolaire, professionnelle et sociale, n’a jamais vu le jour (<em>Loi assurant l’exercice des droits des personnes handicapées en vue de leur intégration scolaire, professionnelle et sociale</em>, 2004, art. 69). Les autorités semblent surtout miser sur des solutions ponctuelles qui prennent la forme d’aides financières pour améliorer l’accessibilité des bâtiments. Ces programmes bureaucratiques sont sous-financés et peu performants (Société d’habitation du Québec [SHQ], 2020 ; Ville de Montréal, 2018 ; Ville de Montréal, communication personnelle, novembre 2022). Le respect des droits des gens demeure donc tributaire du bon vouloir des propriétaires et des locataires, qui ont toute latitude pour maintenir la ségrégation interdite. Les interminables procédures de traitement des plaintes déposées devant la Commission des droits de la personne et des droits de la jeunesse n’aboutissent jamais qu’à des règlements au cas par cas, alors qu’il est nécessaire d’opérer des changements systémiques radicaux (Commission des droits de la personne et des droits de la jeunesse [CDPDJ], 2021). L’émancipation de tout un groupe social marginalisé depuis longtemps exige davantage que quelques accommodements occasionnels.</p><div class="article-inline-carte" data-carte-pos="3"><style>
+.concept-map-card {
+    background-color: #FDFBF7;
+    border: 1px solid #dfd3c3;
+    border-top: 4px solid #7a2222;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin: 2.25rem 0;
+    box-shadow: 0 4px 14px rgba(43, 43, 43, 0.04);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.concept-map-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid #ece3d5;
+    padding-bottom: 0.65rem;
+}
+.concept-map-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a2222;
+    background-color: #f5ebe8;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+.concept-map-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1a202c;
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    margin: 0;
+}
+.concept-map-instruction {
+    font-size: 0.82rem;
+    color: #5a6577;
+    margin: 0 0 1rem 0;
+    font-style: italic;
+}
+.concept-svg-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FEFCF9;
+    border: 1px solid #ebe2d4;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+.concept-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 640px;
+}
+.svg-node {
+    cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.svg-node:hover {
+    filter: drop-shadow(0 3px 6px rgba(122, 34, 34, 0.2));
+}
+.svg-node.active rect,
+.svg-node.active circle,
+.svg-node.active polygon {
+    stroke: #7a2222 !important;
+    stroke-width: 2.8px !important;
+}
+.concept-detail-panel {
+    margin-top: 1rem;
+    background-color: #FAF6EF;
+    border-left: 3px solid #7a2222;
+    border-radius: 0 6px 6px 0;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #2b2b2b;
+    transition: all 0.2s ease;
+}
+.concept-detail-panel h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #7a2222;
+    margin: 0 0 0.3rem 0;
+}
+.concept-detail-panel p {
+    margin: 0;
+}
+</style>
+
+<aside class="concept-map-card" id="concept-map-mobilite03-3" aria-label="Carte conceptuelle interactive : Du statu quo ségrégationniste à la transition anticapacitiste">
+    <div class="concept-map-header">
+        <span class="concept-map-badge">Carte conceptuelle interactive 3</span>
+        <h4 class="concept-map-title">De la ségrégation institutionnalisée à la transition anticapacitiste</h4>
+    </div>
+    <p class="concept-map-instruction">Cliquez sur les composantes des deux paradigmes (à gauche : blocages actuels ; à droite : leviers de transformation) pour examiner les mécanismes en jeu.</p>
+    <div class="concept-svg-wrapper">
+        <svg viewBox="0 0 880 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparaison interactive entre le système capacitaire actuel et la société anticapacitiste">
+            <defs>
+                <marker id="arrowBordeaux-m03-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2222"></path>
+                </marker>
+                <marker id="arrowSlate-m03-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a5568"></path>
+                </marker>
+            </defs>
+
+            <rect x="20" y="14" width="390" height="315" rx="10" fill="#f7f1e7" stroke="#d4c5b9" stroke-width="1.5"></rect>
+            <text x="215" y="40" font-size="12.5" font-weight="700" fill="#7a2222" text-anchor="middle">PARADIGME SÉGRÉGATIONNISTE (STATU QUO)</text>
+
+            <g class="svg-node active" data-index="0">
+                <rect x="42" y="58" width="346" height="52" rx="6" fill="#FAF6EF" stroke="#7a2222" stroke-width="2.5"></rect>
+                <text x="215" y="80" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">1. Naturalisation du handicap &amp; logique marchande</text>
+                <text x="215" y="97" font-size="10.2" fill="#4a5568" text-anchor="middle">Le handicap attribué au corps ; l’accessibilité vue comme un coût</text>
+            </g>
+
+            <line x1="215" y1="110" x2="215" y2="128" stroke="#7a2222" stroke-width="1.8" marker-end="url(#arrowBordeaux-m03-3)"></line>
+
+            <g class="svg-node" data-index="1">
+                <rect x="42" y="132" width="346" height="52" rx="6" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="215" y="154" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">2. Volontarisme &amp; subventions sous-utilisées</text>
+                <text x="215" y="171" font-size="10.2" fill="#4a5568" text-anchor="middle">PAAC (7 demandes/an 1) ; bon vouloir des propriétaires</text>
+            </g>
+
+            <line x1="215" y1="184" x2="215" y2="202" stroke="#7a2222" stroke-width="1.8" marker-end="url(#arrowBordeaux-m03-3)"></line>
+
+            <g class="svg-node" data-index="2">
+                <rect x="42" y="206" width="346" height="52" rx="6" fill="#FAF6EF" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="215" y="228" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">3. Judiciarisation individuelle (CDPDJ)</text>
+                <text x="215" y="245" font-size="10.2" fill="#4a5568" text-anchor="middle">38 % des dossiers liés au handicap ; règlements au cas par cas</text>
+            </g>
+
+            <text x="215" y="292" font-size="11" font-weight="700" fill="#7a2222" text-anchor="middle">→ Résultat : Citoyenneté de seconde zone</text>
+
+            <line x1="416" y1="172" x2="462" y2="172" stroke="#7a2222" stroke-width="3" marker-end="url(#arrowBordeaux-m03-3)"></line>
+
+            <rect x="470" y="14" width="390" height="315" rx="10" fill="#f2f5f2" stroke="#c6d4c6" stroke-width="1.5"></rect>
+            <text x="665" y="40" font-size="12.5" font-weight="700" fill="#22543d" text-anchor="middle">TRANSITION ANTICAPACITISTE (SOLUTIONS)</text>
+
+            <g class="svg-node" data-index="3">
+                <rect x="492" y="58" width="346" height="52" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="665" y="80" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">1. Loi contraignante sur l’accessibilité universelle</text>
+                <text x="665" y="97" font-size="10.2" fill="#4a5568" text-anchor="middle">Cibles obligatoires, pénalités dissuasives (modèles ON, MB, CAN)</text>
+            </g>
+
+            <line x1="665" y1="110" x2="665" y2="128" stroke="#22543d" stroke-width="1.8" marker-end="url(#arrowSlate-m03-3)"></line>
+
+            <g class="svg-node" data-index="4">
+                <rect x="492" y="132" width="346" height="52" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="665" y="154" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">2. Resserrement réglementaire municipal</text>
+                <text x="665" y="171" font-size="10.2" fill="#4a5568" text-anchor="middle">Révision du règlement 11-018 et Charte montréalaise (2021)</text>
+            </g>
+
+            <line x1="665" y1="184" x2="665" y2="202" stroke="#22543d" stroke-width="1.8" marker-end="url(#arrowSlate-m03-3)"></line>
+
+            <g class="svg-node" data-index="5">
+                <rect x="492" y="206" width="346" height="52" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"></rect>
+                <text x="665" y="228" font-size="11.5" font-weight="700" fill="#1a202c" text-anchor="middle">3. Financement adéquat &amp; volonté politique</text>
+                <text x="665" y="245" font-size="10.2" fill="#4a5568" text-anchor="middle">Accélération STM, respect de la Convention ONU et de la Charte</text>
+            </g>
+
+            <text x="665" y="292" font-size="11" font-weight="700" fill="#22543d" text-anchor="middle">→ Résultat : Pleine égalité, liberté et autonomie</text>
+        </svg>
+    </div>
+    <div class="concept-detail-panel">
+        <h5>Naturalisation du handicap et logique capitaliste</h5>
+        <p>Le capacitisme masque sa dimension politique en attribuant l’exclusion aux incapacités individuelles plutôt qu’à l’aménagement de l’environnement. En subordonnant les droits fondamentaux à la rentabilité financière, l’État et le marché pérennisent l’exclusion.</p>
+    </div>
+</aside>
+
+<script>
+(function() {
+    const card = document.getElementById('concept-map-mobilite03-3');
+    if (!card) return;
+    const nodesData = [
+        {
+            title: "Naturalisation du handicap et logique capitaliste",
+            text: "Le capacitisme masque sa dimension politique en attribuant l’exclusion aux incapacités individuelles plutôt qu’à l’aménagement de l’environnement. En subordonnant les droits fondamentaux à la rentabilité financière, l’État et le marché pérennisent l’exclusion."
+        },
+        {
+            title: "L’échec du volontarisme et des programmes sous-financés",
+            text: "S’en remettre aux lois du marché ou à des subventions ponctuelles est inefficace : à Montréal, le Programme d’aide à l’accessibilité des commerces (PAAC) n’a accueilli que 7 demandes lors de sa première année (50 586,75 $ versés sur un budget de 1,6 M$)."
+        },
+        {
+            title: "Les limites des recours individuels devant la CDPDJ",
+            text: "Bien que le motif « handicap » représente 38 % des dossiers de la Commission des droits de la personne et des droits de la jeunesse (2020-2021), les plaintes n’aboutissent qu’à des règlements longs et au cas par cas, sans transformation systémique."
+        },
+        {
+            title: "Adopter une loi contraignante sur l’accessibilité universelle",
+            text: "À l’instar de l’Ontario, du Manitoba, du palier fédéral canadien et des États-Unis, le Québec doit légiférer en imposant des cibles obligatoires, des échéanciers fermes, des mécanismes de mise en œuvre rigoureux et des pénalités dissuasives."
+        },
+        {
+            title: "Resserrement réglementaire municipal et passage aux actes",
+            text: "Les municipalités peuvent dépasser le strict minimum du Code de construction provincial. Montréal a amorcé la révision de son règlement 11-018 et inscrit la lutte contre le capacitisme dans sa Charte en 2021 : elle doit désormais dépasser le stade de la simple « prise de conscience »."
+        },
+        {
+            title: "Financement adéquat et primauté des droits humains",
+            text: "Garantir la pleine égalité exige de financer adéquatement l’adaptation du réseau de la STM et du cadre bâti, tout en respectant pleinement la Charte québécoise et la Convention de l’ONU relative aux droits des personnes handicapées."
+        }
+    ];
+    const panel = card.querySelector('.concept-detail-panel');
+    const nodes = card.querySelectorAll('.svg-node');
+    function activate(index, el) {
+        nodes.forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        const item = nodesData[index];
+        if (item && panel) {
+            panel.innerHTML = '<h5>' + item.title + '</h5><p>' + item.text + '</p>';
+        }
+    }
+    nodes.forEach(node => {
+        const idx = parseInt(node.getAttribute('data-index'), 10);
+        node.addEventListener('click', () => activate(idx, node));
+        node.addEventListener('mouseenter', () => activate(idx, node));
+    });
+})();
+</script></div><p>Heureusement, ce tableau immobiliste n’est pas complètement sombre. On a vu ci-dessus que la STM augmente graduellement le nombre de stations de métro accessibles (avec les maigres subsides que lui consentent les gouvernements) ; il faut accélérer la cadence. Par ailleurs, la Ville de Montréal a entrepris la révision de son propre règlement de construction (Cabinet de la mairesse et du comité exécutif de la Ville de Montréal, communication personnelle, 13 juin 2022). Il s’agit d’une initiative à saluer et à suivre de près pour s’assurer qu’elle se traduira par un resserrement important des obligations d’accessibilité. Les municipalités n’ont pas à s’en tenir au strict minimum prévu par un Code de construction timide et désuet. Bien qu’il soit peu probable que les pouvoirs publics mettent à nouveau un odieux bémol aux droits fondamentaux des personnes handicapées, la vigilance sera de mise lors des consultations, mais l’accessibilité architecturale n’est qu’une partie de l’équation.</p><p>À cet égard, rappelons qu’en 2021, la Ville de Montréal a ajouté dans la Charte montréalaise des droits et responsabilités l’engagement à lutter contre le capacitisme. Les groupes de défense des droits des personnes handicapées vont-ils se sentir moins seuls dans leur combat acharné pour la dignité ? Il ne reste plus à la Ville qu’à passer de la parole aux actes. Cependant, selon un récent diagnostic organisationnel, elle n’en est qu’au niveau de la « prise de conscience » pour ce qui est de l’intégration de l’accessibilité universelle dans ses façons de faire.</p><p>Le gouvernement du Québec doit lui aussi faire passer les droits humains des personnes handicapées au premier plan afin qu’elles jouissent enfin de la pleine égalité. Pour cela, il doit dépasser les politiques qui s’en tiennent à des généralités (Office des personnes handicapées du Québec [OPHQ], 2009). Il doit cesser de nous ignorer, prendre au sérieux la Convention relative aux droits des personnes handicapées, faire respecter la Charte des droits et libertés de la personne et légiférer en conséquence. Il est possible de garantir la participation sociale, économique et politique du plus grand nombre en tournant le dos une fois pour toutes aux pratiques oppressives qui favorisent le handicap et l’exclusion.</p><h1 style="color: #7a2222;" id="section-texte-sub-7">Conclusion</h1><p>L’État québécois a été et continue d’être un des principaux acteurs de la vaste entreprise de construction du handicap entamée il y a plusieurs décennies au Québec. La loi de 1978 était une arme à double tranchant qui a laissé de profondes séquelles systémiques. L’exemple venait de haut, et les villes ainsi que le secteur privé ne sont pas en reste en matière de promotion de l’exclusion. Des monuments au capacitisme continuent de se matérialiser ou menacent de sortir de terre. Le Québec a commencé à se constituer il y a bien longtemps une grosse collection de ces monuments qu’il est contreproductif de persister à enrichir.</p><p>L’urgence réside dans la lutte concertée contre l’oppression que constitue le handicap, afin de donner à toutes et à tous davantage de liberté, d’autonomie et de contrôle sur leur existence. Nous avons vu qu’il existe des solutions pour garantir le droit à l’accessibilité qui découle de la Charte. Il faut maintenant légiférer et financer adéquatement la transition vers l’inclusion. Il est temps de faire des choix politiques en faveur des droits de la personne et du bien commun. Il est plus que temps de changer de direction et de s’atteler résolument à la construction d’une société équitable, inclusive et, surtout, anticapacitiste.</p>
+                <aside class="article-inline-visuel" data-visuel-rang="6">
+                    <div class="article-inline-visuel-media"><img src="https://mobile-img.lpcdn.ca/lpca/924x/r3996/a69e5f94e31e3df7b6856c9ffd6703fd.jpeg" alt="Visuel 6" loading="lazy" data-modal-bound="true" class="clickable-article-img" role="button" tabindex="0" title="Cliquer pour agrandir l’image"></div>
+                    <div class="article-inline-visuel-content">
+                        <span class="article-inline-visuel-kicker">Visuel 6</span>
+                        
+                        <div class="article-inline-visuel-text"><p>« Jérôme Saunier, qui se déplace en fauteuil roulant, estime que l’accessibilité universelle devrait être un enjeu de premier plan à Montréal. S’il salue les efforts d’élus locaux, le résidant de Verdun dénonce un manque de réflexion lors de la conception du mobilier urbain.</p><p>Jérôme Saunier reconnaît les efforts de l’arrondissement et de la SDC Wellington, qui a réservé des places de stationnement aux personnes à mobilité réduite, à diverses intersections. Des rampes d’accès au trottoir ont aussi été installées, pour éviter aux personnes en fauteuil roulant d’aller jusqu’au bout du trottoir pour monter dessus. » <a href="https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://www.lapresse.ca/actualites/2021-07-30/accessibilite-universelle/encore-du-chemin-a-faire-selon-un-residant-de-verdun.php')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p></div>
+                    </div>
+                </aside>
+            <h4 style="color: #000000;">Références</h4><p>Assemblée nationale du Québec. (1978, 1er juin). <em>Journal des débats</em> (31e législature, 3e session, vol. 20, no 42).</p><p>Assemblée nationale du Québec. (2004, 2 décembre). <em>Journal des débats de la Commission permanente des affaires sociales : Étude détaillée du projet de loi n° 56 — Loi modifiant la Loi assurant l’exercice des droits des personnes handicapées et d’autres dispositions législatives</em> (vol. 38, no 88).</p><p>Commission des droits de la personne et des droits de la jeunesse. (2021). <em>Rapport d’activités et de gestion 2020-2021</em>.</p><p>Design Montréal. (2022, 8 décembre). <em>Conception d’Espace Rivière dans le quartier de Rivière-des-Prairies : Concours d’architecture pluridisciplinaire</em>. [https://bit.ly/42ZpItn]<a href="https://bit.ly/42ZpItn" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://bit.ly/42ZpItn)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://bit.ly/42ZpItn')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Lachaussée, C. (2022, 21 octobre). <em>Le sentier des Grands-Domaines-de-Sillery accessible avant son ouverture officielle</em>. Radio-Canada. [https://tinyurl.com/yvmvjxj8]<a href="https://tinyurl.com/yvmvjxj8" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/yvmvjxj8)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/yvmvjxj8')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p><em>Liste des stations du métro de Montréal</em>. (s. d.). Dans <em>Wikipédia</em>. [https://tinyurl.com/y5mc6nes]<a href="https://tinyurl.com/y5mc6nes" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/y5mc6nes)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/y5mc6nes')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p><em>Loi assurant l’exercice des droits des personnes handicapées</em>, LQ 1978, c. 7.</p><p><em>Loi assurant l’exercice des droits des personnes handicapées en vue de leur intégration scolaire, professionnelle et sociale</em>, RLRQ c. E-20.1.</p><p><em>Loi modifiant la Loi assurant l’exercice des droits des personnes handicapées et d’autres dispositions législatives</em>, LQ 2004, c. 31.</p><p>Office des personnes handicapées du Québec. (2009). <em>À part entière : pour un véritable exercice du droit à l’égalité. Politique gouvernementale pour accroître la participation sociale des personnes handicapées</em>.</p><p>Parent, L. (2010). <em>Je me souviens : The hegemony of stairs in the Montréal Metro</em> [Mémoire de maîtrise, York University].</p><p>Régie du bâtiment du Québec. (2006). <em>Pour une meilleure accessibilité : Rapport du ministre du Travail sur l’accessibilité aux personnes handicapées de bâtiments à caractère public construits avant décembre 1976</em>.</p><p>Régie du bâtiment du Québec. (2022, 12 janvier). <em>Entrée en vigueur du nouveau chapitre Bâtiment du Code de construction</em>. [https://tinyurl.com/5fstu4dk]<a href="https://tinyurl.com/5fstu4dk" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/5fstu4dk)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/5fstu4dk')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Renaud, P. (2022, 6 juin). Le sentier de la charcotte de Sillery bientôt prêt. <em>Le Devoir</em>. [https://tinyurl.com/mw9ms3ff]<a href="https://tinyurl.com/mw9ms3ff" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/mw9ms3ff)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/mw9ms3ff')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Société d’habitation du Québec. (2020, août). <em>Demandes de renseignements particuliers de l’opposition officielle : Commission de l’aménagement du territoire, étude des crédits 2020-2021</em>.</p><p>Société de transport de Montréal. (2022, 7 septembre). <em>Séance du conseil d’administration du 7 septembre 2022</em> [Vidéo]. [https://tinyurl.com/3yxw6m6v]<a href="https://tinyurl.com/3yxw6m6v" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/3yxw6m6v)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/3yxw6m6v')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Ville de Montréal. (2018). <em>Bilan de l’an 1 du Programme d’aide à l’accessibilité des commerces (PAAC) : Période d’avril 2017 à avril 2018</em>.</p><p>Ville de Montréal. (2020a, 23 novembre). <em>Commission sur les finances et l’administration</em> [Vidéo]. YouTube. [https://www.youtube.com/live/Li8ZY5upvgg?t=44:53]<a href="https://www.youtube.com/live/Li8ZY5upvgg?t=44:53" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://www.youtube.com/live/Li8ZY5upvgg?t=44:53)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://www.youtube.com/live/Li8ZY5upvgg?t=44:53')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p><p>Ville de Montréal. (2020b, 24 novembre). <em>Commission sur les finances et l’administration</em> [Vidéo]. [https://tinyurl.com/5n83kvkz]<a href="https://tinyurl.com/5n83kvkz" target="_blank" rel="noopener noreferrer" class="external-link-icon" title="Ouvrir le lien externe (https://tinyurl.com/5n83kvkz)" aria-label="Lien externe" onclick="sendLog('Clic lien externe', 'https://tinyurl.com/5n83kvkz')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></p></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            Conception et réalisation : Photo|Société + Pierre Fraser (PhD) - <span id="footer-timestamp">décembre 2026</span>
+        </footer>
+    </div>
+
+    <!-- Modal Universel (PDF / Vidéo) -->
+    <div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Titre de la fenêtre</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Proposition d'Article / Projet -->
+    <div class="modal-overlay" id="proposalModal" onclick="closeProposalModalOnOutside(event)" style="display: none;">
+        <div class="modal-container" style="max-width: 800px; height: auto;">
+            <div class="modal-header">
+                <h3 id="proposalModalTitle">Proposer une captation ou un article / Nous faire part d'un commentaire</h3>
+                <button class="modal-close" onclick="closeProposalModal()">×</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; overflow-y: auto;">
+                <form id="proposalForm" onsubmit="submitProposal(event)" style="display: flex; flex-direction: column; gap: 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <input type="hidden" id="propCategory" value="article">
+                    <div>
+                        <label for="propName" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre nom</label>
+                        <input type="text" id="propName" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propEmail" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Votre courriel</label>
+                        <input type="email" id="propEmail" required="" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propTitle" id="propTitleLabel" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Que désirez-vous nous communiquer ?</label>
+                        <input type="text" id="propTitle" required="" placeholder="Ex: Analyse de l'accessibilité urbaine..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff;">
+                    </div>
+                    <div>
+                        <label for="propDesc" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #7a2222;">Description ou résumé</label>
+                        <textarea id="propDesc" rows="4" required="" placeholder="Décrivez votre proposition en quelques lignes..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: #7a2222; color: #fff; border: none; padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#5e1a1a'" onmouseout="this.style.backgroundColor='#7a2222'">Envoyer la proposition</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+<script>const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsWWx6rfNttj2ydWQ_qx5UJfjoQZ3PXKbGN2m4gdJV9oBbBX4-cO19FJEV8bc7ZZY/exec";
+let CURRENT_ARTICLE_VIDEOS = [];
+let SLIDER_START_INDEX = 0;
+let ACTIVE_VIDEO_INDEX = 0;
+function sendLog(type, target) {
+    if (!GOOGLE_SCRIPT_URL) return;
+    fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, target: target }) }).catch(function() {});
+}
+function extractDriveFileId(url) {
+    if (!url || typeof url !== "string") return "";
+    var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : "";
+}
+function formatDriveImageUrl(url) {
+    var id = extractDriveFileId(url);
+    return id ? ("https://lh3.googleusercontent.com/d/" + id) : (url ? String(url).trim() : "");
+}
+function formatDriveVideoEmbedUrl(url, autoplay) {
+    if (!url) return "";
+    var trimmed = String(url).trim();
+    var id = extractDriveFileId(trimmed);
+    if (id) return "https://drive.google.com/file/d/" + id + "/preview" + (autoplay ? "?autoplay=1" : "");
+    var yt = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) return "https://www.youtube.com/embed/" + yt[1] + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+    var vim = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vim) return "https://player.vimeo.com/video/" + vim[1] + (autoplay ? "?autoplay=1" : "");
+    return trimmed;
+}
+function isDirectVideoFile(url) {
+    return !!url && /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url).trim());
+}
+function getField(row, fieldName) {
+    if (!row || typeof row !== "object") return "";
+    if (row[fieldName] !== undefined && row[fieldName] !== null) return String(row[fieldName]).trim();
+    var target = fieldName.trim().toLowerCase();
+    var key = Object.keys(row).find(function(k) { return k.trim().toLowerCase() === target; });
+    return (key && row[key] !== undefined && row[key] !== null) ? String(row[key]).trim() : "";
+}
+function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+function playInlineArticleVideo(overlayEl) {
+    var wrapper = overlayEl.parentElement;
+    if (!wrapper) return;
+    var rawVideoUrl = wrapper.getAttribute("data-video-url") || "";
+    var posterUrl = wrapper.getAttribute("data-poster-url") || "";
+    if (!rawVideoUrl) return;
+    if (isDirectVideoFile(rawVideoUrl)) {
+        wrapper.innerHTML = '<video controls autoplay playsinline ' + (posterUrl ? 'poster="' + escapeHtml(posterUrl) + '"' : '') + ' src="' + escapeHtml(rawVideoUrl) + '"></video>';
+    } else {
+        wrapper.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, true)) + '" title="Lecteur vidéo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    }
+    sendLog("Lecture vidéo intégrée (Statique)", rawVideoUrl);
+}
+function getVisibleThumbCount() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 960) return 2;
+    return 3;
+}
+function renderVideoSlider() {
+    var trackEl = document.getElementById("video-slider-track");
+    var prevBtn = document.getElementById("slider-prev-btn");
+    var nextBtn = document.getElementById("slider-next-btn");
+    if (!trackEl || CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    if (SLIDER_START_INDEX > maxStart) SLIDER_START_INDEX = maxStart;
+    if (SLIDER_START_INDEX < 0) SLIDER_START_INDEX = 0;
+    trackEl.innerHTML = CURRENT_ARTICLE_VIDEOS.map(function(vid, realIndex) {
+        var isVisible = realIndex >= SLIDER_START_INDEX && realIndex < SLIDER_START_INDEX + visibleCount;
+        var isActive = realIndex === ACTIVE_VIDEO_INDEX;
+        var vTitle = getField(vid, "Titre") || ("Capsule " + (realIndex + 1));
+        var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+        var rankLabel = getField(vid, "Rang") || String(realIndex + 1);
+        return '<div class="video-thumb-card ' + (isActive ? "active" : "") + '" style="' + (isVisible ? "" : "display: none;") + '" role="button" tabindex="' + (isVisible ? "0" : "-1") + '" onclick="selectVideo(' + realIndex + ', true)">' +
+            '<div class="video-thumb-media">' + (vThumb ? '<img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '">' : '') +
+            '<div class="video-play-badge"><div class="video-play-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div></div>' +
+            '<div class="video-thumb-caption"><span class="video-thumb-rank">Capsule ' + escapeHtml(rankLabel) + '</span><div class="video-thumb-title">' + escapeHtml(vTitle) + '</div></div></div>';
+    }).join("");
+    if (prevBtn) prevBtn.disabled = SLIDER_START_INDEX === 0;
+    if (nextBtn) nextBtn.disabled = SLIDER_START_INDEX >= maxStart;
+}
+function slideVideos(direction) {
+    if (CURRENT_ARTICLE_VIDEOS.length === 0) return;
+    var visibleCount = getVisibleThumbCount();
+    var maxStart = Math.max(0, CURRENT_ARTICLE_VIDEOS.length - visibleCount);
+    SLIDER_START_INDEX = Math.min(maxStart, Math.max(0, SLIDER_START_INDEX + direction));
+    renderVideoSlider();
+}
+function selectVideo(index, autoplay) {
+    if (!CURRENT_ARTICLE_VIDEOS[index]) return;
+    ACTIVE_VIDEO_INDEX = index;
+    var vid = CURRENT_ARTICLE_VIDEOS[index];
+    var playerContainer = document.getElementById("main-video-player");
+    var infoContainer = document.getElementById("main-video-info");
+    var rawVideoUrl = getField(vid, "Vidéo");
+    var vTitle = getField(vid, "Titre") || ("Capsule " + (index + 1));
+    var vSubtitle = getField(vid, "Sous-titre");
+    var vQuestion = getField(vid, "Question");
+    var vSummary = getField(vid, "Résumé");
+    var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
+    if (playerContainer) {
+        if (!autoplay && vThumb && rawVideoUrl) {
+            playerContainer.innerHTML = '<div class="inline-video-poster-overlay" style="position:relative;width:100%;height:100%;" role="button" tabindex="0" onclick="selectVideo(' + index + ', true)"><img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '"><div class="inline-video-poster-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div>';
+        } else if (isDirectVideoFile(rawVideoUrl)) {
+            playerContainer.innerHTML = '<video controls ' + (autoplay ? "autoplay " : "") + 'playsinline src="' + escapeHtml(rawVideoUrl) + '"></video>';
+        } else if (rawVideoUrl) {
+            playerContainer.innerHTML = '<iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(rawVideoUrl, autoplay)) + '" title="' + escapeHtml(vTitle) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        }
+    }
+    if (infoContainer) {
+        infoContainer.innerHTML = '<h3 class="video-info-title">' + escapeHtml(vTitle) + '</h3>' +
+            (vSubtitle ? '<div class="video-info-subtitle">' + escapeHtml(vSubtitle) + '</div>' : '') +
+            (vQuestion ? '<div class="video-info-question"><strong>Question :</strong> « ' + escapeHtml(vQuestion) + ' »</div>' : '') +
+            (vSummary ? '<div class="video-info-summary"><strong>Résumé :</strong> ' + escapeHtml(vSummary) + '</div>' : '');
+    }
+    syncVideoShowcaseHeight();
+    renderVideoSlider();
+    if (autoplay) sendLog("Lecture capsule vidéo (Statique)", vTitle);
+}
+function syncVideoShowcaseHeight() {
+    var playerBox = document.getElementById("main-video-player");
+    var infoBox = document.getElementById("main-video-info");
+    if (!playerBox || !infoBox) return;
+    if (window.innerWidth <= 960) { infoBox.style.height = "auto"; infoBox.style.maxHeight = "420px"; return; }
+    var h = playerBox.getBoundingClientRect().height;
+    if (h > 0) { infoBox.style.height = Math.round(h) + "px"; infoBox.style.maxHeight = Math.round(h) + "px"; }
+}
+function toggleAbstractText(btn) {
+    var card = btn.parentElement;
+    var textEl = card.querySelector(".abstract-text-content");
+    if (!textEl) return;
+    var isCollapsed = textEl.getAttribute("data-state") === "collapsed";
+    if (isCollapsed) { textEl.innerHTML = textEl.getAttribute("data-full"); textEl.setAttribute("data-state", "expanded"); btn.textContent = btn.getAttribute("data-less"); }
+    else { textEl.innerHTML = textEl.getAttribute("data-short"); textEl.setAttribute("data-state", "collapsed"); btn.textContent = btn.getAttribute("data-more"); }
+}
+function toggleFloatingMenu(e) { if (e) e.stopPropagation(); closePageNav(); var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closeFloatingMenu() { var p = document.getElementById("floatingMenuPanel"); var b = document.getElementById("floatingMenuToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function togglePageNav(e) { if (e) e.stopPropagation(); closeFloatingMenu(); var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); var open = !p.classList.contains("open"); p.classList.toggle("open", open); if (b) b.setAttribute("aria-expanded", open ? "true" : "false"); }
+function closePageNav() { var p = document.getElementById("pageNavPanel"); var b = document.getElementById("pageNavToggle"); if (p) p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); }
+function openProposalModal(e) { if (e) e.preventDefault(); closeFloatingMenu(); closePageNav(); var m = document.getElementById("proposalModal"); if (m) { m.style.display = "flex"; document.body.style.overflow = "hidden"; } }
+function openImageModal(src, caption) { var m = document.getElementById("mediaModal"); var b = document.getElementById("modalBodyContent"); if (!m || !b) return; b.innerHTML = '<div style="text-align:center;"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(caption || "") + '" style="max-width:100%;max-height:78vh;border-radius:6px;">' + (caption ? '<p style="margin-top:0.75rem;color:#2b2b2b;font-size:0.9rem;">' + escapeHtml(caption) + '</p>' : '') + '</div>'; m.style.display = "flex"; document.body.style.overflow = "hidden"; }
+function openVideoModal(url, title) { var m = document.getElementById("mediaModal"); var b = document.getElementById("modalBodyContent"); if (!m || !b) return; var content = isDirectVideoFile(url) ? '<video controls autoplay playsinline src="' + escapeHtml(url) + '" style="width:100%;max-height:78vh;border-radius:6px;"></video>' : '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;"><iframe src="' + escapeHtml(formatDriveVideoEmbedUrl(url, true)) + '" title="' + escapeHtml(title || "Vidéo") + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'; b.innerHTML = content + (title ? '<p style="margin-top:0.75rem;color:#2b2b2b;font-size:0.9rem;font-weight:600;">' + escapeHtml(title) + '</p>' : ''); m.style.display = "flex"; document.body.style.overflow = "hidden"; }
+function openModal(htmlOrUrl, title) { var m = document.getElementById("mediaModal"); var b = document.getElementById("modalBodyContent"); if (!m || !b) return; if (typeof htmlOrUrl === "string" && /^https?:///i.test(htmlOrUrl.trim())) { if (/.(jpg|jpeg|png|gif|webp|svg)(?.*)?$/i.test(htmlOrUrl.trim()) || htmlOrUrl.indexOf("lh3.googleusercontent.com") !== -1) { openImageModal(htmlOrUrl.trim(), title); return; } openVideoModal(htmlOrUrl.trim(), title); return; } b.innerHTML = (title ? '<h3 style="margin-bottom:0.75rem;color:#7a2222;">' + escapeHtml(title) + '</h3>' : '') + (htmlOrUrl || ""); m.style.display = "flex"; document.body.style.overflow = "hidden"; }
+function closeModal() { var m = document.getElementById("mediaModal"); if (m) m.style.display = "none"; var b = document.getElementById("modalBodyContent"); if (b) b.innerHTML = ""; document.body.style.overflow = "auto"; }
+function closeModalOnOutside(e) { if (e.target === document.getElementById("mediaModal")) closeModal(); }
+function closeProposalModal() { var m = document.getElementById("proposalModal"); if (m) m.style.display = "none"; document.body.style.overflow = "auto"; }
+function closeProposalModalOnOutside(e) { if (e.target === document.getElementById("proposalModal")) closeProposalModal(); }
+function submitProposal(e) { e.preventDefault(); var n = document.getElementById("propName").value; var em = document.getElementById("propEmail").value; var t = document.getElementById("propTitle").value; var d = document.getElementById("propDesc").value; window.location.href = "mailto:sociocamera@gmail.com?subject=" + encodeURIComponent(t) + "&body=" + encodeURIComponent("Nom : " + n + "\nCourriel : " + em + "\n\n" + d); closeProposalModal(); }
+document.addEventListener("click", function(e) { var mc = document.getElementById("floatingMenuContainer"); if (mc && !mc.contains(e.target)) closeFloatingMenu(); var pc = document.getElementById("pageNavContainer"); if (pc && !pc.contains(e.target)) closePageNav(); });
+window.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeFloatingMenu(); closePageNav(); closeModal(); closeProposalModal(); } });
+window.addEventListener("resize", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { renderVideoSlider(); syncVideoShowcaseHeight(); } });
+window.addEventListener("DOMContentLoaded", function() { if (CURRENT_ARTICLE_VIDEOS.length > 0) { SLIDER_START_INDEX = 0; selectVideo(0, false); } sendLog("Ouverture (Statique)", document.title || "Article"); });</script></body></html>
