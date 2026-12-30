@@ -2683,7 +2683,7 @@ function renderVideoSlider() {
         var vTitle = getField(vid, "Titre") || ("Capsule " + (realIndex + 1));
         var vThumb = formatDriveImageUrl(getField(vid, "Vignette"));
         var rankLabel = getField(vid, "Rang") || String(realIndex + 1);
-        return '<div class="video-thumb-card ' + (isActive ? "active" : "") + '" style="' + (isVisible ? "" : "display: none;") + '" role="button" tabindex="' + (isVisible ? "0" : "-1") + '" onclick="selectVideo(' + realIndex + ', true)">' +
+        return '<div class="video-thumb-card ' + (isActive ? "active" : "") + '" style="' + (isVisible ? "" : "display: none;") + '" role="button" tabindex="' + (isVisible ? "0" : "-1") + '" onclick="selectVideo(' + realIndex + ', false)">' +
             '<div class="video-thumb-media">' + (vThumb ? '<img src="' + escapeHtml(vThumb) + '" alt="' + escapeHtml(vTitle) + '">' : '') +
             '<div class="video-play-badge"><div class="video-play-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></div></div></div>' +
             '<div class="video-thumb-caption"><span class="video-thumb-rank">Capsule ' + escapeHtml(rankLabel) + '</span><div class="video-thumb-title">' + escapeHtml(vTitle) + '</div></div></div>';
